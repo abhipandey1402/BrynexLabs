@@ -83,15 +83,15 @@ const jsonLd = {
 
 export default function AIDevelopmentCompanyIndiaPage() {
     return (
-        <div className="relative isolate pt-32 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
             <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 {/* Hero: pitch left, facts right */}
-                <div className="mb-20 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                <div className="mb-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
                         AI Development Company in <span className="text-accent">India</span>, for Teams Worldwide

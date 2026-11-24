@@ -452,7 +452,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             {/* ===== Hero =====
                 Starts at the very top of the page so the gradient runs behind the
                 transparent navbar (no white band), then fades into the page. */}
-            <section className="relative overflow-hidden px-6 pb-8 pt-28 md:px-8 md:pb-10 md:pt-32">
+            <section className="relative overflow-hidden px-6 pb-4 pt-24 md:px-8 md:pb-6 md:pt-28">
                 <PageHeroBackdrop />
                 <div className="relative mx-auto max-w-container">
                     <Breadcrumbs
@@ -464,7 +464,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                         ]}
                     />
 
-                    <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="mt-6 grid items-start gap-12 md:mt-8 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
                             {service.badge && (
                                 <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background-card/70 px-3.5 py-1.5 text-sm font-medium text-foreground-secondary backdrop-blur">
@@ -472,7 +472,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                                     {service.badge}
                                 </p>
                             )}
-                            <h1 className="mt-7 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                            <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
                                 {service.title}
                             </h1>
                             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">{heroHook}</p>

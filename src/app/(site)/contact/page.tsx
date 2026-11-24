@@ -50,13 +50,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <div className="relative isolate pt-32 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
             <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
             />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
                     {/* Content Column */}
                     <div>

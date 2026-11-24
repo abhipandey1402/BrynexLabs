@@ -105,10 +105,10 @@ export default function HealthcarePage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             {/* Hero */}
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-32 md:!pt-40 !pb-12 md:!pb-16">
+            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10 max-w-5xl">
-                    <Breadcrumbs className="mb-10" items={[{ label: 'Home', href: '/' }, { label: 'Healthcare' }]} />
+                    <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Healthcare' }]} />
                     <h1 className="text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl md:text-7xl">
                         Healthcare software engineering — from the team that built Clinizy
                     </h1>

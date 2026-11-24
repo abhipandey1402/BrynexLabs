@@ -19,12 +19,12 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
     return (
-        <div className="relative isolate pt-32 pb-24">
+        <div className="relative isolate pt-24 md:pt-28 pb-24">
             <TopGlow />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 <div className="max-w-4xl mx-auto">
                     {/* Header */}
-                    <div className="mb-16 border-b border-border pb-12">
+                    <div className="mb-10 border-b border-border pb-8">
                         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
                             Terms of Service
                         </h1>
@@ -35,7 +35,7 @@ export default function TermsPage() {
                         </div>
                     </div>
 
-                    <div className="prose prose-invert prose-lg max-w-none">
+                    <div className="prose prose-lg max-w-none dark:prose-invert">
                         <section className="mb-12">
                             <p className="text-foreground-secondary leading-relaxed mb-6">
                                 Please read these Terms of Service (&quot;Terms,&quot; &quot;Terms of Service&quot;) carefully before using the [brynex.in](https://brynex.in) website (the &quot;Service&quot;) operated by Brynex Labs (&quot;us,&quot; &quot;we,&quot; or &quot;our&quot;).
@@ -63,7 +63,7 @@ export default function TermsPage() {
                             <p className="text-foreground-secondary leading-relaxed mb-6">
                                 The Service and its original content, features, and functionality are and will remain the exclusive property of Brynex Labs and its licensors. The Service is protected by copyright, trademark, and other laws of both India and foreign countries.
                             </p>
-                            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
+                            <div className="bg-background-card border border-border p-6 rounded-2xl">
                                 <h4 className="font-bold text-foreground mb-2">Service Deliverables</h4>
                                 <p className="text-sm text-foreground-secondary">
                                     Unless otherwise specified in a signed Master Service Agreement (MSA), ownership of custom code and technical deliverables created for clients specifically remains subject to the contractual terms agreed upon during project engagement.
@@ -115,11 +115,11 @@ export default function TermsPage() {
                                 If you have any questions about these Terms, please contact our legal team:
                             </p>
                             <div className="flex flex-col md:flex-row gap-8">
-                                <div className="flex-1 p-6 bg-white/[0.02] border border-border rounded-2xl hover:border-accent/40 transition-colors group">
+                                <div className="flex-1 p-6 bg-background-card border border-border rounded-2xl hover:border-accent/40 transition-colors group">
                                     <p className="text-sm text-foreground-muted mb-2">Legal Inquiries</p>
                                     <a href="mailto:hello@brynex.in" className="text-lg font-bold text-foreground group-hover:text-accent">hello@brynex.in</a>
                                 </div>
-                                <div className="flex-1 p-6 bg-white/[0.02] border border-border rounded-2xl hover:border-accent/40 transition-colors group">
+                                <div className="flex-1 p-6 bg-background-card border border-border rounded-2xl hover:border-accent/40 transition-colors group">
                                     <p className="text-sm text-foreground-muted mb-2">General Support</p>
                                     <a href="mailto:hello@brynex.in" className="text-lg font-bold text-foreground group-hover:text-accent">hello@brynex.in</a>
                                 </div>

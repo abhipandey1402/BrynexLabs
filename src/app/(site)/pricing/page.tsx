@@ -97,12 +97,12 @@ export default function PricingPage() {
         <div className="pb-16">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-            <section className="relative overflow-hidden px-6 pb-10 pt-28 md:px-8 md:pb-14 md:pt-32">
+            <section className="relative overflow-hidden px-6 pb-4 pt-24 md:px-8 md:pb-6 md:pt-28">
                 <PageHeroBackdrop />
                 <div className="relative mx-auto max-w-container">
                     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} className="" />
 
-                    <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="mt-6 grid items-start gap-12 md:mt-8 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
                             <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
                                 AI &amp; software development pricing

@@ -137,13 +137,13 @@ const h2 = 'text-3xl md:text-4xl font-bold text-foreground tracking-tight';
 
 export default function HireAIDevelopersPage() {
     return (
-        <div className="relative isolate pt-32 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
             <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 {/* Hero: pitch on the left, the quotable quick answer on the right */}
                 <div className="mb-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">

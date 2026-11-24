@@ -67,15 +67,15 @@ export default async function AuthorPage({ params }: PageProps) {
     };
 
     return (
-        <div className="relative isolate pt-32 pb-24">
+        <div className="relative isolate pt-24 md:pt-28 pb-24">
             <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 <Breadcrumbs
-                    className="mb-10"
+                    className="mb-6 md:mb-8"
                     items={[
                         { label: 'Home', href: '/' },
                         { label: 'Blog', href: '/blog' },
@@ -85,13 +85,17 @@ export default async function AuthorPage({ params }: PageProps) {
 
                 <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col items-start lg:col-span-7">
-                        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-accent-gradient text-2xl font-black text-white" aria-hidden="true">
-                            {author.name.split(' ').map((n) => n[0]).join('')}
+                        <div className="flex items-center gap-5">
+                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent-gradient text-xl font-black text-white md:h-20 md:w-20 md:text-2xl" aria-hidden="true">
+                                {author.name.split(' ').map((n) => n[0]).join('')}
+                            </div>
+                            <div>
+                                <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                                    {author.name}
+                                </h1>
+                                <p className="mt-1 text-lg font-semibold text-accent">{author.jobTitle}</p>
+                            </div>
                         </div>
-                        <h1 className="mt-6 text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                            {author.name}
-                        </h1>
-                        <p className="mt-2 text-lg font-semibold text-accent">{author.jobTitle}</p>
                         <p className="mt-6 text-lg leading-relaxed text-foreground-secondary">{author.bio}</p>
                         {author.profileLinks && author.profileLinks.length > 0 && (
                             <ul className="mt-8 flex flex-wrap items-center gap-3" aria-label={`${author.name} elsewhere`}>

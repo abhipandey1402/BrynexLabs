@@ -83,10 +83,10 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             <ReadingProgress targetId="story" />
 
             {/* Hero */}
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-32 md:!pt-40 !pb-10">
+            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10">
-                    <Breadcrumbs className="mb-10" items={[{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies' }, { label: study.clientName }]} />
+                    <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies' }, { label: study.clientName }]} />
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
                         <div className="lg:col-span-7">
                             <div className="flex flex-wrap items-center gap-2">

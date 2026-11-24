@@ -19,7 +19,7 @@ export default function Hero() {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
-        <section id="hero" aria-label="Hero" className="relative overflow-hidden px-6 pt-32 pb-20 md:px-8 md:pt-40 md:pb-28">
+        <section id="hero" aria-label="Hero" className="relative overflow-hidden px-6 pt-24 pb-8 md:px-8 md:pt-28 md:pb-10">
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
             {/* One soft glow, offset towards the headline. */}

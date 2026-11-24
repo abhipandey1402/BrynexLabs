@@ -59,12 +59,12 @@ const phases = [
 
 export default function HowWeWorkPage() {
     return (
-        <div className="relative isolate pt-32 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
             <TopGlow />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 <div>
                     {/* Header */}
-                    <div className="mb-24 text-center">
+                    <div className="mb-14 text-center md:mb-16">
                         <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                             <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">The Methodology</span>
@@ -92,7 +92,7 @@ export default function HowWeWorkPage() {
                                             p-8 md:p-10 bg-background-card border border-border rounded-[40px]
                                             hover:border-accent/30 transition-all duration-300 relative group
                                         `}>
-                                            <div className="absolute top-8 right-8 text-4xl font-black text-white/5 group-hover:text-accent/10 transition-colors">
+                                            <div className="absolute top-8 right-8 text-4xl font-black text-foreground-muted transition-colors group-hover:text-accent">
                                                 {phase.number}
                                             </div>
                                             <h3 className="text-2xl font-bold text-foreground mb-4 tracking-tight">

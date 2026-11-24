@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         : null;
 
     return (
-        <article className="relative isolate pt-28 pb-24">
+        <article className="relative isolate pt-24 pb-24 md:pt-28">
             <TopGlow />
             <script
                 type="application/ld+json"
@@ -116,9 +116,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             />
 
             {/* Header: left-aligned on the shared container edge. */}
-            <SectionWrapper animate={false} className="!pt-6 !pb-10 border-b border-border">
+            <SectionWrapper animate={false} className="!pt-0 !pb-10 border-b border-border">
                 <Breadcrumbs items={breadcrumbItems} className="" />
-                <div className="mt-8 max-w-4xl">
+                <div className="mt-6 max-w-4xl md:mt-8">
                     <p className="flex flex-wrap items-center gap-3 text-sm font-medium text-foreground-secondary">
                         <span className="rounded-full border border-accent/20 bg-accent/10 px-3 py-1 font-semibold text-accent">{post.category}</span>
                         <span>{post.readTime}</span>

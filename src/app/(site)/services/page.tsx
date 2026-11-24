@@ -50,13 +50,13 @@ export const metadata: Metadata = {
 
 export default function ServicesIndex() {
     return (
-        <div className="relative isolate pt-24 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
             <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
             />
-            <SectionWrapper animate={false}>
+            <SectionWrapper animate={false} className="!pt-0">
                 <div className="mb-14 max-w-4xl">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
                         AI &amp; software development <span className="text-accent">services</span>

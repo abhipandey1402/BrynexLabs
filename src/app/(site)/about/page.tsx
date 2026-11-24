@@ -80,10 +80,10 @@ export default function AboutPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
 
             {/* Hero */}
-            <section className="px-6 pb-12 pt-28 md:px-8 md:pb-16 md:pt-32">
+            <section className="px-6 pb-4 pt-24 md:px-8 md:pb-6 md:pt-28">
                 <div className="mx-auto max-w-container">
                     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} className="" />
-                    <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="mt-6 grid items-start md:mt-8 gap-12 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
                             <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
                                 We build software for clients, and run our own.

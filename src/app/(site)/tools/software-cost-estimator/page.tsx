@@ -48,10 +48,10 @@ export default function CostEstimatorPage() {
     return (
         <div className="pb-16">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <section className="relative overflow-hidden px-6 pt-32 pb-10 md:px-8 md:pt-40">
+            <section className="relative overflow-hidden px-6 pt-24 pb-4 md:px-8 md:pt-28">
                 <PageHeroBackdrop />
                 <div className="relative mx-auto max-w-container">
-                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing', href: '/pricing' }, { label: 'Cost estimator' }]} className="mb-8" />
+                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing', href: '/pricing' }, { label: 'Cost estimator' }]} className="mb-6 md:mb-8" />
                     <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
                     <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
