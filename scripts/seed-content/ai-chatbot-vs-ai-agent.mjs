@@ -17,6 +17,11 @@ export default {
 <li><strong>Beware "agent washing".</strong> Gartner judged only about 130 of thousands of vendors marketing agentic AI to be genuine.</li>
 <li><strong>Most businesses start with a chatbot that can take one or two actions,</strong> then grow it into an agent where the volume justifies it.</li>
 </ul>
+<h2>Key terms</h2>
+<p><strong>Tool calling</strong> is the ability of a language model to request an action outside the conversation, such as looking up an order, querying a database or updating a CRM record, through functions the developer defines and permits.</p>
+<p><strong>A token</strong> is the unit of text a language model reads and writes, roughly a short word or part of a word. Providers bill by tokens, including the tool definitions and tool results an agent processes.</p>
+<p><strong>Agent washing</strong> refers to vendors relabelling ordinary chatbots, assistants or RPA bots as agentic AI without adding the planning, tool use and autonomy that make software an agent.</p>
+<p><strong>A human handoff</strong> is the point where an AI chatbot or agent passes a conversation or task to a person, ideally with the full context, so the customer does not have to repeat themselves.</p>
 <h2>What is the difference between an AI chatbot and an AI agent?</h2>
 <p>An AI chatbot is a conversational interface. Modern ones use a large language model and often retrieve answers from your documents, so they can explain a refund policy or a product spec in natural language. When the conversation ends, nothing in your systems has changed.</p>
 <p>An AI agent is goal-driven software built around the same kind of model. Given "reschedule my appointment to Friday", it checks the calendar, finds a free slot, books it, sends the confirmation and updates the record. It decides which tools to call and in what order, and it stops or escalates when it reaches a limit you set. The model is the same; the loop and the permissions are what make it an agent.</p>

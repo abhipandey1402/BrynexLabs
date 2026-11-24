@@ -21,6 +21,12 @@ export default {
             <li><strong>Score before you spend.</strong> Nine or more out of 12 means you are ready for a scoped pilot; below six, start with data and governance.</li>
         </ul>
 
+        <h2>Key terms</h2>
+        <p><strong>An AI readiness assessment</strong> is a structured review of whether one specific workflow, its data, its systems and the people around it can support an AI agent safely, done before money is spent on a build.</p>
+        <p><strong>A source of truth</strong> is the one system whose records everyone agrees are correct and current for a given process, such as the helpdesk for tickets. An agent should read from it, not from spreadsheets or copies.</p>
+        <p><strong>Least privilege</strong> means an agent gets only the tools and records its task needs, with read and write access separated, so a mistake or misuse cannot reach anything beyond that task.</p>
+        <p><strong>A kill switch</strong> is a single, tested action that pauses an agent immediately and routes its work back to people, without waiting for a code change or deploy, while a problem is investigated.</p>
+
         <h2>Is my business ready for AI agents?</h2>
         <p>You are ready when you can describe one workflow clearly enough for a new hire to follow: the inputs, the steps, the systems involved and what a good outcome looks like. If you cannot write that down, an agent cannot do it either. Vagueness in the brief becomes unpredictability in production.</p>
         <p>Run this three-question test first:</p>

@@ -20,6 +20,12 @@ export default {
 <li><strong>Pricing depends on who is buying.</strong> We quote dedicated engineers in USD for international teams and fixed-scope projects in INR for Indian companies.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>An employer of record (EOR)</strong> is a third-party company that legally employs a worker on your behalf in another country, handling payroll, taxes, statutory contributions and local labour compliance while you direct the day-to-day work.</p>
+<p><strong>A notice period</strong> is the time an employee must keep working for their current employer after resigning. In India, long notice periods for senior engineers are a main reason direct hiring takes months.</p>
+<p><strong>A dedicated engineer</strong> is a developer employed by a studio or agency who works full time on one client's product, billed monthly or hourly, while the studio handles hiring, payroll and replacement.</p>
+<p><strong>A fixed-scope project</strong> is an engagement in which the vendor agrees a defined set of deliverables, a timeline and a price in advance, so the client pays for agreed outcomes rather than hours.</p>
+
 <h2>How much does it cost to hire an AI developer in India?</h2>
 <p>It depends on how you hire. A full-time employee costs a rupee salary plus statutory costs and recruiting time. A freelancer costs an hourly rate. A studio engineer costs a monthly fee that includes replacement and management. A project team costs a fixed price for a defined outcome. This table puts the four side by side.</p>
 <table>

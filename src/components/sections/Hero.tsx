@@ -78,7 +78,7 @@ export default function Hero() {
                     </ul>
                 </div>
 
-                <aside aria-labelledby="shipped-heading" className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
+                <section aria-labelledby="shipped-heading" className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
                     <div className="rounded-3xl border border-border bg-background-card/80 p-7 backdrop-blur sm:p-8">
                         <h2 id="shipped-heading" className="text-base font-semibold text-foreground">Shipped to production</h2>
                         <p className="mt-1 text-sm text-foreground-muted">Products our team has designed, built and launched.</p>
@@ -101,7 +101,7 @@ export default function Hero() {
                             Read the case studies
                         </Link>
                     </div>
-                </aside>
+                </section>
             </div>
         </section>
     );

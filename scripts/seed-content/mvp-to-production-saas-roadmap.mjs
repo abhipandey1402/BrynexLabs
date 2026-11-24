@@ -20,6 +20,12 @@ export default {
 <li><strong>Refactor, don't rewrite,</strong> unless the current design blocks a requirement you cannot defer.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>Multi-tenancy</strong> means one running application serves many customer organisations, called tenants, while keeping each one's data separate, usually with a tenant ID on every record and a check on every query.</p>
+<p><strong>Proration</strong> is charging a customer only for the part of a billing period spent on each plan when they upgrade, downgrade or change seats in the middle of a cycle.</p>
+<p><strong>Dunning</strong> refers to the sequence of payment retries, reminders and grace periods a subscription business runs after a renewal payment fails, before it suspends or cancels the account.</p>
+<p><strong>An e-mandate</strong> is a recurring-payment authorisation under RBI's framework for cards and UPI AutoPay. The customer authenticates once at setup, is notified before each debit, and charges above a set limit need fresh authentication.</p>
+
 <h2>What should a SaaS MVP include?</h2>
 <p>A SaaS MVP is the smallest version of your product that does one job well enough that a customer would pay for it. Unlike a prototype, it runs on real data for real accounts. Unlike a proof of concept, it answers a market question, not a technical one.</p>
 <table>

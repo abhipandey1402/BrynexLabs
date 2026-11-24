@@ -10,13 +10,13 @@ export default function StickyCTA() {
 
     useEffect(() => {
         const toggleVisibility = () => {
-            // Become visible after scrolling past the hero (roughly 500px depending on screen size)
-            if (window.scrollY > 400) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
+            // Show after the hero; step aside near the end of the page, where the
+            // page's own closing CTA and the footer take over.
+            const doc = document.documentElement;
+            const nearEnd = window.scrollY + window.innerHeight > doc.scrollHeight - 1100;
+            setIsVisible(window.scrollY > 400 && !nearEnd);
         };
+        toggleVisibility();
 
         window.addEventListener('scroll', toggleVisibility, { passive: true });
         return () => window.removeEventListener('scroll', toggleVisibility);

@@ -114,7 +114,7 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
                             </div>
                         </div>
 
-                        <aside aria-label="Project snapshot" className="rounded-2xl border border-border bg-background-card/90 p-6 shadow-card backdrop-blur lg:col-span-5">
+                        <section aria-label="Project snapshot" className="rounded-2xl border border-border bg-background-card/90 p-6 shadow-card backdrop-blur lg:col-span-5">
                             <p className="text-sm font-semibold text-foreground-muted">Snapshot</p>
                             <dl className="mt-3 divide-y divide-border">
                                 {study.snapshot.map((row) => (
@@ -124,7 +124,7 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
                                     </div>
                                 ))}
                             </dl>
-                        </aside>
+                        </section>
                     </div>
 
                     <figure className="mt-12">
@@ -206,9 +206,9 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             {/* Story, with an "on this page" rail */}
             <SectionWrapper animate={false} id="story" ariaLabel="The story">
                 <div className="grid gap-12 lg:grid-cols-12">
-                    <aside className="hidden lg:col-span-3 lg:block">
+                    <div className="hidden lg:col-span-3 lg:block">
                         <CaseTocRail items={toc} />
-                    </aside>
+                    </div>
 
                     <div className="lg:col-span-9">
                         <CaseTocMobile items={toc} />

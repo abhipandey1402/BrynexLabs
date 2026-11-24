@@ -28,6 +28,12 @@ const post: BlogPost = {
 <li><strong>Retention and erasure collide in healthcare.</strong> Deletion logic must know which medical and tax records the law requires you to keep.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>A Data Fiduciary</strong> is any person or organisation that, alone or with others, decides the purpose and means of processing personal data. When a clinic uses practice software, the clinic is usually the Data Fiduciary for patient records.</p>
+<p><strong>A Data Processor</strong> is any person or organisation that processes personal data on behalf of a Data Fiduciary, such as a software vendor hosting a clinic's records. The fiduciary stays responsible for compliance.</p>
+<p><strong>A Consent Manager</strong> is an entity registered with the Data Protection Board that gives people a single, interoperable platform to give, manage, review and withdraw consent. It is separate from ABDM's health-record consent manager.</p>
+<p><strong>A Significant Data Fiduciary</strong> is a Data Fiduciary the central government notifies based on factors such as the volume and sensitivity of the data it processes. It must appoint a Data Protection Officer and an independent auditor and run periodic impact assessments.</p>
+
 <h2>What is the DPDP Act timeline for healthcare?</h2>
 <p>The Act is Act No. 22 of 2023, enacted on 11 August 2023. Most of it sat dormant until the <a href="https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf">Digital Personal Data Protection Rules, 2025</a> were notified in the Gazette dated 13 November 2025, announced by PIB on 14 November. PIB's <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf">backgrounder on the Rules</a> says the consultation drew 6,915 inputs and that the Rules set an 18-month phased compliance period.</p>
 <table>

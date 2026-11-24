@@ -19,6 +19,12 @@ export default {
 <li>No vendor is the best for everyone, including us. Use the rubric to find the best fit for your project.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>An evaluation plan</strong> is a written description of how a vendor will measure an AI system's accuracy before launch: the test set, who writes it, the pass bar and how often it is re-run.</p>
+<p><strong>Model-agnostic architecture</strong> means the software calls language models through its own interface, so the team can switch providers or models as prices and quality change without rewriting the product.</p>
+<p><strong>Time and materials</strong> is a pricing model in which the client pays hourly or daily rates for the work actually done. It suits research-heavy projects with shifting scope, ideally with an agreed monthly ceiling.</p>
+<p><strong>A paid discovery phase</strong> is a short, fixed-fee engagement before the main build in which the vendor studies your data, workflow and systems and produces a scoped plan you can use even without hiring them.</p>
+
 <h2>Do you need an AI development company, a SaaS tool or an integrator?</h2>
 <p>Start with the problem, not the vendor. Many AI needs are common enough that a subscription product already solves them, and some are really configuration of a platform you already pay for.</p>
 <table>

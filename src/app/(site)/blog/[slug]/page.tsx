@@ -184,10 +184,17 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                                 <p className="mt-3 text-sm leading-relaxed text-foreground-secondary">{author.bio}</p>
                             </div>
                         </div>
+
+                        <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
+                            <span className="font-semibold text-foreground-secondary">Editorial standards.</span> Written by a named
+                            engineer at Brynex Labs from hands-on work, with every statistic linked to its original source and the
+                            update date shown above. Spotted an error? <Link href="/contact" className="underline underline-offset-2 hover:text-accent">Tell us</Link> and
+                            we will correct it. <Link href="/about" className="underline underline-offset-2 hover:text-accent">About Brynex Labs</Link>.
+                        </p>
                     </div>
 
                     {/* Sticky rail: contents, the quote CTA and related services. */}
-                    <aside className="lg:col-span-4" aria-label="Article tools">
+                    <div className="lg:col-span-4">
                         <div className="space-y-6 lg:sticky lg:top-28">
                             {toc.length > 2 && (
                                 <nav aria-label="On this page" className="hidden rounded-2xl border border-border bg-background-card p-6 lg:block">
@@ -230,7 +237,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                                 </div>
                             )}
                         </div>
-                    </aside>
+                    </div>
                 </div>
 
                 {relatedPosts.length > 0 && (

@@ -29,6 +29,12 @@ const post: BlogPost = {
     <li><strong>Start narrow and priced.</strong> Our pilots start at ₹49,999 for one workflow. Gartner, as reported by Reuters, expects more than 40% of agentic AI projects to be cancelled by the end of 2027.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>An AI agent</strong> is a program built around a language model that works toward a goal over several steps: it plans, calls tools, checks the result and decides what to do next.</p>
+<p><strong>A tool</strong> is a defined action an AI agent is allowed to take, such as searching a knowledge base, querying a database or updating a CRM record, usually exposed through an API with its own permissions.</p>
+<p><strong>Human in the loop</strong> means a person reviews or approves an agent's work at set points, typically before risky or irreversible actions, with approvals removed only once the agent has proved reliable.</p>
+<p><strong>Grounding</strong> means tying an agent's answers and decisions to your own data, such as retrieved documents or system records, rather than the model's general training, so its output can be checked.</p>
+
 <h2>What are AI agents for business, and how do they work?</h2>
 <p>An AI agent is a program built around a language model that works toward a goal using tools. It reads the input, plans a step, calls a tool (search a knowledge base, query a database, update a CRM record), looks at what came back and decides the next step. It stops when the goal is met, when it hits a limit you set, or when it needs a person.</p>
 

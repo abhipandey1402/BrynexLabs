@@ -27,6 +27,12 @@ const post: BlogPost = {
 <li><strong>Hybrid is where mature teams land:</strong> steady, heavy workloads on hardware you control, spiky ones in the cloud.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>Cloud repatriation</strong> means moving workloads from public cloud back to servers a company owns or leases in a colocation facility, usually to cut the cost of large, steady workloads.</p>
+<p><strong>Colocation</strong> is renting space, power, cooling and network connectivity in a third-party data centre for servers you own, so you control the hardware without building your own facility.</p>
+<p><strong>An open-weight model</strong> is an AI model whose trained weights are published for download, so it can run on your own or rented hardware instead of only through the developer's paid API.</p>
+<p><strong>Hybrid cloud</strong> refers to running some workloads on hardware you control and others in public cloud, placing each where its cost model fits, such as steady databases on-premise and spiky traffic in the cloud.</p>
+
 <h2>Cloud vs on-premise: which should you choose in 2026?</h2>
 <p>Choose the cloud if your workloads are still changing, your traffic is spiky or growing, or you do not want to hire people to run hardware. Choose on-premise or colocation only if usage is large, steady and predictable, and you can staff the operations work it needs. Most startups and SMEs sit firmly in the first group.</p>
 <p>The cloud is rarely the cheapest way to run one fixed server for five years. It wins on what matters early: no capital outlay, launch in hours, pay for what you use, and someone else handles power, cooling and failed disks.</p>

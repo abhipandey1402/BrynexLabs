@@ -20,6 +20,12 @@ export default {
 <li><strong>Price the whole bill:</strong> WhatsApp messages, extra branches, AI add-ons, migration and 18% GST on the subscription.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>OPD and IPD</strong> refer to the outpatient department, for patients seen and sent home the same day, and the inpatient department, for patients admitted to a bed. IPD software adds bed, ward and discharge management.</p>
+<p><strong>ABDM (Ayushman Bharat Digital Mission)</strong> is the Government of India's national digital health programme, run by the National Health Authority, which links patients, providers and health records through shared registries and consent-based record exchange.</p>
+<p><strong>An ABHA number</strong> is the Ayushman Bharat Health Account ID that a patient can create under ABDM and use to link health records held by different clinics, labs and hospitals.</p>
+<p><strong>A bill of supply</strong> is the GST document a registered supplier issues for exempt supplies, such as clinic consultations, instead of a tax invoice. It shows no tax; a mixed bill can use an invoice-cum-bill of supply.</p>
+
 <h2>What size of practice needs what: clinic vs hospital software?</h2>
 <p>Start with your practice size, because most products are built for one end of the market and stretched to the other. India has 13,88,185 registered allopathic doctors and 7,51,768 registered AYUSH practitioners, according to the Union Health Minister's Rajya Sabha reply <a href="https://www.tribuneindia.com/news/india/one-doctor-for-every-811-people-nadda-tells-rs">reported by The Tribune</a>. Most of them work in small practices, where speed at the front desk matters more than a long feature list.</p>
 <table>

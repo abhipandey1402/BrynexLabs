@@ -19,6 +19,12 @@ export default {
 <li><strong>A lean pod works:</strong> one tech lead, two or three senior engineers and coding agents, with humans owning every merge and stability tracked alongside speed.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>A coding agent</strong> is an AI tool that can read a codebase, plan a change, edit several files and run tests on its own, producing a draft that a human engineer reviews before it is merged.</p>
+<p><strong>DORA metrics</strong> are four software delivery measures from Google Cloud's DORA research programme: deployment frequency, lead time for changes, change failure rate and time to restore service after a failure.</p>
+<p><strong>Change failure rate</strong> is the share of releases to production that cause an incident, rollback or urgent fix. A sustained rise after adopting AI tools signals that speed is being bought at the cost of stability.</p>
+<p><strong>Technical debt</strong> refers to the future cost of shortcuts in code, such as duplication, unclear logic or missing tests, which make every later change slower and riskier until the code is cleaned up.</p>
+
 <h2>What is AI-native software development?</h2>
 <p>AI-native software development treats AI as the default author of first drafts at every stage: scaffolding, feature code, tests, migrations, documentation and review comments. Engineers spend their time on architecture, trade-offs, review and deciding what not to build. The test is simple: if the AI tools disappeared tomorrow, would your process still work, just slower? For an AI-assisted team, yes. For an AI-native team, the workflow itself would need redesigning.</p>
 <p>It is not "no engineers", and it is not letting an agent push to production. Nor is it a tooling purchase: buying seats without changing review, testing and scoping gives you AI-assisted development with extra risk.</p>

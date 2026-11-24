@@ -19,6 +19,12 @@ export default {
 <li><strong>AI-assisted engineering makes building cheaper, not free.</strong> Maintenance, security and ownership still sit with you.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>Total cost of ownership (TCO)</strong> is everything software costs over its life, usually compared over three years: subscription or build cost, plus hosting, integration, maintenance, support and the risk of delivery delays.</p>
+<p><strong>Per-seat pricing</strong> means a SaaS subscription is charged per named user, so the bill rises with headcount. It is the main reason buying can become more expensive than building as a team grows.</p>
+<p><strong>Shelfware</strong> refers to software licences a company pays for but does not use, or uses far less than intended. It quietly raises the real cost of buying instead of building.</p>
+<p><strong>Vendor lock-in</strong> is dependence on one supplier that makes switching costly or slow, usually because data, workflows or integrations are hard to move. Contractual data export rights and open APIs reduce it.</p>
+
 <h2>Should you build or buy software?</h2>
 <p>Buy when the capability is commodity, a mature product fits at least 80% of your workflow, and the vendor meets your data and compliance needs. Build when the software is part of how you compete, when no product fits your market, or when per-seat costs will outgrow a one-time build. If you are unsure, buy first and keep the option to build later.</p>
 <p>The mistake is treating this as one decision for the whole company. It is a decision per capability. A 50-person firm might buy its CRM, accounting and helpdesk, extend the CRM with a custom quoting tool, and build the one customer-facing workflow its sales team says no competitor has.</p>

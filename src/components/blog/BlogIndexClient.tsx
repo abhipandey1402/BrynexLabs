@@ -34,6 +34,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
 
     return (
         <>
+            <h2 className="sr-only">All articles</h2>
             {/* Category Filter */}
             <div className="flex flex-wrap items-center justify-center gap-3 mb-16 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                 {CATEGORIES.map((cat) => {

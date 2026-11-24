@@ -17,6 +17,11 @@ export default {
 <li><strong>Budget the first year:</strong> build, plus 12 months of running cost, plus 15 to 25% of the build for evals and maintenance.</li>
 <li><strong>Start with a priced pilot.</strong> Gartner, as reported by Reuters, expects more than 40% of agentic AI projects to be cancelled by the end of 2027.</li>
 </ul>
+<h2>Key terms</h2>
+<p><strong>A token</strong> is the unit of text a language model reads and writes, roughly a short word or part of one. Agent running costs are billed per million input and output tokens, so longer prompts and more calls cost more.</p>
+<p><strong>Prompt caching</strong> is a provider feature that stores the unchanging start of a prompt, such as instructions and tool definitions, so repeat requests can reuse it at a lower price per token.</p>
+<p><strong>An eval suite</strong> is a set of test cases with known correct outcomes that an agent is run against before launch and after every change, to measure whether it still does the job correctly.</p>
+<p><strong>Per-outcome pricing</strong> means paying a vendor for each completed result, such as a resolved ticket or processed document, rather than for build time or software seats. It suits generic tasks bought off the shelf.</p>
 <h2>How much does AI agent development cost in 2026?</h2>
 <p>The cost of building an AI agent depends on how much of your business it touches. A pilot that automates one workflow over one knowledge source is a small project. A production agent wired into your CRM, database and helpdesk is a mid-sized one. A multi-agent system in a regulated industry, with audit logs and human approvals, is a large one.</p>
 <p>The table puts our prices for <a href="/services/ai-agents-automation">AI agent development</a> next to published market figures. The full list, including MVP and SaaS packages, is on our <a href="/pricing">pricing page</a>.</p>

@@ -19,6 +19,12 @@ export default {
 <li>Accept a system only after it passes a golden set of 50 to 100 questions. Brynex RAG pilots start at ₹49,999 (GST extra) and take 2 to 4 weeks.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>Retrieval-augmented generation (RAG)</strong> is a design in which an AI system first searches your own documents for relevant passages, then has a language model answer only from those passages and cite them.</p>
+<p><strong>An embedding</strong> is a list of numbers that represents the meaning of a passage of text, so passages with similar meaning sit close together and can be found by vector search without matching keywords.</p>
+<p><strong>A vector database</strong> is a store that indexes embeddings and quickly returns the passages closest in meaning to a query. It can be a dedicated product such as Qdrant or an extension such as pgvector in PostgreSQL.</p>
+<p><strong>Re-ranking</strong> is a second retrieval step in which a more precise model, often a cross-encoder, reorders the top candidate passages so only the most relevant few are passed to the language model.</p>
+
 <h2>What is RAG for business, and when is it the right build?</h2>
 <p>Retrieval-augmented generation (RAG) has two flows. Offline, your documents are cleaned, split into passages, converted into embeddings and stored in an index. Online, each question is matched against that index, the best passages go into the prompt, and the model writes an answer that cites them. The model never changes; only what it can see does.</p>
 <p>RAG is the right build when the knowledge lives in documents or tickets, changes often, and users need to check where an answer came from. That covers help centres, HR handbooks, product manuals, SOPs and contract libraries.</p>

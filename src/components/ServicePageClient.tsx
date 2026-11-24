@@ -10,7 +10,8 @@ import ContactModal from './ContactModal';
 import TechMarquee from './TechMarquee';
 import Breadcrumbs from './Breadcrumbs';
 import PageHeroBackdrop from './PageHeroBackdrop';
-import { trackConversion_StartProjectClick, trackConversion_ServiceView } from '@/lib/tracking';
+import { trackConversion_StartProjectClick, trackConversion_ServiceView, trackEvent } from '@/lib/tracking';
+import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
 
 interface ServicePageClientProps {
     service: ServiceDetail;
@@ -61,15 +62,19 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
 
         if (cs.layout === 'cta') {
             return (
-                <SectionWrapper className={`text-center ${densityClass}`.trim()}>
-                    <div className="py-14 px-8 rounded-3xl bg-accent-gradient shadow-glow relative overflow-hidden">
-                        <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-white/5 pointer-events-none" />
-                        <div className="relative z-10">
-                            {heading && <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">{heading}</h2>}
-                            {paragraphs.map((p, i) => <p key={i} className="text-white/90 text-lg mb-4 max-w-xl mx-auto">{p}</p>)}
-                            <Button onClick={() => openModal(`Custom CTA - ${heading ?? cs.id}`)} variant="primary" size="lg" className="mt-4 !bg-neutral-950 !text-white !bg-none hover:!bg-black border border-white/10 hover:border-white/20 shadow-2xl font-bold">
-                                {cs.buttonText?.trim() || 'Get in touch'}
-                            </Button>
+                <SectionWrapper className={densityClass}>
+                    <div className="relative overflow-hidden rounded-[2rem] border border-border bg-background-card p-6 sm:p-10 lg:p-12">
+                        <div className="pointer-events-none absolute -right-32 -top-40 h-[420px] w-[560px] bg-accent-glow opacity-70" aria-hidden="true" />
+                        <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+                            <div className="lg:col-span-8">
+                                {heading && <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-4xl">{heading}</h2>}
+                                {paragraphs.map((p, i) => <p key={i} className="mt-4 max-w-2xl text-lg leading-relaxed text-foreground-secondary">{p}</p>)}
+                            </div>
+                            <div className="lg:col-span-4 lg:text-right">
+                                <Button onClick={() => openModal(`Custom CTA - ${heading ?? cs.id}`)} variant="primary" size="lg" className={primaryBtnClass}>
+                                    {cs.buttonText?.trim() || 'Get a free estimate'}
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </SectionWrapper>
@@ -496,7 +501,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                             </ul>
                         </div>
 
-                        <aside className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }} aria-label="In short">
+                        <section className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }} aria-label="In short">
                             <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
                                 <p className="text-sm font-semibold text-accent">In short</p>
                                 <p className="mt-3 leading-relaxed text-foreground">{answerSummary}</p>
@@ -511,7 +516,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                                     </dl>
                                 )}
                             </div>
-                        </aside>
+                        </section>
                     </div>
                 </div>
             </section>
@@ -541,30 +546,69 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                 </SectionWrapper>
             )}
 
-            {/* ===== Final CTA (always last) ===== */}
-            <SectionWrapper className={`text-center ${densityClass}`.trim()}>
-                <div className="py-14 px-8 rounded-3xl bg-accent-gradient shadow-glow relative overflow-hidden">
-                    <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-white/5 pointer-events-none" />
-                    <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
-                    <div className="relative z-10">
-                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">{service.customCta ? service.customCta.title : 'Ready to transform your business?'}</h2>
-                        <p className="text-white/90 text-lg mb-6 max-w-xl mx-auto">{inV?.ctaSubtitle ?? (service.customCta ? service.customCta.subtitle : `Let's discuss how we can build your next ${service.title.toLowerCase()}.`)}</p>
-                        {service.customCta?.bullets && service.customCta.bullets.length > 0 && (
-                            <ul className="text-white text-left max-w-md mx-auto mb-8 space-y-3">
-                                {service.customCta.bullets.map((bullet, i) => (
-                                    <li key={i} className="flex items-start gap-3">
-                                        <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
-                                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" className="text-white"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                                        </span>
-                                        <span>{bullet}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                        <Button onClick={() => openModal('Final')} variant="primary" size="lg" className="!bg-neutral-950 !text-white !bg-none hover:!bg-black border border-white/10 hover:border-white/20 shadow-2xl transition-all font-bold group">
-                            {service.customCta ? service.customCta.buttonText : 'Start a project'}
-                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="ml-2 group-hover:translate-x-1 transition-transform"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                        </Button>
+            {/* ===== Final CTA (always last) =====
+                Two columns on the shared edge: what you get (service-specific) on
+                the left, what happens next and how to reach us on the right. */}
+            <SectionWrapper className={densityClass} ariaLabel="Get a free estimate">
+                <div className="relative overflow-hidden rounded-[2rem] border border-border bg-background-card p-6 sm:p-10 lg:p-14">
+                    <div className="pointer-events-none absolute -right-32 -top-40 h-[480px] w-[640px] bg-accent-glow opacity-80" aria-hidden="true" />
+                    <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+                        <div className="min-w-0 lg:col-span-7">
+                            <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-[2.6rem] md:leading-[1.1]">
+                                {service.customCta?.title ?? `Let\u2019s scope your ${service.shortTitle ?? service.title}`}
+                            </h2>
+                            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-secondary">
+                                {inV?.ctaSubtitle ?? service.customCta?.subtitle ?? 'Tell us what you are building. A senior engineer replies within one business day with next steps and a ballpark price.'}
+                            </p>
+                            {service.customCta?.bullets && service.customCta.bullets.length > 0 && (
+                                <ul className="mt-8 grid gap-3 sm:grid-cols-1">
+                                    {service.customCta.bullets.map((bullet) => (
+                                        <li key={bullet} className="flex items-start gap-3 text-foreground">
+                                            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent" aria-hidden="true">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                            </span>
+                                            <span className="leading-relaxed">{bullet}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+
+                        <div className="min-w-0 lg:col-span-5">
+                            <div className="rounded-2xl border border-border bg-background/70 p-6 backdrop-blur sm:p-7">
+                                <h3 className="text-base font-semibold text-foreground">What happens next</h3>
+                                <ol className="mt-5 space-y-4">
+                                    {[
+                                        { t: 'We reply within one business day', d: 'A senior engineer reads your note, not a salesperson.' },
+                                        { t: 'Free 30-minute scoping call', d: 'We map the workflow, data and risks with you.' },
+                                        { t: 'Fixed quote within 72 hours', d: 'Scope, timeline and price in writing. No obligation.' },
+                                    ].map((step, i) => (
+                                        <li key={step.t} className="flex gap-4">
+                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-sm font-semibold text-foreground">{i + 1}</span>
+                                            <span>
+                                                <span className="block font-medium text-foreground">{step.t}</span>
+                                                <span className="mt-0.5 block text-sm text-foreground-secondary">{step.d}</span>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ol>
+                                <Button onClick={() => openModal('Final')} variant="primary" size="lg" className={`mt-7 w-full justify-center ${primaryBtnClass}`}>
+                                    {service.customCta?.buttonText ?? 'Get a free estimate'}
+                                </Button>
+                                <p className="mt-4 text-center text-sm text-foreground-secondary">
+                                    Prefer to talk?{' '}
+                                    <a
+                                        href={whatsappHref(`Hi Brynex Labs, I'd like to discuss ${service.shortTitle ?? service.title}.`)}
+                                        target="_blank"
+                                        rel="noopener"
+                                        onClick={() => trackEvent('whatsapp_click', { location: 'service_final_cta', service: service.slug })}
+                                        className="font-semibold text-foreground underline decoration-border underline-offset-4 hover:decoration-accent"
+                                    >
+                                        WhatsApp {SITE_PHONE_DISPLAY}
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </SectionWrapper>

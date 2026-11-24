@@ -20,6 +20,12 @@ export default {
 <li>Test a vendor on a paid 2–4 week pilot with evals as acceptance criteria before you commit to a long engagement.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>Fully loaded cost</strong> is the total cost of getting the work done, not just the vendor's rate card: it adds your own review and management time, ramp-up, rework, travel and tooling.</p>
+<p><strong>An IP assignment</strong> is a contract clause that transfers ownership of all work product, such as code, models and documents, from the vendor to the client, with any pre-existing vendor tools listed and licensed separately.</p>
+<p><strong>A data processing agreement (DPA)</strong> is a contract that sets out how a vendor may process personal data on a client's behalf: purposes, security measures, sub-processors, breach notice and deletion when the work ends.</p>
+<p><strong>Standard contractual clauses (SCCs)</strong> are model contract terms approved by the European Commission that allow personal data to move to countries without an adequacy decision, such as India. The UK uses the IDTA or the UK Addendum instead.</p>
+
 <h2>Why do US and UK companies outsource AI development to India?</h2>
 <p>Companies outsource AI work to India for three reasons: the size of the talent pool, the cost of senior engineers, and a growing number of firms that build and run their own products, not just staff projects. Cost gets the headlines, but depth is what makes the model work.</p>
 <p>The scale is real. Nasscom's Strategic Review 2026 projects India's tech industry at $315 billion of revenue in FY26, with 59.5 lakh (5.95 million) employees and $10–12 billion of AI-related revenue, <a href="https://www.angelone.in/news/economy/india-tech-industry-projected-to-reach-315-billion-in-fy26-with-ai-revenues-10-12-billion">as reported by Angel One</a>. Stanford's AI Index 2026 ranks India first in the world on LinkedIn's relative AI skill penetration, about three times the global average, and second for AI authors and inventors.</p>

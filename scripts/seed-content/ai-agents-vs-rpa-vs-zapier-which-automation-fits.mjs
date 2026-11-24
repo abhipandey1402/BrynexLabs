@@ -17,6 +17,11 @@ export default {
 <li><strong>Production agents look like workflows.</strong> In a 2025 study of 20 production deployments, 80% used structured workflows rather than open-ended autonomy.</li>
 <li><strong>Hybrid wins:</strong> deterministic tools run the routine steps, and the agent is reserved for the judgment in the middle.</li>
 </ul>
+<h2>Key terms</h2>
+<p><strong>Robotic process automation (RPA)</strong> is software that drives other applications by recording and replaying a person's clicks and keystrokes on screen. It suits repetitive, high-volume work on legacy or UI-only systems but breaks when screens change.</p>
+<p><strong>iPaaS (integration platform as a service)</strong> refers to tools such as Zapier, Make and n8n that connect apps through their APIs, running a fixed sequence of actions whenever a trigger event happens.</p>
+<p><strong>Agentic process automation</strong> is a hybrid pattern in which deterministic tools such as Zaps or RPA bots run the predictable steps, and an AI agent handles only the steps that need reading or judgment.</p>
+<p><strong>Deterministic</strong> means a process produces the same output every time it receives the same input. Rule-based automation is deterministic; a language model is not, which is why agents need evals and guardrails.</p>
 <h2>What is the difference between AI agents, RPA and Zapier?</h2>
 <p>The difference is what each can handle at runtime. Zapier moves data between cloud apps when a trigger fires. RPA (robotic process automation) drives software by imitating a person's clicks and keystrokes. An AI agent uses a language model to interpret input, decide the next step and call tools to carry it out. Zapier and RPA follow a path you defined in advance; an agent works out the path as it goes.</p>
 <table>

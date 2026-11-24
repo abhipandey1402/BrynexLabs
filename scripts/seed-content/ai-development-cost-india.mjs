@@ -17,6 +17,11 @@ export default {
 <li><strong>Hiring is not cheaper by default:</strong> Indeed puts the average AI developer base salary in India at about ₹10.3 lakh a year, and a product needs more than one person.</li>
 <li><strong>Keep quotes honest</strong> with paid, fixed-scope discovery, milestone billing and a token budget written into the statement of work.</li>
 </ul>
+<h2>Key terms</h2>
+<p><strong>Running cost</strong> refers to the recurring monthly bill after launch: model API usage, hosting, monitoring and maintenance. It is separate from the one-time build cost and grows with usage.</p>
+<p><strong>A token</strong> is the unit of text that language model providers meter and bill, roughly a short word or word fragment. Monthly model cost is tokens per request, times price per million tokens, times requests.</p>
+<p><strong>A token budget</strong> is a written estimate and cap on model usage in the statement of work: expected requests a month, the model chosen for each feature and a monthly spending limit.</p>
+<p><strong>Milestone billing</strong> means paying a development partner in instalments, each released when a defined piece of working software is delivered and tested, rather than paying upfront or purely by the hour.</p>
 <h2>How much does AI development cost in India in 2026?</h2>
 <p>AI development cost in India falls into four bands, set by how much of the product is new and how deeply the AI is wired into it. The table shows our <a href="/pricing">published starting prices</a> next to one Indian studio's published ranges, so you can see both ends of the market.</p>
 <table>

@@ -22,6 +22,12 @@ export default {
             <li><strong>Expect a slow start.</strong> Most finance AI programmes report modest early impact, so scope narrowly and measure against a baseline you already track.</li>
         </ul>
 
+        <h2>Key terms</h2>
+        <p><strong>A three-way match</strong> is a check that a supplier invoice agrees with the purchase order and the goods receipt on items, quantities and prices before the invoice is approved for posting and payment.</p>
+        <p><strong>GSTR-2B</strong> is the monthly, auto-drafted input tax credit statement on the GST portal, built from the invoices your suppliers report. Businesses compare it with their purchase register before claiming credit.</p>
+        <p><strong>Maker-checker</strong> is a control in which one party prepares a transaction and a different person with approval rights checks and posts it. With an AI agent, the agent is the maker and a person is the checker.</p>
+        <p><strong>E-invoicing</strong> means reporting each business-to-business invoice, credit note and debit note to the GST Invoice Registration Portal, which validates it and returns an Invoice Reference Number and QR code. It applies above a notified turnover threshold.</p>
+
         <h2>What back-office tasks can AI agents automate?</h2>
         <p>AI agents can automate any back-office task that is frequent, follows written rules and produces an answer you can verify against a system of record. In practice that covers a specific shortlist:</p>
         <ul>

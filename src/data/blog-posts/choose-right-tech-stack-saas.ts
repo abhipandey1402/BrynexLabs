@@ -27,6 +27,12 @@ const post: BlogPost = {
 <li><strong>For Indian customers,</strong> host in an Indian region, plan INR billing and GST invoices, and design for DPDP from the first schema.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>A modular monolith</strong> is one deployable application divided internally into modules with clear boundaries, so it is as simple to run as a monolith but can be split into services later if needed.</p>
+<p><strong>Microservices</strong> are an architecture in which a product is split into many small services that are deployed and scaled independently. They mainly solve the problem of many teams needing to ship without waiting on each other.</p>
+<p><strong>Multi-tenancy</strong> refers to one application serving many customer organisations while keeping each tenant's data separate, either through a database per tenant or a tenant filter on every query against shared tables.</p>
+<p><strong>A model gateway</strong> is one internal interface through which every AI model call passes, handling keys, retries, logging and per-tenant usage, so the product can switch providers without touching product code.</p>
+
 <h2>What is the best tech stack for SaaS in 2026?</h2>
 <p>For the classic B2B SaaS product (dashboards, workflows, roles and billing), the default is TypeScript across frontend and backend, React with Next.js, a Node.js API and PostgreSQL, with Redis and a queue added when needed, all on one managed cloud. Each layer is popular enough to hire for, mature enough to be well documented and dull enough to behave predictably.</p>
 <table>

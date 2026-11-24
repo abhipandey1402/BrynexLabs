@@ -19,6 +19,12 @@ export default {
 <li><strong>Be sceptical of "agentic" pitches.</strong> Gartner, as reported by SD Times, counts only about 130 genuine agentic vendors among thousands.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>The orchestrator-worker pattern</strong> is a multi-agent design in which a lead agent breaks a task into subtasks, delegates them to worker agents and assembles their results into one answer.</p>
+<p><strong>A context window</strong> is the maximum amount of text, measured in tokens, that a language model can take into account in one request, including instructions, tool definitions, conversation history and retrieved documents.</p>
+<p><strong>MCP (Model Context Protocol)</strong> is an open standard, introduced by Anthropic, that defines how an AI agent connects to tools and data sources, so one integration can work across compatible models and applications.</p>
+<p><strong>A2A (Agent2Agent)</strong> is a protocol started by Google that standardises how agents from different systems or vendors exchange tasks. It matters only when separately built agents must cooperate.</p>
+
 <h2>What is the difference between a single-agent and a multi-agent system?</h2>
 <p>A single agent is one model loop: a system prompt, a set of tools, some memory and a stopping rule. It decides what to do next, calls a tool, reads the result and repeats until the task is done.</p>
 <p>A multi-agent system wires two or more such loops together. Each agent has its own instructions, tools and often its own model, and an orchestrator or a hand-off rule moves work between them. The defining trait is division of labour with messages passed between agents, not one model calling many tools.</p>

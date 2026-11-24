@@ -12,7 +12,8 @@
   
   --foreground: 10, 10, 10;
   --foreground-secondary: 64, 64, 64;
-  --foreground-muted: 115, 115, 115;
+  /* 107 (not 115) keeps small muted text at ≥4.5:1 on tinted light surfaces. */
+  --foreground-muted: 107, 107, 107;
   
   --accent: #C2410C;
   --accent-light: #EA580C;
@@ -46,7 +47,8 @@
   
   --foreground: 245, 245, 245;
   --foreground-secondary: 163, 163, 163;
-  --foreground-muted: 115, 115, 115;
+  /* 140 (not 115) keeps small muted text at ≥4.5:1 on near-black (WCAG AA). */
+  --foreground-muted: 140, 140, 140;
   
   --border: 255, 255, 255, 0.06;
   --border-hover: 255, 255, 255, 0.12;
@@ -72,6 +74,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps land below the fixed navbar instead of under it. */
+  scroll-padding-top: 6rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -333,4 +337,25 @@ body {
   .bx-dash {
     animation: bx-dash 1.4s linear infinite;
   }
+}
+
+
+/* Light mode: orange text on an orange-tinted chip lands at ~4.48:1. Use the
+   darker brand shade there so every chip clears WCAG AA. */
+.text-accent.bg-accent\/10,
+.text-accent.bg-accent\/15 {
+  color: var(--accent-dark);
+}
+
+/* Dark mode: the brand orange (#C2410C) is only ~3.8:1 as text on near-black,
+   below WCAG AA. Use a lighter tint for orange TEXT; solid orange buttons keep
+   the brand colour (white on the lighter tint would itself fail). */
+.dark .text-accent,
+.dark .dark\:text-accent,
+.dark .text-accent.bg-accent\/10,
+.dark .text-accent.bg-accent\/15,
+.dark .hover\:text-accent:hover,
+.dark .group:hover .group-hover\:text-accent,
+.dark .prose a:not(.not-prose a) {
+  color: #FB923C;
 }

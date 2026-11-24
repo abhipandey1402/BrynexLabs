@@ -69,7 +69,7 @@ export default function ContactPage() {
                         <div className="space-y-10">
                             {/* Email */}
                             <div className="group">
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Email Us</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Email Us</p>
                                 <a 
                                     href="mailto:hello@brynex.in" 
                                     className="text-2xl md:text-3xl font-bold text-foreground hover:text-accent transition-colors underline decoration-accent/30 underline-offset-8"
@@ -80,7 +80,7 @@ export default function ContactPage() {
 
                             {/* Phone / WhatsApp */}
                             <div>
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Call or WhatsApp</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Call or WhatsApp</p>
                                 <a
                                     href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')}
                                     target="_blank"
@@ -94,7 +94,7 @@ export default function ContactPage() {
 
                             {/* Response Time */}
                             <div>
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Response Time</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Response Time</p>
                                 <p className="text-2xl font-bold text-foreground">
                                     Within one business day
                                 </p>
@@ -103,7 +103,7 @@ export default function ContactPage() {
 
                             {/* Location */}
                             <div>
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Office</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Office</p>
                                 <p className="text-2xl font-bold text-foreground">
                                     Remote-First
                                 </p>

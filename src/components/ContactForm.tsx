@@ -308,6 +308,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                         defaultCountry={userTimezone.startsWith('Asia/Calcutta') || userTimezone.startsWith('Asia/Kolkata') ? 'in' : 'us'}
                         value={contact.phone}
                         onChange={(phone) => setContact({ ...contact, phone })}
+                        inputProps={{ id: 'phone', name: 'phone', autoComplete: 'tel' }}
                     />
                 </div>
                 <style jsx global>{`

@@ -3,90 +3,355 @@ import type { ServiceDetail } from './service-types';
 
 export * from './service-types';
 
+/*
+ * The service page renders `marketIN.seo` and `marketIN.faqs` when present, so
+ * each core service shares one SEO object and one FAQ list between the base
+ * fields and marketIN. Edit the constant, and both stay identical.
+ */
+
+type Faq = { question: string; answer: string };
+type Seo = { title: string; metaDescription: string };
+
+// ── AI agent development ────────────────────────────────────────────────────
+
+const AGENT_SEO: Seo = {
+    title: 'AI Agent Development Company in India | Pilots from ₹49,999',
+    metaDescription:
+        'AI agent development company in India: tool-using agents with RAG, evals and guardrails for teams in India, the US and UK. Pilots from ₹49,999 in 2–4 weeks.',
+};
+
+const AGENT_FAQS: Faq[] = [
+    {
+        question: 'How much does AI agent development cost in India?',
+        answer:
+            'At Brynex Labs, an AI agent pilot that automates one workflow starts at ₹49,999 and a production agent system with integrations starts at ₹1,49,999. Multi-department or self-hosted work is quoted on scope. GST (18%) is extra, and model, hosting and monitoring usage is billed at cost. The price moves mainly with the number of integrations, the state of your data and how much the agent may do without human review.',
+    },
+    {
+        question: 'How long does it take to build an AI agent?',
+        answer:
+            'A pilot on one workflow goes live in 2–4 weeks. A production system with several integrations, multi-step logic and monitoring takes 6–10 weeks. You see a working demo every week from the first sprint. Slow access to systems, messy data or a missing process owner are the usual causes of delay, so we size those on the first call and write the realistic date into your quote.',
+    },
+    {
+        question: 'What does your AI agent development process look like?',
+        answer:
+            'Six steps. A free call where we score your workflow and send a fixed quote. A week mapping the process and collecting 50–200 real cases as a test set. Connecting data and tools with narrow permissions. Building the agent with weekly demos. Testing against the eval set, including prompt-injection attempts. Then a staged launch that starts in draft or shadow mode, with tracing and cost dashboards from day one.',
+    },
+    {
+        question: 'What is the difference between an AI agent, a chatbot and workflow automation?',
+        answer:
+            'Workflow automation, in n8n, Zapier or plain code, follows fixed rules: when X happens, do Y. A chatbot answers questions. An AI agent reads messy input, decides which steps to take, calls your systems through tools and finishes the task, escalating when unsure. Agents cost more to build and run, so we use them only where the cases are too varied for a fixed workflow.',
+    },
+    {
+        question: 'Which LLMs and frameworks do you use, and how do you choose?',
+        answer:
+            'We are model-agnostic. We pick GPT, Claude, Gemini or an open-source model for each step by testing on your eval set for accuracy, speed and cost, and we often mix them: a small model to classify, a larger one to reason. Orchestration is usually LangGraph or plain Python with FastAPI. Retrieval uses pgvector, Qdrant or Pinecone. Self-hosted models on vLLM or Ollama suit data that cannot leave your cloud.',
+    },
+    {
+        question: 'What does an AI agent cost to run each month?',
+        answer:
+            'Run cost has three parts: model calls per task, hosting and monitoring. During the pilot we measure cost per task on your real volumes and give you a monthly estimate in rupees before you commit to production. Routing simple steps to smaller models, caching repeated context and trimming prompts keep it down. If the numbers do not beat the staff time saved, we tell you before you build further.',
+    },
+    {
+        question: 'How do you keep an AI agent accurate and stop it doing something wrong?',
+        answer:
+            'Three layers. Every agent is tested against an eval set of real cases before launch and after each change. Each action runs through a narrow tool with input checks, so the agent can only do what you approved, and actions that move money, change records or contact customers can require a person to approve them. In production, tracing records every step and low-confidence cases go to your team.',
+    },
+    {
+        question: 'Is our data safe, and do you support DPDP Act obligations?',
+        answer:
+            'We sign an NDA before seeing data, deploy in your cloud account where possible, send models only the fields a step needs and keep personal data out of logs. Major API providers do not train on API inputs by default, and we confirm current terms for your use. Where data must stay in India, we use Indian cloud regions or self-hosted models. Builds support DPDP needs such as purpose limits, access control, audit logs and deletion.',
+    },
+    {
+        question: 'Which systems can your AI agents integrate with?',
+        answer:
+            'Anything with an API or a database we can safely reach: CRMs such as HubSpot, Zoho or Salesforce, helpdesks like Freshdesk and Zendesk, email, Slack, WhatsApp Business, Google Workspace, ERPs and your own backend. Each integration becomes a narrow, typed tool. We usually start read-only, then add write actions once the eval set shows the agent gets them right. MCP is an option where your tools support it.',
+    },
+    {
+        question: 'Who owns the code, prompts and data?',
+        answer:
+            'You do. The contract assigns all IP to you, and the code, prompts, eval sets, tool definitions and configuration live in your repository and cloud accounts from the first commit. Your data is never reused for other clients or used to train models. If you bring the work in-house or change vendors, you keep everything needed to run and extend the agent.',
+    },
+    {
+        question: 'What support do you provide after an AI agent goes live?',
+        answer:
+            'Pilots include 30 days of support and production systems include 90 days. In that time we watch traces, review escalated and failed cases, fix tool and prompt issues, and re-run the eval set after every change. Models and APIs change often, so a monthly support arrangement afterwards is common. A documented handover to your own engineers is just as fine.',
+    },
+    {
+        question: 'How do I choose an AI agent development company in India?',
+        answer:
+            'Ask five questions. Can they show an agent they built running in production, not just a demo? How do they measure accuracy before launch? What can the agent do without a human, and how is that limited? Who owns the code and prompts? Is the price fixed? A good vendor will also tell you when simple automation is the better answer. Our answers to all five are on this page.',
+    },
+    {
+        question: 'Is it cheaper to build AI agents in India than in the US?',
+        answer:
+            'Usually, yes. Many US and global agencies publish agent proof-of-concept prices in the tens of thousands of dollars; our pilot starts at ₹49,999 plus GST. The difference comes from India salary levels, not from skipped steps: you still get an eval set, guardrails, your own repository and full IP. US and UK clients get 3–5 hours of daily overlap, written updates and a live demo every week.',
+    },
+];
+
+// ── Custom software development ─────────────────────────────────────────────
+
+const SOFTWARE_SEO: Seo = {
+    title: 'Custom Software Development Company in India | From ₹99,999',
+    metaDescription:
+        'Custom software development company in India for startups and SMEs. MVPs from ₹99,999, SaaS platforms from ₹2,49,999. Senior engineers, fixed quotes, full IP.',
+};
+
+const SOFTWARE_FAQS: Faq[] = [
+    {
+        question: 'How much does custom software development cost in India?',
+        answer:
+            'At Brynex Labs, a production-ready MVP starts at ₹99,999 and a multi-tenant SaaS platform with subscription billing starts at ₹2,49,999. Enterprise systems and modernisation are quoted on scope. GST (18%) is extra, and hosting and third-party services are billed at cost. Integrations, user roles, mobile apps and compliance work move the price most. After a free call you get a fixed written quote within 72 hours.',
+    },
+    {
+        question: 'How long does a custom software project take?',
+        answer:
+            'An MVP with one core user journey takes 6–10 weeks. A SaaS platform with multi-tenancy, billing and an admin panel takes 3–5 months. Enterprise builds and modernisation run longer and ship in phases, so something useful goes live every few weeks. You see a demo on a live staging URL every week, and the realistic launch date is written into the quote.',
+    },
+    {
+        question: 'What is your software development process?',
+        answer:
+            'A free 30-minute call, then a fixed quote within 72 hours. Week one is discovery: user journeys, data model, architecture and a signed scope. Week two is design, with a clickable prototype. Then come build sprints with a weekly demo on staging, a hardening phase with tests, a security pass and the production deploy, and finally 30 or 90 days of support depending on the package.',
+    },
+    {
+        question: 'Which tech stack do you use, and why?',
+        answer:
+            'Our default is TypeScript with Next.js and Node.js on PostgreSQL, deployed to AWS, Google Cloud, Azure or Vercel, with React Native or Flutter for mobile and Python where AI work needs it. It is a mainstream choice on purpose: easy to hire for in India and abroad, well supported, and able to scale well past launch. If your product needs something else, we explain the trade-off in writing.',
+    },
+    {
+        question: 'What does "AI-native" software engineering mean?',
+        answer:
+            'Two things. First, our engineers use AI coding tools for boilerplate, tests and reviews, with a senior engineer accountable for every line, which keeps a small team fast. Second, we design your data model and APIs so AI features such as search, summaries or agents can be added cleanly later. We do not add AI where ordinary code does the job better.',
+    },
+    {
+        question: 'Who owns the source code and IP?',
+        answer:
+            'You do, 100%. We sign an NDA before you share details, the contract assigns all IP to you, and the code lives in your own GitHub or GitLab repository from the first commit. On final payment you hold everything: source code, designs, cloud accounts and documentation. There are no licence fees and no lock-in, so you can move the product to your own team at any time.',
+    },
+    {
+        question: 'Is our data secure, and can you build for the DPDP Act?',
+        answer:
+            'Every build gets encryption in transit, role-based access, backups, error tracking and secrets kept out of the code. For Indian products we can host in AWS Mumbai (ap-south-1), the region Clinizy Care runs in, so personal data stays in India. Where you handle sensitive data, we add audit logs and consent, export and deletion flows in line with the DPDP Act. Your lawyer confirms the legal position.',
+    },
+    {
+        question: 'Do you provide support and maintenance after launch?',
+        answer:
+            'Yes. Launch MVPs include 30 days of support and SaaS platforms include 90 days, covering bugs, small fixes and monitoring. After that you can keep us for ongoing development and maintenance, quoted the same fixed-scope way, or take the product in-house with a proper handover: documentation, architecture notes and a walkthrough for your engineers.',
+    },
+    {
+        question: 'Can you modernise or take over an existing application?',
+        answer:
+            'Yes. We start with a code and infrastructure audit and give you a written recommendation: fix and extend, or replace in phases. For replacement we use the strangler pattern, building new modules beside the old system and moving users over one piece at a time, so there is no risky big-bang cutover. We add tests and CI before we add features.',
+    },
+    {
+        question: 'Do you build mobile apps as well as web apps?',
+        answer:
+            'Yes. We build cross-platform mobile apps in React Native, or Flutter where it suits the project, sharing one backend with your web app. That covers OTP login, push notifications, deep links, payments and app store submission. If your users mainly work at a desk, we may suggest a responsive web app first, which is cheaper to build and quicker to update.',
+    },
+    {
+        question: 'How do I choose a custom software development company in India?',
+        answer:
+            'Check five things. Will the engineers on the sales call build your product? Do they publish prices or give a fixed quote? Will the code sit in your repository from day one? Can they show software they still run in production? What happens after launch? Ask for a sample scope document too: a vague scope is the most common reason projects go over budget.',
+    },
+    {
+        question: 'How much cheaper is software development in India than in the US?',
+        answer:
+            'Often a lot cheaper, because engineering salaries in India are lower. Our MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999, plus GST. The saving should not come from cutting corners, so insist on senior engineers, tests, CI, documentation and full IP assignment, which we include as standard. US and UK clients get 3–5 hours of daily overlap, weekly demos and written updates.',
+    },
+    {
+        question: 'What are your payment terms?',
+        answer:
+            'We bill by milestone, not by the hour. A first payment books the team, and the rest is tied to delivered work such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice and can pay by bank transfer or UPI. The exact milestone split is written into your proposal before any work starts.',
+    },
+];
+
+// ── SaaS SEO ────────────────────────────────────────────────────────────────
+
+const SAAS_SEO_SEO: Seo = {
+    title: 'SaaS SEO Agency in India | B2B SaaS SEO from ₹50K/month',
+    metaDescription:
+        'SaaS SEO agency in India for B2B software teams: buyer-intent pages, technical SEO and AI-search optimisation tied to demos. Retainers from ₹50,000 a month.',
+};
+
+const SAAS_SEO_FAQS: Faq[] = [
+    {
+        question: 'How much does SaaS SEO cost in India?',
+        answer:
+            'Brynex Labs SaaS SEO retainers start at ₹50,000 per month, GST extra. Scope depends on your stage: how many pages ship each month, how much technical work your site needs, and whether programmatic templates or conversion work are included. Some Indian SaaS SEO agencies publish retainers starting at ₹1.5 lakh a month. Whatever the scope, we tie deliverables to sign-ups and demo requests, not traffic alone.',
+    },
+    {
+        question: 'How long does SaaS SEO take to show results?',
+        answer:
+            'Technical fixes and improvements to pages that already rank can move within weeks. New bottom-of-funnel pages typically gain traction in about three months, and pipeline growth compounds over six to twelve months. Timing depends on your domain\'s authority and how crowded your category is. Anyone promising page-one rankings in 30 days is guessing.',
+    },
+    {
+        question: 'What happens in the first 90 days?',
+        answer:
+            'Weeks one and two: an audit of Search Console, analytics, crawling and indexing, plus a look at which pages already bring sign-ups. Weeks two and three: a keyword map built from your ICP and a written 90-day plan. Month one: technical fixes and conversion tracking. Months two and three: the first comparison, alternative and use-case pages go live, each with a clear call to action.',
+    },
+    {
+        question: 'How is SaaS SEO different from regular SEO?',
+        answer:
+            'SaaS buyers research for weeks, compare tools and often start a trial before talking to sales. So SaaS SEO targets searches like "X alternative", "X vs Y", "best tool for a job" and integration queries, and builds pages that explain your product honestly. Success is measured in trials, demos and pipeline. It also deals with app subdomains, JavaScript rendering and docs sites.',
+    },
+    {
+        question: 'Do you optimise for AI search like ChatGPT, Perplexity and Google AI Overviews?',
+        answer:
+            'Yes. AI assistants tend to quote pages that answer a question directly, state facts plainly and match what the rest of the web says. We write answer-first sections, add structured data, keep product facts and pricing in crawlable text, and publish llms.txt where it helps. Google Search does not use llms.txt, so it is a small extra, not the strategy. We run the same setup on clinizy.in.',
+    },
+    {
+        question: 'Do you use AI to write content?',
+        answer:
+            'We use AI for research, outlines and first drafts of structured pages. Then a person who understands your product rewrites, fact-checks and adds what only you know: screenshots, real workflows, pricing and opinions. Google cares whether content is helpful, not how it was typed. Thin, mass-produced articles are a risk we avoid, and we will not publish a hundred generic posts a month.',
+    },
+    {
+        question: 'Is programmatic SEO safe for a SaaS site?',
+        answer:
+            'It is safe when every page has real, distinct value, such as an integration page with actual setup steps or a template page with a usable template. It is risky when pages only swap a keyword. We build templates from data you genuinely have, launch a small batch first, check that Google indexes and ranks them, and only then scale. Sometimes the right answer is not to do it at all.',
+    },
+    {
+        question: 'What access do you need, and how do you handle our data?',
+        answer:
+            'Usually view access to Google Search Console and GA4, your CMS or code repository for fixes, and summary reports from your CRM for pipeline tracking. We work under an NDA, prefer read-only roles, and do not export customer personal data; reporting uses aggregated numbers. Tracking respects user consent, which supports your DPDP Act obligations. You can revoke our access at any time.',
+    },
+    {
+        question: 'Who owns the content and pages you create?',
+        answer:
+            'You do. Every article, landing page, template, keyword map and report is yours, published on your domain and stored in your accounts. Code changes go into your repository. If you end the retainer, you keep everything, including the research and dashboards, and nothing is taken down. There is no licence fee and nothing that depends on us to keep working.',
+    },
+    {
+        question: 'How do you report results?',
+        answer:
+            'A monthly report and call covering what shipped, what moved and what comes next. The headline numbers are sign-ups, demo requests and pipeline from organic search, tracked through GA4 events and your CRM, followed by rankings and traffic for the pages that matter. We also show what is not working, such as pages that rank but do not convert, and what we will change.',
+    },
+    {
+        question: 'How do I choose a SaaS SEO agency in India?',
+        answer:
+            'Ask to see SaaS pages they have built and what those pages were for. Check whether the plan starts from your ICP or from a keyword tool, who fixes technical issues, how they measure pipeline, and whether price and scope are written down. Be wary of ranking guarantees and of plans that are mostly blog posts. We run SEO for our own SaaS, Clinizy Care, and can walk you through it.',
+    },
+    {
+        question: 'Is a SaaS SEO agency in India cheaper than one in the US or UK?',
+        answer:
+            'Usually, because salaries in India are lower, and our retainer starts at ₹50,000 a month. Compare scope, not just price: how many pages ship each month, who writes them, whether technical fixes are included and how results are reported. We work with SaaS teams in India and abroad, write in clear international English, and can target buyers searching in the US, the UK or India.',
+    },
+    {
+        question: 'Do you guarantee rankings?',
+        answer:
+            'No, and be careful of anyone who does. Rankings depend on competitors, algorithm updates and your domain\'s history, which no agency controls. What we commit to is the work: an agreed scope each month, technical fixes shipped, pages published and honest reporting on sign-ups and demos. If something is not working after a fair test, we change the plan and explain why.',
+    },
+];
+
 const coreServices: ServiceDetail[] = [
     {
         slug: 'ai-agents-automation',
         title: 'Agentic AI & Intelligent Automation',
-        description: 'Autonomous AI agents that reason, use tools, and execute complex workflows end-to-end — built on LangChain, LangGraph, RAG, and your own business data.',
+        description: 'Autonomous AI agents that reason, use tools, and execute complex workflows end-to-end, built on LangChain, LangGraph, RAG, and your own business data.',
         badge: 'AI Agent Development',
-        answerSummary: 'Brynex Labs builds production AI agents in India for businesses in India, the USA and the UK: tool-using agents that resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. A single-workflow pilot starts at ₹49,999 and goes live in 2–4 weeks; production agent systems start at ₹1,49,999.',
+        answerSummary: 'Brynex Labs is an AI agent development company in India that builds production AI agents for businesses in India, the USA and the UK: tool-using agents that resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. A single-workflow pilot starts at ₹49,999 (GST extra) and goes live in 2–4 weeks; production agent systems start at ₹1,49,999 and take 6–10 weeks.',
         relatedLinks: [
-            { label: 'Generative AI & LLM development', href: '/services/generative-ai-development', description: 'LLM apps, copilots and integrations into your product.' },
+            { label: 'Estimate your project', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, every assumption shown.' },
+            { label: 'Pricing', href: '/pricing', description: 'Every published Brynex price, and what moves a quote.' },
             { label: 'RAG development', href: '/services/rag-development', description: 'Grounded answers over your documents and databases.' },
             { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Website and WhatsApp chatbots that hand off to people.' },
+            { label: 'AI consulting', href: '/services/ai-consulting', description: 'Not sure which workflow to automate first? Start with a scored shortlist.' },
             { label: 'How much do AI agents cost?', href: '/blog/how-much-do-ai-agents-cost-2026', description: 'Build tiers, monthly run costs and a worked ROI example.' },
             { label: 'AI agent guardrails & evals', href: '/blog/ai-agent-guardrails-evals-production', description: 'How we keep agents accurate and safe in production.' },
-            { label: 'Estimate your project', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, every assumption shown.' },
+            { label: 'Healthcare AI platform case study', href: '/case-studies/healthcare-ai-platform-agent-roadmap', description: 'Five products engineered, and the agent roadmap that comes next.' },
         ],
-        hook: 'Automate the work that eats your team\'s week. We build autonomous AI agents that reason, use tools, and execute complete workflows on your own business data — safely, measurably, in production.',
+        hook: 'Automate the work that eats your team\'s week. We build AI agents that reason, use tools and complete whole workflows on your own business data, safely and measurably, in production.',
         metrics: [
-            { value: '2–6 wks', label: 'First agent in production' },
-            { value: '40–60%', label: 'Below US agency rates' },
+            { value: '₹49,999', label: 'Pilots from' },
+            { value: '2–4 wks', label: 'To a live pilot' },
             { value: '100%', label: 'Code & IP ownership' },
+            { value: '5+', label: 'Senior engineers' },
         ],
-        problemHeading: 'Why Most AI Initiatives Stall',
-        problemSummary: 'Result: AI stays a demo on someone\'s laptop while your team keeps scaling headcount instead of throughput.',
-        processHeading: 'Our Production AI Agent Framework',
-        processSummary: 'This is how AI agents become reliable digital workers — not another abandoned pilot.',
+        problemHeading: 'Why Most AI Agent Projects Stall',
+        problemSummary: 'Result: AI stays a demo on someone\'s laptop while your team keeps adding headcount instead of throughput.',
+        processHeading: 'How We Take an AI Agent From Idea to Production',
+        processSummary: 'This is the production path. A pilot runs the same steps on one workflow in 2–4 weeks; a production system with integrations takes 6–10 weeks.',
         subServices: {
             heading: 'Our AI Agent Development Services',
-            subheading: 'Everything you need to take AI from idea to a production system that pays for itself.',
+            subheading: 'From one automated workflow to agents running across departments. Each engagement starts with the smallest agent that can prove its value.',
             items: [
                 {
                     title: 'Custom AI Agent Development',
-                    intro: 'Agents built around your exact workflow:',
-                    points: ['Tool-using agents that call your APIs & databases', 'Human-in-the-loop checkpoints where it matters', 'Error recovery and escalation built in'],
+                    intro: 'Agents built around one real workflow:',
+                    points: [
+                        'Tool-using agents that read, decide and act in your CRM, helpdesk or database',
+                        'Human approval steps for refunds, record changes and anything sent to customers',
+                        'Retries, fallbacks and escalation to a person when the agent is unsure',
+                    ],
                 },
                 {
-                    title: 'RAG & Knowledge Systems',
-                    intro: 'Your company knowledge, finally searchable:',
-                    points: ['Documents, tickets & wikis chunked and embedded', 'Pinecone, Qdrant, or pgvector retrieval layers', 'Grounded answers with citations — no hallucinated facts'],
+                    title: 'AI Workflow Automation',
+                    intro: 'For high-volume back-office work:',
+                    points: [
+                        'Document intake: invoices, forms and emails turned into structured records',
+                        'n8n or plain-code workflows where fixed rules are enough, with AI only for the messy steps',
+                        'Scheduled jobs, reminders and follow-ups that run without anyone pressing a button',
+                    ],
+                },
+                {
+                    title: 'RAG & Knowledge Agents',
+                    intro: 'Answers from your own documents:',
+                    points: [
+                        'PDFs, wikis, tickets and shared drives parsed, chunked and indexed with metadata',
+                        'Hybrid search with citations, and a refusal when the sources are silent',
+                        'Permission filters, so people only get answers from files they can open',
+                    ],
+                },
+                {
+                    title: 'Support & WhatsApp Agents',
+                    intro: 'Agents that resolve, not deflect:',
+                    points: [
+                        'Order, booking and account lookups through your APIs',
+                        'Website, WhatsApp Business, Slack or in-app, in English, Hindi or Hinglish',
+                        'Handover to your team with the full conversation and a short summary',
+                    ],
                 },
                 {
                     title: 'Multi-Agent Orchestration',
-                    intro: 'Complex workflows, decomposed and automated:',
-                    points: ['LangGraph & CrewAI orchestration', 'Planner, worker & reviewer agent patterns', 'State, memory & long-running task management'],
+                    intro: 'Only when one agent is not enough:',
+                    points: [
+                        'Planner, worker and reviewer patterns in LangGraph or CrewAI',
+                        'Shared state, memory and long-running tasks that survive restarts',
+                        'A clear reason for every extra agent, because each one adds cost and failure points',
+                    ],
                 },
                 {
-                    title: 'AI Chatbots & Copilots',
-                    intro: 'Assistants that act, not just answer:',
-                    points: ['Customer support automation with real resolutions', 'In-product copilots for your SaaS', 'Slack, WhatsApp & web deployments'],
-                },
-                {
-                    title: 'LLM Integration & Fine-Tuning',
-                    intro: 'The right model for each job:',
-                    points: ['GPT, Claude, Gemini & open-source models', 'Fine-tuned & self-hosted models for privacy', 'Model routing & prompt caching for cost control'],
-                },
-                {
-                    title: 'Evaluation, Guardrails & AI Ops',
+                    title: 'Evaluation, Guardrails & AgentOps',
                     intro: 'The part most agencies skip:',
-                    points: ['Automated eval suites before every release', 'Output validation & safety guardrails', 'Tracing, cost monitoring & feedback loops with LangSmith'],
+                    points: [
+                        'An eval set of real cases, run automatically before every release',
+                        'Prompt-injection, personal-data and output checks on inputs and actions',
+                        'Tracing, cost per task and feedback dashboards in LangSmith or your own stack',
+                    ],
                 },
             ],
         },
         whyUs: {
-            heading: 'Why Companies Choose Brynex for AI Agents',
+            heading: 'Why Companies Choose Brynex as Their AI Agent Development Company',
             items: [
-                { title: 'Production-First, Not Demo-First', description: 'Evals, guardrails, and observability ship with every agent — so it keeps working after the launch call ends.' },
-                { title: 'ROI Mapped Before We Build', description: 'We quantify hours saved and cost per task up front, and rule out workflows where simple automation beats an agent.' },
-                { title: 'Model-Agnostic by Design', description: 'GPT, Claude, Gemini, or self-hosted open-source — chosen for your accuracy, privacy, and cost targets, never vendor lock-in.' },
-                { title: 'Your Data Stays Yours', description: 'Private VPC deployments, self-hosted models where required, and zero training on your proprietary data.' },
-                { title: 'Senior Engineers Only', description: '4+ years average experience. The engineers who scope your agent are the ones who build and ship it.' },
+                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 24 automations today. Its Bol AI notes feature (early access) uses a guardrail agent that rejects non-clinical input before anything is drafted.' },
+                { title: 'We say no to AI when it is wrong', description: 'For a healthcare AI platform company we engineered five products. Only one runs LLM agents today, because deterministic engines were the better answer for the rest. Its roadmap adds agents in the order easiest to verify.' },
+                { title: 'People stay in the loop', description: 'For RegorTalent we built three agents that screen resumes, match candidates on meaning and run first-round interviews. Every output shows its evidence, and recruiters make every decision.' },
+                { title: 'Prices on the page', description: 'Pilots start at ₹49,999 and production systems at ₹1,49,999, fixed scope and milestone billed. You should not need three sales calls to find out what an agent costs.' },
+                { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. The engineer who scores your use case is the one who builds, tests and supports your agent.' },
             ],
         },
         comparison: {
-            heading: 'How We\'re Different from Typical AI Agencies',
+            heading: 'Brynex vs a Typical AI Agent Agency',
             rows: [
-                { typical: 'Impressive demos that break in production', ours: 'Evals, guardrails & monitoring from day one' },
-                { typical: 'A generic chatbot bolted onto your site', ours: 'Tool-using agents that execute real workflows' },
-                { typical: 'Locked into one model vendor', ours: 'Model-agnostic: GPT, Claude, Gemini, open-source' },
-                { typical: 'Black-box costs that balloon at scale', ours: 'Model routing & caching for predictable spend' },
-                { typical: 'Open-ended hourly billing', ours: 'Fixed-scope pilots mapped to measurable ROI' },
+                { typical: 'A demo on clean, hand-picked examples', ours: 'An eval set of your real cases, scored before launch' },
+                { typical: 'An agent with admin access to everything', ours: 'Narrow tools, read-only first, approvals for risky actions' },
+                { typical: 'The largest model for every step', ours: 'A model chosen per step, with cost per task tracked' },
+                { typical: 'Locked into one vendor\'s platform', ours: 'Model-agnostic code in your own repository' },
+                { typical: 'Open-ended hourly billing', ours: 'Fixed scope, milestone billing, published starting prices' },
+                { typical: 'Handover, then silence', ours: '30–90 days of support with tracing and weekly reviews' },
             ],
         },
         pricing: {
             heading: 'AI Agent Development Pricing',
-            subheading: 'Fixed-scope, milestone-billed projects — you know the full investment before we write a line of code:',
+            subheading: 'Fixed-scope, milestone-billed projects. You know the full investment before we write a line of code:',
             tiers: [
                 {
                     name: 'Agent Pilot',
@@ -139,94 +404,65 @@ const coreServices: ServiceDetail[] = [
             assurances: [
                 'Free discovery call & ROI mapping',
                 'NDA before we see your data',
-                'Milestone billing — pay as we deliver',
+                'Milestone billing: pay as we deliver',
                 '100% code & IP ownership',
             ],
         },
         marketIN: {
-            seo: {
-                title: 'AI Agent Development Company in India | Pilots from ₹49,999',
-                metaDescription: 'AI agent development in India — pilots from ₹49,999, production systems from ₹1,49,999. LangChain, RAG & guardrails for startups & enterprises. GST invoicing.',
-            },
-            hook: 'Automate the work that eats your team\'s week. Production-grade AI agents for Indian startups, D2C brands, and enterprises — built on your own business data, at pricing that makes sense for the Indian market.',
-            pricingSubheading: 'Honest Indian-market pricing — fixed scope, milestone billed, GST invoice included:',
+            seo: AGENT_SEO,
+            hook: 'Automate the work that eats your team\'s week. We build production AI agents for Indian startups, D2C brands and enterprises, working on your own business data, at pricing that makes sense for the Indian market.',
+            pricingSubheading: 'Fixed scope and milestone billing in INR, with a GST invoice. Model and hosting usage is billed at cost:',
             assurances: [
                 'Free discovery call & ROI mapping',
                 'GST invoicing & INR payments (UPI/bank)',
-                'Milestone billing — pay as we deliver',
+                'Milestone billing: pay as we deliver',
                 '100% code & IP ownership',
             ],
-            ctaSubtitle: 'Book a free use-case mapping call — in English or Hindi. We\'ll tell you honestly which workflows are agent-ready, and which aren\'t worth your money yet.',
+            ctaSubtitle: 'Book a free use-case mapping call, in English or Hindi. We will tell you honestly which workflows are agent-ready, and which are not worth your money yet.',
             pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
-            faqs: [
-                {
-                    question: 'How much does AI agent development cost in India?',
-                    answer: 'An AI agent pilot that automates one workflow starts at ₹49,999. Production agent systems with API integrations and multi-agent orchestration start at ₹1,49,999, and enterprise automation across departments is custom-scoped. Every project gets a fixed quote after a free discovery call — GST extra, milestone billing in INR.',
-                },
-                {
-                    question: 'Is my business data safe with AI agents?',
-                    answer: 'Yes. We deploy in private VPCs, use self-hosted open-source models where required, and ensure no data is ever used to train public models.',
-                },
-                {
-                    question: 'Can AI agents really handle complex, multi-step tasks?',
-                    answer: 'Modern agentic systems built on LangGraph can plan, use external tools and APIs, recover from errors, and escalate to humans — reliably executing workflows that used to need a person at every step.',
-                },
-                {
-                    question: 'Which models and frameworks do you work with?',
-                    answer: 'We\'re framework-agnostic but typically build on LangChain, LangGraph, and CrewAI, using GPT, Claude, Gemini, or fine-tuned Hugging Face models — paired with vector databases like Pinecone, Qdrant, or pgvector for RAG.',
-                },
-                {
-                    question: 'Do you work with startups and enterprises across India?',
-                    answer: 'Yes — we work remote-first with startups, D2C brands, and enterprises across Bangalore, Mumbai, Delhi NCR, Pune, Hyderabad, and the rest of India. Calls in English or Hindi, GST invoicing, and INR payments via UPI or bank transfer.',
-                },
-                {
-                    question: 'How long does it take to launch an AI agent?',
-                    answer: 'A pilot goes live in 2–4 weeks; production agent systems with integrations and guardrails take 6–10 weeks. You see working demos every week from the first sprint.',
-                },
-            ],
+            faqs: AGENT_FAQS,
         },
         targetAudience: {
             for: [
-                'Teams drowning in repetitive, multi-step manual workflows',
-                'Companies scaling customer support without wanting to scale headcount',
-                'Businesses with knowledge trapped in documents, tickets, and wikis',
-                'SaaS products adding AI features their competitors don\'t have',
-                'US, UK, Australia & India companies wanting senior AI talent at sane rates',
+                'Operations teams handling hundreds of similar tickets, documents or requests every week',
+                'Support teams that answer the same questions daily and want an agent that resolves, not just replies',
+                'Businesses with knowledge spread across PDFs, tickets, wikis and shared drives',
+                'SaaS companies adding agent features their customers will pay for',
+                'Companies in India, the US and the UK that want senior AI engineers at India rates',
             ],
             notFor: [
+                'The task happens a few times a month (a checklist or a small script is cheaper)',
+                'You want an agent acting with no human review in a high-risk area from day one',
+                'There is no data, system access or process owner for the agent to work with',
                 'You want a generic chatbot live by Friday',
-                'There\'s no real workflow or data for the agent to work with',
-                'You expect AI magic without measurement or iteration',
-                'You\'re not ready to involve a process owner from your team',
             ],
         },
         customCta: {
             title: 'Ready to Put AI Agents to Work?',
-            subtitle: 'Book a free use-case mapping call. We\'ll tell you honestly which workflows are agent-ready — and which aren\'t.',
-            buttonText: 'Map Your AI Use Case — Free',
+            subtitle: 'Book a free use-case mapping call. We will tell you honestly which workflows are agent-ready, and which are not.',
+            buttonText: 'Map Your AI Use Case: Free',
             bullets: [
-                'A workflow automated end-to-end (not a demo)',
+                'A workflow automated end-to-end, not a demo',
                 'Grounded answers on your own business data',
                 'Evals, guardrails & cost monitoring included',
             ],
         },
-        seo: {
-            title: 'AI Agent Development Company | Agentic AI & Automation Services',
-            metaDescription: 'AI agent development company serving the USA & India — production AI agents with LangChain, LangGraph, RAG & vector databases to automate support & operations.',
-        },
+        seo: AGENT_SEO,
         challenges: [
-            'Excessive time spent on repetitive, multi-step manual workflows',
-            'Scaling customer support without proportional cost increases',
-            'Company knowledge locked in documents, tickets, and wikis no one can search',
-            'Generic chatbots that can\'t take real action in your systems',
+            'Pilots that impress in a demo, then fail on the messy 20% of real cases nobody tested',
+            'Agents given broad access to email, CRM or databases, with no limit on what they can change',
+            'No test set, so nobody can say whether a prompt change made the agent better or worse',
+            'Model bills that grow faster than usage because every step calls the largest model',
+            'Company knowledge locked in PDFs, tickets and wikis, so the agent answers from guesswork',
+            'Chatbots that can only reply, while the real work of updating records and raising refunds still needs a person',
         ],
         solutions: [
-            'Custom AI agents built on GPT, Claude, Gemini, and open-source models from Hugging Face',
-            'Multi-agent workflow orchestration with LangChain, LangGraph, and CrewAI',
-            'Retrieval-Augmented Generation (RAG) pipelines over your internal knowledge using Pinecone, Qdrant, and pgvector',
-            'Tool-using agents that call your APIs, query databases, and complete multi-step tasks autonomously',
-            'Fine-tuned and self-hosted open-source models for privacy-sensitive workloads',
-            'Evaluation, guardrails, and observability so agents stay accurate, safe, and on-brand in production',
+            'A scored use-case review before any build: volume, rules, data quality and risk. When a rules-based workflow in n8n or plain code is the better answer, we say so',
+            'An eval set of 50–200 real cases with known outcomes, run on every change, so accuracy is a number rather than a feeling',
+            'Narrow, typed tools for each action (look up an order, draft a reply, create a ticket), with read-only access first and human approval for anything that moves money or data',
+            'Retrieval over your documents with citations and permission filters, so answers come from your sources, not the model\'s memory',
+            'Model routing: small, fast models for classification and extraction, larger ones only for steps that need reasoning, with cost per task tracked',
+            'Tracing for every run, so you can see what the agent did, why it did it and what it cost',
         ],
         techStack: [
             { name: 'LangChain', icon: 'LC' },
@@ -253,122 +489,126 @@ const coreServices: ServiceDetail[] = [
             { name: 'Redis', icon: 'Rd' },
         ],
         process: [
-            { title: 'Use-Case & ROI Mapping', description: 'We identify the workflows where agents deliver measurable savings — and rule out the ones where simple automation is the better answer.' },
-            { title: 'Data & RAG Foundation', description: 'Your documents, tickets, and databases become a retrieval layer — chunked, embedded, and indexed in a vector database for grounded answers.' },
-            { title: 'Agent Design & Orchestration', description: 'We design single or multi-agent systems with LangGraph — reasoning loops, tool use, memory, and human-in-the-loop checkpoints where it matters.' },
-            { title: 'Evaluation & Guardrails', description: 'Automated eval suites, output validation, and guardrails catch hallucinations and unsafe actions before your users ever see them.' },
-            { title: 'Deploy, Monitor & Improve', description: 'Agents ship to production with tracing, cost monitoring, and feedback loops that make them measurably better every week.' },
+            { title: 'Week 0: Free call and use-case scoring', description: 'A 30-minute call with a senior engineer. We score your workflow on volume, rules, data and risk, tell you whether an agent or simple automation fits, and send a fixed written quote.' },
+            { title: 'Week 1: Workflow mapping and eval set', description: 'We sit with the process owner, map every step and exception, and collect 50–200 real cases with the correct outcome. That set becomes the test every version must pass.' },
+            { title: 'Weeks 1–2: Data and tool layer', description: 'Your documents are indexed for retrieval, and each system the agent touches is wrapped as a narrow, typed tool. Access starts read-only; write actions are added once proven.' },
+            { title: 'Weeks 2–6: Agent build with weekly demos', description: 'We build the agent loop in LangGraph or plain Python, choose a model for each step and add approval checkpoints. You watch it work on real cases every week.' },
+            { title: 'Before launch: Evaluate and harden', description: 'The agent runs the full eval set plus prompt-injection and edge-case tests. We set confidence thresholds for escalation and measure cost per task at realistic volume.' },
+            { title: 'Launch: Shadow mode, then live', description: 'The agent first drafts while your team decides, then takes a growing share of real work. Tracing, cost dashboards and weekly reviews continue through 30 or 90 days of support.' },
         ],
-        faqs: [
-            {
-                question: 'Is my business data safe with AI agents?',
-                answer: 'Yes. We deploy in private VPCs, use self-hosted open-source models where required, and ensure no data is ever used to train public models.',
-            },
-            {
-                question: 'Can AI agents really handle complex, multi-step tasks?',
-                answer: 'Modern agentic systems built on LangGraph can plan, use external tools and APIs, recover from errors, and escalate to humans — reliably executing workflows that used to need a person at every step.',
-            },
-            {
-                question: 'Which models and frameworks do you work with?',
-                answer: 'We\'re framework-agnostic but typically build on LangChain, LangGraph, and CrewAI, using GPT, Claude, Gemini, or fine-tuned Hugging Face models — paired with vector databases like Pinecone, Qdrant, or pgvector for RAG.',
-            },
-            {
-                question: 'How much does it cost to run AI agents in production?',
-                answer: 'Costs depend on usage and model selection. We optimize with model routing, prompt caching, and right-sized open-source models to keep operational costs predictable and low.',
-            },
-            {
-                question: 'How much does AI agent development cost?',
-                answer: 'A focused single-workflow pilot starts at ₹49,999, production agent systems with integrations and multi-agent orchestration start at ₹1,49,999, and enterprise automation across departments is custom-scoped. Every project gets a fixed quote after a free discovery call — GST extra, milestone billing in INR.',
-            },
-            {
-                question: 'Do you build AI agents for companies across India?',
-                answer: 'Yes. We work remote-first with startups, D2C brands, and enterprises across India, with English or Hindi calls, GST invoicing, and INR payments via UPI or bank transfer.',
-            },
-        ],
+        faqs: AGENT_FAQS,
     },
     {
         slug: 'ai-native-software-engineering',
         title: 'AI-Native Software Engineering',
-        description: 'Full-cycle product engineering — custom software, SaaS platforms, web & mobile apps, cloud infrastructure, and legacy modernization — built AI-first for speed and scale.',
+        description: 'Full-cycle product engineering: custom software, SaaS platforms, web & mobile apps, cloud infrastructure, and legacy modernization, built AI-first for speed and scale.',
         badge: 'Custom Software & SaaS Development',
-        answerSummary: 'Brynex Labs is a custom software development company in India that builds web apps, multi-tenant SaaS platforms and modernisation projects with senior engineers and AI-assisted delivery. A production-ready MVP starts at ₹99,999 (6–10 weeks) and a SaaS platform with subscription billing starts at ₹2,49,999 (3–5 months), fixed scope with full IP ownership.',
+        answerSummary: 'Brynex Labs is a custom software development company in India that builds web apps, multi-tenant SaaS platforms, mobile apps and modernisation projects with senior engineers and AI-assisted delivery. A production-ready MVP starts at ₹99,999 (6–10 weeks) and a SaaS platform with subscription billing starts at ₹2,49,999 (3–5 months), both GST extra, with a fixed quote within 72 hours and full IP ownership.',
         relatedLinks: [
+            { label: 'Software cost estimator', href: '/tools/software-cost-estimator', description: 'An indicative range for your project in two minutes.' },
+            { label: 'Pricing', href: '/pricing', description: 'Every published price and what moves it.' },
             { label: 'MVP development', href: '/services/mvp-development', description: 'From idea to a launched product in 6–10 weeks.' },
             { label: 'SaaS development', href: '/services/saas-development', description: 'Multi-tenant platforms built to onboard paying customers.' },
             { label: 'Healthcare software development', href: '/services/healthcare-software-development', description: 'HMS, clinic and EMR software from the team behind Clinizy Care.' },
             { label: 'How we built a multi-tenant HMS', href: '/blog/how-we-built-multi-tenant-hms-indian-clinics', description: 'Architecture lessons from running our own SaaS.' },
             { label: 'MVP to production roadmap', href: '/blog/mvp-to-production-saas-roadmap', description: 'What changes between a demo and a product people pay for.' },
-            { label: 'Pricing', href: '/pricing', description: 'Every published price and what moves it.' },
+            { label: 'RegorTalent case study', href: '/case-studies/regortalent-ai-recruitment-platform', description: 'An AI interviewing and ATS platform we built end to end.' },
         ],
-        hook: 'Your product, engineered for scale. Full-cycle custom software — SaaS platforms, web & mobile apps, and cloud infrastructure — shipped by senior engineers at AI-accelerated speed.',
+        hook: 'Your product, engineered for scale. Full-cycle custom software, from SaaS platforms and web and mobile apps to cloud infrastructure, shipped by senior engineers with AI-assisted speed.',
         metrics: [
-            { value: '8–12 wks', label: 'MVP to production' },
-            { value: '40–60%', label: 'Below US agency rates' },
+            { value: '₹99,999', label: 'MVPs from' },
+            { value: '6–10 wks', label: 'Idea to launched MVP' },
             { value: '100%', label: 'Code & IP ownership' },
+            { value: '5+', label: 'Senior engineers' },
         ],
-        problemHeading: 'Why Software Projects Go Sideways',
-        problemSummary: 'Result: slow roadmaps, rising maintenance costs, and products losing ground to faster competitors.',
-        processHeading: 'Our AI-Accelerated Delivery Framework',
-        processSummary: 'This is how a lean senior team ships enterprise-grade software at twice the usual pace.',
+        problemHeading: 'Why Custom Software Projects Go Sideways',
+        problemSummary: 'Result: slow roadmaps, rising maintenance bills, and a product that falls behind faster competitors.',
+        processHeading: 'How We Deliver Custom Software',
+        processSummary: 'The common path for a new product. Modernisation projects add an audit first and ship in phases, so the old system keeps running until each new piece is proven.',
         subServices: {
-            heading: 'Our Software Engineering Services',
-            subheading: 'One senior team across the full product lifecycle — no fragmented vendors.',
+            heading: 'Our Custom Software Development Services',
+            subheading: 'One senior team across the full product lifecycle, so you are not coordinating separate vendors for web, mobile, cloud and AI.',
             items: [
                 {
-                    title: 'Custom Software Development',
-                    intro: 'Software that fits your business exactly:',
-                    points: ['Internal tools, dashboards & APIs', 'Workflow systems off-the-shelf software can\'t match', 'Discovery-to-deployment under one roof'],
+                    title: 'Custom Web Application Development',
+                    intro: 'Software shaped around how your team works:',
+                    points: [
+                        'Internal tools, customer portals, dashboards and workflow systems',
+                        'APIs and integrations with CRMs, ERPs, payment gateways and WhatsApp',
+                        'Role-based access, audit trails and reports your managers actually use',
+                    ],
                 },
                 {
                     title: 'SaaS Product Engineering',
                     intro: 'Platforms built to sell from day one:',
-                    points: ['Multi-tenant architecture with data isolation', 'Subscription billing with Stripe', 'Enterprise-grade auth & security'],
+                    points: [
+                        'Multi-tenant architecture with data isolation enforced on every query',
+                        'Subscription billing with Razorpay or Stripe, plus GST invoicing for India',
+                        'Admin panels, onboarding flows and usage analytics',
+                    ],
                 },
                 {
                     title: 'Web & Mobile App Development',
-                    intro: 'High-performance apps on every screen:',
-                    points: ['Next.js web apps tuned for Core Web Vitals', 'React Native & Flutter cross-platform mobile', 'Pixel-perfect, conversion-focused UI'],
+                    intro: 'One backend, every screen:',
+                    points: [
+                        'Next.js web apps built for speed and good Core Web Vitals',
+                        'React Native or Flutter apps for iOS and Android from one codebase',
+                        'OTP login, push notifications, payments and app store submission',
+                    ],
                 },
                 {
-                    title: 'Cloud & DevOps Engineering',
-                    intro: 'Infrastructure that scales with you:',
-                    points: ['AWS, GCP & Azure architecture', 'Infrastructure as Code with Terraform', 'Zero-downtime CI/CD pipelines'],
+                    title: 'AI Features in Your Product',
+                    intro: 'Where AI earns its cost:',
+                    points: [
+                        'Search, summaries and assistants grounded in your own data',
+                        'Document extraction and drafting, with a person reviewing the output',
+                        'An evaluation set and cost per user tracked from the first release',
+                    ],
                 },
                 {
-                    title: 'Application Modernization',
-                    intro: 'Legacy to modern, without the risk:',
-                    points: ['Strangler-pattern phased migrations', 'Old and new systems running in parallel', 'Zero-downtime, low-risk cutovers'],
+                    title: 'Legacy Modernisation & Rescue',
+                    intro: 'Old system to modern stack, without a risky cutover:',
+                    points: [
+                        'Code and infrastructure audit with a written fix-or-replace plan',
+                        'Strangler-pattern migration, one module at a time, old and new in parallel',
+                        'Takeovers from freelancers, other agencies or no-code tools',
+                    ],
                 },
                 {
-                    title: 'Embedded AI Features',
-                    intro: 'AI where it creates real leverage:',
-                    points: ['Intelligent search & personalization', 'Automated workflows inside your product', 'Built AI-native, not bolted on later'],
+                    title: 'Cloud, DevOps & Maintenance',
+                    intro: 'Infrastructure that stays boring:',
+                    points: [
+                        'AWS, Google Cloud or Azure, set up as code with Terraform',
+                        'CI/CD pipelines, zero-downtime deploys, monitoring and alerts',
+                        'Ongoing maintenance, security updates and cloud cost reviews',
+                    ],
                 },
             ],
         },
         whyUs: {
-            heading: 'Why Companies Build with Brynex Labs',
+            heading: 'Why Companies Choose Brynex as Their Software Development Company',
             items: [
-                { title: 'Senior Engineers Only', description: '4+ years average experience — no juniors learning on your budget, no bait-and-switch after the sales call.' },
-                { title: 'AI-Accelerated Sprints', description: 'AI-assisted engineering lets a lean senior team ship at twice the pace — you pay for outcomes, not headcount.' },
-                { title: 'Zero Middlemen', description: 'Direct access to the engineers building your product. Decisions happen in one conversation, not three handoffs.' },
-                { title: 'Fixed Scope, Respected Budget', description: 'Fixed-scope proposals with milestone billing. If a feature isn\'t worth building, we\'ll tell you before you pay for it.' },
-                { title: 'Hardened for Production', description: 'Automated tests, security hardening, and zero-downtime deploys are the default — not a premium add-on.' },
+                { title: 'We build and run our own SaaS', description: 'Clinizy Care is a multi-tenant hospital SaaS we operate: 11 modules on one patient record, GST billing, three interface languages, and a fail-closed tenant guard on every database query. We are on call for it.' },
+                { title: 'Whole products, not just tickets', description: 'For RegorTalent we built the web apps, APIs, AI agents, cloud and support system as one team. For ExamPapers we built an AI exam-prep platform designed around exam-eve traffic spikes.' },
+                { title: 'Prices on the page', description: 'MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999. You get a fixed quote within 72 hours of the first call, and any change is priced before it is built.' },
+                { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. No juniors learning on your budget: the person who scopes your project writes its code.' },
+                { title: 'Code you can hand over', description: 'Your repository from the first commit, tests on critical paths, CI/CD, documentation and a mainstream stack. Any good engineer can pick it up, including your own future hires.' },
             ],
         },
         comparison: {
-            heading: 'How We\'re Different from Typical Dev Shops',
+            heading: 'Brynex vs a Typical Software Development Company',
             rows: [
                 { typical: 'Junior-heavy teams behind a senior salesperson', ours: 'Senior engineers from the first call to the last commit' },
-                { typical: 'Open-ended hourly billing', ours: 'Fixed-scope proposals with milestone billing' },
-                { typical: 'Layers of PMs between you and the code', ours: 'Direct engineer access with weekly demos' },
-                { typical: '"Works on demo day", breaks in production', ours: 'Automated tests, CI/CD & security hardening built in' },
-                { typical: 'AI bolted on as an afterthought', ours: 'AI-native architecture from the first design doc' },
+                { typical: 'A low quote, then hourly billing for every change', ours: 'Fixed scope and price; changes priced before they are built' },
+                { typical: 'Layers of project managers between you and the code', ours: 'Direct access to engineers and a weekly demo' },
+                { typical: 'Works on demo day, breaks with real users', ours: 'Tests, CI/CD, monitoring and backups in every build' },
+                { typical: 'Code on the agency\'s servers until the final invoice', ours: 'Your repository and cloud accounts from day one' },
+                { typical: 'AI bolted on to look modern', ours: 'AI only where it earns its cost, with evals and cost tracking' },
             ],
         },
         pricing: {
             heading: 'Custom Software Development Pricing',
-            subheading: 'Transparent, fixed-scope pricing — know your full investment before development starts:',
+            subheading: 'Transparent, fixed-scope pricing. Know your full investment before development starts:',
             tiers: [
                 {
                     name: 'Launch MVP',
@@ -421,95 +661,65 @@ const coreServices: ServiceDetail[] = [
             assurances: [
                 'Free discovery call & architecture review',
                 'Fixed quote within 72 hours',
-                'Weekly demos — see progress every sprint',
+                'Weekly demos: see progress every sprint',
                 '100% code & IP ownership',
             ],
         },
         marketIN: {
-            seo: {
-                title: 'Custom Software Development Company in India | AI-Native',
-                metaDescription: 'AI-native custom software & SaaS development in India — MVPs from ₹99,999, multi-tenant SaaS from ₹2,49,999. Senior engineers, fixed-scope quotes, GST invoicing.',
-            },
-            hook: 'Your product, engineered for scale. SaaS platforms, web & mobile apps, and cloud infrastructure for Indian startups and businesses — senior engineers, global quality, Indian-market pricing.',
-            pricingSubheading: 'Honest Indian-market pricing — fixed scope, weekly demos, GST invoice included:',
+            seo: SOFTWARE_SEO,
+            hook: 'Your product, engineered for scale. SaaS platforms, web and mobile apps, and cloud infrastructure for Indian startups and businesses, built by senior engineers to global standards at Indian-market prices.',
+            pricingSubheading: 'Fixed scope, weekly demos and milestone billing in INR, with a GST invoice:',
             assurances: [
                 'Free discovery call & architecture review',
                 'Fixed quote within 72 hours',
                 'GST invoicing & INR payments (UPI/bank)',
                 '100% code & IP ownership',
             ],
-            ctaSubtitle: 'Tell us what you\'re building — in English or Hindi. You\'ll get a senior engineer\'s honest assessment and a fixed-scope INR quote within 72 hours.',
+            ctaSubtitle: 'Tell us what you are building, in English or Hindi. You will get a senior engineer\'s honest assessment and a fixed-scope INR quote within 72 hours.',
             pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
-            faqs: [
-                {
-                    question: 'How much does custom software development cost in India?',
-                    answer: 'A production-ready MVP starts at ₹99,999, full multi-tenant SaaS platforms at ₹2,49,999, and enterprise modernization is custom-scoped. You get a fixed-scope quote within 72 hours of a free discovery call — GST extra, milestone billing in INR.',
-                },
-                {
-                    question: 'What types of software do you build?',
-                    answer: 'Everything from custom internal tools and APIs to multi-tenant SaaS platforms, high-performance websites, and cross-platform mobile apps — plus the cloud infrastructure that runs them.',
-                },
-                {
-                    question: 'How long does a typical project take?',
-                    answer: 'A Minimum Viable Product (MVP) usually takes 6-10 weeks. Larger platforms or enterprise modernizations run 4-6+ months, delivered in increments so you see progress every sprint.',
-                },
-                {
-                    question: 'Can you modernize our existing legacy application?',
-                    answer: 'Yes. We typically use the "Strangler Pattern" to migrate functionality piece-by-piece, running old and new systems in parallel for zero-downtime, low-risk migrations.',
-                },
-                {
-                    question: 'Do you work with Indian startups and SMEs?',
-                    answer: 'Yes — Indian startups, D2C brands, and SMEs are a core part of our client base. We work remote-first across Bangalore, Mumbai, Delhi NCR, Pune, Hyderabad, and all of India, with calls in English or Hindi, GST invoicing, and INR payments via UPI or bank transfer.',
-                },
-                {
-                    question: 'Will I own the source code and IP?',
-                    answer: '100%. Upon project completion and final payment, all intellectual property, design assets, and source code are fully transferred to you — delivered into your own repositories from day one.',
-                },
-            ],
+            faqs: SOFTWARE_FAQS,
         },
         targetAudience: {
             for: [
-                'Founders building a new SaaS product or MVP',
-                'Enterprises modernizing slow, expensive legacy systems',
-                'Teams tired of juggling separate web, mobile, and cloud vendors',
-                'US & European companies wanting offshore quality without offshore chaos',
-                'Products that need AI capabilities designed in, not bolted on',
+                'Founders who need a senior team to own a new product or MVP',
+                'Businesses running core work on spreadsheets, WhatsApp groups and off-the-shelf tools that no longer fit',
+                'Companies with a legacy system that is slow, risky to change and too important to switch off',
+                'SaaS companies that want one team for web, mobile, cloud and AI features',
+                'US and UK companies that want senior engineers at India rates, with real working-hours overlap',
             ],
             notFor: [
-                'You\'re shopping purely for the cheapest possible freelancer',
-                'The project is spec\'d as a one-week throwaway',
+                'You are shopping for the cheapest possible freelancer',
+                'You need a fixed price but cannot commit to a fixed scope',
                 'No decision-maker can join discovery and weekly demos',
                 'You expect a big-bang rewrite with no phased delivery',
             ],
         },
         customCta: {
             title: 'Ready to Build Production-Grade Software?',
-            subtitle: 'Tell us what you\'re building. You\'ll get a senior engineer\'s honest assessment and a fixed-scope proposal within 72 hours.',
-            buttonText: 'Get Your Proposal — Free',
+            subtitle: 'Tell us what you are building. You will get a senior engineer\'s honest assessment and a fixed-scope proposal within 72 hours.',
+            buttonText: 'Get Your Proposal: Free',
             bullets: [
                 'A senior team shipping weekly from day one',
                 'Fixed-scope pricing with full IP transfer',
-                'Architecture built for the next 5 years, not the demo',
+                'Architecture built for the next five years, not the demo',
             ],
         },
-        seo: {
-            title: 'Custom Software Development Company | SaaS, Web & Mobile Apps',
-            metaDescription: 'Custom software development company for startups & enterprises in the USA & India — multi-tenant SaaS, web & mobile apps, cloud, DevOps & app modernization.',
-        },
+        seo: SOFTWARE_SEO,
         challenges: [
-            'Off-the-shelf software doesn\'t fit your unique business needs',
-            'Legacy systems that are slow, insecure, and expensive to maintain',
-            'Infrastructure that can\'t keep up as your user base grows',
-            'Fragmented vendors for web, mobile, cloud, and backend work',
-            'Products built without AI leverage, losing ground to faster competitors',
+            'Off-the-shelf tools force your team into workarounds: spreadsheets, copy-paste between systems and WhatsApp groups as a workflow engine',
+            'Quotes that look low until every change request is billed by the hour',
+            'Junior teams behind a senior salesperson, discovered only after the contract is signed',
+            'Code with no tests or documentation, so every release breaks something and nobody else can take it over',
+            'Legacy systems that are slow and risky to change, but too important to switch off',
+            'AI added as a demo feature, with no plan for accuracy, running cost or data privacy',
         ],
         solutions: [
-            'Full-cycle custom development from discovery to deployment, accelerated by AI-assisted engineering',
-            'Multi-tenant SaaS platforms with subscription billing, data isolation, and enterprise-grade security',
-            'High-performance web and cross-platform mobile apps built with Next.js and React Native',
-            'Cloud architecture, Infrastructure as Code, and zero-downtime CI/CD pipelines on AWS, GCP, or Azure',
-            'Phased legacy modernization to modern architectures without disrupting your business',
-            'AI embedded where it creates leverage — intelligent search, personalization, and automated workflows',
+            'A one-week discovery that turns your idea into a written scope, data model and milestone plan, backed by a fixed quote within 72 hours of the first call',
+            'A mainstream stack (TypeScript, Next.js, Node.js, PostgreSQL) that is easy to hire for in India and abroad, with any exception explained in writing',
+            'Weekly demos on a live staging URL, so you click through working software instead of reading status reports',
+            'Production basics in every build: tests on critical paths, CI/CD, error tracking, backups, role-based access and secrets kept out of the code',
+            'Phased modernisation with the strangler pattern: new modules run beside the old system until each one is proven, then the old part is switched off',
+            'AI features designed with an evaluation set and cost tracking from the start, or left out when ordinary code does the job better',
         ],
         techStack: [
             { name: 'Next.js', icon: 'Next' },
@@ -539,74 +749,57 @@ const coreServices: ServiceDetail[] = [
             { name: 'Stripe', icon: 'St' },
         ],
         process: [
-            { title: 'Discovery & Architecture', description: 'We map your business goals, audit existing systems, and design an architecture built for long-term scale — not just the first release.' },
-            { title: 'Design & Prototype', description: 'Pixel-perfect UI/UX and clickable prototypes so you validate the product before a single line of production code is written.' },
-            { title: 'AI-Accelerated Build Sprints', description: 'Production-grade development in short, transparent sprints — AI-assisted engineering lets a lean team ship at twice the pace.' },
-            { title: 'Hardened Launch', description: 'Automated testing, security hardening, and zero-downtime CI/CD deployment to your cloud of choice.' },
-            { title: 'Scale & Evolve', description: 'Monitoring, cloud cost optimization, and continuous iteration as your product and traffic grow.' },
+            { title: 'Week 0: Free call and fixed quote', description: 'A 30-minute call with a senior engineer. Within 72 hours you get a written scope, a fixed price, a milestone plan and a list of what is deliberately left out.' },
+            { title: 'Week 1: Discovery and architecture', description: 'We map user journeys, roles and integrations, draft the data model and choose the architecture. For existing systems we audit the code and infrastructure first. You sign off the scope before any build.' },
+            { title: 'Week 2: Design and clickable prototype', description: 'Figma screens for the main flows, clickable end to end. Changes are cheapest this week, so we put the prototype in front of real users where we can.' },
+            { title: 'Build sprints with weekly demos', description: 'A staging URL goes live early and grows every week. You review working software in a weekly demo and can reorder priorities inside the agreed scope.' },
+            { title: 'Harden and launch', description: 'Tests on critical paths, a security pass, load checks where traffic matters, backups, monitoring and a zero-downtime deploy to your cloud, with handover documents.' },
+            { title: 'Support and the next phase', description: '30 or 90 days of support for bugs and small changes, then ongoing development on the same fixed-scope basis, or a clean handover to your own team.' },
         ],
-        faqs: [
-            {
-                question: 'What does "AI-native" actually mean?',
-                answer: 'Two things: we use AI-assisted engineering to ship faster with fewer defects, and we design your product so AI capabilities — search, personalization, automation — can be embedded from day one instead of bolted on later.',
-            },
-            {
-                question: 'What types of software do you build?',
-                answer: 'Everything from custom internal tools and APIs to multi-tenant SaaS platforms, high-performance websites, and cross-platform mobile apps — plus the cloud infrastructure that runs them.',
-            },
-            {
-                question: 'Can you modernize our existing legacy application?',
-                answer: 'Yes. We typically use the "Strangler Pattern" to migrate functionality piece-by-piece, running old and new systems in parallel for zero-downtime, low-risk migrations.',
-            },
-            {
-                question: 'How long does a typical project take?',
-                answer: 'A Minimum Viable Product (MVP) usually takes 8-12 weeks. Larger platforms or enterprise modernizations run 4-6+ months, delivered in increments so you see progress every sprint.',
-            },
-            {
-                question: 'How much does custom software development cost?',
-                answer: 'A production-ready MVP starts at ₹99,999, full multi-tenant SaaS platforms at ₹2,49,999, and enterprise modernization is custom-scoped. You get a fixed-scope quote within 72 hours of a free discovery call — GST extra, milestone billing in INR.',
-            },
-            {
-                question: 'Do you work with Indian startups and SMEs?',
-                answer: 'Yes — Indian startups, D2C brands, and SMEs are a core part of our client base. We work remote-first across Bangalore, Mumbai, Delhi NCR, Pune, Hyderabad, and all of India, with calls in English or Hindi, GST invoicing, and INR payments via UPI or bank transfer.',
-            },
-        ],
+        faqs: SOFTWARE_FAQS,
     },
     {
         slug: 'saas-seo',
         title: 'SaaS SEO Services for B2B Companies',
         shortTitle: 'SaaS SEO & Organic Growth',
         cardDescription: 'Scale your MRR with sustainable, high-converting organic traffic strategies tailored for SaaS companies.',
-        description: 'Turn Organic Traffic into Pipeline, Demo Requests & Revenue. We help B2B SaaS companies turn SEO into a predictable revenue channel—not just a traffic source.',
-        hook: 'Turn Organic Traffic into Pipeline, Demo Requests & Revenue. We help B2B SaaS companies turn SEO into a predictable revenue channel—not just a traffic source.',
+        description: 'Turn Organic Traffic into Pipeline, Demo Requests & Revenue. We help B2B SaaS companies turn SEO into a predictable revenue channel, not just a traffic source.',
+        hook: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies make SEO a predictable revenue channel, not just a traffic source.',
         badge: 'Revenue-Focused SEO',
-        answerSummary: 'Brynex Labs is a SaaS SEO agency in India for B2B software companies that want demo requests, not just traffic: bottom-of-funnel keywords, comparison and use-case pages, technical SEO, AI-search (GEO) optimisation and conversion work. Retainers start at ₹50,000 per month and are scoped to your stage and goals.',
+        answerSummary: 'Brynex Labs is a SaaS SEO agency in India for B2B software companies that want sign-ups and demo requests, not just traffic. We build comparison, alternative and use-case pages, fix technical SEO in your codebase, optimise for AI search (GEO) and tie reporting to pipeline. Retainers start at ₹50,000 per month (GST extra), scoped to your stage and goals.',
         relatedLinks: [
             { label: 'Pricing', href: '/pricing', description: 'SaaS SEO from ₹50,000/month, and what each retainer includes.' },
-            { label: 'SaaS development', href: '/services/saas-development', description: 'We build SaaS too, so we understand your funnel and product.' },
+            { label: 'Software cost estimator', href: '/tools/software-cost-estimator', description: 'Planning new landing pages or product features? Get a range in two minutes.' },
             { label: 'Clinizy Care case study', href: '/case-studies/clinizy-care', description: 'The SaaS we run, including its own SEO and content engine.' },
+            { label: 'SaaS development', href: '/services/saas-development', description: 'We build SaaS too, so we understand your funnel and product.' },
+            { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Turn organic visitors into qualified leads on your site or WhatsApp.' },
             { label: 'Blog', href: '/blog', description: 'Guides on AI, SaaS engineering and search.' },
         ],
+        metrics: [
+            { value: '₹50K', label: 'Monthly retainer from' },
+            { value: '90 days', label: 'Written plan from week 3' },
+            { value: '100%', label: 'Content & pages you own' },
+        ],
         problemHeading: 'The Problem with Most SaaS SEO Agencies',
-        problemSummary: 'more visitors, but no meaningful increase in pipeline',
-        processHeading: 'Our Approach: Revenue-Led SaaS SEO Framework',
-        processSummary: 'This is how SEO becomes a pipeline engine, not a content activity.',
-        seo: {
-            title: 'SaaS SEO Agency | B2B SaaS SEO Services That Drive Pipeline',
-            metaDescription: 'SaaS SEO agency for B2B companies in the USA & India — we turn organic traffic into demo requests, pipeline & MRR with BOFU keywords, programmatic SEO & CRO.',
-        },
+        problemSummary: 'Result: more visitors, but no meaningful increase in sign-ups, demo requests or pipeline.',
+        processHeading: 'Our Approach: Revenue-Led SaaS SEO',
+        processSummary: 'This is how SEO becomes a pipeline engine rather than a content activity. The order matters: pages closest to revenue come first.',
+        seo: SAAS_SEO_SEO,
         challenges: [
-            'Traffic growth without mapping to demo conversions',
-            'Blog-heavy strategies targeting low buying intent',
-            'Keyword research disconnected from ICP and sales funnel',
-            'SEO operating in isolation from product and conversion',
+            'Traffic grows while demo requests stay flat, because the content targets readers who will never buy',
+            'Broad blog posts, while competitors own the "alternative to", "vs" and pricing searches your buyers make',
+            'Keyword lists pulled from a tool, not from your ICP, sales calls or product use cases',
+            'Technical problems (JavaScript rendering, duplicate app pages, slow templates) that get reported but never fixed',
+            'Reports full of rankings and sessions, with no link to sign-ups, demos or pipeline',
+            'AI search tools answering your buyers\' questions without mentioning your product',
         ],
         solutions: [
-            'We Focus on Revenue, Not Just Traffic — everything tied to demo generation and pipeline growth',
-            'Built for SaaS (Not Generic SEO) — we understand SaaS funnels, product-led growth, and high-consideration buying journeys',
-            'Programmatic + Scalable SEO — we build systems that scale, not just manual execution',
-            'SEO + CRO Combined — we don\'t stop at traffic, we optimize conversions',
-            'Strategic Growth Partner — we don\'t just execute, we help you build a growth engine',
+            'A keyword map built from your ICP, sales-call notes and product use cases, ordered by buying intent rather than search volume',
+            'Bottom-of-funnel pages first: comparison, alternative, use-case, integration and pricing pages your sales team can send to prospects',
+            'Technical SEO done by engineers: we fix rendering, indexing, internal linking and Core Web Vitals in your codebase when you give us access',
+            'Product-led content: guides that show your product solving the problem, with real screenshots and workflows',
+            'AI-search (GEO) work: answer-first copy, structured data, consistent product facts and llms.txt, so assistants can describe you accurately',
+            'Reporting tied to GA4 events and your CRM: sign-ups, demo requests and the pages that produced them',
         ],
         techStack: [
             { name: 'Ahrefs', icon: 'Ahf' },
@@ -624,65 +817,98 @@ const coreServices: ServiceDetail[] = [
             { name: 'Next.js', icon: 'Next' },
             { name: 'PageSpeed Insights', icon: 'PSI' },
         ],
-        faqs: [
-            {
-                question: 'How long does SaaS SEO take?',
-                answer: 'You can expect initial traction in ~3 months. Meaningful growth compounds over 6–12 months.',
-            },
-            {
-                question: 'How is SaaS SEO different from regular SEO?',
-                answer: 'SaaS SEO focuses on buyer intent, product alignment, and demo conversion — not just traffic.',
-            },
-            {
-                question: 'What makes your approach different?',
-                answer: 'We connect SEO directly to pipeline and revenue, not just rankings.',
-            },
-            {
-                question: 'How much does SaaS SEO cost in India?',
-                answer: 'With Brynex Labs, SaaS SEO retainers start at ₹50,000 per month (GST extra) for growth-stage B2B SaaS and scale with scope: number of pages per month, technical work, programmatic templates and CRO. Some Indian SaaS SEO agencies publish retainers starting at ₹1.5 lakh a month. Every plan ties deliverables to pipeline metrics, demo requests and sign-ups, not vanity traffic.',
-            },
-            {
-                question: 'Do you work with SaaS companies in India?',
-                answer: 'Yes — we work with B2B SaaS companies in India across buyer-intent SEO, product-led content, technical SEO, and conversion-focused landing pages.',
-            },
-        ],
+        faqs: SAAS_SEO_FAQS,
+        marketIN: {
+            seo: SAAS_SEO_SEO,
+            pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
+            faqs: SAAS_SEO_FAQS,
+        },
         process: [
-            { title: 'BOFU Keyword Capture', description: 'We prioritize high-intent keywords that drive demo requests—not just traffic.' },
-            { title: 'Product-Led Content Strategy', description: 'Content aligned with your product use cases, not generic topics.' },
-            { title: 'Conversion-Focused Landing Pages', description: 'Pages designed to rank AND convert into demos.' },
-            { title: 'Programmatic SEO for Scale', description: 'Build scalable page systems to capture long-tail demand.' },
-            { title: 'SEO + CRO Loop', description: 'Continuously optimize pages to increase demo conversions—not just visits.' },
+            { title: 'Weeks 1–2: Audit', description: 'We review Search Console, GA4, a full crawl, indexing and Core Web Vitals, and find out which pages already bring sign-ups or demos. You get a written list of issues ranked by impact.' },
+            { title: 'Weeks 2–3: ICP and keyword map', description: 'We talk to your founder or sales lead, read call notes if you have them, and map keywords to funnel stages. The output is a 90-day plan ordered by buying intent.' },
+            { title: 'Month 1: Fix the foundation', description: 'Technical fixes, internal linking and conversion tracking. Sign-ups and demo requests are set up as GA4 events, so every later page can be judged on pipeline.' },
+            { title: 'Months 1–3: Ship bottom-of-funnel pages', description: 'Comparison, alternative, use-case and integration pages go live first, each with a clear call to action, because they sit closest to revenue.' },
+            { title: 'Month 3 onward: Clusters and scale', description: 'Supporting content, link earning and, where your data allows, programmatic templates tested in a small batch before they are scaled.' },
+            { title: 'Every month: Review and CRO loop', description: 'A report and call on what shipped and what moved. Pages that rank but do not convert get rewritten; pages that slip get refreshed.' },
         ],
         targetAudience: {
             for: [
-                'B2B SaaS companies in India or global markets',
-                'Growth-stage startups (Series A–B or similar traction)',
-                'Teams with an existing product and consistent customer acquisition',
-                'Founders & marketing leaders focused on pipeline, demo requests, and revenue — not just traffic',
-                'Teams ready to invest in long-term, scalable organic growth',
+                'B2B SaaS companies selling in India or global markets',
+                'Growth-stage startups (Series A–B or similar traction) with a clear ICP',
+                'Teams with a live product and a sign-up or demo flow to send traffic to',
+                'Founders and marketing leads who measure SEO in pipeline, not sessions',
+                'Teams willing to give an SEO partner access to fix things in the codebase',
             ],
             notFor: [
-                'You\'re pre-product or validating your idea',
-                'You expect results in less than 30 days',
-                'There\'s no clear ICP or positioning',
-                'You\'re not ready to invest in long-term growth',
-            ]
+                'You are pre-product or still validating the idea',
+                'You expect results in less than 30 days, or want guaranteed rankings',
+                'There is no clear ICP or positioning yet',
+                'You want a hundred AI-written blog posts a month',
+            ],
         },
         subServices: {
             heading: 'Our SaaS SEO Services',
+            subheading: 'Everything a B2B SaaS needs to turn search into sign-ups, run by one team that understands both the product and the code.',
             items: [
-                { title: 'Keyword Research & Strategy', intro: 'We map keywords to buyer intent and funnel stages:', points: ['High-intent (BOFU) keyword targeting', 'Competitor gap analysis', 'Revenue-driven prioritization'] },
-                { title: 'SaaS Content Marketing & Blog Strategy', intro: 'We build a content engine, not random blogs:', points: ['Topic clusters for authority', 'MOFU + BOFU content mix', 'Product-led SEO content'] },
-                { title: 'Conversion-Focused Landing Pages', intro: 'Traffic without conversion is wasted. We build pages that:', points: ['Rank for high-intent queries', 'Convert visitors into demo requests', 'Align with your funnel'] },
-                { title: 'Technical SEO for SaaS Platforms', intro: 'We remove growth bottlenecks:', points: ['Crawl & index optimization', 'Site structure improvements', 'Core Web Vitals', 'Scalable SEO architecture'] },
-                { title: 'Link Building', intro: 'We build authority where it matters:', points: ['High-quality backlinks', 'SaaS-relevant placements', 'Scalable link acquisition'] },
-                { title: 'Programmatic SEO', intro: 'We help you scale beyond manual SEO:', points: ['Data-driven page creation', 'Template-based SEO systems', '100s–1000s of scalable pages'] },
-                { title: 'SEO + CRO (Conversion Optimization)', intro: 'We optimize for outcomes:', points: ['Demo conversion rates', 'Funnel drop-offs', 'CTA performance', 'More traffic → more revenue (not just visits)'] },
+                {
+                    title: 'SaaS Keyword Research & Strategy',
+                    intro: 'Mapped to buyer intent, not search volume alone:',
+                    points: [
+                        'ICP and sales-call input turned into a keyword map by funnel stage',
+                        'Competitor gap analysis on the searches that bring them trials',
+                        'A written 90-day plan ordered by intent and difficulty',
+                    ],
+                },
+                {
+                    title: 'Comparison & Bottom-of-Funnel Pages',
+                    intro: 'The pages buyers read just before they decide:',
+                    points: [
+                        '"X alternative" and "X vs Y" pages that compare honestly',
+                        'Use-case, industry and integration landing pages',
+                        'Pricing and feature pages written to rank and to convert',
+                    ],
+                },
+                {
+                    title: 'Technical SEO for SaaS',
+                    intro: 'Fixed in code, not just reported:',
+                    points: [
+                        'Crawling, indexing, canonicals and JavaScript rendering checks',
+                        'Core Web Vitals and page-template performance',
+                        'Site structure across marketing site, docs, blog and app subdomains',
+                    ],
+                },
+                {
+                    title: 'Product-Led Content & Authority',
+                    intro: 'Content that shows your product doing the job:',
+                    points: [
+                        'Topic clusters that support your money pages with internal links',
+                        'Guides with real screenshots, workflows and your team\'s expertise',
+                        'Digital PR and link earning from SaaS-relevant sites',
+                    ],
+                },
+                {
+                    title: 'Programmatic SEO',
+                    intro: 'Scale, only where your data supports it:',
+                    points: [
+                        'Template pages for integrations, templates, locations or use cases',
+                        'A small test batch checked for indexing before scaling',
+                        'Useful, distinct content on every page, never keyword swaps',
+                    ],
+                },
+                {
+                    title: 'AI Search (GEO) & Conversion',
+                    intro: 'Get quoted, then get the sign-up:',
+                    points: [
+                        'Answer-first sections, structured data and llms.txt',
+                        'Consistent product facts, so AI assistants describe you correctly',
+                        'CTA, form and page tests to lift trial and demo conversion',
+                    ],
+                },
             ],
         },
         pricing: {
             heading: 'SaaS SEO Pricing (Monthly Retainer)',
-            subheading: 'We work on a monthly retainer model designed for growth-stage SaaS:',
+            subheading: 'One monthly retainer, scoped to your stage and goals. GST extra. Scope is agreed in writing before work starts:',
             tiers: [
                 {
                     name: 'Growth Retainer',
@@ -696,32 +922,44 @@ const coreServices: ServiceDetail[] = [
                     buttonText: 'Discuss Your Plan',
                 },
             ],
+            assurances: [
+                'Free discovery call',
+                'Scope agreed in writing',
+                'GST invoice, INR payments',
+                'All content and pages are yours',
+            ],
         },
         whyUs: {
-            heading: 'Why Choose Us Over Typical SaaS SEO Agencies',
+            heading: 'Why Choose Us Over a Typical SaaS SEO Agency',
             items: [
-                { title: 'We Focus on Revenue, Not Just Traffic', description: 'Everything we do is tied to demo generation and pipeline growth.' },
-                { title: 'Built for SaaS (Not Generic SEO)', description: 'We understand SaaS funnels, product-led growth, and high-consideration buying journeys.' },
-                { title: 'Programmatic + Scalable SEO', description: 'We build systems that scale—not just manual execution.' },
-                { title: 'SEO + CRO Combined', description: 'We don\'t stop at traffic—we optimize conversions.' },
-                { title: 'Strategic Growth Partner', description: 'We don\'t just execute—we help you build a growth engine.' },
+                { title: 'We run SEO for our own SaaS', description: 'We build the content and SEO engine for Clinizy Care: module pages such as OPD queue and GST billing software, comparison and automation pages, a plain-language blog for clinic owners, and llms.txt for AI search.' },
+                { title: 'Engineers, not just writers', description: 'We build SaaS products, so technical SEO means fixing rendering, indexing and Core Web Vitals in your codebase, not sending your developers a spreadsheet of issues.' },
+                { title: 'Price on the page', description: 'Retainers start at ₹50,000 a month, while some Indian SaaS SEO agencies publish retainers starting at ₹1.5 lakh. Your scope is written down before work starts.' },
+                { title: 'Built around your buyer', description: 'We start from your ICP, sales calls and product use cases, so the first pages we build are the ones your sales team would happily send to a prospect.' },
+                { title: 'Honest about fit and timing', description: 'No ranking guarantees and no 30-day promises. If you are pre-product or have no clear ICP yet, we will tell you to wait and spend the money elsewhere.' },
             ],
         },
         comparison: {
-            heading: 'How We\'re Different from Other SaaS SEO Agencies',
+            heading: 'How We Differ from Other SaaS SEO Agencies',
             rows: [
-                { typical: 'Traffic-focused', ours: 'Revenue-focused' },
-                { typical: 'Blog-heavy SEO', ours: 'BOFU + product-led SEO' },
-                { typical: 'Generic keyword targeting', ours: 'ICP + funnel-driven strategy' },
-                { typical: 'SEO in isolation', ours: 'SEO integrated with funnel & CRO' },
-                { typical: 'Manual scaling', ours: 'Programmatic SEO systems' },
+                { typical: 'Traffic and rankings as the headline number', ours: 'Sign-ups, demos and pipeline as the headline number' },
+                { typical: 'Blog-heavy plans aimed at top-of-funnel readers', ours: 'Bottom-of-funnel pages first: comparisons, alternatives, use cases' },
+                { typical: 'Keywords pulled straight from a tool', ours: 'A keyword map built from your ICP and sales calls' },
+                { typical: 'Technical issues listed in a spreadsheet', ours: 'Technical fixes shipped in your codebase' },
+                { typical: 'Mass-produced AI articles', ours: 'Product-led pages with real screenshots and workflows' },
+                { typical: 'Pricing revealed after a proposal call', ours: 'Retainers from ₹50,000 a month, published' },
             ],
         },
         customCta: {
             title: 'Ready to Turn SEO into a Revenue Channel?',
-            subtitle: 'Get more demo requests (not just traffic), a scalable organic growth engine, and SEO aligned with your product and funnel.',
+            subtitle: 'Tell us about your product and ICP. We will look at your site and come back with a custom growth plan: what to fix, which pages to build first, and what it would cost.',
             buttonText: 'Get Your Custom Growth Plan',
-        }
+            bullets: [
+                'More demo requests, not just more traffic',
+                'Technical fixes shipped by engineers',
+                'Retainers from ₹50,000 a month',
+            ],
+        },
     },
 ];
 

@@ -22,6 +22,12 @@ export default {
             <li><strong>Measure resolution, not deflection.</strong> Track reopen rate and CSAT by resolver, and expect a phased payback rather than an instant one.</li>
         </ul>
 
+        <h2>Key terms</h2>
+        <p><strong>Deflection</strong> refers to conversations an AI agent closes without a human, whether or not the problem was solved. Resolution counts only problems that stay solved, which makes it the better success measure.</p>
+        <p><strong>Grounding</strong> means the agent answers only from passages retrieved from your help centre or resolved tickets and cites them, handing off to a person when nothing relevant is found.</p>
+        <p><strong>Shadow mode</strong> is a launch phase in which the AI agent drafts replies to real tickets but a human approves or edits each one before it reaches the customer.</p>
+        <p><strong>The customer service window</strong> is the 24-hour period on WhatsApp that follows the customer's last message. Free-form replies are allowed only inside it; outside it, a business must send an approved template.</p>
+
         <h2>What can AI agents for customer support actually do?</h2>
         <p>An AI support agent answers questions from your documentation, looks up account data and takes scoped actions through your systems' APIs. That last part is what separates it from a chatbot. A chatbot talks; an agent can check an order, apply a policy, issue a small refund and log what it did. Our comparison of <a href="/blog/ai-chatbot-vs-ai-agent">AI chatbots and AI agents</a> draws the line in more detail.</p>
         <p>Support is where most teams start. In LangChain's <a href="https://www.langchain.com/state-of-agent-engineering">State of Agent Engineering</a> survey (1,340 responses, November to December 2025), customer service was the most common primary use case for agents at 26.5%, ahead of research and data analysis at 24.4%. It is a vendor survey with a self-selected audience, but it matches what we hear in scoping calls: support has volume, written policies and a known cost per ticket.</p>

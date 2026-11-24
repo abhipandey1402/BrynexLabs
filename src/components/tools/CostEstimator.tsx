@@ -183,7 +183,7 @@ export default function CostEstimator() {
                 ))}
             </div>
 
-            <aside className="lg:col-span-5">
+            <section aria-label="Your estimate" className="lg:col-span-5">
                 <div className="sticky top-28 rounded-3xl border border-border bg-background-card p-7 shadow-card" aria-live="polite">
                     <p className="text-xs font-bold uppercase tracking-widest text-accent">Your indicative range</p>
                     <p className="mt-3 text-3xl font-black tracking-tight text-foreground md:text-4xl">
@@ -229,7 +229,7 @@ export default function CostEstimator() {
                         Indicative only, built from Brynex Labs&apos; published starting prices. Your fixed price comes after a free 30-minute scoping call.
                     </p>
                 </div>
-            </aside>
+            </section>
         </div>
     );
 }

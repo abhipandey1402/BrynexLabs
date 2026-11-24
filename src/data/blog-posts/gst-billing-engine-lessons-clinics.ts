@@ -29,6 +29,12 @@ const post: BlogPost = {
 <li><strong>India runs on IST.</strong> UTC puts post-midnight bills on the wrong day and, on 31 March, in the wrong financial year.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>A bill of supply</strong> is the document a GST-registered supplier issues instead of a tax invoice when a supply is exempt, such as a clinic consultation. It carries no tax; a bill mixing exempt and taxable items can be an invoice-cum-bill of supply.</p>
+<p><strong>CGST, SGST and IGST</strong> are the components of GST on a supply. An intra-state supply carries central and state tax (CGST plus SGST, or UTGST in a union territory) in equal halves; an inter-state supply carries integrated tax (IGST) instead.</p>
+<p><strong>Place of supply</strong> is the location GST law treats as where a supply happens. Comparing it with the supplier's location decides whether a bill carries CGST plus SGST or IGST.</p>
+<p><strong>HSN and SAC codes</strong> are classification codes shown on GST documents: HSN (Harmonised System of Nomenclature) codes classify goods such as medicines, and SAC (Services Accounting Code) codes classify services such as healthcare.</p>
+
 <h2>Is GST applicable on clinic and hospital bills?</h2>
 <p>Mostly not on the treatment, but often on the rest of the bill. Under entry 74 of <a href="https://cbic-gst.gov.in/hindi/pdf/central-tax-rate/Notification12-CGST.pdf">Notification No. 12/2017-Central Tax (Rate)</a>, health care services by a clinical establishment, an authorised medical practitioner or para-medics are nil-rated. The definition excludes hair transplant and cosmetic or plastic surgery, unless it restores or reconstructs anatomy or function affected by congenital defects, developmental abnormalities, injury or trauma. Cosmetic work is taxed at 18%, per <a href="https://busy.in/gst-rates/hospital-bill/">BUSY's guide to GST on hospital bills</a>. Medicines sold over the counter, devices and some room charges are taxable at their own rates. So one OPD visit can produce exempt and taxable lines on the same bill.</p>
 

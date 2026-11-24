@@ -22,6 +22,12 @@ export default {
             <li><strong>Write the incident runbook before launch.</strong> Know who pulls the kill switch, how actions get reversed and when DPDP breach reporting applies.</li>
         </ul>
 
+        <h2>Key terms</h2>
+        <p><strong>Prompt injection</strong> is an attack in which text the model reads, whether typed by a user or hidden in a document, email or tool result, carries instructions meant to override the agent's own rules.</p>
+        <p><strong>Excessive agency</strong> means giving an AI agent more tools, permissions or autonomy than its task needs, so a mistaken or manipulated output can trigger real damage. OWASP lists it among the main risks for LLM applications.</p>
+        <p><strong>A golden set</strong> is a fixed collection of real, labelled cases with known correct outcomes, used to score an agent before launch and again after every prompt, model or knowledge change.</p>
+        <p><strong>LLM-as-judge</strong> refers to using a language model to grade another model's answers against a written rubric. It scales review of open-ended output, but it must be calibrated against human labels and rechecked when its model changes.</p>
+
         <h2>What are AI agent guardrails, and how do they differ from evals?</h2>
         <p>AI agent guardrails are checks that sit around the model and its tools. They validate what goes in, constrain what comes out and control what the agent is allowed to do. You need them because a language model produces a plausible wrong answer with the same confidence as a right one, and an agent turns that answer into an action.</p>
         <p>Evals answer a different question: across hundreds of realistic tasks, how often does the agent get it right, and did the last change make that better or worse? A guardrail will not notice if your refund agent's accuracy slips from, say, 94% to 88% after a model upgrade. An eval suite can. Guardrails protect each run; evals protect the system over time.</p>

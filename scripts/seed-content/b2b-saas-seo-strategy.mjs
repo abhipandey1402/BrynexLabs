@@ -21,6 +21,12 @@ export default {
 <li>Report organic signups, SQLs and pipeline, not traffic. Add a self-reported attribution field, because AI-assisted research often shows up as direct traffic.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>An AI Overview</strong> is the AI-generated summary Google shows at the top of some search results pages, citing a few source pages. It answers part of the question on the results page, which can reduce clicks.</p>
+<p><strong>GEO (generative engine optimisation)</strong> is the practice of getting a brand named and cited in answers from AI systems such as Google AI Overviews, ChatGPT, Gemini and Perplexity. It builds on SEO rather than replacing it.</p>
+<p><strong>Programmatic SEO</strong> refers to generating many pages from a template and a dataset, such as one page per integration or use case. It works only when each page carries unique data or utility.</p>
+<p><strong>Scaled content abuse</strong> is Google's spam-policy term for producing many pages mainly to manipulate search rankings rather than help users, whether the pages are made by automation, AI or people.</p>
+
 <h2>What is different about a B2B SaaS SEO strategy in 2026?</h2>
 <p>B2B SaaS SEO differs from ecommerce or local SEO in three ways: buying cycles run for weeks or months, several people sign off on the purchase, and more of the research now happens inside AI answers. Your content has to persuade an evaluator, a budget holder and often a security reviewer, sometimes before any of them visits your site.</p>
 <p>That changes what good SEO looks like:</p>

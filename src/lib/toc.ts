@@ -31,5 +31,7 @@ export function withHeadingIds(html: string): { html: string; toc: TocItem[] } {
         toc.push({ id, text });
         return `<h2 id="${id}"${attrs ?? ''}>${inner}</h2>`;
     });
-    return { html: out, toc };
+    // Wide code blocks scroll horizontally; tabindex lets keyboard users scroll them.
+    const withFocusablePre = out.replace(/<pre(?![^>]*tabindex)/g, '<pre tabindex="0"');
+    return { html: withFocusablePre, toc };
 }

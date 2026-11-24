@@ -26,6 +26,12 @@ const post: BlogPost = {
 <li><strong>Treat WhatsApp as a small messaging platform:</strong> a queue with a dead-letter queue, platform-enforced guardrails, atomic quotas and verified webhooks.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>The customer service window</strong> is the 24-hour period that opens each time a customer messages a business on WhatsApp. Free-form replies are allowed only inside it; outside it, the business must send an approved template.</p>
+<p><strong>A utility template</strong> is a pre-approved WhatsApp message tied to a transaction or request the patient expects, such as an appointment confirmation, reminder or report-ready notice. Adding promotional content turns it into a marketing template.</p>
+<p><strong>A business solution provider (BSP)</strong> is a Meta partner that gives businesses access to the WhatsApp Business Platform through its own software, often adding a dashboard, support and a markup on message charges. Businesses can also use Meta's Cloud API directly.</p>
+<p><strong>A dead-letter queue</strong> is a holding queue where messages go after repeated failed processing attempts, so one bad message does not block the rest and engineers can inspect and replay it later.</p>
+
 <h2>How much does the WhatsApp Business API cost per message in India?</h2>
 <p>About 11.5 paise for a utility message and about 86 paise for a marketing message, before taxes, at the rates reported from 1 October 2026. Meta has charged per message since 1 July 2025, with rates set by template category and the recipient's country code, according to its <a href="https://developers.facebook.com/docs/whatsapp/pricing/">WhatsApp Business Platform pricing documentation</a>.</p>
 <p>The October 2026 change is the one most clinic guides still miss. Meta's pricing page now says that from 1 October 2026:</p>

@@ -26,6 +26,12 @@ const post: BlogPost = {
 <li><strong>Plan for what shared costs you:</strong> single-clinic restore, noisy neighbours and a shared blast radius. Decide your answer before a clinic asks.</li>
 </ul>
 
+<h2>Key terms</h2>
+<p><strong>A tenant</strong> is one customer organisation in a shared software system, here a clinic, whose data must stay invisible to every other customer even though all of them run on the same application and database.</p>
+<p><strong>Fail closed</strong> means a safety check that, when it lacks the information it needs, such as which tenant a request belongs to, blocks the operation instead of letting it run unfiltered.</p>
+<p><strong>A noisy neighbour</strong> is a tenant whose heavy usage, such as a large import or report, consumes shared database or server resources and slows the system for other tenants on the same infrastructure.</p>
+<p><strong>The oplog</strong> is MongoDB's operations log, a record of every write on a replica set that secondary nodes use to stay in sync. On a shared cluster it contains every tenant's changes.</p>
+
 <h2>What does multi-tenancy mean for a hospital management system?</h2>
 <p>Every clinic is a tenant. It runs on the same application and infrastructure as every other clinic, but it must only ever see its own patients, visits, bills and prescriptions. That boundary has a lot of surface to hold.</p>
 <p><a href="https://clinizy.in/features">The 11 modules of Clinizy Care</a> (OPD queue, GST billing, pharmacy and inventory, IPD and beds, digital prescriptions, lab, appointments, patient records, reports, AI clinical documentation in early access, and WhatsApp) all read and write one shared patient record. Reception, the doctor, the pharmacy, the lab and the ward work on the same data, inside the same tenant line.</p>

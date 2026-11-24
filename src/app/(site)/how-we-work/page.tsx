@@ -6,13 +6,13 @@ import Engagement from '@/components/sections/Engagement';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    twitter: twitterCard('How We Work | Agile Software Development Process | Brynex Labs', 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.'),
-    title: 'How We Work | Agile Software Development Process | Brynex Labs',
+    twitter: twitterCard('Our Software Development Process | Brynex Labs', 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.'),
+    title: 'Our Software Development Process | Brynex Labs',
     description: 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.',
     alternates: { canonical: '/how-we-work' },
     openGraph: {
         ...DEFAULT_OG,
-        title: 'How We Work | Agile Software Development Process | Brynex Labs',
+        title: 'Our Software Development Process | Brynex Labs',
         description: 'Our 6-phase agile software development process — from discovery and architecture to deployment and scaling.',
         url: '/how-we-work'
     }
@@ -79,6 +79,7 @@ export default function HowWeWorkPage() {
 
                     {/* Timeline / Phases */}
                     <div className="relative mb-32">
+                        <h2 className="sr-only">The six phases of a project</h2>
                         {/* Vertical line for desktop */}
                         <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent -translate-x-1/2" />
 

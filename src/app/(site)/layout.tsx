@@ -2,6 +2,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
 import WhatsAppFAB from '@/components/WhatsAppFAB';
+import RouteChangeHandler from '@/components/RouteChangeHandler';
 import { getOrganizationJsonLd } from '@/lib/seo';
 import { services } from '@/data/services';
 
@@ -30,12 +31,15 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
             <Navbar serviceLinks={serviceLinks} />
 
-            <main id="main-content" role="main">
+            <main id="main-content" role="main" tabIndex={-1} className="outline-none">
                 {children}
             </main>
 
-            <StickyCTA />
-            <WhatsAppFAB />
+            <RouteChangeHandler />
+            <aside aria-label="Quick contact">
+                <StickyCTA />
+                <WhatsAppFAB />
+            </aside>
             <Footer />
         </>
     );
