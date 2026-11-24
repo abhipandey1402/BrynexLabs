@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="tco-title tco-desc" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <title id="tco-title">Cloud vs on-premise cost comparison: 37signals storage over three years</title>
+  <desc id="tco-desc">Line chart of cumulative cost in US dollars over 36 months for about 18 petabytes of storage, using figures 37signals gave The Register in May 2025. Amazon S3 at about 1.5 million dollars a year rises in a straight line to 4.5 million dollars by month 36. Owned Pure Storage hardware costs 1.5 million dollars upfront plus under 200,000 dollars a year to run, reaching about 2.1 million dollars by month 36. The lines cross at about month 14, and the projected saving by month 36 is about 2.4 million dollars. Staff costs are excluded because 37signals already employed an operations team. The figures are company projections, not audited savings.</desc>
+  <rect x="1" y="1" width="1198" height="718" rx="16" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#171717">Owning storage paid back in about 14 months for 37signals</text>
+  <text x="40" y="98" font-size="20" fill="#525252">Cumulative cost of about 18 PB of storage over three years, as the company projected it (US$)</text>
+
+  <!-- Horizontal grid: $0 at y=540, 76px per $1M -->
+  <g stroke="#E5E5E5" stroke-width="1.5">
+    <line x1="130" y1="464" x2="1080" y2="464"/>
+    <line x1="130" y1="388" x2="1080" y2="388"/>
+    <line x1="130" y1="312" x2="1080" y2="312"/>
+    <line x1="130" y1="236" x2="1080" y2="236"/>
+    <line x1="130" y1="160" x2="1080" y2="160"/>
+  </g>
+  <line x1="130" y1="540" x2="1080" y2="540" stroke="#A3A3A3" stroke-width="2"/>
+  <g font-size="18" fill="#525252" text-anchor="end">
+    <text x="116" y="546">$0</text>
+    <text x="116" y="470">$1M</text>
+    <text x="116" y="394">$2M</text>
+    <text x="116" y="318">$3M</text>
+    <text x="116" y="242">$4M</text>
+    <text x="116" y="166">$5M</text>
+  </g>
+  <g font-size="18" fill="#525252" text-anchor="middle">
+    <text x="130" y="570">0</text>
+    <text x="288.3" y="570">6</text>
+    <text x="446.7" y="570">12</text>
+    <text x="605" y="570">18</text>
+    <text x="763.3" y="570">24</text>
+    <text x="921.7" y="570">30</text>
+    <text x="1080" y="570">36</text>
+  </g>
+  <text x="605" y="600" font-size="19" fill="#525252" text-anchor="middle">Months</text>
+
+  <!-- Saving area between the lines after break-even -->
+  <polygon points="495.4,408.5 1080,198 1080,380.4" fill="#FFF7ED"/>
+  <text x="1066" y="322" font-size="21" font-weight="700" fill="#C2410C" text-anchor="end">Saving by month 36:</text>
+  <text x="1066" y="348" font-size="21" font-weight="700" fill="#C2410C" text-anchor="end">about $2.4M</text>
+
+  <!-- Cloud line: $125k a month -->
+  <line x1="130" y1="540" x2="1080" y2="198" stroke="#525252" stroke-width="4"/>
+  <!-- On-premise line: $1.5M upfront, then about $16.7k a month -->
+  <path d="M130,540 V426 L1080,380.4" fill="none" stroke="#C2410C" stroke-width="4"/>
+
+  <text x="1075" y="180" font-size="20" font-weight="700" fill="#171717" text-anchor="end">Amazon S3 (cloud): $4.5M</text>
+  <text x="1075" y="420" font-size="20" font-weight="700" fill="#C2410C" text-anchor="end">Owned storage: $2.1M</text>
+  <text x="142" y="410" font-size="18" fill="#171717">$1.5M upfront</text>
+
+  <circle cx="495.4" cy="408.5" r="8" fill="#C2410C" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="498" y1="418" x2="512" y2="450" stroke="#525252" stroke-width="2"/>
+  <text x="516" y="472" font-size="20" font-weight="700" fill="#171717">Break-even ≈ month 14</text>
+
+  <text x="40" y="642" font-size="19" fill="#171717">Straight-line spend at the reported rates. Excludes staff: 37signals already had an ops team.</text>
+  <text x="40" y="670" font-size="19" fill="#171717">Company projections, not audited savings. Small or spiky workloads rarely look like this.</text>
+  <text x="40" y="702" font-size="18" fill="#525252">Source: The Register, 9 May 2025, reporting 37signals' figures. Chart: Brynex Labs.</text>
+</svg>

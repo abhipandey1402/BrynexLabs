@@ -6,6 +6,14 @@ export default {
     author: 'Shashi Tiwari',
     category: 'SEO',
     seoDescription: 'A 2026 B2B SaaS SEO strategy: bottom-funnel keywords, comparison pages, safe programmatic SEO, technical fixes for JS apps, AI citations and a 90-day plan.',
+    primaryKeyword: 'B2B SaaS SEO strategy',
+    keywords: [
+        'SaaS SEO',
+        'SEO for SaaS startups',
+        'SaaS SEO agency India',
+        'AI search optimization for SaaS',
+        'bottom-of-funnel SaaS keywords',
+    ],
     relatedServices: ['saas-seo', 'saas-development'],
     techTags: ['Google Search Console', 'GA4', 'AI Overviews', 'Programmatic SEO', 'Next.js', 'Core Web Vitals', 'HubSpot'],
     content: `
@@ -14,21 +22,21 @@ export default {
 <h2>Key takeaways</h2>
 <ul>
 <li>Start at the bottom of the funnel. Pages for "alternatives", "vs", pricing, integrations and use cases sit closest to a demo request, so build them before top-of-funnel blog posts.</li>
-<li>AI answers take clicks. Ahrefs found the top-ranking page's average click-through rate is about 58% lower when an AI Overview appears. Prioritise queries where buyers still need to click.</li>
+<li>AI answers take clicks. The top-ranking page's average click-through rate is about 58% lower when an AI Overview appears, according to <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">an Ahrefs study of 300,000 keywords</a>. Prioritise queries where buyers still need to click.</li>
 <li>Google says AI Overviews and AI Mode have no extra requirements beyond being indexed and eligible for a snippet. Clear, crawlable, answer-first pages serve both rankings and citations.</li>
 <li>Programmatic SEO works only when every page carries unique data or utility. Templated pages with swapped nouns risk Google's scaled content abuse policy.</li>
-<li>Render marketing pages on the server, keep the app out of the index, and skip FAQ schema as a route to rich results: Google retired them for all sites in May 2026.</li>
+<li>Render marketing pages on the server and keep the app out of the index. Skip FAQ schema as a route to rich results: Google stopped showing them from 7 May 2026, per its <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">FAQPage documentation</a>.</li>
 <li>Report organic signups, SQLs and pipeline, not traffic. Add a self-reported attribution field, because AI-assisted research often shows up as direct traffic.</li>
 </ul>
 
 <h2>Key terms</h2>
 <p><strong>An AI Overview</strong> is the AI-generated summary Google shows at the top of some search results pages, citing a few source pages. It answers part of the question on the results page, which can reduce clicks.</p>
-<p><strong>GEO (generative engine optimisation)</strong> is the practice of getting a brand named and cited in answers from AI systems such as Google AI Overviews, ChatGPT, Gemini and Perplexity. It builds on SEO rather than replacing it.</p>
+<p><strong>GEO (generative engine optimisation)</strong> is the practice of getting a brand named and cited in answers from AI systems such as Google AI Overviews, ChatGPT, Gemini and Perplexity. It builds on SEO rather than replacing it. The term comes from a 2023 research paper whose authors report visibility gains of up to 40% in generative engine responses, in the <a href="https://arxiv.org/abs/2311.09735">GEO paper on arXiv</a>.</p>
 <p><strong>Programmatic SEO</strong> refers to generating many pages from a template and a dataset, such as one page per integration or use case. It works only when each page carries unique data or utility.</p>
 <p><strong>Scaled content abuse</strong> is Google's spam-policy term for producing many pages mainly to manipulate search rankings rather than help users, whether the pages are made by automation, AI or people.</p>
 
 <h2>What is different about a B2B SaaS SEO strategy in 2026?</h2>
-<p>B2B SaaS SEO differs from ecommerce or local SEO in three ways: buying cycles run for weeks or months, several people sign off on the purchase, and more of the research now happens inside AI answers. Your content has to persuade an evaluator, a budget holder and often a security reviewer, sometimes before any of them visits your site.</p>
+<p>B2B SaaS SEO differs from ecommerce or local SEO in three ways. Buying cycles run for weeks or months, several people sign off on the purchase, and more of the research now happens inside AI answers. Your content has to persuade an evaluator, a budget holder and often a security reviewer, sometimes before any of them visits your site.</p>
 <p>That changes what good SEO looks like:</p>
 <ul>
 <li><strong>The product is the answer.</strong> Content should show how your product does a job, not just explain a topic.</li>
@@ -36,8 +44,7 @@ export default {
 <li><strong>Few buyers convert on the first visit.</strong> Assisted conversions and return visits matter more than last-click numbers.</li>
 <li><strong>Assistants shortlist vendors.</strong> A buyer may ask ChatGPT, Gemini or Perplexity for the best tool for a job before opening a search results page.</li>
 </ul>
-<p>Buyers are also actively shopping. <a href="https://zylo.com/news/2026-saas-management-index">Zylo's 2026 SaaS Management Index</a>, a vendor dataset covering more than 40 million licences and $75 billion in managed spend, found spending on AI-native apps rose 108% year over year, and 393% in organisations with 10,000+ employees. When stacks change that fast, evaluation searches keep happening, and the vendors who show up in them make the shortlist.</p>
-<p>This is why our <a href="/services/saas-seo">SaaS SEO service</a> is built around demo requests rather than traffic targets.</p>
+<p>Buyers are also actively shopping. Spending on AI-native apps rose 108% year over year, and 393% in organisations with 10,000+ employees, according to <a href="https://zylo.com/news/2026-saas-management-index">Zylo's 2026 SaaS Management Index</a>. It is a vendor dataset covering more than 40 million licences and $75 billion in managed spend. When stacks change that fast, evaluation searches keep happening, and the vendors who show up in them make the shortlist.</p>
 <h3>If you are an Indian SaaS selling to the US or UK</h3>
 <p>Write for the market you sell to. Use the spelling, currency and examples your buyers expect, show USD or GBP pricing where you sell in those currencies, and name the compliance terms they search for. If you run separate country versions of pages, mark them up with hreflang; if you run one global English site, keep it consistent rather than mixing spellings. Build links and mentions in your buyers' market, not only in Indian startup media.</p>
 
@@ -48,15 +55,16 @@ export default {
 <tr><th>Finding</th><th>Data</th><th>Source</th></tr>
 </thead>
 <tbody>
-<tr><td>Top result's average CTR when an AI Overview appears</td><td>About 58% lower (December 2023 vs December 2025, 300,000 keywords)</td><td>Ahrefs, Feb 2026</td></tr>
-<tr><td>Position 2 and position 10 CTR</td><td>Down 50.8% and 19.4%</td><td>Ahrefs, Feb 2026</td></tr>
-<tr><td>Clicks on a traditional result</td><td>8% of visits with an AI summary vs 15% without</td><td>Pew Research Center, Jul 2025</td></tr>
-<tr><td>Clicks on a link inside the AI summary</td><td>1% of visits</td><td>Pew Research Center, Jul 2025</td></tr>
-<tr><td>Searches that showed an AI summary</td><td>18%</td><td>Pew Research Center, Jul 2025</td></tr>
-<tr><td>Sessions that ended after the results page</td><td>26% with an AI summary vs 16% without</td><td>Pew Research Center, Jul 2025</td></tr>
+<tr><td>Top result's average CTR when an AI Overview appears</td><td>About 58% lower (December 2023 vs December 2025, 300,000 keywords)</td><td><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">Ahrefs, Feb 2026</a></td></tr>
+<tr><td>Position 2 and position 10 CTR</td><td>Down 50.8% and 19.4%</td><td><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">Ahrefs, Feb 2026</a></td></tr>
+<tr><td>Clicks on a traditional result</td><td>8% of visits with an AI summary vs 15% without</td><td><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center, Jul 2025</a></td></tr>
+<tr><td>Clicks on a link inside the AI summary</td><td>1% of visits</td><td><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center, Jul 2025</a></td></tr>
+<tr><td>Searches that showed an AI summary</td><td>18%</td><td><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center, Jul 2025</a></td></tr>
+<tr><td>Sessions that ended after the results page</td><td>26% with an AI summary vs 16% without</td><td><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center, Jul 2025</a></td></tr>
 </tbody>
 </table>
 <p>The Pew figures come from the March 2025 browsing data of 900 US adults, published by the <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center</a>. The Ahrefs figures come from its <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">updated AI Overviews click study</a>, which compared click-through rates across 300,000 keywords.</p>
+<figure><img src="/blog-assets/b2b-saas-seo-strategy/ai-summary-click-rate.svg" alt="B2B SaaS SEO strategy chart: share of Google searches that end in a click, with and without an AI summary on the page" width="1200" height="600" loading="lazy" decoding="async"><figcaption>How often Google searchers clicked a regular result, with and without an AI summary on the page. Source: <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center, July 2025</a>.</figcaption></figure>
 <h3>What this means for a SaaS site</h3>
 <ul>
 <li><strong>Definition queries are the most exposed.</strong> If an AI summary can answer "what is X" in two sentences, few people will click. Write those pages for citation and topical coverage, not traffic.</li>
@@ -160,9 +168,9 @@ export default {
 <h3>Crawl efficiency and internal links</h3>
 <p>Canonicalise filtered and parameter URLs, fix redirect chains, and segment XML sitemaps by page type. Link from your most-visited blog posts to the comparison, pricing and use-case pages you want to rank. Internal links are the cheapest ranking lever, and most SaaS sites underuse them.</p>
 <h3>Core Web Vitals</h3>
-<p>Aim for Google's "good" thresholds: Largest Contentful Paint within 2.5 seconds, Interaction to Next Paint within 200 milliseconds and Cumulative Layout Shift of 0.1 or less. On SaaS sites the usual culprits are third-party scripts: chat widgets, tag managers, heatmaps and A/B testing tools. Audit those before you rewrite anything.</p>
+<p>Aim for Google's "good" thresholds: Largest Contentful Paint within 2.5 seconds, Interaction to Next Paint under 200 milliseconds and Cumulative Layout Shift under 0.1, as set out in Google's <a href="https://developers.google.com/search/docs/appearance/core-web-vitals">Core Web Vitals guide</a>. On SaaS sites the usual culprits are third-party scripts: chat widgets, tag managers, heatmaps and A/B testing tools. Audit those before you rewrite anything.</p>
 <h3>Structured data</h3>
-<p>Use structured data that matches visible content (Organization, SoftwareApplication or Product, Article, BreadcrumbList) to make your entity clear. Do not add FAQ schema hoping for rich results: Google retired FAQ rich results for all sites in May 2026. On-page FAQs still help readers, which is why this article has one. Google also says no special schema is needed to appear in its AI features.</p>
+<p>Use structured data that matches visible content (Organization, SoftwareApplication or Product, Article, BreadcrumbList) to make your entity clear. Do not add FAQ schema hoping for rich results: Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">FAQPage documentation</a> says the feature stopped appearing in Search from 7 May 2026. On-page FAQs still help readers, which is why this article has one. Google also says no special schema is needed to appear in its AI features.</p>
 <p>If your marketing site needs a rebuild to fix rendering or speed, our <a href="/services/ai-native-software-engineering">AI-native software engineering team</a> can do that work alongside the SEO.</p>
 
 <h2>How do you get a SaaS cited by AI Overviews and AI assistants?</h2>
@@ -232,9 +240,11 @@ export default {
 <p>If you are still pre-launch, get the product right first. Our <a href="/blog/mvp-to-production-saas-roadmap">MVP-to-production roadmap</a> covers that stage, and a lightweight version of weeks 1–4 is enough until you have paying users.</p>
 
 <h2>How do we approach SaaS SEO?</h2>
-<p>We build SaaS as well as rank it, and we run our own. For <a href="/case-studies/clinizy-care">Clinizy Care</a>, the hospital management software we build and operate for Indian clinics, the website is part of the product work: module, comparison and automation pages, a plain-language blog for clinic owners, and an llms.txt file for AI search. Our own site runs on Next.js with server-rendered pages, a generated sitemap and llms.txt.</p>
+<p>We build SaaS as well as rank it, and we run our own. For <a href="/case-studies/clinizy-care">Clinizy Care</a>, the hospital management software we build and operate for Indian clinics, the website is part of the product work. It has module, comparison and automation pages, a plain-language blog for clinic owners, and an llms.txt file for AI search. Our own site runs on Next.js with server-rendered pages, a generated sitemap and llms.txt.</p>
 <p>Two habits come from that work. First, technical SEO fixes ship as pull requests from the team that built the site, not as a list of recommendations waiting for a sprint. Second, we write comparison pages for the person deciding, in plain language, with criteria they can check in a demo. We do not publish traffic figures for these sites, so we will not quote any here.</p>
 <p>Our retainers start at ₹50,000 a month plus GST and cover bottom-funnel keyword and content strategy, technical SEO, AI-search (GEO) optimisation, programmatic pages where they fit, and conversion work. Our <a href="/pricing">pricing page</a> lists what each retainer includes. We take on Indian SaaS companies selling at home or abroad, as well as US and UK teams.</p>
+
+<p>The playbook is simple to state and hard to sustain: bottom-funnel pages first, a site that renders and loads well, answers worth citing, and reporting tied to pipeline. If you want a team that builds SaaS and ranks it, see our <a href="/services/saas-seo">B2B SaaS SEO services</a>.</p>
 
 [CTA]
 
@@ -244,7 +254,7 @@ export default {
 <h3>Is SEO still worth it for SaaS now that AI Overviews answer questions?</h3>
 <p>Yes, but the mix changes. Definition queries lose many clicks to AI summaries, while comparison, pricing and integration queries still send buyers to detail pages. Being cited in AI answers also builds brand recall that turns into branded searches later. Shift effort from top-of-funnel volume toward bottom-funnel pages and original data.</p>
 <h3>Should we still add FAQ schema to our pages?</h3>
-<p>Not for search features. Google retired FAQ rich results for all sites in May 2026, so FAQ markup no longer earns an expanded result. Keep visible FAQs where they answer real buyer questions, because they help readers and make answers easy to extract. Spend schema effort on Organization, SoftwareApplication and BreadcrumbList markup that matches the page.</p>
+<p>Not for search features. Google stopped showing FAQ rich results from 7 May 2026, according to its <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">FAQPage documentation</a>, so FAQ markup no longer earns an expanded result. Keep visible FAQs where they answer real buyer questions, because they help readers and make answers easy to extract. Spend schema effort on Organization, SoftwareApplication and BreadcrumbList markup that matches the page.</p>
 <h3>What is the difference between SEO and GEO?</h3>
 <p>SEO aims to rank pages in search results. GEO, or generative engine optimisation, aims to get your brand named and cited inside AI answers from Google AI Overviews, ChatGPT, Gemini and Perplexity. The foundations overlap almost entirely: crawlable pages, clear answers, a consistent entity and original data. GEO adds prompt-based tracking and closer attention to third-party mentions.</p>
 <h3>How many comparison pages should a SaaS publish?</h3>
@@ -254,6 +264,19 @@ export default {
 <h3>How much does B2B SaaS SEO cost?</h3>
 <p>It depends on how many pages you need, your technical debt and how competitive your category is. Our <a href="/services/saas-seo">SaaS SEO retainers</a> start at ₹50,000 a month plus GST, scoped to your stage. Whoever you hire, ask for a monthly plan of shipped pages and fixes, and reporting on SQLs rather than a fixed number of blog posts.</p>
 
-<p>The playbook is simple to state and hard to sustain: bottom-funnel pages first, a site that renders and loads well, answers worth citing, and reporting tied to pipeline. If you want a team that builds SaaS and ranks it, see our <a href="/services/saas-seo">B2B SaaS SEO services</a>, or read how we approach <a href="/services/saas-development">SaaS development</a>.</p>
+<h2>How we put this guide together</h2>
+<p>This playbook draws on how we run search for our own sites, brynex.in and clinizy.in: server-rendered pages, generated sitemaps, llms.txt files and plain-language comparison pages. The sources linked above were checked on 24 November 2026. It was written by Shashi Tiwari, and our editorial rule is that every third-party figure links to its source; we do not publish traffic figures for our sites, so none appear here. We update the guide when Google changes its AI features or structured-data rules; if you spot an error, contact us.</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">Ahrefs: AI Overviews reduce clicks (updated study)</a>.</li>
+<li><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center: Google users are less likely to click on links when an AI summary appears</a>.</li>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central: AI features and your website</a>.</li>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">Google Search Central: FAQPage structured data</a>.</li>
+<li><a href="https://developers.google.com/search/docs/essentials/spam-policies">Google Search Central: Spam policies for Google web search</a>.</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">Google Search Central: JavaScript SEO basics</a>.</li>
+<li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals">Google Search Central: Core Web Vitals</a>.</li>
+<li><a href="https://arxiv.org/abs/2311.09735">arXiv: GEO: Generative Engine Optimization</a>.</li>
+<li><a href="https://zylo.com/news/2026-saas-management-index">Zylo: 2026 SaaS Management Index</a>.</li>
+</ul>
 `,
 };

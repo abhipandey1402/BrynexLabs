@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="gr-t gr-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<title id="gr-t">Five guardrail layers for a production AI agent</title>
+<desc id="gr-d">Layered diagram of five guardrails a request passes through before an AI agent acts. 1 Input checks screen user text, documents and tool results for injected instructions (OWASP LLM01). 2 Tool permissions: allowlist, argument limits, value caps and tenant-scoped data (LLM06, LLM02). 3 Output checks: schema validation, PII filter and grounding of prices and policies (LLM05, LLM02, LLM09). 4 Human approval for irreversible, external or high-value actions (LLM06). 5 Monitoring and evals: traces, step and spend caps, golden-set regressions and a kill switch (LLM10).</desc>
+<rect x="1" y="1" width="1198" height="718" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#525252"/></marker></defs>
+<text x="48" y="66" font-size="30" fill="#171717" font-weight="700" text-anchor="start">Five guardrail layers around a production AI agent</text>
+<text x="48" y="100" font-size="20" fill="#525252" font-weight="400" text-anchor="start">Each layer stops a different failure. OWASP Top 10 for LLM Applications 2025 IDs on the right.</text>
+<text x="120" y="146" font-size="18" fill="#525252" font-weight="600" text-anchor="start">Layer</text>
+<text x="430" y="146" font-size="18" fill="#525252" font-weight="600" text-anchor="start">What it checks</text>
+<text x="925" y="146" font-size="18" fill="#525252" font-weight="600" text-anchor="start">OWASP 2025</text>
+<rect x="110" y="166" width="1054" height="80" rx="12" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2"/>
+<rect x="110" y="166" width="300" height="80" rx="12" fill="#F59E0B"/>
+<text x="130" y="214" font-size="21" fill="#171717" font-weight="700" text-anchor="start">1  Input checks</text>
+<text x="430" y="200" font-size="19" fill="#171717" font-weight="400" text-anchor="start">Screen user text, documents and tool</text>
+<text x="430" y="226" font-size="19" fill="#171717" font-weight="400" text-anchor="start">results for injected instructions</text>
+<text x="925" y="213" font-size="19" fill="#C2410C" font-weight="700" text-anchor="start">LLM01</text>
+<rect x="110" y="258" width="1054" height="80" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<rect x="110" y="258" width="300" height="80" rx="12" fill="#F59E0B"/>
+<text x="130" y="306" font-size="21" fill="#171717" font-weight="700" text-anchor="start">2  Tool permissions</text>
+<text x="430" y="292" font-size="19" fill="#171717" font-weight="400" text-anchor="start">Allowlist, argument limits, value caps,</text>
+<text x="430" y="318" font-size="19" fill="#171717" font-weight="400" text-anchor="start">tenant-scoped data access</text>
+<text x="925" y="305" font-size="19" fill="#C2410C" font-weight="700" text-anchor="start">LLM06 · LLM02</text>
+<rect x="110" y="350" width="1054" height="80" rx="12" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2"/>
+<rect x="110" y="350" width="300" height="80" rx="12" fill="#EA580C"/>
+<text x="130" y="398" font-size="21" fill="#171717" font-weight="700" text-anchor="start">3  Output checks</text>
+<text x="430" y="384" font-size="19" fill="#171717" font-weight="400" text-anchor="start">Schema validation, PII filter, every</text>
+<text x="430" y="410" font-size="19" fill="#171717" font-weight="400" text-anchor="start">price or policy found in sources</text>
+<text x="925" y="397" font-size="19" fill="#C2410C" font-weight="700" text-anchor="start">LLM05 · LLM02 · LLM09</text>
+<rect x="110" y="442" width="1054" height="80" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<rect x="110" y="442" width="300" height="80" rx="12" fill="#EA580C"/>
+<text x="130" y="490" font-size="21" fill="#171717" font-weight="700" text-anchor="start">4  Human approval</text>
+<text x="430" y="476" font-size="19" fill="#171717" font-weight="400" text-anchor="start">Irreversible, external or high-value</text>
+<text x="430" y="502" font-size="19" fill="#171717" font-weight="400" text-anchor="start">actions wait for a named person</text>
+<text x="925" y="489" font-size="19" fill="#C2410C" font-weight="700" text-anchor="start">LLM06</text>
+<rect x="110" y="534" width="1054" height="80" rx="12" fill="#F5F5F5" stroke="#E5E5E5" stroke-width="2"/>
+<rect x="110" y="534" width="300" height="80" rx="12" fill="#C2410C"/>
+<text x="130" y="582" font-size="21" fill="#FFFFFF" font-weight="700" text-anchor="start">5  Monitoring and evals</text>
+<text x="430" y="568" font-size="19" fill="#171717" font-weight="400" text-anchor="start">Traces, step and spend caps, golden-set</text>
+<text x="430" y="594" font-size="19" fill="#171717" font-weight="400" text-anchor="start">regressions, kill switch</text>
+<text x="925" y="581" font-size="19" fill="#C2410C" font-weight="700" text-anchor="start">LLM10</text>
+<line x1="70" y1="172" x2="70" y2="602" stroke="#525252" stroke-width="2.5" marker-end="url(#ah)"/>
+<text x="58" y="399.0" font-size="18" fill="#525252" font-weight="600" text-anchor="middle" transform="rotate(-90 58 399.0)">request → action</text>
+<text x="48" y="652" font-size="18" fill="#171717" font-weight="500" text-anchor="start">No single layer is enough: injection filters miss new phrasings, so tool limits and approvals cap the damage.</text>
+<text x="48" y="694" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Source: OWASP GenAI Security Project, Top 10 for LLM Applications 2025; Brynex Labs build practice, Nov 2026.</text>
+</svg>

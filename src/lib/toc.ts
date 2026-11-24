@@ -32,6 +32,16 @@ export function withHeadingIds(html: string): { html: string; toc: TocItem[] } {
         return `<h2 id="${id}"${attrs ?? ''}>${inner}</h2>`;
     });
     // Wide code blocks scroll horizontally; tabindex lets keyboard users scroll them.
-    const withFocusablePre = out.replace(/<pre(?![^>]*tabindex)/g, '<pre tabindex="0"');
-    return { html: withFocusablePre, toc };
+    const withFocusablePre = out
+        .replace(/<pre(?![^>]*tabindex)/g, '<pre tabindex="0"')
+        // Tables scroll sideways on phones; keyboard users need to reach them too.
+        .replace(/<table(?![^>]*tabindex)/g, '<table tabindex="0"');
+    // Article figures sit below the fold: load them lazily without blocking paint.
+    const withLazyImages = withFocusablePre.replace(/<img(?![^>]*\sloading=)/g, '<img loading="lazy" decoding="async"');
+    // Charts open full size in a new tab so phone readers can zoom into the labels.
+    const withChartLinks = withLazyImages.replace(
+        /(<a\b[^>]*>\s*)?(<img\b[^>]*\ssrc="(\/blog-assets\/[^"]+\.svg)"[^>]*>)/g,
+        (match, openA, img, src) => (openA ? match : `<a href="${src}" target="_blank" rel="noopener">${img}</a>`),
+    );
+    return { html: withChartLinks, toc };
 }

@@ -7,15 +7,17 @@ const post: BlogPost = {
     excerpt: 'Since 1 October 2026, Meta charges clinics for WhatsApp utility messages even inside the 24-hour service window, and India accounts must move to INR billing by 31 December 2026. Here are the costs in rupees, safe templates and our lessons from Clinizy Care.',
     author: 'Abhi Pandey',
     date: 'Sep 30, 2026',
-    readTime: '12 min read',
+    readTime: '13 min read',
     category: 'Engineering',
     seoDescription: 'WhatsApp Business API for clinics in India: 2026 per-message pricing in INR, utility vs marketing templates, consent, limits and a multi-clinic setup.',
+    primaryKeyword: 'WhatsApp Business API for clinics',
+    keywords: ['WhatsApp API pricing India 2026', 'WhatsApp appointment reminders for clinics', 'WhatsApp utility vs marketing template', 'WhatsApp Cloud API multi-tenant SaaS', 'WhatsApp messaging limits 2026', 'WhatsApp INR billing deadline'],
     relatedServices: ['ai-chatbot-development', 'healthcare-software-development'],
     techTags: ['WhatsApp Cloud API', 'WhatsApp pricing', 'AWS SQS', 'Webhooks', 'Node.js', 'DPDP Act', 'Multi-tenant SaaS'],
     publishedAt: '2026-09-30T08:30:00.000Z',
     updatedAt: '2026-11-24T06:30:00.000Z',
     status: 'published',
-    content: `<p>The WhatsApp Business API is the right channel for clinics that send reminders, bills and reports at volume, but in 2026 almost every message costs money. Since 1 October 2026, Meta charges for utility templates even inside the 24-hour customer service window, and India accounts must move to INR billing by 31 December 2026. Below: what clinics pay in rupees, which templates to use, and what we learned building WhatsApp into Clinizy Care.</p>
+    content: `<p>The WhatsApp Business API for clinics is the right channel once reminders, bills and reports go out at volume, but in 2026 almost every message costs money. Since 1 October 2026, Meta charges for utility templates even inside the 24-hour service window. India accounts must also move to INR billing by 31 December 2026. Below: rupee costs, safe templates and our lessons from Clinizy Care.</p>
 
 <h2>Key takeaways</h2>
 <ul>
@@ -28,8 +30,8 @@ const post: BlogPost = {
 
 <h2>Key terms</h2>
 <p><strong>The customer service window</strong> is the 24-hour period that opens each time a customer messages a business on WhatsApp. Free-form replies are allowed only inside it; outside it, the business must send an approved template.</p>
-<p><strong>A utility template</strong> is a pre-approved WhatsApp message tied to a transaction or request the patient expects, such as an appointment confirmation, reminder or report-ready notice. Adding promotional content turns it into a marketing template.</p>
-<p><strong>A business solution provider (BSP)</strong> is a Meta partner that gives businesses access to the WhatsApp Business Platform through its own software, often adding a dashboard, support and a markup on message charges. Businesses can also use Meta's Cloud API directly.</p>
+<p><strong>A utility template</strong> is a pre-approved WhatsApp message tied to a transaction or request the patient expects, such as an appointment reminder or report-ready notice. Adding promotional content turns it into a marketing template.</p>
+<p><strong>A business solution provider (BSP)</strong> is a Meta partner that gives businesses access to the WhatsApp Business Platform through its own software, often with a dashboard, support and a markup. Businesses can also use Meta's Cloud API directly.</p>
 <p><strong>A dead-letter queue</strong> is a holding queue where messages go after repeated failed processing attempts, so one bad message does not block the rest and engineers can inspect and replay it later.</p>
 
 <h2>How much does the WhatsApp Business API cost per message in India?</h2>
@@ -51,15 +53,17 @@ const post: BlogPost = {
 <tr><td>Marketing</td><td>Health camps, check-up packages, offers</td><td>₹0.8631</td></tr>
 </tbody>
 </table>
-<p>These India rates are second-hand: they come from <a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1">Free Press Journal's report on Meta's rate card</a>, and we did not open Meta's downloadable INR rate card ourselves. Volume tiers can lower utility and authentication rates. Check the current rate card before you budget.</p>
+<p>These India rates are second-hand. Meta's documentation links its INR rate card as a download but does not print India's figures in the page. We took them from <a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1">Free Press Journal's report on Meta's India rate card</a> (30 September 2026). Volume tiers can lower utility and authentication rates. Check the live rate card before you budget.</p>
+<figure><img src="/blog-assets/whatsapp-business-api-clinic-scale/whatsapp-api-price-per-message-india-2026.svg" alt="Bar chart of WhatsApp Business API prices per message in India from October 2026: marketing ₹0.8631, utility, authentication and service ₹0.115" width="1200" height="640"><figcaption>India WhatsApp rates per delivered message, excluding GST, effective 1 October 2026. Source: Meta's India rate card as reported by Free Press Journal, and Meta's WhatsApp pricing documentation, checked 24 November 2026.</figcaption></figure>
 <h3>A worked example for one clinic</h3>
-<p>Take a clinic with 600 appointments a month. Clinizy Care sends WhatsApp reminders 24 hours and 2 hours before each appointment, so that is 1,200 utility messages. At ₹0.115 each, Meta's charge is about ₹138 a month. Add 18% GST and it is roughly ₹163, plus any markup if you send through a business solution provider.</p>
+<p>Take a clinic with 600 appointments a month. Clinizy Care sends WhatsApp reminders 24 hours and 2 hours before each appointment, so that is 1,200 utility messages. At ₹0.115 each, Meta's charge is about ₹138 a month. Add 18% GST, which <a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1">the same report</a> notes is charged on top, and it is roughly ₹163, plus any provider markup.</p>
 <p>Compare one marketing broadcast to 1,000 patients: about ₹863 before tax. One promotion costs more than six months of reminders. This is an illustration, not a quote; rates change and tiers apply.</p>
+<p>If you buy WhatsApp through clinic software instead, check the allowance. <a href="https://clinizy.in/pricing">Clinizy Care's pricing page</a> lists 1,000 WhatsApp messages a month on the Clinic plan, with top-ups, so the clinic above would need a top-up or a larger plan.</p>
 <h3>The INR billing deadline</h3>
 <p>Meta launched INR billing for India on 1 January 2026, and its pricing documentation says India messaging accounts must migrate to INR by 31 December 2026. From 1 January 2027, Meta stops delivering messages from accounts that have not moved. If your clinic, or your software vendor, still pays Meta in dollars, check this now. A reminder system that silently stops on New Year's Day is a front-desk problem in the first week of January.</p>
 
-<h2>Should a clinic use the WhatsApp Business App or the API?</h2>
-<p>Use the free app if one receptionist sends messages by hand. Move to the API when messages should go out automatically from your clinic software. Reach is rarely the question: <a href="https://www.trai.gov.in/sites/default/files/2026-04/Press%20Release%20March%202026%20English%20signed.pdf">TRAI reported</a> 1,065.88 million broadband subscribers in India at the end of March 2026 (TRAI does not publish WhatsApp user numbers).</p>
+<h2>WhatsApp Business App or WhatsApp Business API for clinics: which fits?</h2>
+<p>Use the free app if one receptionist sends messages by hand. Move to the API when messages should go out automatically from your clinic software. Reach is rarely the question: <a href="https://www.trai.gov.in/sites/default/files/2026-04/Press%20Release%20March%202026%20English%20signed.pdf">TRAI reported</a> 1,065.88 million broadband subscribers in India at the end of March 2026 (press release, 22 April 2026). TRAI does not publish WhatsApp user numbers.</p>
 <table>
 <thead>
 <tr><th>Question</th><th>WhatsApp Business App</th><th>WhatsApp Business API</th></tr>
@@ -74,7 +78,7 @@ const post: BlogPost = {
 </table>
 
 <h2>Which template category should clinic messages use?</h2>
-<p>Utility. Meta's <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization">template categorisation guide</a> defines utility templates as non-promotional messages specific or essential to the user, which is where appointment reminders, receipts and report alerts belong. Templates are also the only messages you can send outside a customer service window. All of Clinizy Care's templates are utility.</p>
+<p>Utility. Meta's <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization">template categorisation guide</a> defines utility templates as non-promotional messages that are specific to the user or essential to them. Appointment reminders, receipts and report alerts belong there. Templates are also the only messages you can send outside a customer service window, and every Clinizy Care template is filed as utility.</p>
 <p>The discipline is keeping them there. Meta treats mixed content as marketing; one of its examples is an order update with a promotion attached. Utility-safe clinic templates look like this:</p>
 <ul>
 <li><strong>Reminder:</strong> "Hi {{1}}, your appointment with Dr {{2}} at {{3}} is on {{4}} at {{5}}. Reply 1 to confirm or 2 to reschedule."</li>
@@ -82,15 +86,16 @@ const post: BlogPost = {
 <li><strong>Report ready:</strong> "Your lab report from {{1}} is ready. View it here: {{2}}." No diagnosis or values in the message body.</li>
 <li><strong>Follow-up:</strong> "Dr {{1}} has asked us to remind you that your follow-up visit is due on {{2}}."</li>
 <li><strong>Receipt:</strong> "We have received ₹{{1}} for bill {{2}} at {{3}}. Thank you."</li>
-<li><strong>Prescription:</strong> "Your prescription from today's visit with Dr {{1}} is attached."</li>
 </ul>
-<p>Add "Book a full-body check-up at 20% off this month" to any of them, and the whole template becomes marketing at about 7.5 times the utility rate. Keep promotions in separate, opted-in marketing templates.</p>
-<p>Language is the other design decision. Clinizy Care has 29 WhatsApp templates covering 15 message types in English and Hindi. Meta does not translate template strings, so each language version is a separate template to write, submit for approval and keep in sync.</p>
+<p>Add "Book a full-body check-up at a special price this month" to any of them, and the whole template becomes marketing at about 7.5 times the utility rate. Keep promotions in separate, opted-in marketing templates.</p>
+<h3>What Meta's reviewers taught us about Hindi templates</h3>
+<p>Every template needs a separate English and Hindi version, because Meta does not translate template strings. Meta filed the first Hindi wording of three Clinizy Care templates as marketing: a package-expiry notice, a pharmacy stock update and a treatment check-in. The package notice, for one, ended with a persuasive close. Reworded as plain status notices with no "book now" style phrasing, all three were approved as utility.</p>
+<p>That taught us a second rule. Clinics can choose which template an automation sends and when, but never the words. Clinic-written free text therefore never goes out as a WhatsApp template, so no clinic can accidentally turn a reminder into marketing.</p>
 
 [CTA]
 
 <h2>How should clinics capture WhatsApp consent under the DPDP Act?</h2>
-<p>At registration, as a recorded choice, separate from promotions. Meta's <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">opt-in guidance</a> says businesses must get opt-in before messaging people and must honour opt-out requests. India's DPDP Rules add notice and consent duties that commence on 13 May 2027: an itemised, purpose-specific notice, and withdrawal as easy as giving consent.</p>
+<p>At registration, as a recorded choice, separate from promotions. Meta's <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">opt-in guidance</a> says businesses must get opt-in before messaging people and should honour opt-out requests. India's DPDP Rules add notice and consent duties that commence on 13 May 2027: an itemised, purpose-specific notice, and withdrawal as easy as giving consent.</p>
 <p>In practice, that means three things at the front desk:</p>
 <ol>
 <li><strong>Two separate choices:</strong> care messages (reminders, reports, receipts) and promotions. Never bundle them.</li>
@@ -112,7 +117,8 @@ const post: BlogPost = {
 </tbody>
 </table>
 <p>The fallback matters. Tokens get rotated and settings change in Meta's dashboard. A reminder from an unexpected number is a minor annoyance; a reminder that never arrives is a missed appointment nobody noticed.</p>
-<p>When an appointment is booked or a bill finalised, the dispatch layer writes the in-app notification and puts every external channel (WhatsApp, SMS, email) onto AWS SQS queues. A separate worker talks to Meta, so a slow provider becomes queue depth, not an error on the receptionist's screen. Messages move to a dead-letter queue after three failed receives, the worker backs off exponentially, processing is idempotent because SQS can deliver a message twice, and campaigns enqueue 10 at a time.</p>
+<p>When an appointment is booked or a bill finalised, the dispatch layer writes the in-app notification and puts every external channel (WhatsApp, SMS, email) onto AWS SQS queues. A separate worker talks to Meta, so a slow provider becomes queue depth, not an error on the receptionist's screen. Messages move to a dead-letter queue after three failed receives, and the worker backs off exponentially. Processing is idempotent because SQS can deliver a message twice, and campaigns enqueue 10 at a time.</p>
+<p>The same queue-first design keeps one busy clinic from slowing the others, a problem we cover in <a href="/blog/how-we-built-multi-tenant-hms-indian-clinics">building a multi-tenant hospital management system</a>.</p>
 <h3>The error message that hid the real error</h3>
 <p>Axios rejects non-2xx responses, and Meta's real explanation sits in the response body, not the error message you'd normally log. Once we folded Meta's error details into each message's failure reason, we could trace error 131008 ("missing a required parameter") to a URL-button parameter in one template. Without the body, a failed send just looks like a failed send.</p>
 
@@ -123,18 +129,18 @@ const post: BlogPost = {
 <tr><th>Limit</th><th>Set by</th><th>Scope</th><th>What it caps</th></tr>
 </thead>
 <tbody>
-<tr><td>Messaging limit</td><td>Meta</td><td>Business portfolio (see note)</td><td>Unique users reached in a moving 24 hours: 250 for new portfolios, then 2,000, 10,000, 100,000 and unlimited</td></tr>
+<tr><td>Messaging limit</td><td>Meta</td><td>Business portfolio</td><td>Unique users reached in a moving 24 hours: 250 for new portfolios, then 2,000, 10,000, 100,000 and unlimited</td></tr>
 <tr><td>Throughput</td><td>Meta</td><td>Phone number</td><td>80 messages per second by default (error 130429 when exceeded)</td></tr>
-<tr><td>Plan quota</td><td>Clinizy Care</td><td>Clinic</td><td>Monthly messages on the clinic's plan, with alerts at 90% and 100%</td></tr>
+<tr><td>Plan quota</td><td>Clinizy Care</td><td>Clinic</td><td>Monthly messages on the clinic's plan, with alerts as the quota runs low and when it runs out</td></tr>
 <tr><td>Daily cap</td><td>Clinizy Care</td><td>Patient and message type</td><td>For example, 2 appointment reminders per patient per day</td></tr>
 </tbody>
 </table>
-<p>Meta's <a href="https://developers.facebook.com/docs/whatsapp/messaging-limits">messaging limits documentation</a> now says limits are calculated at the business-portfolio level and shared by every number in it, though parts of the page still describe them per number. For a multi-clinic SaaS on one portfolio, assume the limit is shared. That favours letting larger clinics connect their own accounts.</p>
-<p>On our side, every send passes a governance chain: quiet hours, the per-clinic opt-out list, per-patient daily caps (critical lab alerts get a much higher ceiling) and a licence check. Many of Clinizy Care's 24 automations send over WhatsApp, so a logic bug could message one patient repeatedly; a platform-level cap catches it whichever automation misbehaved. Quota is reserved atomically before sending, not counted after, so a campaign and the day's reminders can't both read "quota remaining" and overspend it together.</p>
+<p>Meta's <a href="https://developers.facebook.com/docs/whatsapp/messaging-limits">messaging limits documentation</a> says limits are calculated at the business-portfolio level and shared by every number in it. Its <a href="https://developers.facebook.com/docs/whatsapp/throughput">throughput guide</a> sets the 80-per-second default per number. For a multi-clinic SaaS on one portfolio, one busy number can use the whole portfolio's daily reach, which favours letting larger clinics connect their own accounts.</p>
+<p>On our side, every send passes a governance chain: quiet hours, the per-clinic opt-out list, per-patient daily caps (critical lab alerts get a much higher ceiling) and a licence check. Many of Clinizy Care's 24 automations send over WhatsApp, so a logic bug could message one patient repeatedly. A platform-level cap catches it, whichever automation misbehaved. Quota is reserved atomically before sending, not counted after, so a campaign and the day's reminders can't both read "quota remaining" and overspend it together.</p>
 
 <h2>How do you verify WhatsApp Cloud API webhooks?</h2>
-<p>Handle the GET handshake and the signed POSTs separately; each has a trap. Per Meta's <a href="https://developers.facebook.com/docs/graph-api/webhooks/getting-started">webhooks guide</a>, setup sends a GET with <code>hub.mode</code>, <code>hub.verify_token</code> and <code>hub.challenge</code>, and events arrive as POSTs signed in the <code>X-Hub-Signature-256</code> header.</p>
-<p>Our handshake failed with a 403. A request-sanitising middleware strips keys containing a dot, to block MongoDB operator injection, and <code>hub.mode</code> contains a dot. The fix was to read the handshake from the raw URL. For POSTs: compute the HMAC over the raw body, compare in constant time, fail closed, acknowledge with 200 first, then process. Meta retries failed deliveries, so status updates must be safe to apply twice.</p>
+<p>Handle the GET handshake and the signed POSTs separately; each has a trap. Per Meta's <a href="https://developers.facebook.com/docs/graph-api/webhooks/getting-started">webhooks guide</a>, setup sends a GET with <code>hub.mode</code>, <code>hub.verify_token</code> and <code>hub.challenge</code>. Events then arrive as POSTs signed with SHA-256 in the <code>X-Hub-Signature-256</code> header.</p>
+<p>Our handshake failed with a 403. A request-sanitising middleware strips keys containing a dot, to block MongoDB operator injection, and <code>hub.mode</code> contains a dot. The fix was to read the handshake from the raw URL. For POSTs, compute the HMAC over the raw body, compare in constant time and fail closed. Acknowledge with 200 first, then process. Meta retries failed deliveries, so status updates must be safe to apply twice.</p>
 <pre><code>// Simplified sketch, not production code
 app.post('/webhooks/whatsapp', express.raw({ type: 'application/json' }), (req, res) =&gt; {
   const received = Buffer.from(req.get('X-Hub-Signature-256') || '');
@@ -150,31 +156,45 @@ app.post('/webhooks/whatsapp', express.raw({ type: 'application/json' }), (req, 
   setImmediate(() =&gt; applyStatusUpdates(JSON.parse(req.body))); // then process
 });</code></pre>
 
-<h2>Do WhatsApp reminders actually reduce no-shows?</h2>
-<p>Probably, but measure it yourself. Many vendor pages claim 25-40% fewer no-shows without citing a study. We did not find a 2025-26 peer-reviewed trial from India showing a positive effect of WhatsApp reminders, so we treat those numbers as marketing.</p>
+<h2>Do WhatsApp appointment reminders actually reduce no-shows?</h2>
+<p>Probably, but measure it yourself. Vendor pages claim 30-40% fewer no-shows without citing a study, as <a href="https://m.aisensy.com/blog/whatsapp-for-clinics-and-medical-centers/">AiSensy's clinic guide</a> does. We did not find a 2025-26 peer-reviewed trial from India showing a positive effect of WhatsApp reminders, so we treat those numbers as marketing.</p>
 <p>The honest method is simple. Record your no-show rate for four to eight weeks before switching reminders on, then compare the same weeks after, by doctor and by appointment type. If the 2-hour reminder adds nothing over the 24-hour one, drop it and halve the bill.</p>
 
 <h2>The honest takeaway</h2>
-<p>WhatsApp at clinic scale is less an API call than a small messaging platform: utility-only templates, recorded consent, a queue that absorbs failure, guardrails against your own automations, quotas that can't be overspent and webhooks you can trust. The 2026 pricing changes make discipline cheaper than carelessness. The rest of the stack is in <a href="/blog/how-we-built-multi-tenant-hms-indian-clinics">how we built a multi-tenant HMS for Indian clinics</a> and on the <a href="/products/clinizy-care">Clinizy Care product page</a>.</p>
+<p>WhatsApp at clinic scale is less an API call than a small messaging platform. It needs utility-only templates, recorded consent and a queue that absorbs failure. It also needs guardrails against your own automations, quotas that can't be overspent and webhooks you can trust. The 2026 pricing changes make discipline cheaper than carelessness.</p>
+<p>You can see this running in the <a href="/products/clinizy-care">Clinizy Care hospital management software</a>. We build the same messaging layer for clients through <a href="/services/healthcare-software-development">healthcare software development</a>, and WhatsApp assistants that answer patient questions through <a href="/services/ai-chatbot-development">AI chatbot development</a>. Fixed-scope builds are priced on our <a href="/pricing">published price list</a>.</p>
 
 [CTA]
 
 <h2>Frequently asked questions</h2>
 <h3>Is the WhatsApp Business API allowed for patient communication in India?</h3>
-<p>Yes. Clinics use it for reminders, receipts, report alerts and follow-ups, provided patients have opted in and messages follow Meta's policies. The clinic remains responsible for how patient data is handled under the DPDP Act, whose notice and consent duties commence on 13 May 2027. Keep clinical detail, such as diagnoses, out of message text and send a secure link instead.</p>
+<p>Yes. Clinics use it for reminders, receipts, report alerts and follow-ups, provided patients have opted in and messages follow Meta's policies. The clinic remains responsible for patient data under the DPDP Act, whose notice and consent duties commence on 13 May 2027. Keep clinical detail, such as diagnoses, out of message text and send a secure link instead.</p>
 <h3>How much does WhatsApp API cost per message in India in 2026?</h3>
-<p>At rates reported from 1 October 2026, about ₹0.115 for utility, authentication and paid service messages, and about ₹0.8631 for marketing, excluding taxes. Add 18% GST and any provider markup. These figures come second-hand from Meta's rate card via press reports, and volume tiers can lower them, so check Meta's current rate card before budgeting.</p>
+<p>At rates reported from 1 October 2026, about ₹0.115 for utility, authentication and paid service messages, and about ₹0.8631 for marketing, excluding taxes. Add GST and any provider markup. These figures come second-hand from Meta's rate card via press reports, and volume tiers can lower them, so check Meta's current rate card before budgeting.</p>
 <h3>Which template category is an appointment reminder?</h3>
 <p>Utility. An appointment reminder is a non-promotional message specific to the patient, which matches Meta's definition of a utility template. It stays utility only if it contains no promotional content. Add a discount or a check-up offer and Meta can categorise the whole template as marketing, which costs about 7.5 times more per message in India.</p>
 <h3>Can clinics send lab reports on WhatsApp?</h3>
-<p>Yes, with care. A utility "report ready" template with a secure link to the report is the safer pattern: the message body stays free of results or diagnoses, and access can be controlled and logged. Make sure the patient has opted in to care messages, and that the link expires or requires verification, so a forwarded message doesn't expose the report.</p>
+<p>Yes, with care. A utility "report ready" template with a secure link to the report is the safer pattern: the message body stays free of results or diagnoses, and access can be controlled and logged. Make sure the patient has opted in to care messages, and that the link expires or needs verification, so a forwarded message doesn't expose the report.</p>
 <h3>Do service replies on WhatsApp cost money now?</h3>
 <p>Some do. From 1 October 2026, free-form service messages sent inside the 24-hour window are free up to 1,000 per business phone number per month, then charged. Utility templates sent inside the window are now charged too. A clinic replying to a few patient questions a day will usually stay within the free service allowance.</p>
 <h3>Do clinics need a business solution provider for the WhatsApp API?</h3>
 <p>No. Meta's Cloud API can be integrated directly, which is how Clinizy Care sends messages. A provider adds a dashboard, templates and support, usually for a markup or monthly fee. Small clinics often buy WhatsApp as part of their clinic software instead. Whichever route you take, confirm the account is billed in INR before 31 December 2026.</p>
 
-<h2>Building WhatsApp into a health product?</h2>
-<p>We build WhatsApp messaging and conversational assistants for clients through our <a href="/services/ai-chatbot-development">AI chatbot development</a> service, and clinical products through <a href="/services/healthcare-software-development">healthcare software development</a>. For a WhatsApp assistant that answers patient questions, see our <a href="/blog/automating-customer-support-ai-agents-playbook">customer support automation playbook</a>, then talk to our <a href="/services/ai-chatbot-development">chatbot team</a> or our <a href="/services/healthcare-software-development">healthcare engineering team</a> about your use case.</p>`,
+<h2>How we put this guide together</h2>
+<p>This guide draws on the WhatsApp layer we built and run in Clinizy Care, including the template reviews, queue design and webhook bug described above. Prices and rules come from Meta's developer documentation and the reports linked in each section, all checked on 24 November 2026. Abhi Pandey, who leads engineering for Clinizy Care, wrote it. Our editorial rule is to label second-hand figures, as we do for the India rates above. We update the guide when Meta changes prices or rules; if you spot an error, contact us and we will correct it.</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://developers.facebook.com/docs/whatsapp/pricing/">Meta for Developers: Pricing on the WhatsApp Business Platform</a></li>
+<li><a href="https://developers.facebook.com/docs/whatsapp/messaging-limits">Meta for Developers: Messaging limits</a></li>
+<li><a href="https://developers.facebook.com/docs/whatsapp/throughput">Meta for Developers: Throughput</a></li>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization">Meta for Developers: Template categorization</a></li>
+<li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">Meta for Developers: Getting opt-in</a></li>
+<li><a href="https://developers.facebook.com/docs/graph-api/webhooks/getting-started">Meta for Developers: Getting started with webhooks</a></li>
+<li><a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1">Free Press Journal: How much does India have to pay for WhatsApp messages from October 1?</a></li>
+<li><a href="https://www.trai.gov.in/sites/default/files/2026-04/Press%20Release%20March%202026%20English%20signed.pdf">TRAI: Telecom subscription data, March 2026</a></li>
+<li><a href="https://m.aisensy.com/blog/whatsapp-for-clinics-and-medical-centers/">AiSensy: WhatsApp for clinics and medical centers</a></li>
+<li><a href="https://clinizy.in/pricing">Clinizy Care: Pricing</a></li>
+</ul>`,
 };
 
 export default post;

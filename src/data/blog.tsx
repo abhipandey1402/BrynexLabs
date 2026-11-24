@@ -40,6 +40,10 @@ export interface BlogPost {
     relatedServices?: string[];
     /** Tech stack tags this article touches (rendered as chips, used for discovery). */
     techTags?: string[];
+    /** The search query this article is built to rank for (title, H1, intro, one H2). */
+    primaryKeyword?: string;
+    /** Secondary keywords and close variants covered in H2/H3s (feeds Article.keywords). */
+    keywords?: string[];
     /** ISO timestamp for precise sorting & SEO; static posts fall back to parsing `date`. */
     publishedAt?: string;
     /** ISO timestamp for visible freshness and Article dateModified schema. */

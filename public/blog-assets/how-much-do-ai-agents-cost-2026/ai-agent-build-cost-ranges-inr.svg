@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="cost-t cost-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<title id="cost-t">AI agent development cost in India: Brynex prices vs published market ranges</title>
+<desc id="cost-d">Range chart of one-time AI agent build costs in Indian rupees on a log scale. Brynex Labs AI agent pilot from 49,999 rupees (one workflow, 2 to 4 weeks). Brynex production agent system from 1,49,999 rupees (6 to 10 weeks). An Indian agency publishes 25,000 rupees to 15 lakh rupees or more across five agent types. Master of Code, a US agency, lists 15,000 to 40,000 dollars for a proof of concept (13.5 to 36 lakh rupees) and 180,000 to 350,000 dollars or more for regulated multi-agent systems (1.6 to 3.2 crore rupees). GST extra; 90 rupees to the dollar.</desc>
+<rect x="1" y="1" width="1198" height="658" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#525252"/></marker></defs>
+<text x="48.0" y="66.0" font-size="30" fill="#171717" font-weight="700" text-anchor="start">AI agent build cost: Brynex prices vs published market ranges</text>
+<text x="48.0" y="100.0" font-size="20" fill="#525252" font-weight="400" text-anchor="start">One-time build cost in INR on a log scale. GST extra. USD converted at ₹90 = $1.</text>
+<line x1="576.7" y1="168" x2="576.7" y2="530" stroke="#E5E5E5" stroke-width="1.5"/>
+<text x="576.7" y="156.0" font-size="18" fill="#525252" font-weight="600" text-anchor="middle">₹25k</text>
+<line x1="679.4" y1="168" x2="679.4" y2="530" stroke="#E5E5E5" stroke-width="1.5"/>
+<text x="679.4" y="156.0" font-size="18" fill="#525252" font-weight="600" text-anchor="middle">₹1 lakh</text>
+<line x1="850.0" y1="168" x2="850.0" y2="530" stroke="#E5E5E5" stroke-width="1.5"/>
+<text x="850.0" y="156.0" font-size="18" fill="#525252" font-weight="600" text-anchor="middle">₹10 lakh</text>
+<line x1="1020.6" y1="168" x2="1020.6" y2="530" stroke="#E5E5E5" stroke-width="1.5"/>
+<text x="1020.6" y="156.0" font-size="18" fill="#525252" font-weight="600" text-anchor="middle">₹1 crore</text>
+<line x1="1139.8" y1="168" x2="1139.8" y2="530" stroke="#E5E5E5" stroke-width="1.5"/>
+<text x="1139.8" y="156.0" font-size="18" fill="#525252" font-weight="600" text-anchor="end">₹5 cr</text>
+<text x="48.0" y="201.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Brynex AI agent pilot</text>
+<text x="48.0" y="227.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">One workflow, 2 to 4 weeks</text>
+<line x1="628.1" y1="205.0" x2="688.1" y2="205.0" stroke="#C2410C" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="628.1" cy="205.0" r="11" fill="#C2410C"/>
+<text x="702.1" y="212.0" font-size="20" fill="#C2410C" font-weight="700" text-anchor="start">from ₹49,999</text>
+<text x="48.0" y="279.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Brynex production agent system</text>
+<text x="48.0" y="305.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">CRM, database and APIs, 6 to 10 weeks</text>
+<line x1="709.5" y1="283.0" x2="769.5" y2="283.0" stroke="#C2410C" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="709.5" cy="283.0" r="11" fill="#C2410C"/>
+<text x="783.5" y="290.0" font-size="20" fill="#C2410C" font-weight="700" text-anchor="start">from ₹1,49,999</text>
+<text x="48.0" y="357.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Indian agency, five agent types</text>
+<text x="48.0" y="383.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">InnovativeAIs published range</text>
+<rect x="576.7" y="348.0" width="303.3" height="26" rx="6" fill="#A3A3A3" stroke="#525252" stroke-width="1.5"/>
+<line x1="880.0" y1="361.0" x2="906.0" y2="361.0" stroke="#525252" stroke-width="2.5" marker-end="url(#ca)"/>
+<text x="916.0" y="368.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">₹25k to ₹15 lakh+</text>
+<text x="48.0" y="435.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">US agency, proof of concept</text>
+<text x="48.0" y="461.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Master of Code: $15k to $40k</text>
+<rect x="872.2" y="426.0" width="72.7" height="26" rx="6" fill="#A3A3A3" stroke="#525252" stroke-width="1.5"/>
+<text x="860.2" y="446.0" font-size="20" fill="#171717" font-weight="600" text-anchor="end">₹13.5 to 36 lakh</text>
+<text x="48.0" y="513.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">US agency, regulated multi-agent</text>
+<text x="48.0" y="539.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Master of Code: $180k to $350k+</text>
+<rect x="1056.3" y="504.0" width="49.3" height="26" rx="6" fill="#A3A3A3" stroke="#525252" stroke-width="1.5"/>
+<line x1="1105.6" y1="517.0" x2="1131.6" y2="517.0" stroke="#525252" stroke-width="2.5" marker-end="url(#ca)"/>
+<text x="1044.3" y="524.0" font-size="20" fill="#171717" font-weight="600" text-anchor="end">₹1.6 to 3.2 crore+</text>
+<rect x="48" y="556" width="20" height="20" rx="4" fill="#C2410C"/>
+<text x="78.0" y="573.0" font-size="18" fill="#171717" font-weight="400" text-anchor="start">Brynex Labs published price (starting point)</text>
+<rect x="560" y="556" width="20" height="20" rx="4" fill="#A3A3A3" stroke="#525252" stroke-width="1.5"/>
+<text x="590.0" y="573.0" font-size="18" fill="#171717" font-weight="400" text-anchor="start">Published third-party range</text>
+<text x="48.0" y="612.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Sources: Brynex Labs published prices, November 2026; Master of Code and InnovativeAIs</text>
+<text x="48.0" y="636.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">cost pages, checked 24 November 2026. Third-party figures are those agencies’ own estimates.</text>
+</svg>

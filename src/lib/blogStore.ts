@@ -18,6 +18,8 @@ export interface BlogPostInput {
     readTime?: string;
     relatedServices?: string[];
     techTags?: string[];
+    primaryKeyword?: string;
+    keywords?: string[];
     status?: BlogPostStatus;
 }
 
@@ -61,6 +63,8 @@ function toPost(doc: BlogPostDoc): BlogPost {
         ...(doc.seoTitle ? { seoTitle: doc.seoTitle } : {}),
         relatedServices: doc.relatedServices ?? [],
         techTags: doc.techTags ?? [],
+        ...(doc.primaryKeyword ? { primaryKeyword: doc.primaryKeyword } : {}),
+        ...(doc.keywords && doc.keywords.length > 0 ? { keywords: doc.keywords } : {}),
         publishedAt: doc.publishedAt,
         updatedAt: doc.updatedAt,
         status: doc.status,
@@ -77,7 +81,7 @@ export function sanitizeContent(html: string): string {
         ],
         allowedAttributes: {
             a: ['href', 'target', 'rel'],
-            img: ['src', 'alt', 'width', 'height'],
+            img: ['src', 'alt', 'width', 'height', 'loading', 'decoding'],
             th: ['colspan', 'rowspan'],
             td: ['colspan', 'rowspan'],
             // Text alignment from the editor arrives as inline style; allowedStyles narrows it.

@@ -12,8 +12,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import {
     getBlogImageUrl,
-    getBlogPostingJsonLd,
-    getBreadcrumbJsonLd,
+    getBlogPostJsonLdGraph,
     getPostDate,
     getPostModifiedDate, DEFAULT_OG } from '@/lib/seo';
 
@@ -92,14 +91,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
     const jsonLd = {
         '@context': 'https://schema.org',
-        '@graph': [
-            getBlogPostingJsonLd(post),
-            getBreadcrumbJsonLd([
-                { name: 'Home', href: '/' },
-                { name: 'Blog', href: '/blog' },
-                { name: post.title, href: `/blog/${post.slug}` },
-            ]),
-        ],
+        '@graph': getBlogPostJsonLdGraph(post),
     };
 
     const { html: articleHtml, toc } = withHeadingIds(post.content);

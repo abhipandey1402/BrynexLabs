@@ -45,7 +45,7 @@ function sanitizeContent(html) {
         ],
         allowedAttributes: {
             a: ['href', 'target', 'rel'],
-            img: ['src', 'alt', 'width', 'height'],
+            img: ['src', 'alt', 'width', 'height', 'loading', 'decoding'],
             th: ['colspan', 'rowspan'],
             td: ['colspan', 'rowspan'],
             p: ['style'],
@@ -166,6 +166,8 @@ for (const post of posts) {
         ...(post.seoTitle ? { seoTitle: post.seoTitle } : {}),
         relatedServices: post.relatedServices ?? [],
         techTags: post.techTags ?? [],
+        ...(post.primaryKeyword ? { primaryKeyword: post.primaryKeyword } : {}),
+        ...(post.keywords?.length ? { keywords: post.keywords } : {}),
         status: 'published',
         readTime: estimateReadTime(post.content),
         updatedAt: REFRESHED_AT,

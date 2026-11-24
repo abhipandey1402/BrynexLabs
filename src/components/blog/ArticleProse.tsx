@@ -60,6 +60,9 @@ export default function ArticleProse({ content }: { content: string }) {
             /* Media & tables */
             prose-img:rounded-2xl
             prose-img:shadow-card
+            prose-img:w-full prose-img:h-auto
+            prose-figure:my-12
+            prose-figcaption:mt-4 prose-figcaption:text-sm prose-figcaption:leading-relaxed prose-figcaption:text-foreground-muted
             prose-th:text-foreground
             prose-td:text-foreground-secondary
 
@@ -67,6 +70,8 @@ export default function ArticleProse({ content }: { content: string }) {
             max-md:[&_table]:block
             max-md:[&_table]:max-w-full
             max-md:[&_table]:overflow-x-auto
+            max-md:[&_figure]:overflow-x-auto
+            max-md:[&_figure_img]:min-w-[640px] max-md:[&_figure_img]:max-w-none
         ">
             {contentBlocks.map((block, index) => (
                 <div key={index}>

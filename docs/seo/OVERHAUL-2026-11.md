@@ -60,3 +60,21 @@ Research inputs (session scratchpad, summarised here): live technical/schema/GEO
 - Removed as unverifiable: "40–60% below US agency rates" (metric), "ship at twice the pace". The hire page still says "40–60% below US agency rates" in copy: confirm or remove.
 - Accessibility: axe-core reports zero WCAG A/AA violations on the audited pages (light + dark). Re-run after any colour change: dark muted text is rgb(140,140,140), dark orange text #FB923C, light muted rgb(107,107,107).
 - claude-blog scores after the pass: 74–84/100 (13 posts "Strong"). Remaining deductions are heuristics we chose not to game (Flesch "too easy", markdown-only definition detection, no inline images).
+
+## Blog round 2 (24 Nov 2026): rankings, schema, E-E-A-T
+
+All 25 posts (18 seeded to MongoDB from `scripts/seed-content/`, 7 in `src/data/blog-posts/`) were enhanced with the claude-blog method. Analyzer score: 79–88 before, 92–95 after, no HIGH issues.
+
+- **Keywords:** each post has `primaryKeyword` + `keywords` (new optional BlogPost fields, stored by the seeder). Primary keyword sits in the H1, seoTitle, meta description, first 100 words and an H2. Intents were kept distinct per cluster (cost vs hiring vs outsourcing vs vendor choice vs build-or-buy, etc.).
+- **Sources:** every percentage and third-party figure links to the page it came from in the same sentence; 5–13 external citations per post, mostly tier 1–2 (government, standards, official docs, peer-reviewed). Unverifiable figures were removed or softened.
+- **Evidence:** "How we put this guide together" + Sources list after each FAQ; first-hand claims carry specifics (Clinizy code facts re-checked against the codebase: 138 of 171 data models tenant-scoped, 20-case isolation suite, 3-year audit retention, 9 roles).
+- **Visuals:** one original SVG chart per post in `public/blog-assets/<slug>/` (white card, readable in both themes; opens full size on tap; scrolls on phones).
+- **Schema (code):** `getBlogPostJsonLdGraph()` in `src/lib/seo.ts` emits BlogPosting (@id, wordCount, timeRequired, articleSection, keywords, isPartOf Blog, about → Service @ids, mentions, citation list), WebPage, Person, BreadcrumbList and FAQPage built from the visible FAQ. The blog index adds a `Blog` entity.
+- **Currency:** all USD→INR conversions use a stated ₹90 planning rate.
+- **SaaS SEO** is linked only from the SEO post (lower-priority service).
+
+### Claims for the owner to confirm (round 2)
+- WhatsApp India per-message rates (₹0.8631 marketing, ₹0.115 utility/authentication/service, from 1 Oct 2026) come from Free Press Journal's report of Meta's rate card, because Meta's India rate card could not be opened. Check against your Meta Business Manager rate card.
+- DPDP: the 13 March 2027 date for sections 9–10 and a proposed timeline cut are marked unresolved in the post; medical-record retention (3 vs 7 years) is flagged as conflicting.
+- GST: the 18% rate on cosmetic procedures is sourced to a vendor guide (BUSY) and labelled as such; applying the in-patient food circular to medicines is described as common practice, not law.
+- Competitor price ranges quoted in charts (Master of Code, InnovativeAIs, eCorpIT) are those firms' own published estimates, labelled as such.

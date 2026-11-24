@@ -6,11 +6,13 @@ export default {
     author: 'Abhi Pandey',
     category: 'AI',
     seoDescription: 'AI agent readiness checklist: score your business on 12 points covering data, systems, permissions, governance, DPDP compliance and skills before you build.',
+    primaryKeyword: 'AI agent readiness checklist',
+    keywords: ['AI readiness assessment', 'is my business ready for AI agents', 'data readiness for AI agents', 'AI readiness checklist India DPDP', 'agentic AI governance checklist'],
     relatedServices: ['ai-consulting', 'ai-agents-automation'],
     techTags: ['AI readiness assessment', 'Data readiness', 'DPDP Act', 'LLM evals', 'Observability', 'Human-in-the-loop'],
     content: `
-        <p>Your business is ready for an AI agent when three things are true: you can name one repetitive, high-volume workflow worth automating, the agent can reach the data and systems that workflow depends on, and one person owns the result. Score those, plus nine supporting checks on data, permissions, governance and DPDP compliance, with the 12-point AI agent readiness checklist below before you spend on a build.</p>
-        <p>Most organisations are not there yet, and that is normal. Deloitte's <a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html">State of AI in the Enterprise 2026</a> found only 21% of companies have a mature governance model for autonomous agents, even though close to three-quarters plan to deploy agentic AI within two years. Gartner, as reported by <a href="https://www.freevacy.com/news/gartner/gartner-reveals-60-of-ai-projects-with-data-issues-will-fail/6155">Freevacy</a>, predicts that through 2026 organisations will abandon 60% of AI projects that lack AI-ready data. Readiness work is cheaper than a cancelled project.</p>
+        <p>Your business is ready for an AI agent when three things are true. You can name one repetitive, high-volume workflow worth automating, the agent can reach the data and systems it depends on, and one person owns the result. Score those, plus nine supporting checks on data, permissions, governance and DPDP compliance, with the 12-point AI agent readiness checklist below before you spend on a build.</p>
+        <p>Most organisations are not there yet, and that is normal. Only 21% of companies have a mature governance model for autonomous agents, found Deloitte's <a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html">State of AI in the Enterprise 2026</a>, even though close to three-quarters plan to deploy agentic AI within two years. Through 2026, organisations will abandon 60% of AI projects that lack AI-ready data, Gartner predicts, <a href="https://www.freevacy.com/news/gartner/gartner-reveals-60-of-ai-projects-with-data-issues-will-fail/6155">as reported by Freevacy</a>. Readiness work is cheaper than a cancelled project.</p>
 
         <h2>Key takeaways</h2>
         <ul>
@@ -22,7 +24,7 @@ export default {
         </ul>
 
         <h2>Key terms</h2>
-        <p><strong>An AI readiness assessment</strong> is a structured review of whether one specific workflow, its data, its systems and the people around it can support an AI agent safely, done before money is spent on a build.</p>
+        <p><strong>An AI readiness assessment</strong> is a structured review of whether one specific workflow, its data, its systems and the people around it can support an AI agent safely. It is done before money is spent on a build.</p>
         <p><strong>A source of truth</strong> is the one system whose records everyone agrees are correct and current for a given process, such as the helpdesk for tickets. An agent should read from it, not from spreadsheets or copies.</p>
         <p><strong>Least privilege</strong> means an agent gets only the tools and records its task needs, with read and write access separated, so a mistake or misuse cannot reach anything beyond that task.</p>
         <p><strong>A kill switch</strong> is a single, tested action that pauses an agent immediately and routes its work back to people, without waiting for a code change or deploy, while a problem is investigated.</p>
@@ -35,8 +37,8 @@ export default {
             <li><strong>Can the agent reach what it needs?</strong> Read access to the data, and APIs for any action it must take.</li>
             <li><strong>Does one person own the outcome?</strong> Someone who owns the metric and can approve changes to what the agent may do.</li>
         </ol>
-        <p>Three yeses mean a pilot is worth scoping. The 12-point checklist below then tells you what to prepare. Notice what is missing: you do not need an in-house AI team or a data science function to be ready for a first agent. That matters in India, where the <a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">EY-CII AIdea of India: Outlook 2026</a> report found 59% of organisations cite a persistent shortage of skilled AI talent, and more than 95% allocate under 20% of IT budget to AI and ML. Partnering for the build is common; owning the outcome cannot be outsourced.</p>
-        <p>If the workflow is purely rule-based, an agent may be the wrong tool; our comparison of <a href="/blog/ai-agents-vs-rpa-vs-zapier-which-automation-fits">AI agents, RPA and Zapier</a> helps you check.</p>
+        <p>Three yeses mean a pilot is worth scoping. The 12-point checklist below then tells you what to prepare. Notice what is missing: you do not need an in-house AI team or a data science function to be ready for a first agent. That matters in India, where 59% of organisations cite a persistent shortage of skilled AI talent, per the <a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">EY-CII AIdea of India: Outlook 2026</a> report. More than 95% allocate under 20% of IT budget to AI and ML, the <a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">same report</a> found. Partnering for the build is common; owning the outcome cannot be outsourced.</p>
+        <p>Not sure which workflow to bring? Score your candidates first with the five-factor method in our guide to <a href="/blog/ai-agents-in-business-practical-guide">AI agent use cases for business</a>. If the winner is purely rule-based, an agent may be the wrong tool: a workflow tool or a script will be cheaper and more predictable.</p>
 
         <h2>The 12-point AI agent readiness checklist</h2>
         <p>This is the checklist we run before quoting any agent build. Score each point yes, partial or no, and collect the evidence in the last column, because "we think so" is not a yes. Copy the table into a spreadsheet and fill it in with the person who owns the workflow.</p>
@@ -67,12 +69,13 @@ export default {
             <li><strong>Below 6:</strong> start with data and governance, not a build. Otherwise you pay engineers to discover gaps a whiteboard session would have found.</li>
         </ul>
         <p>One override applies whatever the total: a "no" on points 3, 4 or 10 blocks launch. Without an owner, a source of truth or an off switch, a high score elsewhere does not make the project safe.</p>
+        <figure><img src="/blog-assets/ai-agent-readiness-checklist/ai-agent-readiness-scorecard.svg" alt="AI agent readiness checklist scorecard: 12 points in four dimensions, three blocker points and score bands from prepare to pilot" width="1200" height="740"><figcaption>The 12 checkpoints grouped into four dimensions, with the three blockers and the score bands. Source: Brynex Labs 12-point AI agent readiness checklist, November 2026.</figcaption></figure>
 
         [CTA]
 
-        <h2>What data do you need to build an AI agent?</h2>
+        <h2>What data do you need to build an AI agent? Data readiness in five minutes</h2>
         <p>You need three data assets: a reliable system of record the agent can read, a curated knowledge base to ground its answers, and a set of real examples to test it against. Volume matters far less than cleanliness and access.</p>
-        <p>The system of record holds the structured data behind the task: customers, orders, tickets, invoices. The knowledge base is what the agent reasons over: policies, SOPs, product documents and past resolutions, usually served through a retrieval layer (see our <a href="/blog/rag-pipeline-business-knowledge-guide">RAG pipeline guide</a>). The evaluation set turns "good enough to ship" into a measured decision.</p>
+        <p>The system of record holds the structured data behind the task: customers, orders, tickets, invoices. The knowledge base is what the agent reasons over: policies, SOPs, product documents and past resolutions, usually served through a retrieval (RAG) layer. The evaluation set turns "good enough to ship" into a measured decision.</p>
         <h3>A five-minute data readiness test</h3>
         <ol>
             <li>Can you export the last 90 days of records for this workflow, with the outcome labelled (approved, rejected, resolved, escalated)?</li>
@@ -81,11 +84,11 @@ export default {
             <li>When a record is wrong, does someone fix it at the source rather than in a spreadsheet copy?</li>
             <li>Could you hand 50 of those records to a new hire and get the same decisions your team makes?</li>
         </ol>
-        <p>Two or more "no" answers mean data work comes first. Gartner's warning about abandoned projects comes from the same place: in the survey behind it, 63% of organisations lacked confidence in their data management practices for AI. That survey dates from July 2024, so treat it as background rather than a current measure. You do not need a data lake; you need the slice this workflow touches to be accurate, accessible and current.</p>
+        <p>Two or more "no" answers mean data work comes first. Gartner's warning about abandoned projects comes from the same place: 63% of organisations lacked confidence in their data management practices for AI, in the survey <a href="https://www.freevacy.com/news/gartner/gartner-reveals-60-of-ai-projects-with-data-issues-will-fail/6155">Freevacy reports</a>. That survey dates from July 2024, so treat it as background rather than a current measure. You do not need a data lake; you need the slice this workflow touches to be accurate, accessible and current.</p>
 
         <h2>Which operational controls must be in place before launch?</h2>
         <p>Before an agent touches live systems you need five controls: least-privilege permissions, spend and step caps, an audit log, a kill switch and a rollback path. Most readiness checklists skip these, yet they decide how bad a bad day gets.</p>
-        <p>The research shows why. The <a href="https://arxiv.org/html/2512.04123v3">Measuring Agents in Production</a> study, led by UC Berkeley researchers (306 survey responses and 20 case studies, April to November 2025), found 69% of deployed agents retrieve confidential data and 74% rely on human-in-the-loop evaluation. It also found 68% execute fewer than 10 steps before human intervention. Production agents are bounded, supervised and close to sensitive data, so the controls have to match.</p>
+        <p>The research shows why. Among deployed agents, 69% retrieve confidential data and 74% rely on human-in-the-loop evaluation, according to <a href="https://arxiv.org/html/2512.04123v3">Measuring Agents in Production</a>, a study led by UC Berkeley researchers using 306 survey responses and 20 case studies. Production agents are bounded, supervised and close to sensitive data, so the controls have to match.</p>
         <table>
             <thead>
                 <tr><th>Control</th><th>What it means in practice</th><th>Ready when</th></tr>
@@ -98,19 +101,20 @@ export default {
                 <tr><td>Rollback</td><td>Agent actions can be reversed or compensated</td><td>You know how to undo a wrong refund or update</td></tr>
             </tbody>
         </table>
-        <p>Observability is becoming standard among teams that ship. In LangChain's <a href="https://www.langchain.com/state-of-agent-engineering">State of Agent Engineering</a> survey, 94% of respondents with agents in production had some observability and 71.5% had full tracing. LangChain sells observability tooling, so read that as directional, but it sets the bar. Our <a href="/blog/ai-agent-guardrails-evals-production">guide to guardrails and evals in production</a> covers how to build these controls.</p>
+        <h3>An agentic AI governance checklist you can borrow</h3>
+        <p>If you want an external frame for governance, use the NIST AI Risk Management Framework, a voluntary framework <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST released in January 2023</a>. Its core has four functions, govern, map, measure and manage, per <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/">NIST's AI Resource Center</a>. Our checklist maps onto them: points 3 and 11 are govern, 1, 2 and 4 are map, 6 is measure, and 8 to 10 are manage.</p>
 
         <h2>How does the DPDP Act affect AI agent readiness in India?</h2>
         <p>If your agent processes the digital personal data of people in India, the Digital Personal Data Protection Act 2023 and the DPDP Rules 2025 apply to it, and most obligations bite from 13 May 2027. That is under six months away. An agent that reads customer records, stores transcripts or sends data to a model provider is part of your compliance scope.</p>
         <h3>The dates that matter</h3>
-        <p>The Rules were notified in the Gazette dated 13 November 2025; the government's <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf">PIB backgrounder</a> gives 14 November and sets an 18-month phased compliance period. Law firm King, Stubb &amp; Kasiva, writing on <a href="https://www.legal500.com/intelligence/india/privacy/dpdp-act-and-rules-2025-the-2026-compliance-milestones-businesses-cant-afford-to-miss">Legal500</a>, lists the Consent Manager provisions from 13 November 2026 and the core obligations (notice, security safeguards, breach notification, retention and data principal rights) from 13 May 2027. Some commentary gives different dates for specific sections, so confirm on MeitY's site before you plan around them.</p>
+        <p>The Rules were notified in the Gazette dated 13 November 2025; the government's <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf">PIB backgrounder</a> gives 14 November and sets an 18-month phased compliance period. Law firm King, Stubb &amp; Kasiva, writing on <a href="https://www.legal500.com/intelligence/india/privacy/dpdp-act-and-rules-2025-the-2026-compliance-milestones-businesses-cant-afford-to-miss">Legal500</a>, lists the Consent Manager provisions from 13 November 2026. The core obligations (notice, security safeguards, breach notification, retention and data principal rights) follow from 13 May 2027. Some commentary gives different dates for specific sections, so confirm on MeitY's site before you plan around them.</p>
         <h3>What to add to your readiness review</h3>
         <ul>
             <li><strong>Data map:</strong> which personal data the agent reads, writes, logs and sends to third parties, including model providers.</li>
             <li><strong>Notice and consent:</strong> the notice you give customers covers the purposes for which the agent processes their data.</li>
             <li><strong>Minimisation:</strong> send the model only the fields the task needs, and keep personal details out of logs where you can.</li>
             <li><strong>Retention:</strong> a written period for transcripts and traces, with deletion that actually runs.</li>
-            <li><strong>Rights and breaches:</strong> the PIB backgrounder says fiduciaries must respond to rights requests within 90 days, and a <a href="https://www.legal500.com/intelligence/india/food-drugs-healthcare-life-sciences/health-data-%26-the-dpdp-act%E2%80%94navigating-india%27s-healthcare-privacy-frontier">Samagra Law analysis on Legal500</a> notes breaches must be reported to the Data Protection Board within 72 hours. Your agent's logs need to support both.</li>
+            <li><strong>Rights and breaches:</strong> the PIB backgrounder says fiduciaries must respond to rights requests within 90 days. A <a href="https://www.legal500.com/intelligence/india/food-drugs-healthcare-life-sciences/health-data-%26-the-dpdp-act%E2%80%94navigating-india%27s-healthcare-privacy-frontier">Samagra Law analysis on Legal500</a> notes breaches must be reported to the Data Protection Board within 72 hours. Your agent's logs need to support both.</li>
             <li><strong>Processor terms:</strong> written data-processing terms with every vendor in the chain.</li>
         </ul>
         <p>Penalties are large: up to ₹250 crore for failing to maintain reasonable security safeguards, per the PIB backgrounder. Our <a href="/blog/dpdp-act-health-tech-builders">DPDP guide for builders</a> goes deeper. This section is general information, not legal advice; confirm specifics with your counsel.</p>
@@ -123,11 +127,12 @@ export default {
         <p>Our <a href="/services/ai-consulting">AI consulting</a> work usually starts with this checklist, filled in with the workflow owner. We look for the reason a project would fail, not the reason it might succeed, and we say "not yet" when the data or ownership is missing.</p>
         <p>Three lessons from our own builds shape how we score:</p>
         <ul>
-            <li><strong>Not every workflow needs an agent.</strong> On the <a href="/case-studies/healthcare-ai-platform-agent-roadmap">five-product healthcare AI platform</a> we engineered, three of the five products run on deterministic engines, and that was the right call. Add an agent only where it saves real time at acceptable risk.</li>
+            <li><strong>Not every workflow needs an agent.</strong> On the <a href="/case-studies/healthcare-ai-platform-agent-roadmap">five-product healthcare AI platform</a> we engineered, only one product runs language-model agents today. Three run deterministic engines (referral triage rules, an outreach workflow engine and a rate-benchmarking engine), and the fifth runs speech models. Add an agent only where it saves real time at acceptable risk.</li>
             <li><strong>Keep facts in the database.</strong> In Clinizy Care, our hospital management software, every clinic's data is scoped by a fail-closed tenant guard on every query. Our planned AI features follow the same rule: the owner's morning brief (on the roadmap) takes every figure from a database query, and the AI only ranks and explains.</li>
             <li><strong>Guard the input, not just the output.</strong> Bol, Clinizy's AI clinical notes feature (in early access), runs a guardrail that rejects non-clinical input before anything is drafted. Readiness includes deciding what the agent should refuse.</li>
         </ul>
-        <p>If the score says build, we scope a pilot through our <a href="/services/ai-agents-automation">AI agents and automation</a> team. If it says prepare, we tell you which rows to fix and roughly what that involves.</p>
+        <p>If the score says build, we scope a pilot; the packages are on our <a href="/pricing">pricing page</a>. If it says prepare, we tell you which rows to fix and roughly what that involves.</p>
+        <p>Score the checklist honestly, fix the one or two rows that fail and run a small, measurable pilot rather than a broad programme. If you want a second opinion, our <a href="/services/ai-consulting">AI consulting team</a> runs readiness reviews against this checklist and tells you plainly whether to build now or prepare first.</p>
 
         [CTA]
 
@@ -135,7 +140,7 @@ export default {
         <h3>How do I know if my business is ready for AI agents?</h3>
         <p>You are ready for a first agent when you can name one specific, high-volume workflow, the agent can read the data and reach the systems that workflow uses, and one person owns the outcome. Score the 12-point checklist above: nine or more out of 12, with no "no" on ownership, source of truth or the kill switch, means a scoped pilot is sensible.</p>
         <h3>What data do you need to build an AI agent?</h3>
-        <p>Three things: a system of record the agent can query, such as your CRM, ticketing tool or ERP; current documents to ground its answers, such as policies and SOPs; and 50 to 100 real examples with known-good outcomes to test it against. Cleanliness and access matter more than volume. You only need the slice of data the chosen workflow touches.</p>
+        <p>Three things. A system of record the agent can query, such as your CRM, ticketing tool or ERP. Current documents to ground its answers, such as policies and SOPs. And 50 to 100 real examples with known-good outcomes to test it against. Cleanliness and access matter more than volume. You only need the slice of data the chosen workflow touches.</p>
         <h3>What is an AI readiness assessment?</h3>
         <p>An AI readiness assessment checks whether a specific workflow, its data, its systems and the people around it can support an AI system safely. A good one ends with a score and a short list of gaps to fix, not a slide deck. For agents, it should also cover permissions, kill switches, audit logs and, in India, DPDP obligations.</p>
         <h3>How long does it take to get AI-ready?</h3>
@@ -145,6 +150,19 @@ export default {
         <h3>Does the DPDP Act apply to AI agents?</h3>
         <p>Yes, whenever the agent processes digital personal data covered by the Act. The Act does not treat AI separately; the agent is part of how you process data, so notice, purpose limits, security safeguards, retention and breach reporting all apply. Most obligations under the DPDP Rules 2025 take effect on 13 May 2027. This is general information, not legal advice.</p>
 
-        <p>Score the checklist honestly, fix the one or two rows that fail and run a small, measurable pilot rather than a broad programme. If you want a second opinion, our <a href="/services/ai-consulting">AI consulting team</a> runs readiness reviews against this checklist and tells you plainly whether to build now or prepare first.</p>
+        <h2>How we put this guide together</h2>
+        <p>Abhi Pandey, Founder and CTO of Brynex Labs, wrote this checklist. It is the one we use before quoting agent builds, shaped by the healthcare platform case study and by running Clinizy Care, and the figures come from the sources below, checked on 24 November 2026. Our editorial rule is that every third-party figure links to its source. We update the checklist when DPDP dates, frameworks or our process change; contact us if you see something out of date.</p>
+        <h3>Sources</h3>
+        <ul>
+            <li><a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html">Deloitte: State of AI in the Enterprise 2026 press release</a></li>
+            <li><a href="https://www.freevacy.com/news/gartner/gartner-reveals-60-of-ai-projects-with-data-issues-will-fail/6155">Freevacy: Gartner reveals 60% of AI projects with data issues will fail</a></li>
+            <li><a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">EY India: EY-CII AIdea of India Outlook 2026 press release</a></li>
+            <li><a href="https://arxiv.org/html/2512.04123v3">arXiv: Measuring Agents in Production (Pan et al.)</a></li>
+            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: AI Risk Management Framework</a></li>
+            <li><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/">NIST AI Resource Center: AI RMF Core</a></li>
+            <li><a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf">PIB: Digital Personal Data Protection Rules 2025 backgrounder</a></li>
+            <li><a href="https://www.legal500.com/intelligence/india/privacy/dpdp-act-and-rules-2025-the-2026-compliance-milestones-businesses-cant-afford-to-miss">Legal500 (King, Stubb &amp; Kasiva): DPDP Act and Rules 2025 compliance milestones</a></li>
+            <li><a href="https://www.legal500.com/intelligence/india/food-drugs-healthcare-life-sciences/health-data-%26-the-dpdp-act%E2%80%94navigating-india%27s-healthcare-privacy-frontier">Legal500 (Samagra Law): Health data and the DPDP Act</a></li>
+        </ul>
     `,
 };

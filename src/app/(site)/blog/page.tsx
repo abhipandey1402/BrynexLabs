@@ -1,6 +1,6 @@
 import TopGlow from '@/components/TopGlow';
 import { getAllPosts } from '@/lib/blogService';
-import { DEFAULT_OG, getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
+import { DEFAULT_OG, getBreadcrumbJsonLd, getItemListJsonLd, getPostDate, getPostModifiedDate, getWebPageJsonLd } from '@/lib/seo';
 import BlogIndexClient from '@/components/blog/BlogIndexClient';
 import SectionWrapper from '@/components/SectionWrapper';
 import { Metadata } from 'next';
@@ -43,6 +43,22 @@ export default async function BlogIndex() {
                     path: '/blog',
                 }),
                 mainEntity: getItemListJsonLd(allPosts.map((p) => ({ name: p.title, href: `/blog/${p.slug}` }))),
+            },
+            {
+                '@type': 'Blog',
+                '@id': 'https://brynex.in/blog#blog',
+                name: 'Brynex Labs Blog',
+                url: 'https://brynex.in/blog',
+                inLanguage: 'en',
+                publisher: { '@id': 'https://brynex.in/#organization' },
+                blogPost: allPosts.slice(0, 30).map((p) => ({
+                    '@type': 'BlogPosting',
+                    '@id': `https://brynex.in/blog/${p.slug}#article`,
+                    headline: p.title,
+                    url: `https://brynex.in/blog/${p.slug}`,
+                    datePublished: getPostDate(p),
+                    dateModified: getPostModifiedDate(p),
+                })),
             },
             getBreadcrumbJsonLd([
                 { name: 'Home', href: '/' },
