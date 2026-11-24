@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import SectionWrapper from '@/components/SectionWrapper';
 import StudioFacts from '@/components/StudioFacts';
@@ -87,7 +88,8 @@ const aboutJsonLd = {
 
 export default function AboutPage() {
     return (
-        <div className="pt-32 pb-24 overflow-hidden">
+        <div className="relative isolate pt-32 pb-24 overflow-hidden">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}

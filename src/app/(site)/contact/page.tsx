@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { whatsappHref, SITE_PHONE_DISPLAY, SITE_PHONE_E164 } from '@/data/site';
 import { Metadata } from 'next';
 import SectionWrapper from '@/components/SectionWrapper';
@@ -48,7 +49,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <div className="pt-32 pb-16">
+        <div className="relative isolate pt-32 pb-16">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}

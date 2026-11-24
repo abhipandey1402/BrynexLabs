@@ -9,21 +9,13 @@ import Button from './Button';
 import ContactModal from './ContactModal';
 import TechMarquee from './TechMarquee';
 import Breadcrumbs from './Breadcrumbs';
+import PageHeroBackdrop from './PageHeroBackdrop';
 import { trackConversion_StartProjectClick, trackConversion_ServiceView } from '@/lib/tracking';
 
 interface ServicePageClientProps {
     service: ServiceDetail;
     /** Which market copy this canonical page renders. */
     market?: 'GLOBAL' | 'IN';
-}
-
-function SectionBadge({ label }: { label: string }) {
-    return (
-        <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-            <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">{label}</span>
-        </div>
-    );
 }
 
 export default function ServicePageClient({ service, market = 'GLOBAL' }: ServicePageClientProps) {
@@ -51,16 +43,6 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
         setIsModalOpen(true);
     };
 
-    const titleWords = service.title.split(' ');
-    const heroTitle = (
-        <>
-            {titleWords.map((word, i) => (
-                <span key={`${word}-${i}`} className={i >= titleWords.length - 2 ? 'text-accent' : ''}>
-                    {word}{' '}
-                </span>
-            ))}
-        </>
-    );
     const heroHook = inV?.hook ?? service.hook ?? service.description;
     const answerSummary = service.answerSummary
         ?? (market === 'IN' && service.marketIN?.hook ? service.marketIN.hook : service.description);
@@ -145,18 +127,8 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
     const renderSection = (key: string): React.ReactNode => {
         switch (key) {
             case 'metrics':
-                return service.metrics && service.metrics.length > 0 ? (
-                    <SectionWrapper className={`!py-0 mb-8 ${SECTION_BG_CLASS[theme.sections.find((s) => s.key === 'metrics')?.background ?? 'default']}`.trim()}>
-                        <div className={`grid grid-cols-2 ${['', 'md:grid-cols-1', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-4'][Math.min(4, service.metrics.length)]} gap-6 pb-8 border-b border-border/50`}>
-                            {service.metrics.map((metric, i) => (
-                                <div key={i} className="text-center group p-6 rounded-2xl hover:bg-background-secondary/30 transition-colors">
-                                    <div className="text-4xl md:text-5xl font-extrabold text-foreground mb-3 group-hover:scale-110 transition-transform duration-300 group-hover:text-accent">{metric.value}</div>
-                                    <div className="text-sm font-bold text-foreground-secondary uppercase tracking-[0.2em]">{metric.label}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </SectionWrapper>
-                ) : null;
+                // Metrics are shown in the hero's "In short" card.
+                return null;
 
             case 'problem':
                 return service.challenges.length > 0 ? (
@@ -308,7 +280,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
 
             case 'pricing':
                 return service.pricing ? (
-                    <SectionWrapper className={sec('pricing')}>
+                    <SectionWrapper id="pricing" className={`${sec('pricing')} scroll-mt-20`}>
                         <div>
                             <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.pricing.heading}</h2>
@@ -469,91 +441,80 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
     };
 
     return (
-        <div className="pt-24 pb-16" style={themeStyle}>
+        <div className="pb-16" style={themeStyle}>
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-            <Breadcrumbs
-                items={[
-                    { label: 'Home', href: '/' },
-                    { label: 'Services', href: '/services' },
-                    { label: service.shortTitle ?? service.title },
-                ]}
-            />
 
-            {/* ===== Hero ===== */}
-            {theme.heroLayout === 'split' ? (
-                <section className="relative px-6 md:px-8 pt-16 pb-8 overflow-hidden">
-                    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                        <div className="absolute top-[10%] right-0 w-[700px] h-[600px] bg-hero-glow animate-glow-pulse" />
-                    </div>
-                    <div className="relative z-10 max-w-container mx-auto grid lg:grid-cols-2 gap-12 items-center">
-                        <div>
-                            {service.badge && <SectionBadge label={service.badge} />}
-                            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight leading-[1.1] animate-fade-in-up">{heroTitle}</h1>
-                            <p className="text-lg md:text-xl text-foreground-secondary leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.15s' }}>{heroHook}</p>
-                            <div className="mt-8 rounded-2xl border border-accent/25 bg-accent/5 p-5 animate-fade-in-up" style={{ animationDelay: '0.22s' }}>
-                                <p className="mb-2 text-[11px] font-black uppercase tracking-[0.2em] text-accent">Direct answer</p>
-                                <p className="text-sm md:text-base leading-relaxed text-foreground-secondary">{answerSummary}</p>
-                            </div>
-                            <div className="flex flex-col sm:flex-row items-start gap-4 mt-10 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+            {/* ===== Hero =====
+                Starts at the very top of the page so the gradient runs behind the
+                transparent navbar (no white band), then fades into the page. */}
+            <section className="relative overflow-hidden px-6 pb-8 pt-28 md:px-8 md:pb-10 md:pt-32">
+                <PageHeroBackdrop />
+                <div className="relative mx-auto max-w-container">
+                    <Breadcrumbs
+                        className=""
+                        items={[
+                            { label: 'Home', href: '/' },
+                            { label: 'Services', href: '/services' },
+                            { label: service.shortTitle ?? service.title },
+                        ]}
+                    />
+
+                    <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-7 animate-fade-in-up">
+                            {service.badge && (
+                                <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background-card/70 px-3.5 py-1.5 text-sm font-medium text-foreground-secondary backdrop-blur">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                                    {service.badge}
+                                </p>
+                            )}
+                            <h1 className="mt-7 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                                {service.title}
+                            </h1>
+                            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">{heroHook}</p>
+
+                            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <Button onClick={() => openModal('Hero')} variant="primary" size="lg" className={primaryBtnClass}>
-                                    {service.customCta?.buttonText ?? 'Start a project'}
-                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="ml-2"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                    {service.customCta?.buttonText ?? 'Get a free estimate'}
                                 </Button>
+                                <Link
+                                    href={service.pricing ? '#pricing' : '/pricing'}
+                                    className="inline-flex items-center justify-center rounded-button border border-border bg-background-card/60 px-8 py-4 text-lg font-medium text-foreground backdrop-blur transition-colors hover:border-border-hover hover:bg-background-tertiary"
+                                >
+                                    See pricing
+                                </Link>
                             </div>
-                        </div>
-                        {service.metrics && service.metrics.length > 0 && (
-                            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                                {service.metrics.slice(0, 3).map((metric, i) => (
-                                    <div key={i} className="rounded-2xl border border-border bg-background-card p-6 hover:border-accent/40 transition-colors">
-                                        <div className="text-3xl md:text-4xl font-extrabold text-accent mb-1">{metric.value}</div>
-                                        <div className="text-xs font-bold text-foreground-secondary uppercase tracking-[0.2em]">{metric.label}</div>
-                                    </div>
+
+                            <ul className="mt-8 flex flex-col gap-2.5 text-sm text-foreground-secondary sm:flex-row sm:flex-wrap sm:gap-x-7">
+                                {['Fixed price, agreed up front', 'You own 100% of the code', 'Reply within one business day'].map((item) => (
+                                    <li key={item} className="flex items-center gap-2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-accent" aria-hidden="true">
+                                            <path d="M20 6 9 17l-5-5" />
+                                        </svg>
+                                        {item}
+                                    </li>
                                 ))}
+                            </ul>
+                        </div>
+
+                        <aside className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }} aria-label="In short">
+                            <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                                <p className="text-sm font-semibold text-accent">In short</p>
+                                <p className="mt-3 leading-relaxed text-foreground">{answerSummary}</p>
+                                {service.metrics && service.metrics.length > 0 && (
+                                    <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-6">
+                                        {service.metrics.slice(0, 4).map((metric) => (
+                                            <div key={metric.label} className="flex flex-col">
+                                                <dt className="order-2 mt-1 text-sm text-foreground-secondary">{metric.label}</dt>
+                                                <dd className="order-1 text-2xl font-bold tracking-tight text-foreground">{metric.value}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                )}
                             </div>
-                        )}
+                        </aside>
                     </div>
-                </section>
-            ) : theme.heroLayout === 'minimal' ? (
-                <section className="relative px-6 md:px-8 pt-10 pb-4">
-                    <div className="relative z-10 max-w-3xl mx-auto text-center">
-                        {service.badge && <SectionBadge label={service.badge} />}
-                        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-5 tracking-tight leading-[1.1] animate-fade-in-up">{heroTitle}</h1>
-                        <p className="text-base md:text-lg text-foreground-secondary leading-relaxed max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.15s' }}>{heroHook}</p>
-                        <div className="mt-7 rounded-2xl border border-accent/25 bg-accent/5 p-5 text-left animate-fade-in-up" style={{ animationDelay: '0.22s' }}>
-                            <p className="mb-2 text-[11px] font-black uppercase tracking-[0.2em] text-accent">Direct answer</p>
-                            <p className="text-sm md:text-base leading-relaxed text-foreground-secondary">{answerSummary}</p>
-                        </div>
-                        <div className="flex items-center justify-center gap-4 mt-8 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                            <Button onClick={() => openModal('Hero')} variant="primary" size="md" className={primaryBtnClass}>
-                                {service.customCta?.buttonText ?? 'Start a project'}
-                            </Button>
-                        </div>
-                    </div>
-                </section>
-            ) : (
-                <section className="relative flex items-center justify-center px-6 md:px-8 pt-16 pb-8 overflow-hidden">
-                    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-                        <div className="absolute top-[0%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-hero-glow animate-glow-pulse" />
-                        <div className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[1200px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.06)_0%,transparent_60%)]" />
-                        <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.03] invert dark:invert-0" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px)`, backgroundSize: '60px 60px' }} />
-                    </div>
-                    <div className="relative z-10 text-center max-w-4xl mx-auto">
-                        {service.badge && <SectionBadge label={service.badge} />}
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-8 tracking-tight leading-[1.1] animate-fade-in-up">{heroTitle}</h1>
-                        <p className="text-lg md:text-xl text-foreground-secondary leading-relaxed max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.15s' }}>{heroHook}</p>
-                        <div className="mt-8 mx-auto max-w-3xl rounded-2xl border border-accent/25 bg-accent/5 p-5 text-left animate-fade-in-up" style={{ animationDelay: '0.22s' }}>
-                            <p className="mb-2 text-[11px] font-black uppercase tracking-[0.2em] text-accent">Direct answer</p>
-                            <p className="text-sm md:text-base leading-relaxed text-foreground-secondary">{answerSummary}</p>
-                        </div>
-                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                            <Button onClick={() => openModal('Hero')} variant="primary" size="lg" className={primaryBtnClass}>
-                                {service.customCta?.buttonText ?? 'Start a project'}
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="ml-2"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                            </Button>
-                        </div>
-                    </div>
-                </section>
-            )}
+                </div>
+            </section>
 
             {/* ===== Body sections (admin-ordered) ===== */}
             {theme.sections.filter((s) => s.visible).map((s) => (

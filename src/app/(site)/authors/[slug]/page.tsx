@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -66,7 +67,8 @@ export default async function AuthorPage({ params }: PageProps) {
     };
 
     return (
-        <div className="pt-32 pb-24">
+        <div className="relative isolate pt-32 pb-24">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

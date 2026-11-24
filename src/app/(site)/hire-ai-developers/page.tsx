@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 import Link from 'next/link';
@@ -136,7 +137,8 @@ const h2 = 'text-3xl md:text-4xl font-bold text-foreground tracking-tight';
 
 export default function HireAIDevelopersPage() {
     return (
-        <div className="pt-32 pb-16">
+        <div className="relative isolate pt-32 pb-16">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

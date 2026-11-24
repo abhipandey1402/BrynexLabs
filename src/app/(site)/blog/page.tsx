@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { getAllPosts } from '@/lib/blogService';
 import { DEFAULT_OG, getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
 import BlogIndexClient from '@/components/blog/BlogIndexClient';
@@ -51,6 +52,8 @@ export default async function BlogIndex() {
     };
 
     return (
+        <div className="relative isolate">
+        <TopGlow />
         <SectionWrapper className="pt-32 pb-24">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <div className="text-center mb-16 animate-fade-in-up">
@@ -64,5 +67,6 @@ export default async function BlogIndex() {
 
             <BlogIndexClient posts={allPosts} />
         </SectionWrapper>
+        </div>
     );
 }

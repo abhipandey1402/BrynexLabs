@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 import SectionWrapper from '@/components/SectionWrapper';
@@ -17,7 +18,8 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
     return (
-        <div className="pt-32 pb-16">
+        <div className="relative isolate pt-32 pb-16">
+            <TopGlow />
             <SectionWrapper>
                 <div className="max-w-3xl py-20">
                     <h1 className="text-5xl font-bold text-foreground mb-8">Join the Lab</h1>

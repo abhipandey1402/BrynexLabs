@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import { getPostBySlug, getAllPosts } from '@/lib/blogService';
 import { services } from '@/data/services';
 import { getAuthorForCategory } from '@/data/authors';
@@ -107,7 +108,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         : null;
 
     return (
-        <article className="pt-28 pb-24">
+        <article className="relative isolate pt-28 pb-24">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

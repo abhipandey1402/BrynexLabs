@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import SectionWrapper from '@/components/SectionWrapper';
 import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
     return (
-        <div className="pt-32 pb-24">
+        <div className="relative isolate pt-32 pb-24">
+            <TopGlow />
             <SectionWrapper>
                 <div className="max-w-4xl mx-auto">
                     {/* Header */}

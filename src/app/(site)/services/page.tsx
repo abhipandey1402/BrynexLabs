@@ -1,3 +1,4 @@
+import TopGlow from '@/components/TopGlow';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import SectionWrapper from '@/components/SectionWrapper';
@@ -44,7 +45,8 @@ export const metadata: Metadata = {
 
 export default function ServicesIndex() {
     return (
-        <div className="pt-24 pb-16">
+        <div className="relative isolate pt-24 pb-16">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
