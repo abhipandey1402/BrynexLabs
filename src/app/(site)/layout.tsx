@@ -4,13 +4,7 @@ import StickyCTA from '@/components/StickyCTA';
 import WhatsAppFAB from '@/components/WhatsAppFAB';
 import RouteChangeHandler from '@/components/RouteChangeHandler';
 import { getOrganizationJsonLd } from '@/lib/seo';
-import { services } from '@/data/services';
 
-const serviceLinks = services.map((s) => ({
-    slug: s.slug,
-    title: s.shortTitle ?? s.title,
-    description: s.cardDescription ?? s.description,
-}));
 
 /**
  * Public website chrome. Admin routes (/super-admin, served as
@@ -29,7 +23,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 Skip to main content
             </a>
 
-            <Navbar serviceLinks={serviceLinks} />
+            <Navbar />
 
             <main id="main-content" role="main" tabIndex={-1} className="outline-none">
                 {children}

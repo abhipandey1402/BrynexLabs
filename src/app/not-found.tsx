@@ -2,18 +2,12 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { services } from '@/data/services';
 
 export const metadata: Metadata = {
     title: 'Page not found | Brynex Labs',
     robots: { index: false, follow: true },
 };
 
-const serviceLinks = services.map((s) => ({
-    slug: s.slug,
-    title: s.shortTitle ?? s.title,
-    description: s.cardDescription ?? s.description,
-}));
 
 const POPULAR = [
     { label: 'AI agent development', href: '/services/ai-agents-automation' },
@@ -28,7 +22,7 @@ const POPULAR = [
 export default function NotFound() {
     return (
         <>
-            <Navbar serviceLinks={serviceLinks} />
+            <Navbar />
             <main id="main-content" className="flex min-h-[70vh] items-center justify-center px-6 pt-32 pb-20">
                 <div className="max-w-2xl text-center">
                     <p className="text-sm font-bold uppercase tracking-widest text-accent">404</p>

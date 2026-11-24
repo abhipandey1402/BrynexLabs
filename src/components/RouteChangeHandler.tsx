@@ -14,7 +14,9 @@ import { usePathname } from 'next/navigation';
  */
 export default function RouteChangeHandler() {
     const pathname = usePathname();
-    const isFirstRender = useRef(true);
+    // The path we last handled. Comparing paths (not counting renders) keeps the
+    // initial load untouched even when React runs effects twice in development.
+    const lastPath = useRef<string | null>(null);
     const cameFromHistory = useRef(false);
     const [announcement, setAnnouncement] = useState('');
 
@@ -27,10 +29,11 @@ export default function RouteChangeHandler() {
     }, []);
 
     useEffect(() => {
-        if (isFirstRender.current) {
-            isFirstRender.current = false;
+        if (lastPath.current === null || lastPath.current === pathname) {
+            lastPath.current = pathname;
             return;
         }
+        lastPath.current = pathname;
 
         const fromHistory = cameFromHistory.current;
         cameFromHistory.current = false;

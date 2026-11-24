@@ -97,38 +97,64 @@ export default function PricingPage() {
         <div className="pb-16">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-            <section className="relative overflow-hidden px-6 pt-32 pb-12 md:px-8 md:pt-40">
+            <section className="relative overflow-hidden px-6 pb-10 pt-28 md:px-8 md:pb-14 md:pt-32">
                 <PageHeroBackdrop />
                 <div className="relative mx-auto max-w-container">
-                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} className="mb-8" />
-                    <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-foreground md:text-6xl">
-                        AI &amp; software development pricing
-                    </h1>
-                    <p className="mt-6 max-w-3xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
-                        No &ldquo;contact us for pricing&rdquo;. Every project is fixed scope and fixed price, billed by milestone, and quoted
-                        before work starts. Here is what things cost at Brynex Labs.
-                    </p>
+                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} className="" />
 
-                    {/* Answer-first summary, written to be quoted as-is by search and AI assistants. */}
-                    <div className="mt-8 max-w-3xl rounded-2xl border border-accent/30 bg-accent/5 p-6">
-                        <p className="text-sm font-bold uppercase tracking-widest text-accent">Quick answer</p>
-                        <p className="mt-2 text-base leading-relaxed text-foreground md:text-lg">
-                            At Brynex Labs (India), an AI agent pilot costs from <strong>₹49,999</strong>, a production AI agent system from{' '}
-                            <strong>₹1,49,999</strong>, an MVP from <strong>₹99,999</strong>, a multi-tenant SaaS platform from{' '}
-                            <strong>₹2,49,999</strong>, and SaaS SEO from <strong>₹50,000/month</strong>. Dedicated AI engineers for international
-                            teams start at <strong>$3,000/month</strong>. GST is extra on INR invoices.
-                        </p>
-                        <p className="mt-3 text-xs text-foreground-muted">Last updated {new Date(UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
-                    </div>
+                    <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-7">
+                            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                                AI &amp; software development pricing
+                            </h1>
+                            {/* Answer-first, written to be quoted as-is by search and AI assistants. */}
+                            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
+                                No &ldquo;contact us for pricing&rdquo;. At Brynex Labs an AI agent pilot starts at ₹49,999, an MVP at ₹99,999
+                                and a SaaS platform at ₹2,49,999. Every project is fixed scope and fixed price, billed by milestone, and
+                                quoted before work starts.
+                            </p>
+                            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                                <StartProjectButton source="Pricing Hero" label="Get a fixed quote" />
+                                <Link
+                                    href="/tools/software-cost-estimator"
+                                    className="inline-flex items-center justify-center rounded-button border border-border bg-background-card/60 px-8 py-4 text-lg font-medium text-foreground backdrop-blur transition-colors hover:border-border-hover hover:bg-background-tertiary"
+                                >
+                                    Estimate your project
+                                </Link>
+                            </div>
+                            <ul className="mt-8 flex flex-col gap-2.5 text-sm text-foreground-secondary sm:flex-row sm:flex-wrap sm:gap-x-7">
+                                {['Fixed price, agreed up front', 'Milestone billing', 'GST invoices', '100% code & IP ownership'].map((item) => (
+                                    <li key={item} className="flex items-center gap-2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-accent" aria-hidden="true">
+                                            <path d="M20 6 9 17l-5-5" />
+                                        </svg>
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
 
-                    <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                        <StartProjectButton source="Pricing Hero" label="Get a fixed quote" />
-                        <Link
-                            href="/tools/software-cost-estimator"
-                            className="inline-flex items-center justify-center gap-2 rounded-button border border-border px-8 py-4 text-lg font-medium text-foreground transition-colors hover:border-border-hover hover:bg-background-tertiary"
-                        >
-                            Estimate your project <span aria-hidden="true">&rarr;</span>
-                        </Link>
+                        <section aria-labelledby="price-glance" className="lg:col-span-5">
+                            <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                                <h2 id="price-glance" className="text-sm font-semibold text-accent">Price list at a glance</h2>
+                                <dl className="mt-4 divide-y divide-border">
+                                    {PRICE_PACKAGES.map((p) => (
+                                        <div key={p.id} className="flex items-baseline justify-between gap-4 py-3">
+                                            <dt className="text-[15px] text-foreground">{p.name}</dt>
+                                            <dd className="shrink-0 text-right text-[15px] font-semibold text-foreground">
+                                                {p.from && <span className="mr-1 text-xs font-normal text-foreground-muted">from</span>}
+                                                {p.price}
+                                                {p.unit === 'month' && <span className="text-xs font-normal text-foreground-muted">/mo</span>}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                                <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
+                                    INR prices exclude 18% GST. Dedicated engineers are billed in USD for international teams. Last updated{' '}
+                                    {new Date(UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}.
+                                </p>
+                            </div>
+                        </section>
                     </div>
                 </div>
             </section>

@@ -1,172 +1,199 @@
 import Link from 'next/link';
+import { Mail, Phone, MapPin, ShieldCheck, Linkedin, Twitter, ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
-import { services } from '@/data/services';
+import BackToTop from './BackToTop';
+import { SERVICE_GROUPS, WORK_ITEMS, RESOURCE_ITEMS, COMPANY_ITEMS, POPULAR_GUIDES, LEGAL_ITEMS, TRUST_FACTS } from '@/data/nav';
 import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
-import { CLINIZY } from '@/data/products';
+import { SITE_EMAIL } from '@/lib/seo';
+
+/**
+ * Ink footer in both themes. Columns come from src/data/nav.ts (the header's
+ * source too), each ends in its hub link, so every important page is one hop
+ * from anywhere. Text on #0B0B0F stays at or above 7:1 (WCAG AAA for body).
+ */
+const ACCENT = 'text-[#FB923C]';
+const RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0F]';
+
+interface FooterLinkItem {
+    label: string;
+    href: string;
+    hub?: boolean;
+}
+
+const COLUMNS: { title: string; links: FooterLinkItem[] }[] = [
+    {
+        title: 'AI services',
+        links: [...SERVICE_GROUPS[0].items.map(({ label, href }) => ({ label, href })), { label: 'All services', href: '/services', hub: true }],
+    },
+    {
+        title: 'Product engineering',
+        links: [
+            ...SERVICE_GROUPS[1].items.map(({ label, href }) => ({ label, href })),
+            ...SERVICE_GROUPS[2].items.map(({ label, href }) => ({ label, href })),
+        ],
+    },
+    {
+        title: 'Work',
+        links: [
+            ...WORK_ITEMS.map(({ label, href }) => ({ label, href })),
+            { label: 'Clinizy Care product', href: '/products/clinizy-care' },
+            { label: 'All case studies', href: '/case-studies', hub: true },
+        ],
+    },
+    {
+        title: 'Resources',
+        links: [...RESOURCE_ITEMS.map(({ label, href }) => ({ label, href })), { label: 'Healthcare industry', href: '/industries/healthcare' }],
+    },
+    {
+        title: 'Company',
+        links: [
+            ...COMPANY_ITEMS.map(({ label, href }) => ({ label, href })),
+            { label: 'Abhi Pandey, Founder', href: '/authors/abhi-pandey' },
+        ],
+    },
+];
+
+const SOCIAL = [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/brynexlabs', Icon: Linkedin },
+    { label: 'X (Twitter)', href: 'https://x.com/brynexlabs', Icon: Twitter },
+];
+
+function FooterLink({ link }: { link: FooterLinkItem }) {
+    return (
+        <Link
+            href={link.href}
+            className={`group inline-flex min-h-7 items-center gap-1 rounded-sm text-[14px] transition-colors ${
+                link.hub ? 'font-semibold text-white hover:text-[#FDBA74]' : 'text-white/75 hover:text-white'
+            } ${RING}`}
+        >
+            {link.label}
+            {link.hub && <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
+        </Link>
+    );
+}
 
 export default function Footer() {
-    const currentYear = new Date().getFullYear();
+    const year = new Date().getFullYear();
 
     return (
-        <footer className="border-t border-border bg-background" role="contentinfo">
-            <div className="mx-auto max-w-container px-6 md:px-8 py-16 md:py-24">
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 md:gap-8">
-                    {/* Brand & Info */}
-                    <div className="col-span-2 lg:col-span-2">
-                        <Link href="/" className="inline-block group mb-6 select-none" aria-label="Brynex Labs — Home">
-                            <div className="flex flex-col items-start leading-none group-hover:opacity-80 transition-opacity duration-300">
-                                <span className="font-extrabold text-2xl tracking-tighter text-foreground">
-                                    BRYNEX
-                                </span>
-                                <span className="text-[10px] font-bold tracking-[0.35em] text-foreground-muted uppercase ml-0.5 translate-y-[-2px]">
-                                    LABS
-                                </span>
-                            </div>
+        <footer className="relative isolate overflow-hidden bg-[#0B0B0F] text-white" aria-labelledby="footer-heading">
+            <h2 id="footer-heading" className="sr-only">Site footer</h2>
+
+            {/* Soft brand glow, top-left. */}
+            <div className="pointer-events-none absolute -left-40 -top-56 -z-10 h-[520px] w-[720px] bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.28)_0%,transparent_65%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#FB923C]/50 to-transparent" aria-hidden="true" />
+
+            <div className="mx-auto max-w-container px-6 pt-16 md:px-8 md:pt-20">
+                <div className="grid grid-cols-1 gap-x-10 gap-y-12 xl:grid-cols-12">
+                    {/* Brand + contact */}
+                    <div className="xl:col-span-4">
+                        <Link href="/" aria-label="Brynex Labs, home" className={`inline-flex select-none flex-col items-start leading-none ${RING}`}>
+                            <span className="text-2xl font-extrabold tracking-tighter text-white">BRYNEX</span>
+                            <span className="ml-0.5 -translate-y-[2px] text-[10px] font-bold uppercase tracking-[0.35em] text-white/60">LABS</span>
                         </Link>
-                        <p className="text-foreground-secondary text-base leading-relaxed max-w-sm mb-8">
-                            An AI and software development company from India. Senior engineers who build AI agents, LLM apps, SaaS products and MVPs for clients worldwide, and run our own product, Clinizy Care.
+                        <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/80">
+                            An AI and software development company in India. Senior engineers who build AI agents, LLM apps, SaaS
+                            products and MVPs for clients worldwide, and run our own product, Clinizy Care.
                         </p>
-                        
-                        <div className="space-y-4">
-                            <a href="mailto:hello@brynex.in" className="block text-foreground font-bold hover:text-accent transition-colors">
-                                hello@brynex.in
-                            </a>
-                            <a href={whatsappHref()} target="_blank" rel="noopener" className="block text-foreground-secondary text-sm font-semibold hover:text-accent transition-colors">
-                                Call / WhatsApp {SITE_PHONE_DISPLAY}
-                            </a>
-                            <div className="flex gap-4">
-                                <a href="https://www.linkedin.com/company/brynexlabs" target="_blank" rel="noopener noreferrer" className="text-foreground-muted hover:text-foreground transition-colors">
-                                    <span className="sr-only">LinkedIn</span>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+
+                        <ul className="mt-6 space-y-1 text-[14px] font-medium text-white/90">
+                            <li className="flex items-center gap-2.5">
+                                <Mail size={15} className={`${ACCENT} shrink-0`} aria-hidden="true" />
+                                <a href={`mailto:${SITE_EMAIL}`} className={`inline-flex min-h-7 items-center rounded-sm hover:text-white ${RING}`}>{SITE_EMAIL}</a>
+                            </li>
+                            <li className="flex items-center gap-2.5">
+                                <Phone size={15} className={`${ACCENT} shrink-0`} aria-hidden="true" />
+                                <a href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')} target="_blank" rel="noopener" className={`inline-flex min-h-7 items-center rounded-sm hover:text-white ${RING}`}>
+                                    {SITE_PHONE_DISPLAY} <span className="ml-1.5 text-white/60">(call or WhatsApp)</span>
                                 </a>
-                                <a href="https://x.com/brynexlabs" target="_blank" rel="noopener noreferrer" className="text-foreground-muted hover:text-foreground transition-colors">
-                                    <span className="sr-only">X (Twitter)</span>
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                            </li>
+                            <li className="flex min-h-7 items-center gap-2.5 text-white/80">
+                                <MapPin size={15} className={`${ACCENT} shrink-0`} aria-hidden="true" />
+                                India · working with teams worldwide
+                            </li>
+                        </ul>
+
+                        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-[13px] font-medium text-white/85 ring-1 ring-white/10">
+                            <Clock size={13} className={ACCENT} aria-hidden="true" />
+                            Reply within one business day · Mon–Sat, 10:00–19:00 IST
+                        </p>
+
+                        <div className="mt-6 flex items-center gap-2">
+                            {SOCIAL.map(({ label, href, Icon }) => (
+                                <a
+                                    key={label}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-white/80 ring-1 ring-white/10 transition-colors hover:bg-[#FB923C] hover:text-[#0B0B0F] ${RING}`}
+                                >
+                                    <Icon size={16} aria-hidden="true" />
+                                    <span className="sr-only">Brynex Labs on {label}</span>
                                 </a>
-                            </div>
+                            ))}
                         </div>
                     </div>
 
-                    {/* Services Column */}
-                    <div>
-                        <h3 className="text-foreground text-sm font-bold uppercase tracking-widest mb-6 border-l-2 border-accent pl-4">Services</h3>
-                        <ul className="space-y-4" role="list">
-                            {services.map(service => (
-                                <li key={service.slug}>
-                                    <Link
-                                        href={`/services/${service.slug}`}
-                                        className="text-foreground-secondary text-sm hover:text-foreground transition-colors duration-200"
-                                    >
-                                        {service.shortTitle ?? service.title}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Products Column — sitewide link to our own product uses the brand name only */}
-                    <div>
-                        <h3 className="text-foreground text-sm font-bold uppercase tracking-widest mb-6 border-l-2 border-accent pl-4">Our products</h3>
-                        <ul className="space-y-4" role="list">
-                            <li>
-                                <a
-                                    href={CLINIZY.url}
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="text-foreground-secondary text-sm font-semibold hover:text-foreground transition-colors duration-200"
-                                >
-                                    {CLINIZY.name}
-                                </a>
-                                <span className="block text-foreground-muted text-xs mt-1">{CLINIZY.category}</span>
-                            </li>
-                            <li>
-                                <Link
-                                    href="/products"
-                                    className="text-foreground-secondary text-sm hover:text-foreground transition-colors duration-200"
-                                >
-                                    All products
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Company Column */}
-                    <div>
-                        <h3 className="text-foreground text-sm font-bold uppercase tracking-widest mb-6 border-l-2 border-accent pl-4">Company</h3>
-                        <ul className="space-y-4" role="list">
-                            {[
-                                { label: 'About', href: '/about' },
-                                { label: 'Case Studies', href: '/case-studies' },
-                                { label: 'Pricing', href: '/pricing' },
-                                { label: 'Cost Estimator', href: '/tools/software-cost-estimator' },
-                                { label: 'Hire AI Developers', href: '/hire-ai-developers' },
-                                { label: 'Healthcare Software', href: '/industries/healthcare' },
-                                { label: 'AI Development in India', href: '/ai-development-company-in-india' },
-                                { label: 'Careers', href: '/careers' },
-                                { label: 'Blog', href: '/blog' },
-                                { label: 'Contact', href: '/contact' },
-                            ].map(link => (
-                                <li key={link.label}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-foreground-secondary text-sm hover:text-foreground transition-colors duration-200"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Legal Column */}
-                    <div>
-                        <h3 className="text-foreground text-sm font-bold uppercase tracking-widest mb-6 border-l-2 border-accent pl-4">Legal</h3>
-                        <ul className="space-y-4" role="list">
-                            {[
-                                { label: 'Privacy Policy', href: '/privacy' },
-                                { label: 'Terms of Service', href: '/terms' },
-                            ].map(link => (
-                                <li key={link.label}>
-                                    <Link
-                                        href={link.href}
-                                        className="text-foreground-secondary text-sm hover:text-foreground transition-colors duration-200"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                    {/* Link columns */}
+                    <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 xl:col-span-8">
+                        {COLUMNS.map((col) => (
+                            <div key={col.title}>
+                                <h3 className={`mb-3 text-[13px] font-semibold ${ACCENT}`}>{col.title}</h3>
+                                <ul>
+                                    {col.links.map((link) => (
+                                        <li key={link.href}><FooterLink link={link} /></li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </nav>
                 </div>
 
-                {/* Divider + Copyright */}
-                <div className="mt-20 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
-                        <p className="text-foreground-muted text-xs tracking-wide">
-                            &copy; {currentYear}{' '}
-                            <span className="text-foreground font-semibold">Brynex Labs</span>
-                            <span className="mx-2 text-border">·</span>
-                            Precision Engineering. Global Reach.
-                        </p>
-                        <div className="hidden md:block w-px h-3 bg-border" />
-                        <div className="flex items-center gap-4">
-                            <span className="flex items-center gap-1.5 text-foreground-muted text-xs">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-accent opacity-80" aria-hidden="true">
-                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
-                                </svg>
-                                Based in&nbsp;<span className="text-accent font-medium">India</span>
-                            </span>
-                            <span className="text-border text-xs">·</span>
-                            <span className="flex items-center gap-1.5 text-foreground-muted text-xs">
-                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-foreground-muted" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                                </svg>
-                                Working Globally
-                            </span>
-                        </div>
+                {/* Popular guides: internal links into the most useful buyer guides. */}
+                <nav aria-label="Popular guides" className="mt-12 flex flex-col gap-3 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:gap-4">
+                    <span className="shrink-0 text-[13px] font-semibold text-white">Popular guides</span>
+                    <ul className="flex flex-wrap gap-2">
+                        {POPULAR_GUIDES.map((g) => (
+                            <li key={g.href}>
+                                <Link href={g.href} className={`inline-flex rounded-full px-3 py-1 text-[13px] font-medium text-white/75 ring-1 ring-white/15 transition-colors hover:bg-[#FB923C]/10 hover:text-white ${RING}`}>
+                                    {g.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
+
+            {/* Trust facts */}
+            <div className="border-t border-white/10">
+                <ul className="mx-auto flex max-w-container flex-wrap gap-x-5 gap-y-2 px-6 py-4 md:px-8">
+                    {TRUST_FACTS.map((fact) => (
+                        <li key={fact} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/80">
+                            <ShieldCheck size={14} className={`${ACCENT} shrink-0`} aria-hidden="true" />
+                            {fact}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            {/* Bottom bar */}
+            <div className="border-t border-white/10">
+                <div className="mx-auto flex max-w-container flex-col gap-4 px-6 pb-24 pt-5 text-[13px] text-white/75 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:pb-6">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <span>© {year} <span className="font-semibold text-white">Brynex Labs</span></span>
+                        <span className="hidden h-4 w-px bg-white/15 sm:block" aria-hidden="true" />
+                        <a href="https://clinizy.in" target="_blank" rel="noopener" className={`inline-flex items-center gap-1 rounded-sm hover:text-white ${RING}`}>
+                            Makers of <span className="font-semibold text-white">Clinizy Care</span> <ArrowUpRight size={12} aria-hidden="true" />
+                        </a>
+                        <nav aria-label="Legal" className="flex items-center gap-x-4">
+                            {LEGAL_ITEMS.map((l) => (
+                                <Link key={l.href} href={l.href} className={`rounded-sm hover:text-white ${RING}`}>{l.label}</Link>
+                            ))}
+                        </nav>
                     </div>
-                    <div className="flex items-center gap-4">
-                        <ThemeToggle />
+                    <div className="flex items-center gap-3 lg:pr-20">
+                        <ThemeToggle variant="onDark" />
+                        <BackToTop />
                     </div>
                 </div>
             </div>
