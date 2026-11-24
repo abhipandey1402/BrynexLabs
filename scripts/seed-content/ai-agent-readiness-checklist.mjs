@@ -1,105 +1,144 @@
 export default {
     slug: 'ai-agent-readiness-checklist',
     title: 'AI Agent Readiness Checklist: 12 Things Your Business Needs Before You Build',
-    excerpt: 'Your business is ready for AI agents when you have a specific high-volume workflow, clean accessible data, system APIs the agent can act through, clear decision boundaries, and a named owner. This 12-point checklist shows how to assess readiness before you spend a rupee on a build.',
+    seoTitle: 'AI Agent Readiness Checklist: 12-Point Self-Assessment',
+    excerpt: 'Your business is ready for AI agents when you can name one high-volume workflow, the agent can reach its data and systems, and one person owns the result. This 12-point checklist scores data, permissions, governance, DPDP and skills before you spend on a build.',
     author: 'Abhi Pandey',
     category: 'AI',
-    seoDescription: 'An AI agent readiness checklist: the 12 things your business needs in place — data, systems, governance, ownership — before you build and deploy an AI agent.',
-    relatedServices: ['ai-agents-automation'],
-    techTags: ['RAG', 'LangChain', 'vector database', 'data readiness'],
+    seoDescription: 'AI agent readiness checklist: score your business on 12 points covering data, systems, permissions, governance, DPDP compliance and skills before you build.',
+    relatedServices: ['ai-consulting', 'ai-agents-automation'],
+    techTags: ['AI readiness assessment', 'Data readiness', 'DPDP Act', 'LLM evals', 'Observability', 'Human-in-the-loop'],
     content: `
-        <p>Most businesses are closer to ready than they think for a narrow AI agent, and further than they think for an ambitious one. The honest test is short: do you have a specific, repetitive, high-volume workflow, the data and system access an agent needs to do it, and a named person accountable for the outcome? If the answer is yes, you can run a useful pilot in weeks. If it's no, no model or framework will rescue the project.</p>
-
-        <p>Readiness is not a feeling. According to Gartner (2025), more than 40% of agentic AI projects will be canceled by the end of 2027 &mdash; blamed on unclear value, rising costs, and weak risk controls. Most of those are readiness failures, decided before anyone writes a line of code. This 12-point checklist is how you land in the surviving 60%.</p>
+        <p>Your business is ready for an AI agent when three things are true: you can name one repetitive, high-volume workflow worth automating, the agent can reach the data and systems that workflow depends on, and one person owns the result. Score those, plus nine supporting checks on data, permissions, governance and DPDP compliance, with the 12-point AI agent readiness checklist below before you spend on a build.</p>
+        <p>Most organisations are not there yet, and that is normal. Deloitte's <a href="https://www.deloitte.com/us/en/about/press-room/state-of-ai-report-2026.html">State of AI in the Enterprise 2026</a> found only 21% of companies have a mature governance model for autonomous agents, even though close to three-quarters plan to deploy agentic AI within two years. Gartner, as reported by <a href="https://www.freevacy.com/news/gartner/gartner-reveals-60-of-ai-projects-with-data-issues-will-fail/6155">Freevacy</a>, predicts that through 2026 organisations will abandon 60% of AI projects that lack AI-ready data. Readiness work is cheaper than a cancelled project.</p>
 
         <h2>Key takeaways</h2>
         <ul>
-            <li><strong>Readiness beats model choice.</strong> Gartner (2025) expects over 40% of agentic AI projects to be canceled by the end of 2027 &mdash; and most causes are readiness gaps, not technology.</li>
-            <li><strong>Governance is the common blind spot.</strong> Only about 21% of organizations have mature governance for agentic AI, per Deloitte (2026), meaning roughly four in five deploy without it.</li>
-            <li><strong>Data is the real prerequisite.</strong> An agent is only as good as the source of truth it can read; clean, accessible data is the strongest predictor of a pilot that ships.</li>
-            <li><strong>Start narrow.</strong> One specific, high-volume, rules-heavy workflow with a measurable baseline beats a broad "AI strategy."</li>
-            <li><strong>Score it first.</strong> Use the 12-point checklist and the ready/not-ready scorecard below before you commit budget.</li>
+            <li><strong>Readiness belongs to a task, not a company.</strong> A ten-person firm with one clean, documented workflow is more ready than an enterprise with a hundred vague ones.</li>
+            <li><strong>Data and access decide most pilots.</strong> If you cannot export 90 days of labelled records from one source of truth, fix that before you build.</li>
+            <li><strong>Operational controls are part of readiness.</strong> Least-privilege permissions, a kill switch, rollback, audit logs and cost caps should exist before launch, not after an incident.</li>
+            <li><strong>Indian businesses need a DPDP line item.</strong> Most obligations under the DPDP Rules 2025 apply from 13 May 2027, and agents that log personal data are in scope.</li>
+            <li><strong>Score before you spend.</strong> Nine or more out of 12 means you are ready for a scoped pilot; below six, start with data and governance.</li>
         </ul>
 
-        <h2>Is your business ready for AI agents?</h2>
-        <p>You are ready for an AI agent when three things are true at once: you have a clearly defined task worth automating, the agent can reach the data and systems that task depends on, and one person owns the result. Everything else is detail you can fix during a pilot.</p>
-
-        <p>Adoption is broad but shallow, which tells you readiness is uneven across the market. McKinsey's State of AI 2025 found 62% of organizations are experimenting with AI agents while only 23% are scaling them. The gap between those two numbers is almost entirely readiness &mdash; data, integration, governance, and ownership &mdash; not a shortage of capable models.</p>
-
-        <p>A quick self-test: pick one workflow and ask whether you could write down, in plain language, the exact inputs, the steps, the systems involved, and what a good outcome looks like. If you can't describe it clearly enough for a new hire to follow, an agent can't do it either. Vagueness in the brief becomes unpredictability in production.</p>
-
-        <p>Notice what's not on that list. You don't need a dedicated AI team, a data-science function, or a large budget to be ready for a first agent. Readiness is about the shape of the problem, not the size of the company. A ten-person firm with one clean, well-documented workflow is more ready than an enterprise sitting on a hundred half-defined ones. The mistake we see most often is treating readiness as a maturity milestone to reach someday, when it's really a property of the specific task in front of you.</p>
-
-        <h2>What do you need in place before deploying an AI agent?</h2>
-        <p>Before deployment you need six things: a scoped use case, accessible data, system and API access, clear decision boundaries, a guardrails-and-evaluation plan, and governance. Those six are the difference between a demo that impresses in a meeting and something you actually trust to run unattended.</p>
-
-        <p>The most under-resourced of the six is governance. Deloitte (2026) reports that only around 21% of organizations have mature governance for agentic AI, which means roughly four in five are shipping agents without clear rules for data handling, escalation, and audit trails. That is exactly the "weak risk controls" Gartner ties to cancellations &mdash; the gap is rarely the model, and almost always the operating discipline around it.</p>
-
-        <p>Access is the other quiet blocker, and it's easy to miss in a slick demo. An agent that can read your data but can't act on it is just a faster search box, not an agent. Before you scope the work, confirm that the systems the task touches expose APIs or integration hooks, and that someone with the authority to do so can approve the credentials to use them. In practice, this single check rescues more stalled projects than any model upgrade or round of prompt-tuning ever will.</p>
-
-        <p>You don't need all six at enterprise grade for a first pilot. You need them at pilot grade: a small, well-understood task, read access to real data, a sandbox the agent can act in safely, and a human reviewing outputs. If you want the full cost picture of that pilot before you commit, our guide on <a href="/blog/how-much-do-ai-agents-cost-2026">how much AI agents cost in 2026</a> breaks down both build and monthly run costs.</p>
-
-        [CTA]
-
-        <h2>The Brynex 12-point AI agent readiness checklist</h2>
-        <p>This is the checklist we run before quoting any agent build. Score each point yes, partial, or no. Every item maps directly to a reason projects survive or get canceled, so treat a run of "no" answers as a signal to prepare, not to push ahead.</p>
-
+        <h2>Is my business ready for AI agents?</h2>
+        <p>You are ready when you can describe one workflow clearly enough for a new hire to follow: the inputs, the steps, the systems involved and what a good outcome looks like. If you cannot write that down, an agent cannot do it either. Vagueness in the brief becomes unpredictability in production.</p>
+        <p>Run this three-question test first:</p>
         <ol>
-            <li><strong>A specific, named workflow.</strong> Not "use AI in support" but "draft first-response replies to billing questions in the ticket queue." Narrow scope is the single biggest predictor of success; broad mandates are where budgets quietly disappear.</li>
-            <li><strong>A measurable baseline.</strong> Know today's numbers before you start: volume per week, minutes per task, cost per resolution, current error rate. Without a baseline you can't prove value, and unproven value is the top reason Gartner (2025) cites for cancellations.</li>
-            <li><strong>A queryable source of truth.</strong> The data the task depends on lives in a system the agent can read reliably &mdash; a database, CRM, or ticketing tool &mdash; not in someone's memory or a folder of PDFs no one maintains.</li>
-            <li><strong>A grounding knowledge base.</strong> For anything answer-shaped, the agent needs curated, current documents to retrieve from. That is what a retrieval-augmented generation (RAG) layer feeds on; see our <a href="/blog/rag-pipeline-business-knowledge-guide">guide to building a RAG pipeline on your company knowledge</a>.</li>
-            <li><strong>System and API access.</strong> If the agent must do something &mdash; update a record, send a message, issue a refund &mdash; those systems need APIs or integration points, and someone has to approve the credentials. Read-only is easy; write access needs explicit sign-off.</li>
-            <li><strong>Clear decision boundaries.</strong> Write down what the agent may do on its own versus what it must escalate. A workable default: automate reversible, low-cost actions, and require human approval for anything expensive or hard to undo.</li>
-            <li><strong>A human-in-the-loop path.</strong> Every agent needs a clean handoff to a person for the cases it shouldn't handle alone. Define the trigger, the queue it lands in, and the response time the human owes it.</li>
-            <li><strong>A guardrails and evaluation plan.</strong> Decide up front how you'll test the agent before launch and monitor it after &mdash; accuracy checks, refusal rules, logging. Quality is the number-one barrier to production agents (LangChain, 2025), so this is not optional. Our note on <a href="/blog/ai-agent-guardrails-evals-production">guardrails and evals in production</a> covers the mechanics.</li>
-            <li><strong>A named owner.</strong> One accountable human, not a committee. They own the metrics, approve any change to the agent's boundaries, and decide when to expand or stop.</li>
-            <li><strong>Governance and compliance.</strong> Rules for PII, data residency, retention, and an audit log of what the agent did and why. Deloitte (2026) found only about 21% of organizations have this maturity, so getting it right is a genuine advantage, not just box-ticking.</li>
-            <li><strong>Budget aligned to scope.</strong> A pilot budget kept separate from the ongoing run cost, with realistic expectations for both. Pilots at Brynex Labs start at ₹49,999; the point of a pilot is to buy evidence cheaply before committing to a larger build.</li>
-            <li><strong>Success criteria and a kill switch.</strong> Agree in advance what "working" means in numbers, and the threshold at which you pause or stop. A pre-agreed kill switch is what separates a disciplined pilot from a project that drifts for a year with no one willing to call it.</li>
+            <li><strong>Is there a named workflow?</strong> Not "use AI in support" but "draft first replies to billing questions in the ticket queue".</li>
+            <li><strong>Can the agent reach what it needs?</strong> Read access to the data, and APIs for any action it must take.</li>
+            <li><strong>Does one person own the outcome?</strong> Someone who owns the metric and can approve changes to what the agent may do.</li>
         </ol>
+        <p>Three yeses mean a pilot is worth scoping. The 12-point checklist below then tells you what to prepare. Notice what is missing: you do not need an in-house AI team or a data science function to be ready for a first agent. That matters in India, where the <a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">EY-CII AIdea of India: Outlook 2026</a> report found 59% of organisations cite a persistent shortage of skilled AI talent, and more than 95% allocate under 20% of IT budget to AI and ML. Partnering for the build is common; owning the outcome cannot be outsourced.</p>
+        <p>If the workflow is purely rule-based, an agent may be the wrong tool; our comparison of <a href="/blog/ai-agents-vs-rpa-vs-zapier-which-automation-fits">AI agents, RPA and Zapier</a> helps you check.</p>
 
-        <h2>What data do you need to build an AI agent?</h2>
-        <p>You need three data assets: a reliable system of record the agent can read, a curated knowledge base to ground its answers, and enough examples of the task done well to evaluate it against. Volume matters far less than cleanliness and access.</p>
-
-        <p>The system of record is the structured data behind the task &mdash; customers, orders, tickets, transactions. The knowledge base is the unstructured content the agent reasons over: policies, SOPs, product docs, past resolutions. The evaluation set is a few dozen real cases with known-good outcomes you can score the agent against, so "good enough to ship" is a measured decision rather than a hunch.</p>
-
-        <p>In the pilots we run at Brynex Labs, the biggest predictor of a stalled project isn't the model or the framework &mdash; it's the absence of a clean, queryable source of truth. Teams with tidy data ship in weeks. Teams without it spend the first month just working out where their data actually lives and which copy is the correct one.</p>
-
-        <p>You do not need a data lake or a year of cleanup before you begin. You need the specific slice the chosen workflow touches to be accurate, accessible, and current. Fix that slice, ship the pilot, and widen the data footprint later once the value is proven.</p>
-
-        <h2>How do you assess AI agent readiness?</h2>
-        <p>Assess readiness by scoring each checklist point and checking it against the "not ready" signals below. If any single row lands firmly in the not-ready column, fix that first &mdash; a strong score everywhere else won't compensate for one broken dimension.</p>
-
+        <h2>The 12-point AI agent readiness checklist</h2>
+        <p>This is the checklist we run before quoting any agent build. Score each point yes, partial or no, and collect the evidence in the last column, because "we think so" is not a yes. Copy the table into a spreadsheet and fill it in with the person who owns the workflow.</p>
         <table>
             <thead>
-                <tr><th>Dimension</th><th>Ready looks like</th><th>Not ready looks like</th></tr>
+                <tr><th>#</th><th>Checkpoint</th><th>What good looks like</th><th>Evidence to check</th></tr>
             </thead>
             <tbody>
-                <tr><td>Use case</td><td>One specific, high-volume, rules-heavy task</td><td>"Add AI everywhere" with no single owner task</td></tr>
-                <tr><td>Data</td><td>Clean, accessible system of record plus current docs</td><td>Data siloed, stale, or trapped in people's heads</td></tr>
-                <tr><td>Systems</td><td>APIs exist and credentials can be approved</td><td>No integration points; manual-only systems</td></tr>
-                <tr><td>Boundaries</td><td>Autonomous vs escalate is written down</td><td>No one has decided what the agent may do alone</td></tr>
-                <tr><td>Governance</td><td>PII, retention, and audit logging defined</td><td>No policy and no record of agent actions</td></tr>
-                <tr><td>Ownership</td><td>One accountable person with success metrics</td><td>A committee, or no owner at all</td></tr>
+                <tr><td>1</td><td>A named workflow</td><td>One task, one queue, written in a sentence a new hire understands</td><td>The written brief and the queue or inbox it lives in</td></tr>
+                <tr><td>2</td><td>A measured baseline</td><td>Weekly volume, minutes per task, cost per item and error rate known today</td><td>Last month's report or a two-week time study</td></tr>
+                <tr><td>3</td><td>An accountable owner</td><td>One person owns the metric and approves changes to the agent's limits</td><td>A named owner with authority in the project brief</td></tr>
+                <tr><td>4</td><td>One source of truth</td><td>The records the task depends on live in one queryable system</td><td>A 90-day export with clean, labelled fields</td></tr>
+                <tr><td>5</td><td>Current knowledge to ground answers</td><td>Policies, SOPs and product docs are current and owned</td><td>Last-updated dates and a named owner per document</td></tr>
+                <tr><td>6</td><td>An evaluation set</td><td>50 to 100 real cases with known-good outcomes</td><td>A labelled spreadsheet you can score the agent against</td></tr>
+                <tr><td>7</td><td>APIs and approved credentials</td><td>Every system the agent acts in has an API or integration hook</td><td>Written approval for each credential, read and write separately</td></tr>
+                <tr><td>8</td><td>Least-privilege permissions and cost caps</td><td>The agent can call only the tools it needs, with value and spend limits</td><td>A tool allowlist with argument limits and a monthly spend cap</td></tr>
+                <tr><td>9</td><td>Decision boundaries and handoff</td><td>What the agent may do alone vs escalate is written down</td><td>An escalation rule, a human queue and a response-time target</td></tr>
+                <tr><td>10</td><td>Audit log, kill switch and rollback</td><td>Every agent action is logged and can be paused or reversed</td><td>A tested off switch and a rollback procedure</td></tr>
+                <tr><td>11</td><td>DPDP and data handling</td><td>You know which personal data the agent sees, where it goes and how long logs are kept</td><td>A data-flow diagram, notices and vendor processing terms</td></tr>
+                <tr><td>12</td><td>Skills and budget to run it</td><td>Someone can maintain prompts, evals and integrations after launch, with a run budget</td><td>A named maintainer and a monthly run-cost line in the budget</td></tr>
             </tbody>
         </table>
-
-        <p>A simple scoring rule we use: count each yes as 1, partial as 0.5, and no as 0 across the 12 points. Nine or above and you're ready for a scoped pilot. Six to eight and you have targeted prep to do first. Below six, start with data and governance rather than a build &mdash; otherwise you'd be paying an engineering team to discover gaps you could have found on a whiteboard.</p>
+        <h3>How to score your readiness</h3>
+        <p>Count each yes as 1, partial as 0.5 and no as 0. Then read the total:</p>
+        <ul>
+            <li><strong>9 to 12:</strong> ready for a scoped pilot on this workflow.</li>
+            <li><strong>6 to 8.5:</strong> targeted preparation first, usually data, permissions or ownership.</li>
+            <li><strong>Below 6:</strong> start with data and governance, not a build. Otherwise you pay engineers to discover gaps a whiteboard session would have found.</li>
+        </ul>
+        <p>One override applies whatever the total: a "no" on points 3, 4 or 10 blocks launch. Without an owner, a source of truth or an off switch, a high score elsewhere does not make the project safe.</p>
 
         [CTA]
 
-        <h3>Which readiness gap should you fix first?</h3>
-        <p>Fix data access first, then decision boundaries, then governance. Data is the longest pole in the tent &mdash; you cannot ship without it, and cleaning it takes real calendar time. Boundaries and governance are comparatively cheap to define and prevent the expensive mistakes. If your real gap is that the workflow itself is fuzzy, the cheapest fix is to sharpen the brief until a new hire could follow it, then re-score.</p>
+        <h2>What data do you need to build an AI agent?</h2>
+        <p>You need three data assets: a reliable system of record the agent can read, a curated knowledge base to ground its answers, and a set of real examples to test it against. Volume matters far less than cleanliness and access.</p>
+        <p>The system of record holds the structured data behind the task: customers, orders, tickets, invoices. The knowledge base is what the agent reasons over: policies, SOPs, product documents and past resolutions, usually served through a retrieval layer (see our <a href="/blog/rag-pipeline-business-knowledge-guide">RAG pipeline guide</a>). The evaluation set turns "good enough to ship" into a measured decision.</p>
+        <h3>A five-minute data readiness test</h3>
+        <ol>
+            <li>Can you export the last 90 days of records for this workflow, with the outcome labelled (approved, rejected, resolved, escalated)?</li>
+            <li>Is there one system everyone agrees is correct when two copies disagree?</li>
+            <li>Do the policy documents have an owner and a last-updated date from this year?</li>
+            <li>When a record is wrong, does someone fix it at the source rather than in a spreadsheet copy?</li>
+            <li>Could you hand 50 of those records to a new hire and get the same decisions your team makes?</li>
+        </ol>
+        <p>Two or more "no" answers mean data work comes first. Gartner's warning about abandoned projects comes from the same place: in the survey behind it, 63% of organisations lacked confidence in their data management practices for AI. That survey dates from July 2024, so treat it as background rather than a current measure. You do not need a data lake; you need the slice this workflow touches to be accurate, accessible and current.</p>
 
-        <h2>What are the prerequisites for a successful AI agent project?</h2>
-        <p>The prerequisites are the same twelve points, but three carry disproportionate weight: a narrow use case, clean data access, and an accountable owner. Get those three right and the rest are manageable. Get any of them wrong and no amount of engineering compensates.</p>
+        <h2>Which operational controls must be in place before launch?</h2>
+        <p>Before an agent touches live systems you need five controls: least-privilege permissions, spend and step caps, an audit log, a kill switch and a rollback path. Most readiness checklists skip these, yet they decide how bad a bad day gets.</p>
+        <p>The research shows why. The <a href="https://arxiv.org/html/2512.04123v3">Measuring Agents in Production</a> study, led by UC Berkeley researchers (306 survey responses and 20 case studies, April to November 2025), found 69% of deployed agents retrieve confidential data and 74% rely on human-in-the-loop evaluation. It also found 68% execute fewer than 10 steps before human intervention. Production agents are bounded, supervised and close to sensitive data, so the controls have to match.</p>
+        <table>
+            <thead>
+                <tr><th>Control</th><th>What it means in practice</th><th>Ready when</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Least privilege</td><td>The agent gets only the tools and records the task needs, read and write separated</td><td>Each tool is on an allowlist with argument limits</td></tr>
+                <tr><td>Spend and step caps</td><td>Hard limits on model spend, tool calls and loop length per run</td><td>A runaway run stops itself and alerts someone</td></tr>
+                <tr><td>Audit log</td><td>Every input, retrieval, tool call and output is recorded</td><td>You can reconstruct any decision a week later</td></tr>
+                <tr><td>Kill switch</td><td>One action pauses the agent and routes work to humans</td><td>It has been tested, not just designed</td></tr>
+                <tr><td>Rollback</td><td>Agent actions can be reversed or compensated</td><td>You know how to undo a wrong refund or update</td></tr>
+            </tbody>
+        </table>
+        <p>Observability is becoming standard among teams that ship. In LangChain's <a href="https://www.langchain.com/state-of-agent-engineering">State of Agent Engineering</a> survey, 94% of respondents with agents in production had some observability and 71.5% had full tracing. LangChain sells observability tooling, so read that as directional, but it sets the bar. Our <a href="/blog/ai-agent-guardrails-evals-production">guide to guardrails and evals in production</a> covers how to build these controls.</p>
 
-        <p>There's also a maturity prerequisite that doesn't fit neatly on a checklist: a willingness to run a small pilot, measure it honestly, and stop it if it doesn't work. The teams that succeed treat their first agent as an experiment with a fixed budget and a deadline, not a platform bet. It's also why an experienced partner helps &mdash; an <a href="/ai-development-company-in-india">AI development company in India</a> that has shipped agents before will spot the missing prerequisite in a scoping call rather than three months into a build.</p>
+        <h2>How does the DPDP Act affect AI agent readiness in India?</h2>
+        <p>If your agent processes the digital personal data of people in India, the Digital Personal Data Protection Act 2023 and the DPDP Rules 2025 apply to it, and most obligations bite from 13 May 2027. That is under six months away. An agent that reads customer records, stores transcripts or sends data to a model provider is part of your compliance scope.</p>
+        <h3>The dates that matter</h3>
+        <p>The Rules were notified in the Gazette dated 13 November 2025; the government's <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf">PIB backgrounder</a> gives 14 November and sets an 18-month phased compliance period. Law firm King, Stubb &amp; Kasiva, writing on <a href="https://www.legal500.com/intelligence/india/privacy/dpdp-act-and-rules-2025-the-2026-compliance-milestones-businesses-cant-afford-to-miss">Legal500</a>, lists the Consent Manager provisions from 13 November 2026 and the core obligations (notice, security safeguards, breach notification, retention and data principal rights) from 13 May 2027. Some commentary gives different dates for specific sections, so confirm on MeitY's site before you plan around them.</p>
+        <h3>What to add to your readiness review</h3>
+        <ul>
+            <li><strong>Data map:</strong> which personal data the agent reads, writes, logs and sends to third parties, including model providers.</li>
+            <li><strong>Notice and consent:</strong> the notice you give customers covers the purposes for which the agent processes their data.</li>
+            <li><strong>Minimisation:</strong> send the model only the fields the task needs, and keep personal details out of logs where you can.</li>
+            <li><strong>Retention:</strong> a written period for transcripts and traces, with deletion that actually runs.</li>
+            <li><strong>Rights and breaches:</strong> the PIB backgrounder says fiduciaries must respond to rights requests within 90 days, and a <a href="https://www.legal500.com/intelligence/india/food-drugs-healthcare-life-sciences/health-data-%26-the-dpdp-act%E2%80%94navigating-india%27s-healthcare-privacy-frontier">Samagra Law analysis on Legal500</a> notes breaches must be reported to the Data Protection Board within 72 hours. Your agent's logs need to support both.</li>
+            <li><strong>Processor terms:</strong> written data-processing terms with every vendor in the chain.</li>
+        </ul>
+        <p>Penalties are large: up to ₹250 crore for failing to maintain reasonable security safeguards, per the PIB backgrounder. Our <a href="/blog/dpdp-act-health-tech-builders">DPDP guide for builders</a> goes deeper. This section is general information, not legal advice; confirm specifics with your counsel.</p>
 
-        <h2>Where to start</h2>
-        <p>Readiness comes down to one question asked twelve times: is this specific enough, and can the agent reach what it needs? Score the checklist honestly, fix the one or two rows that fail, and run a small, measurable pilot instead of a broad program. That single discipline is what keeps you out of Gartner's 40% and closer to the 80% of organizations that Anthropic (2026) reports are seeing measurable ROI from agents.</p>
+        <h2>Which readiness gap should you fix first?</h2>
+        <p>Fix data access first, then decision boundaries, then governance. Data takes the longest calendar time and nothing ships without it. Boundaries and governance are cheap to write down and prevent the expensive mistakes. If the real problem is that the workflow itself is fuzzy, sharpen the brief until a new hire could follow it, then score again.</p>
+        <p>Budget is the other early decision. Keep the pilot budget separate from the run budget, and agree the success threshold and the stop threshold before you start. A Brynex agent pilot starts at ₹49,999 (2 to 4 weeks, plus GST); its job is to buy evidence cheaply. Our <a href="/blog/how-much-do-ai-agents-cost-2026">AI agent cost guide</a> covers build and monthly run costs.</p>
 
-        <p>If you'd like a second opinion, we run a short readiness review that scores your workflow against this checklist and tells you honestly whether to build now or prepare first. You can <a href="/contact">book a readiness assessment</a> to walk through it.</p>
+        <h2>How we run readiness reviews at Brynex Labs</h2>
+        <p>Our <a href="/services/ai-consulting">AI consulting</a> work usually starts with this checklist, filled in with the workflow owner. We look for the reason a project would fail, not the reason it might succeed, and we say "not yet" when the data or ownership is missing.</p>
+        <p>Three lessons from our own builds shape how we score:</p>
+        <ul>
+            <li><strong>Not every workflow needs an agent.</strong> On the <a href="/case-studies/healthcare-ai-platform-agent-roadmap">five-product healthcare AI platform</a> we engineered, three of the five products run on deterministic engines, and that was the right call. Add an agent only where it saves real time at acceptable risk.</li>
+            <li><strong>Keep facts in the database.</strong> In Clinizy Care, our hospital management software, every clinic's data is scoped by a fail-closed tenant guard on every query. Our planned AI features follow the same rule: the owner's morning brief (on the roadmap) takes every figure from a database query, and the AI only ranks and explains.</li>
+            <li><strong>Guard the input, not just the output.</strong> Bol, Clinizy's AI clinical notes feature (in early access), runs a guardrail that rejects non-clinical input before anything is drafted. Readiness includes deciding what the agent should refuse.</li>
+        </ul>
+        <p>If the score says build, we scope a pilot through our <a href="/services/ai-agents-automation">AI agents and automation</a> team. If it says prepare, we tell you which rows to fix and roughly what that involves.</p>
+
+        [CTA]
+
+        <h2>Frequently asked questions</h2>
+        <h3>How do I know if my business is ready for AI agents?</h3>
+        <p>You are ready for a first agent when you can name one specific, high-volume workflow, the agent can read the data and reach the systems that workflow uses, and one person owns the outcome. Score the 12-point checklist above: nine or more out of 12, with no "no" on ownership, source of truth or the kill switch, means a scoped pilot is sensible.</p>
+        <h3>What data do you need to build an AI agent?</h3>
+        <p>Three things: a system of record the agent can query, such as your CRM, ticketing tool or ERP; current documents to ground its answers, such as policies and SOPs; and 50 to 100 real examples with known-good outcomes to test it against. Cleanliness and access matter more than volume. You only need the slice of data the chosen workflow touches.</p>
+        <h3>What is an AI readiness assessment?</h3>
+        <p>An AI readiness assessment checks whether a specific workflow, its data, its systems and the people around it can support an AI system safely. A good one ends with a score and a short list of gaps to fix, not a slide deck. For agents, it should also cover permissions, kill switches, audit logs and, in India, DPDP obligations.</p>
+        <h3>How long does it take to get AI-ready?</h3>
+        <p>It depends on which rows fail. Writing down decision boundaries, naming an owner and setting spend caps can be done in days. Cleaning the data slice for one workflow, getting API credentials approved and building an evaluation set usually take longer, because they depend on other teams. Fix the slowest item first and run the pilot as soon as the blocking rows turn green.</p>
+        <h3>Do small businesses need an AI readiness assessment?</h3>
+        <p>Yes, but a light one. A small business can run the 12-point checklist in an afternoon with the person who owns the workflow. Small teams often score well on ownership and clarity, and poorly on data and access, because records live in spreadsheets and WhatsApp chats. Fixing that one data slice is usually the best first investment.</p>
+        <h3>Does the DPDP Act apply to AI agents?</h3>
+        <p>Yes, whenever the agent processes digital personal data covered by the Act. The Act does not treat AI separately; the agent is part of how you process data, so notice, purpose limits, security safeguards, retention and breach reporting all apply. Most obligations under the DPDP Rules 2025 take effect on 13 May 2027. This is general information, not legal advice.</p>
+
+        <p>Score the checklist honestly, fix the one or two rows that fail and run a small, measurable pilot rather than a broad programme. If you want a second opinion, our <a href="/services/ai-consulting">AI consulting team</a> runs readiness reviews against this checklist and tells you plainly whether to build now or prepare first.</p>
     `,
 };

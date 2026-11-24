@@ -8,7 +8,7 @@ import AIFeatureShowcase from '@/components/AIFeatureShowcase';
 import StartProjectButton from '@/components/StartProjectButton';
 import { BrowserFrame } from '@/components/DeviceFrame';
 import { CLINIZY } from '@/data/products';
-import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
+import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd, DEFAULT_OG } from '@/lib/seo';
 
 const TITLE = 'Products by Brynex Labs | Software We Build and Run';
 const DESCRIPTION =
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: '/products' },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: '/products', type: 'website' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: '/products', type: 'website' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -33,7 +34,7 @@ const reasons = [
     },
     {
         title: 'We pay the cloud bill',
-        body: 'A plan that starts at ₹1,999 a month only works on lean, well-designed infrastructure. We design for running cost from day one, because our own margins depend on it.',
+        body: 'A plan that starts at ₹1,499 a month only works on lean, well-designed infrastructure. We design for running cost from day one, because our own margins depend on it.',
     },
 ];
 

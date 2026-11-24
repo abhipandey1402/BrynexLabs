@@ -1,13 +1,16 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import SectionWrapper from '@/components/SectionWrapper';
-import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef } from '@/lib/seo';
+import StartProjectButton from '@/components/StartProjectButton';
+import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('AI Development Company in India | Brynex Labs', 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.'),
     title: 'AI Development Company in India | Brynex Labs',
     description: 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.',
     alternates: { canonical: '/ai-development-company-in-india' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'AI Development Company in India | Brynex Labs',
         description: 'Top AI development company in India — AI agents, LLM applications, RAG systems & custom software for clients in the USA, UK, Australia & India.',
         url: '/ai-development-company-in-india',
@@ -17,8 +20,10 @@ export const metadata: Metadata = {
 
 const offerings = [
     { title: 'AI Agent Development', href: '/services/ai-agents-automation', description: 'Autonomous, tool-using AI agents built on LangChain, LangGraph, and CrewAI that automate support, operations, and data workflows end-to-end.' },
-    { title: 'RAG & LLM Applications', href: '/services/ai-agents-automation', description: 'Retrieval-Augmented Generation over your documents, tickets, and databases using Pinecone, Qdrant, and pgvector — accurate, grounded AI on your own data.' },
+    { title: 'RAG & LLM Applications', href: '/services/rag-development', description: 'Retrieval-Augmented Generation over your documents, tickets, and databases using Pinecone, Qdrant, and pgvector — accurate, grounded AI on your own data.' },
     { title: 'Custom Software & SaaS Development', href: '/services/ai-native-software-engineering', description: 'Full-cycle product engineering: multi-tenant SaaS platforms, web & mobile apps, and cloud infrastructure — built AI-first with Next.js, Python, and AWS/GCP.' },
+    { title: 'Generative AI & AI Chatbots', href: '/services/generative-ai-development', description: 'LLM-powered features, copilots and website or WhatsApp chatbots built on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
+    { title: 'MVP Development', href: '/services/mvp-development', description: 'A production-ready MVP in 6–10 weeks from ₹99,999, fixed scope, built by senior engineers and ready for real users.' },
     { title: 'SaaS SEO & Organic Growth', href: '/services/saas-seo', description: 'Revenue-focused SEO for B2B SaaS companies — BOFU keywords, programmatic SEO, and CRO that turn organic traffic into demos and pipeline.' },
 ];
 
@@ -92,8 +97,9 @@ export default function AIDevelopmentCompanyIndiaPage() {
                         Brynex Labs builds production-grade AI agents, LLM applications, and custom software from India for startups and enterprises in the USA, UK, Australia, and India — senior engineers, fixed-scope pricing, and full IP ownership.
                     </p>
                     <div className="flex flex-wrap gap-4">
-                        <Link href="/contact" className="inline-flex items-center px-8 py-4 rounded-full bg-accent text-white font-bold hover:opacity-90 transition-opacity">
-                            Get a Free Consultation
+                        <StartProjectButton source="AI Dev India Hero" label="Get a free estimate" />
+                        <Link href="/pricing" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
+                            See pricing
                         </Link>
                         <Link href="/case-studies" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
                             See Our Results
@@ -154,9 +160,9 @@ export default function AIDevelopmentCompanyIndiaPage() {
                     <p className="text-foreground-secondary text-lg max-w-2xl mx-auto mb-8">
                         Free discovery call, fixed-scope proposal within 72 hours, and a team that ships to production — not just prototypes.
                     </p>
-                    <Link href="/contact" className="inline-flex items-center px-8 py-4 rounded-full bg-accent text-white font-bold hover:opacity-90 transition-opacity">
-                        Start Your Project
-                    </Link>
+                    <div className="flex justify-center">
+                        <StartProjectButton source="AI Dev India Footer" label="Start your project" />
+                    </div>
                 </div>
             </SectionWrapper>
         </div>

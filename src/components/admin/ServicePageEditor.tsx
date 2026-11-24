@@ -9,7 +9,7 @@ import {
     type CustomSectionLayout,
     CUSTOM_SECTION_LAYOUTS,
     resolveServiceTheme,
-} from '@/data/services';
+} from '@/data/service-types';
 import ServicePageClient from '@/components/ServicePageClient';
 import ServiceDesignPanel from './service-editor/ServiceDesignPanel';
 import { Field, Area, Card, StringListEditor, Repeater, FIELD_CLASS, LABEL_CLASS } from './service-editor/fields';

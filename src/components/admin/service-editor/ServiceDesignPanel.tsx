@@ -11,7 +11,7 @@ import {
     type ServiceButtonStyle,
     type ServiceDensity,
     type SectionBackground,
-} from '@/data/services';
+} from '@/data/service-types';
 import { isValidHex } from '@/lib/serviceTheme';
 import { LABEL_CLASS } from './fields';
 

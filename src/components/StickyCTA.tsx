@@ -36,7 +36,7 @@ export default function StickyCTA() {
                 */}
                 <div className="bg-background border border-border p-2 pr-2.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.15)] flex items-center justify-between gap-3 md:gap-5 ring-1 ring-white/5 mx-auto w-[90vw] md:w-auto max-w-[400px] md:max-w-none">
                     <span className="hidden md:inline-block pl-4 text-sm font-semibold text-foreground-secondary whitespace-nowrap">
-                        Ready to accelerate your engineering?
+                        Building with AI? Get a free, fixed-scope estimate.
                     </span>
                     <button 
                         onClick={() => {
@@ -45,7 +45,7 @@ export default function StickyCTA() {
                         }}
                         className="w-full md:w-auto bg-accent-gradient hover:brightness-110 transition-all text-white text-sm font-bold px-6 py-2.5 rounded-full flex items-center justify-center gap-2 shadow-button whitespace-nowrap"
                     >
-                        Start a project
+                        Get a free estimate
                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                             <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>

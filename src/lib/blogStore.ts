@@ -14,6 +14,7 @@ export interface BlogPostInput {
     category: BlogCategory;
     content: string;
     seoDescription: string;
+    seoTitle?: string;
     readTime?: string;
     relatedServices?: string[];
     techTags?: string[];
@@ -57,6 +58,7 @@ function toPost(doc: BlogPostDoc): BlogPost {
         category: doc.category,
         content: doc.content,
         seoDescription: doc.seoDescription,
+        ...(doc.seoTitle ? { seoTitle: doc.seoTitle } : {}),
         relatedServices: doc.relatedServices ?? [],
         techTags: doc.techTags ?? [],
         publishedAt: doc.publishedAt,
@@ -119,6 +121,8 @@ export function validatePostInput(raw: unknown): { input?: BlogPostInput; error?
     if (!BLOG_CATEGORIES.includes(category)) return { error: 'Choose a valid category.' };
     if (content.replace(/<[^>]+>/g, '').trim().length < 100) return { error: 'Article content is too short — write at least a few paragraphs.' };
     if (seoDescription.length < 50 || seoDescription.length > 170) return { error: 'SEO description should be 50–170 characters.' };
+    const seoTitle = str('seoTitle');
+    if (seoTitle.length > 70) return { error: 'SEO title should be 70 characters or fewer.' };
 
     const validServiceSlugs = new Set(services.map((s) => s.slug));
     const relatedServices = Array.isArray(body.relatedServices)
@@ -144,6 +148,8 @@ export function validatePostInput(raw: unknown): { input?: BlogPostInput; error?
             category,
             content: sanitizeContent(content),
             seoDescription,
+            // Omitted when blank so an update never wipes a stored value with null.
+            ...(seoTitle ? { seoTitle } : {}),
             readTime: str('readTime') || undefined,
             relatedServices,
             techTags,

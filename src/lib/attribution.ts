@@ -13,6 +13,7 @@ export interface Attribution {
     utmCampaign?: string;
     utmTerm?: string;
     utmContent?: string;
+    gclid?: string;
     referrer?: string;
     landingPage?: string;
 }
@@ -28,6 +29,7 @@ export function captureAttribution(): void {
             utmCampaign: params.get('utm_campaign') ?? undefined,
             utmTerm: params.get('utm_term') ?? undefined,
             utmContent: params.get('utm_content') ?? undefined,
+            gclid: params.get('gclid') ?? undefined,
             referrer: document.referrer && !document.referrer.includes(window.location.hostname)
                 ? document.referrer
                 : undefined,

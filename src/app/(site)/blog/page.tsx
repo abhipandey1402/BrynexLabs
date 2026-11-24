@@ -1,4 +1,5 @@
 import { getAllPosts } from '@/lib/blogService';
+import { DEFAULT_OG, getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
 import BlogIndexClient from '@/components/blog/BlogIndexClient';
 import SectionWrapper from '@/components/SectionWrapper';
 import { Metadata } from 'next';
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering, and SaaS SEO — written by the senior engineers at Brynex Labs.',
     alternates: { canonical: '/blog' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'AI, SaaS & Software Engineering Blog | Brynex Labs',
         description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering, and SaaS SEO — written by the senior engineers at Brynex Labs.',
         url: '/blog',
@@ -29,14 +31,34 @@ export const metadata: Metadata = {
 export default async function BlogIndex() {
     const allPosts = await getAllPosts();
 
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                ...getWebPageJsonLd({
+                    type: 'CollectionPage',
+                    name: 'Brynex Labs blog: AI, SaaS and software engineering guides',
+                    description: 'Practical guides on AI agents, RAG, LLM apps, SaaS architecture, MVP development and costs in India.',
+                    path: '/blog',
+                }),
+                mainEntity: getItemListJsonLd(allPosts.map((p) => ({ name: p.title, href: `/blog/${p.slug}` }))),
+            },
+            getBreadcrumbJsonLd([
+                { name: 'Home', href: '/' },
+                { name: 'Blog', href: '/blog' },
+            ]),
+        ],
+    };
+
     return (
         <SectionWrapper className="pt-32 pb-24">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <div className="text-center mb-16 animate-fade-in-up">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight mb-6 mt-6">
-                    Engineering <span className="text-accent">Insights</span>
+                    AI &amp; Software Engineering <span className="text-accent">Guides</span>
                 </h1>
                 <p className="text-lg md:text-xl text-foreground-secondary max-w-2xl mx-auto">
-                    Architectural deep-dives, infrastructure strategies, and tactical guides to building modern software at scale.
+                    Practical, sourced guides on AI agents, RAG, SaaS architecture, MVPs and what it all costs, written by the engineers who build it.
                 </p>
             </div>
 

@@ -1,13 +1,16 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 import SectionWrapper from '@/components/SectionWrapper';
 import Engagement from '@/components/sections/Engagement';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('How We Work | Agile Software Development Process | Brynex Labs', 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.'),
     title: 'How We Work | Agile Software Development Process | Brynex Labs',
     description: 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.',
     alternates: { canonical: '/how-we-work' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'How We Work | Agile Software Development Process | Brynex Labs',
         description: 'Our 6-phase agile software development process — from discovery and architecture to deployment and scaling.',
         url: '/how-we-work'
@@ -57,7 +60,7 @@ export default function HowWeWorkPage() {
     return (
         <div className="pt-32 pb-16">
             <SectionWrapper>
-                <div className="max-w-6xl mx-auto">
+                <div>
                     {/* Header */}
                     <div className="mb-24 text-center">
                         <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">

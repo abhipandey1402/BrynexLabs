@@ -1,7 +1,8 @@
 'use client';
 
 import { Fragment, useState, useEffect } from 'react';
-import { ServiceDetail, CustomSection, resolveServiceTheme } from '@/data/services';
+import Link from 'next/link';
+import { ServiceDetail, CustomSection, resolveServiceTheme } from '@/data/service-types';
 import { buildThemeStyle, SECTION_BG_CLASS, DENSITY_SECTION_CLASS, BUTTON_STYLE_CLASS } from '@/lib/serviceTheme';
 import SectionWrapper from './SectionWrapper';
 import Button from './Button';
@@ -61,9 +62,8 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
         </>
     );
     const heroHook = inV?.hook ?? service.hook ?? service.description;
-    const answerSummary = market === 'IN' && service.marketIN?.hook
-        ? service.marketIN.hook
-        : service.description;
+    const answerSummary = service.answerSummary
+        ?? (market === 'IN' && service.marketIN?.hook ? service.marketIN.hook : service.description);
 
     /** Surface tint + density padding for a body section. */
     const sec = (key: string) => {
@@ -80,7 +80,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
         if (cs.layout === 'cta') {
             return (
                 <SectionWrapper className={`text-center ${densityClass}`.trim()}>
-                    <div className="max-w-3xl mx-auto py-14 px-8 rounded-3xl bg-accent-gradient shadow-glow relative overflow-hidden">
+                    <div className="py-14 px-8 rounded-3xl bg-accent-gradient shadow-glow relative overflow-hidden">
                         <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-white/5 pointer-events-none" />
                         <div className="relative z-10">
                             {heading && <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">{heading}</h2>}
@@ -96,23 +96,22 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
 
         return (
             <SectionWrapper className={sec(cs.id)}>
-                <div className={cs.layout === 'cards' ? '' : 'max-w-4xl mx-auto'}>
+                <div>
                     {(cs.eyebrow || heading || cs.subheading) && (
-                        <div className="text-center mb-12">
-                            {cs.eyebrow && <SectionBadge label={cs.eyebrow} />}
+                        <div className="mb-12 max-w-4xl">
                             {heading && <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{heading}</h2>}
-                            {cs.subheading && <p className="text-foreground-secondary text-lg max-w-2xl mx-auto">{cs.subheading}</p>}
+                            {cs.subheading && <p className="text-foreground-secondary text-lg max-w-2xl">{cs.subheading}</p>}
                         </div>
                     )}
 
                     {cs.layout === 'text' && (
-                        <div className="max-w-3xl mx-auto text-center space-y-4">
+                        <div className="max-w-3xl space-y-4">
                             {paragraphs.map((p, i) => <p key={i} className="text-foreground-secondary text-lg leading-relaxed">{p}</p>)}
                         </div>
                     )}
 
                     {cs.layout === 'cards' && items.length > 0 && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {items.map((it, i) => (
                                 <div key={i} className="rounded-2xl border border-border bg-background-card p-6 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 group">
                                     <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-accent transition-colors">{it.title}</h3>
@@ -123,7 +122,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                     )}
 
                     {cs.layout === 'list' && items.length > 0 && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                             {items.map((it, i) => (
                                 <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-background-card hover:border-accent/40 hover:shadow-card transition-all duration-300 group">
                                     <span className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
@@ -148,7 +147,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'metrics':
                 return service.metrics && service.metrics.length > 0 ? (
                     <SectionWrapper className={`!py-0 mb-8 ${SECTION_BG_CLASS[theme.sections.find((s) => s.key === 'metrics')?.background ?? 'default']}`.trim()}>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto pb-8 border-b border-border/50">
+                        <div className={`grid grid-cols-2 ${['', 'md:grid-cols-1', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-4'][Math.min(4, service.metrics.length)]} gap-6 pb-8 border-b border-border/50`}>
                             {service.metrics.map((metric, i) => (
                                 <div key={i} className="text-center group p-6 rounded-2xl hover:bg-background-secondary/30 transition-colors">
                                     <div className="text-4xl md:text-5xl font-extrabold text-foreground mb-3 group-hover:scale-110 transition-transform duration-300 group-hover:text-accent">{metric.value}</div>
@@ -162,12 +161,11 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'problem':
                 return service.challenges.length > 0 ? (
                     <SectionWrapper className={sec('problem')}>
-                        <div className="max-w-4xl mx-auto">
-                            <div className="text-center mb-12">
-                                <SectionBadge label="The Problem" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.problemHeading ?? 'Challenges You Face'}</h2>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mb-10">
                                 {service.challenges.map((challenge, i) => (
                                     <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-background-card hover:border-red-500/30 hover:shadow-card transition-all duration-300 group">
                                         <span className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-red-500/10 flex items-center justify-center group-hover:bg-red-500/20 transition-colors">
@@ -178,7 +176,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                                 ))}
                             </div>
                             {service.problemSummary && (
-                                <div className="text-center p-6 rounded-2xl border border-border bg-background-card">
+                                <div className="p-6 rounded-2xl border border-border bg-background-card">
                                     <p className="text-foreground-secondary text-lg">
                                         <span className="font-semibold text-foreground">Result:</span> {service.problemSummary.replace(/^Result:\s*/i, '')}
                                     </p>
@@ -191,12 +189,11 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'solutions':
                 return service.solutions.length > 0 ? (
                     <SectionWrapper className={sec('solutions')}>
-                        <div className="max-w-4xl mx-auto">
-                            <div className="text-center mb-12">
-                                <SectionBadge label="The Solution" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">How do we solve it?</h2>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                                 {service.solutions.map((solution, i) => (
                                     <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-background-card hover:border-accent/40 hover:shadow-card transition-all duration-300 group">
                                         <span className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
@@ -213,14 +210,13 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'subServices':
                 return service.subServices ? (
                     <SectionWrapper className={sec('subServices')}>
-                        <div className="text-center mb-12">
-                            <SectionBadge label="What We Offer" />
+                        <div className="mb-12 max-w-4xl">
                             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.subServices.heading}</h2>
                             {service.subServices.subheading && (
-                                <p className="text-foreground-secondary text-lg max-w-2xl mx-auto">{service.subServices.subheading}</p>
+                                <p className="text-foreground-secondary text-lg max-w-2xl">{service.subServices.subheading}</p>
                             )}
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {service.subServices.items.map((item, i) => (
                                 <div key={i} className="rounded-2xl border border-border bg-background-card p-6 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 group">
                                     <h3 className="text-lg font-bold text-foreground mb-3 group-hover:text-accent transition-colors">{item.title}</h3>
@@ -242,30 +238,22 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'process':
                 return service.process ? (
                     <SectionWrapper className={sec('process')}>
-                        <div className="max-w-4xl mx-auto">
-                            <div className="text-center mb-16">
-                                <SectionBadge label="Our Framework" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.processHeading ?? 'Our Methodology'}</h2>
-                                <p className="text-foreground-secondary text-lg">A proven, engineered approach to scaling results.</p>
+                                <p className="text-foreground-secondary text-lg">What happens, in order, from first call to launch.</p>
                             </div>
-                            <div className="space-y-0">
+                            <ol className="grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
                                 {service.process.map((step, i) => (
-                                    <div key={i} className="flex flex-col md:flex-row gap-6 md:gap-10 items-start relative group py-8 first:pt-0 last:pb-0">
-                                        {i !== service.process!.length - 1 && (
-                                            <div className="absolute left-8 md:left-10 top-[5.5rem] bottom-0 w-px bg-gradient-to-b from-border to-transparent group-hover:from-accent/40 transition-colors hidden md:block" />
-                                        )}
-                                        <div className="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-background border-2 border-border flex items-center justify-center text-accent text-2xl font-black shadow-sm group-hover:border-accent group-hover:shadow-[0_0_20px_rgba(var(--accent-rgb),0.15)] transition-all duration-300 z-10 relative">
-                                            0{i + 1}
-                                        </div>
-                                        <div className="pt-2 md:pt-4 flex-1">
-                                            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 group-hover:text-accent transition-colors">{step.title}</h3>
-                                            <p className="text-foreground-secondary leading-relaxed text-lg">{step.description}</p>
-                                        </div>
-                                    </div>
+                                    <li key={i} className="border-t-2 border-border pt-6 first:border-accent">
+                                        <p className="text-sm font-semibold text-accent">Step {i + 1}</p>
+                                        <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground">{step.title}</h3>
+                                        <p className="mt-2 leading-relaxed text-foreground-secondary">{step.description}</p>
+                                    </li>
                                 ))}
-                            </div>
+                            </ol>
                             {service.processSummary && (
-                                <div className="text-center mt-14 p-8 rounded-2xl bg-accent/5 border border-accent/20 relative overflow-hidden">
+                                <div className="mt-14 p-8 rounded-2xl bg-accent/5 border border-accent/20 relative overflow-hidden">
                                     <div className="absolute inset-0 bg-accent-glow opacity-30 pointer-events-none" />
                                     <p className="text-foreground font-semibold text-lg relative z-10">{service.processSummary}</p>
                                 </div>
@@ -277,12 +265,11 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'targetAudience':
                 return service.targetAudience ? (
                     <SectionWrapper className={sec('targetAudience')}>
-                        <div className="text-center mb-12">
-                            <SectionBadge label="Ideal Client" />
+                        <div className="mb-12 max-w-4xl">
                             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Who is this service for?</h2>
-                            <p className="text-foreground-secondary text-lg">We exclusively partner where we can guarantee massive ROI.</p>
+                            <p className="text-foreground-secondary text-lg">An honest fit check: who we help best, and when to look elsewhere.</p>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div className="bg-green-500/5 border border-green-500/20 rounded-3xl p-8 hover:shadow-[0_8px_30px_rgba(34,197,94,0.08)] transition-shadow duration-300">
                                 <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3">
                                     <span className="flex items-center justify-center w-9 h-9 rounded-full bg-green-500/20 text-green-500">
@@ -322,12 +309,11 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'pricing':
                 return service.pricing ? (
                     <SectionWrapper className={sec('pricing')}>
-                        <div className="max-w-6xl mx-auto">
-                            <div className="text-center mb-12">
-                                <SectionBadge label="Pricing" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.pricing.heading}</h2>
                                 {(inV?.pricingSubheading ?? service.pricing.subheading) && (
-                                    <p className="text-foreground-secondary text-lg max-w-2xl mx-auto">{inV?.pricingSubheading ?? service.pricing.subheading}</p>
+                                    <p className="text-foreground-secondary text-lg max-w-2xl">{inV?.pricingSubheading ?? service.pricing.subheading}</p>
                                 )}
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -384,9 +370,8 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'whyUs':
                 return service.whyUs ? (
                     <SectionWrapper className={sec('whyUs')}>
-                        <div className="max-w-5xl mx-auto">
-                            <div className="text-center mb-12">
-                                <SectionBadge label="Why Us" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.whyUs.heading}</h2>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -404,7 +389,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'testimonial':
                 return service.testimonial ? (
                     <div className="max-w-container mx-auto px-6 md:px-8 mt-16 mb-16 md:mb-24">
-                        <div className="max-w-4xl mx-auto bg-background-secondary/30 rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row gap-8 items-center">
+                        <div className="bg-background-secondary/30 rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row gap-8 items-center">
                             <div className="flex-1">
                                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" className="text-accent/30 mb-6"><path d="M10 11h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2zm10 0h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2zM10 15v-2a4 4 0 0 0-4-4H4a6 6 0 0 1 6 6zm10 0v-2a4 4 0 0 0-4-4h-2a6 6 0 0 1 6 6z" fill="currentColor" /></svg>
                                 <p className="text-xl md:text-2xl font-serif text-foreground leading-relaxed italic mb-6">&quot;{service.testimonial.quote}&quot;</p>
@@ -420,10 +405,9 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'techStack':
                 return service.techStack.length > 0 ? (
                     <SectionWrapper className={sec('techStack')}>
-                        <div className="text-center mb-12">
-                            <SectionBadge label="Tools & Stack" />
+                        <div className="mb-12 max-w-4xl">
                             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Which stack do we use?</h2>
-                            <p className="text-foreground-secondary max-w-2xl mx-auto">Modern tools for robust, scalable results.</p>
+                            <p className="text-foreground-secondary max-w-2xl">Modern tools for robust, scalable results.</p>
                         </div>
                         <TechMarquee items={service.techStack} />
                     </SectionWrapper>
@@ -432,9 +416,8 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'comparison':
                 return service.comparison ? (
                     <SectionWrapper className={sec('comparison')}>
-                        <div className="max-w-4xl mx-auto">
-                            <div className="text-center mb-12">
-                                <SectionBadge label="The Difference" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.comparison.heading}</h2>
                             </div>
                             <div className="rounded-2xl border border-border overflow-hidden shadow-card">
@@ -462,12 +445,11 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'faqs':
                 return faqs.length > 0 ? (
                     <SectionWrapper className={sec('faqs')}>
-                        <div className="max-w-4xl mx-auto">
-                            <div className="text-center mb-12">
-                                <SectionBadge label="FAQ" />
+                        <div>
+                            <div className="mb-12 max-w-4xl">
                             <h2 className="text-3xl md:text-4xl font-bold text-foreground">What do buyers ask before starting?</h2>
                             </div>
-                            <div className="space-y-5">
+                            <div className="grid gap-5 lg:grid-cols-2">
                                 {faqs.map((faq, i) => (
                                     <div key={i} className="bg-background rounded-2xl p-6 md:p-8 border border-border hover:border-accent/30 hover:shadow-card transition-all duration-300 group">
                                         <h3 className="text-lg font-semibold text-foreground mb-3 group-hover:text-accent transition-colors">{faq.question}</h3>
@@ -578,9 +560,29 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                 <Fragment key={s.key}>{renderSection(s.key)}</Fragment>
             ))}
 
+            {/* ===== Related links (internal linking) ===== */}
+            {service.relatedLinks && service.relatedLinks.length > 0 && (
+                <SectionWrapper ariaLabel="Related" className={densityClass}>
+                    <h2 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight mb-8">Related services and reading</h2>
+                    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {service.relatedLinks.map((link) => (
+                            <li key={link.href}>
+                                <Link
+                                    href={link.href}
+                                    className="group block h-full rounded-2xl border border-border bg-background-card p-6 transition-colors hover:border-accent/40"
+                                >
+                                    <span className="font-semibold text-foreground group-hover:text-accent transition-colors">{link.label} &rarr;</span>
+                                    {link.description && <span className="mt-2 block text-sm leading-relaxed text-foreground-secondary">{link.description}</span>}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </SectionWrapper>
+            )}
+
             {/* ===== Final CTA (always last) ===== */}
             <SectionWrapper className={`text-center ${densityClass}`.trim()}>
-                <div className="max-w-3xl mx-auto py-14 px-8 rounded-3xl bg-accent-gradient shadow-glow relative overflow-hidden">
+                <div className="py-14 px-8 rounded-3xl bg-accent-gradient shadow-glow relative overflow-hidden">
                     <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-white/5 pointer-events-none" />
                     <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
                     <div className="relative z-10">

@@ -1,12 +1,15 @@
 import SectionWrapper from '@/components/SectionWrapper';
+import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('Privacy Policy | Brynex Labs', 'Learn how Brynex Labs collects, uses, and protects your personal data. Our commitment to privacy and data security for our clients and visitors.'),
     title: 'Privacy Policy | Brynex Labs',
     description: 'Learn how Brynex Labs collects, uses, and protects your personal data. Our commitment to privacy and data security for our clients and visitors.',
     alternates: { canonical: '/privacy' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'Privacy Policy | Brynex Labs',
         description: 'Learn how Brynex Labs collects, uses, and protects your personal data. Our commitment to privacy and data security for our clients and visitors.',
         url: '/privacy'

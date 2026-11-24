@@ -1,21 +1,18 @@
 import Hero from '@/components/sections/Hero';
 import ProductsBand from '@/components/sections/ProductsBand';
-import ShippedForOurselves from '@/components/sections/ShippedForOurselves';
 import Positioning from '@/components/sections/Positioning';
 import Services from '@/components/sections/Services';
-import WhoWeWorkWith from '@/components/sections/WhoWeWorkWith';
-import WhyBrynex from '@/components/sections/WhyBrynex';
 import Comparison from '@/components/sections/Comparison';
 import HowWeWork from '@/components/sections/HowWeWork';
 import Engagement from '@/components/sections/Engagement';
 import FAQ, { type FAQItem } from '@/components/sections/FAQ';
 import FinalCTA from '@/components/sections/FinalCTA';
 import { Metadata } from 'next';
-import { getWebSiteJsonLd } from '@/lib/seo';
+import { getWebSiteJsonLd, DEFAULT_OG } from '@/lib/seo';
 
-const HOME_TITLE = 'Brynex Labs | AI & SaaS Product Studio — Makers of Clinizy Care';
+const HOME_TITLE = 'AI & Software Development Company in India | Brynex Labs';
 const HOME_DESCRIPTION =
-  'Brynex Labs is an AI & SaaS product studio from India. We build and run Clinizy Care, and ship AI agents, SaaS platforms & SEO for founders worldwide.';
+  'Brynex Labs builds AI agents, RAG & LLM apps, SaaS products and MVPs for startups in India, the USA & UK. Senior engineers, pilots from ₹49,999, full IP.';
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -24,6 +21,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
+        ...DEFAULT_OG,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: '/',
@@ -36,13 +34,14 @@ export const metadata: Metadata = {
 };
 
 const homeFaqs: FAQItem[] = [
-  { q: "How fast can you start working on my project?", a: "We typically onboard and kick off new client projects within 48 to 72 hours of signing the agreement, depending on complexity and resource availability." },
-  { q: "Do you integrate AI securely into existing SaaS products?", a: "Absolutely. We specialize in building custom AI agents and integrating strict LLM features securely into existing cloud platforms to automate your specific workflows without exposing private data." },
-  { q: "How do you handle project scope changes?", a: "We work with an agile mindset. If new features are needed, we pivot dynamically, transparently scoping out the differences and adjusting timelines before proceeding." },
-  { q: "Will I own the intellectual property and code?", a: "100%. Upon project completion and final payment, all intellectual property, design assets, and source code are fully transferred and licensed to you." },
-  { q: "Do you provide post-launch support and maintenance?", a: "Yes, we offer flexible post-launch retainers to ensure your application stays updated, secure, and continues to scale smoothly as your user base grows." },
-  { q: "What is Clinizy Care, and how is it related to Brynex Labs?", a: "Clinizy Care is hospital management software for Indian clinics, nursing homes and small hospitals. Brynex Labs designed and built it, and we operate it ourselves. It is our own product, and it is why we can say every service we sell, we have already shipped for ourselves. Product details and pricing live on clinizy.in." },
-  { q: "Do you build healthcare software for other companies?", a: "Yes. Healthcare is our proven vertical. We bring what we built for Clinizy Care, including multi-tenant architecture, GST billing and WhatsApp Business API integrations, to healthcare founders and providers who need custom software." }
+  { q: "What does Brynex Labs do?", a: "Brynex Labs is an AI and software development company in India. Our senior engineers build AI agents, generative AI and RAG applications, AI chatbots, MVPs, SaaS platforms and healthcare software for startups and growing businesses in India, the USA and the UK. We also build and run our own product, Clinizy Care, hospital management software for Indian clinics." },
+  { q: "How much does it cost to build an AI agent in India?", a: "At Brynex Labs, a pilot that automates one workflow starts at ₹49,999 and goes live in 2–4 weeks. A production agent system with integrations, orchestration and monitoring starts at ₹1,49,999. Model and hosting costs are billed separately at cost. See the full price list on our pricing page." },
+  { q: "How much does MVP or SaaS development cost?", a: "A production-ready MVP starts at ₹99,999 and usually takes 6–10 weeks. A multi-tenant SaaS platform with subscription billing starts at ₹2,49,999 and takes 3–5 months. Every project is fixed scope and fixed price, billed by milestone, with GST extra." },
+  { q: "Do you work with clients outside India?", a: "Yes. We work with founders and companies in the USA, UK and Australia, with 3–5 hours of overlap with US or UK working hours, NDAs, USD invoicing and full IP transfer. International teams can also hire a dedicated senior AI engineer from $3,000 per month." },
+  { q: "Will I own the code and intellectual property?", a: "Yes, 100%. Code is delivered into your own repositories, and all intellectual property, design assets and source code transfer to you. We sign an NDA before you share anything sensitive." },
+  { q: "How quickly can you start, and how do projects run?", a: "We usually start within 48–72 hours of signing. Every project begins with a free scoping call and a written, fixed quote, then runs in short milestones with a working demo each time, so you see progress weekly rather than at the end." },
+  { q: "Which AI models and tools do you use?", a: "We are model-agnostic: OpenAI, Anthropic Claude, Google Gemini or self-hosted open-source models such as Llama, chosen for accuracy, privacy and cost. We build with LangChain, LangGraph, LlamaIndex, pgvector, Pinecone or Qdrant, and ship evaluations and guardrails with every agent." },
+  { q: "What is Clinizy Care, and how is it related to Brynex Labs?", a: "Clinizy Care is hospital management software for Indian clinics, nursing homes and small hospitals. Brynex Labs designed, built and operates it. It is our own product, and it is why we can say we build client software to the standard we run our own business on. Product details and pricing live on clinizy.in." },
 ];
 
 const jsonLd = {
@@ -69,15 +68,13 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <ProductsBand />
-      <ShippedForOurselves />
-      <Positioning />
       <Services />
-      <WhoWeWorkWith />
-      <WhyBrynex />
-      <Comparison />
       <HowWeWork />
       <Engagement />
+      <Comparison />
+      <Positioning />
+      {/* Our own product, as proof of what we build, after the client story. */}
+      <ProductsBand />
       <FAQ faqs={homeFaqs} />
       <FinalCTA />
     </>

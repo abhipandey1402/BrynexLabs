@@ -104,14 +104,15 @@ function exportCsv(leads: ContactSubmission[]) {
     const headers = [
         'Name', 'Email', 'Email Type', 'Company Domain', 'Phone', 'Status', 'Lead Score', 'Priority',
         'Deal Value (USD)', 'Follow-up', 'Preferred Slot', 'Timezone', 'Country', 'City', 'Region',
-        'Language', 'Pages Visited', 'Session Seconds', 'Source Page', 'Landing Page', 'Referrer',
+        'Language', 'Need', 'Budget', 'Timeline', 'CTA', 'Pages Visited', 'Session Seconds', 'Source Page', 'Landing Page', 'Referrer',
         'UTM Source', 'UTM Medium', 'UTM Campaign', 'Project Details', 'Submitted', 'Notes',
     ];
     const rows = leads.map((l) => [
         l.name, l.email, l.emailType ?? '', l.companyDomain ?? '', l.phone ?? '', l.status,
         l.leadScore ?? '', l.priority ? 'yes' : '', l.value ?? '',
-        l.followUpAt ?? '', `${l.preferredDate} ${l.preferredTime}`, l.timezone,
+        l.followUpAt ?? '', [l.preferredDate, l.preferredTime].filter(Boolean).join(' '), l.timezone,
         l.country ?? '', l.city ?? '', l.region ?? '', l.language ?? '',
+        l.need ?? '', l.budget ?? '', l.timeline ?? '', l.ctaSource ?? '',
         (l.pagesVisited ?? []).join(' > '), l.sessionSeconds ?? '',
         l.sourcePath ?? '', l.landingPage ?? '', l.referrer ?? '',
         l.utmSource ?? '', l.utmMedium ?? '', l.utmCampaign ?? '',
@@ -535,8 +536,18 @@ export default function LeadsList({ initialLeads }: { initialLeads: ContactSubmi
                                             </div>
                                             <div>
                                                 <p className="text-[10px] font-black uppercase tracking-widest text-foreground-muted mb-1">Requested Slot</p>
-                                                <p className="font-semibold text-foreground">{lead.preferredDate} at {lead.preferredTime}</p>
+                                                <p className="font-semibold text-foreground">
+                                                    {lead.preferredDate ? `${lead.preferredDate} at ${lead.preferredTime ?? ''}` : 'Not given'}
+                                                </p>
                                                 <p className="text-xs text-foreground-muted">{lead.timezone}</p>
+                                            </div>
+                                            <div>
+                                                <p className="text-[10px] font-black uppercase tracking-widest text-foreground-muted mb-1">Need · Budget · Timeline</p>
+                                                <p className="font-semibold text-foreground">{lead.need ?? '—'}</p>
+                                                <p className="text-xs text-foreground-muted">
+                                                    {[lead.budget, lead.timeline].filter(Boolean).join(' · ') || 'Not qualified yet'}
+                                                    {lead.ctaSource ? ` · via ${lead.ctaSource}` : ''}
+                                                </p>
                                             </div>
                                             <div>
                                                 <p className="text-[10px] font-black uppercase tracking-widest text-foreground-muted mb-1 flex items-center gap-1.5">

@@ -4,12 +4,16 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
-import { services } from '@/data/services';
 import ContactModal from './ContactModal';
 
-// Unused variable removed
+/** Slim service link list, built on the server so the full service data never ships to the browser. */
+export interface NavServiceLink {
+    slug: string;
+    title: string;
+    description: string;
+}
 
-export default function Navbar() {
+export default function Navbar({ serviceLinks }: { serviceLinks: NavServiceLink[] }) {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -95,8 +99,8 @@ export default function Navbar() {
                                             </svg>
                                         </NavigationMenu.Trigger>
                                         <NavigationMenu.Content className="absolute top-0 left-0 w-auto bg-background-card border border-border ring-1 ring-border/40 rounded-xl shadow-[0_8px_40px_rgba(0,0,0,0.18)] p-6 animate-in fade-in zoom-in-95 duration-200">
-                                            <ul className="m-0 flex flex-col gap-2 w-[400px] list-none p-0">
-                                                {services.map((service) => (
+                                            <ul className="m-0 grid grid-cols-2 gap-1 w-[680px] list-none p-0">
+                                                {serviceLinks.map((service) => (
                                                     <li key={service.slug}>
                                                         <NavigationMenu.Link asChild>
                                                             <Link
@@ -104,18 +108,31 @@ export default function Navbar() {
                                                                 className="block p-3 rounded-lg hover:bg-background-secondary/80 transition-colors group"
                                                             >
                                                                 <div className="font-bold text-foreground mb-1 group-hover:text-accent transition-colors">
-                                                                    {service.shortTitle ?? service.title}
+                                                                    {service.title}
                                                                 </div>
                                                                 <p className="text-xs text-foreground-muted leading-relaxed line-clamp-1">
-                                                                    {service.cardDescription ?? service.description}
+                                                                    {service.description}
                                                                 </p>
                                                             </Link>
                                                         </NavigationMenu.Link>
                                                     </li>
                                                 ))}
-                                                <li className="mt-2 pt-2 border-t border-border">
-                                                    <Link href="/services" className="block p-3 text-center text-xs font-bold uppercase tracking-widest text-accent hover:text-accent-hover transition-colors">
-                                                        View All Services
+                                                <li className="col-span-2 mt-2 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2">
+                                                    <div className="flex flex-wrap gap-1">
+                                                        {[
+                                                            { label: 'Hire AI developers', href: '/hire-ai-developers' },
+                                                            { label: 'Pricing', href: '/pricing' },
+                                                            { label: 'Cost estimator', href: '/tools/software-cost-estimator' },
+                                                        ].map((l) => (
+                                                            <NavigationMenu.Link asChild key={l.href}>
+                                                                <Link href={l.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-foreground hover:bg-background-secondary/80 hover:text-accent transition-colors">
+                                                                    {l.label}
+                                                                </Link>
+                                                            </NavigationMenu.Link>
+                                                        ))}
+                                                    </div>
+                                                    <Link href="/services" className="px-3 py-2 text-xs font-bold uppercase tracking-widest text-accent hover:text-accent-hover transition-colors">
+                                                        All services &rarr;
                                                     </Link>
                                                 </li>
                                             </ul>
@@ -147,9 +164,9 @@ export default function Navbar() {
                                     </NavigationMenu.Item>
 
                                     <NavigationMenu.Item>
-                                        <Link href="/contact" legacyBehavior passHref>
+                                        <Link href="/pricing" legacyBehavior passHref>
                                             <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                Contact
+                                                Pricing
                                             </NavigationMenu.Link>
                                         </Link>
                                     </NavigationMenu.Item>
@@ -170,7 +187,7 @@ export default function Navbar() {
                                             transition-all duration-200
                                         "
                                     >
-                                        Start a project
+                                        Get a free estimate
                                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                             <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
@@ -229,14 +246,14 @@ export default function Navbar() {
                                 </button>
                                 {mobileServicesOpen && (
                                     <div className="ml-4 space-y-1 mt-1 border-l border-border pl-4">
-                                        {services.map((service) => (
+                                        {serviceLinks.map((service) => (
                                             <Link 
                                                 key={service.slug} 
                                                 href={`/services/${service.slug}`}
                                                 onClick={() => setIsMobileOpen(false)}
                                                 className="block px-4 py-2 text-base text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors"
                                             >
-                                                {service.shortTitle ?? service.title}
+                                                {service.title}
                                             </Link>
                                         ))}
                                         <Link 
@@ -259,6 +276,9 @@ export default function Navbar() {
                             <Link href="/blog" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
                                 Blog
                             </Link>
+                            <Link href="/pricing" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
+                                Pricing
+                            </Link>
                             <Link href="/contact" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
                                 Contact
                             </Link>
@@ -272,7 +292,7 @@ export default function Navbar() {
                                         hover:shadow-button
                                     "
                                 >
-                                    Start a project
+                                    Get a free estimate
                                 </button>
                             </div>
                         </div>

@@ -17,8 +17,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT_DIR = path.join(ROOT, 'scripts', 'seed-content');
 const DRY_RUN = process.argv.includes('--dry-run');
 
-const BLOG_CATEGORIES = ['AI', 'SaaS', 'Cloud', 'DevOps', 'Engineering'];
-const SERVICE_SLUGS = ['ai-agents-automation', 'ai-native-software-engineering', 'saas-seo'];
+const BLOG_CATEGORIES = ['AI', 'SaaS', 'Cloud', 'DevOps', 'Engineering', 'SEO'];
+// Must match the slugs in src/data/services.ts + src/data/service-pages/.
+const SERVICE_SLUGS = [
+    'ai-agents-automation', 'ai-native-software-engineering', 'saas-seo',
+    'generative-ai-development', 'rag-development', 'ai-chatbot-development', 'ai-consulting',
+    'mvp-development', 'saas-development', 'healthcare-software-development',
+];
 // Slugs owned by src/data/blog.tsx — seeding one would silently override it.
 const STATIC_SLUGS = [
     'cloud-vs-on-premise-decision',
@@ -70,6 +75,7 @@ function validate(post, file) {
     if (!post.excerpt || post.excerpt.length < 20) errors.push('excerpt too short');
     if (!post.author) errors.push('missing author');
     if (!BLOG_CATEGORIES.includes(post.category)) errors.push(`invalid category "${post.category}"`);
+    if (post.seoTitle && post.seoTitle.length > 70) errors.push(`seoTitle must be ≤70 chars (got ${post.seoTitle.length})`);
     if (!post.seoDescription || post.seoDescription.length < 50 || post.seoDescription.length > 170) {
         errors.push(`seoDescription must be 50-170 chars (got ${post.seoDescription?.length ?? 0})`);
     }
@@ -126,15 +132,11 @@ for (const file of files) {
     posts.push({ ...post, content: sanitizeContent(post.content), _words: words, _file: file });
 }
 
-// Stagger publish dates over recent weeks (newest first by file order) so the
-// blog reads as an active publication rather than a single bulk drop.
-const newest = new Date('2026-06-10T09:30:00.000Z');
-const DAY = 24 * 60 * 60 * 1000;
-const gaps = [0, 4, 9, 13, 18, 23, 27, 32, 38, 43, 48, 54];
-// Content refresh date — kept distinct from publishedAt so posts surface a
-// visible "Updated" date and a fresh Article.dateModified (freshness helps
-// both classic SEO and AI-answer-engine citations).
-const REFRESHED_AT = '2026-07-24T09:30:00.000Z';
+// Dates are honest: an existing post keeps the publishedAt/date it already has
+// in the database ($setOnInsert), a new post is dated when it is first seeded
+// (or by an explicit `publishedAt` in its file), and updatedAt records this
+// content refresh so "Updated" and Article.dateModified are truthful.
+const REFRESHED_AT = process.env.REFRESHED_AT || new Date().toISOString();
 
 const env = loadEnv();
 if (!env.MONGODB_URI) {
@@ -150,8 +152,8 @@ const col = client?.db(env.MONGODB_DB || 'brynex').collection('blog_posts');
 
 let inserted = 0;
 let updated = 0;
-for (const [i, post] of posts.entries()) {
-    const publishedAt = new Date(newest.getTime() - (gaps[i] ?? i * 5) * DAY);
+for (const post of posts) {
+    const publishedAt = new Date(post.publishedAt ?? REFRESHED_AT);
     const iso = publishedAt.toISOString();
     const doc = {
         slug: post.slug,
@@ -161,19 +163,23 @@ for (const [i, post] of posts.entries()) {
         category: post.category,
         content: post.content,
         seoDescription: post.seoDescription,
+        ...(post.seoTitle ? { seoTitle: post.seoTitle } : {}),
         relatedServices: post.relatedServices ?? [],
         techTags: post.techTags ?? [],
         status: 'published',
         readTime: estimateReadTime(post.content),
-        date: publishedAt.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
-        publishedAt: iso,
         updatedAt: REFRESHED_AT,
     };
-    console.log(`  ${doc.date}  ${post.slug}  (${post._words} words, ${doc.readTime})`);
+    const onInsert = {
+        createdAt: iso,
+        publishedAt: iso,
+        date: publishedAt.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+    };
+    console.log(`  ${post.slug}  (${post._words} words, ${doc.readTime})`);
     if (!DRY_RUN) {
         const res = await col.updateOne(
             { slug: post.slug },
-            { $set: doc, $setOnInsert: { createdAt: iso } },
+            { $set: doc, $setOnInsert: onInsert },
             { upsert: true },
         );
         if (res.upsertedCount) inserted += 1;

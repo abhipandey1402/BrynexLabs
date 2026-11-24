@@ -1,54 +1,79 @@
-export const dynamic = 'force-static';
+import { services } from '@/data/services';
+import { PRICE_PACKAGES } from '@/data/pricing';
+import { caseStudies } from '@/data/case-studies';
+import { getAllPosts } from '@/lib/blogService';
+import { SITE_PHONE_DISPLAY } from '@/data/site';
 
-const LLMS_TXT = `# Brynex Labs
+// Rebuilt hourly so new services and CMS posts are listed without a deploy.
+export const revalidate = 3600;
 
-> Brynex Labs (https://brynex.in) is an AI & SaaS product studio from India. We build and run our own software — Clinizy Care, hospital management software for Indian clinics — and the same senior team builds AI agents, intelligent automation, SaaS platforms and revenue-focused SEO for founders and companies in India, the USA, the UK and Australia. Founded 2023 by Abhi Pandey (Founder & CTO). 5+ senior engineers with 4+ years average experience; fixed-scope pricing; 100% code & IP ownership.
+const SITE = 'https://brynex.in';
 
-## Products
+/** One line per entry, no markdown-breaking newlines. */
+const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 
-- [Clinizy Care](https://clinizy.in): Clinizy Care (https://clinizy.in) — hospital management software for Indian clinics, nursing homes and small hospitals, operated by Brynex Labs; not affiliated with Clinzy, ClinzyCare, Clinicia, Clinicea or Klinify.
-- [Products at Brynex Labs](https://brynex.in/products): The software we own and operate, and why we build our own products.
-- [How we built Clinizy Care](https://brynex.in/products/clinizy-care): The builder's story — the problem, architecture, and lessons from running a live multi-tenant SaaS.
+export async function GET() {
+    const posts = await getAllPosts();
+
+    const serviceLines = services
+        .map((s) => `- [${s.shortTitle ?? s.title}](${SITE}/services/${s.slug}): ${clean(s.answerSummary ?? s.cardDescription ?? s.description)}`)
+        .join('\n');
+
+    const priceLines = PRICE_PACKAGES
+        .map((p) => `- ${p.name}: ${p.from ? 'from ' : ''}${p.price} per ${p.unit}${p.currency === 'INR' ? ' + GST' : ' (USD, international clients)'}; ${p.timeline}. ${SITE}${p.serviceHref}`)
+        .join('\n');
+
+    const caseLines = caseStudies
+        .map((c) => `- [${c.title}](${SITE}/case-studies/${c.slug}): ${clean(c.summary)}`)
+        .join('\n');
+
+    const postLines = posts
+        .map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${clean(p.seoDescription)}`)
+        .join('\n');
+
+    const body = `# Brynex Labs
+
+> Brynex Labs (${SITE}) is an AI and software development company from India, founded in 2023 by Abhi Pandey (Founder & CTO). Its senior engineers (5+, 4+ years average experience) build AI agents, generative AI and RAG applications, AI chatbots, MVPs, SaaS platforms, healthcare software and SaaS SEO for startups and growing businesses in India, the USA, the UK and Australia. Brynex also builds and runs its own product, Clinizy Care (https://clinizy.in), hospital management software for Indian clinics. Projects are fixed scope and fixed price, milestone-billed, with 100% code and IP ownership.
 
 ## Services
 
-- [Agentic AI & Intelligent Automation](https://brynex.in/services/ai-agents-automation): Autonomous AI agents built with LangChain, LangGraph, CrewAI, and RAG over business data. Pilots from ₹49,999; production agent systems from ₹1,49,999.
-- [AI-Native Software Engineering](https://brynex.in/services/ai-native-software-engineering): Custom software, multi-tenant SaaS platforms, web & mobile apps, cloud & DevOps, legacy modernization. MVPs from ₹99,999; SaaS platforms from ₹2,49,999.
-- [SaaS SEO for B2B Companies](https://brynex.in/services/saas-seo): Revenue-focused SEO — BOFU keywords, programmatic SEO, and CRO that turn organic traffic into demos and pipeline.
+${serviceLines}
+- [Hire AI Developers](${SITE}/hire-ai-developers): Dedicated senior AI engineers for international teams from $3,000/month, with US/UK timezone overlap, NDA and full IP transfer.
+- [Healthcare software](${SITE}/industries/healthcare): Healthcare software development from the team that built Clinizy Care.
+- [AI development company in India](${SITE}/ai-development-company-in-india): Overview for Indian buyers and offshore clients.
 
-## India
+## Pricing (published, INR canonical)
 
-- [AI Agent Development in India](https://brynex.in/services/ai-agents-automation): Indian-market pricing — pilots from ₹49,999, production systems from ₹1,49,999. GST invoicing.
-- [Custom Software Development in India](https://brynex.in/services/ai-native-software-engineering): MVPs from ₹99,999, SaaS platforms from ₹2,49,999. GST invoicing.
-- [AI Development Company in India](https://brynex.in/ai-development-company-in-india): Overview of services for the Indian market and offshore clients.
+- [Pricing](${SITE}/pricing): Full price list, what drives cost, and billing terms.
+- [Software & AI cost estimator](${SITE}/tools/software-cost-estimator): Free calculator that builds an indicative range from the published prices.
+${priceLines}
 
-## Hiring & Engagement
+## Products
 
-- [Hire AI Developers](https://brynex.in/hire-ai-developers): Dedicated senior AI engineers from $3,000/month — 40–60% below US agency rates, US-timezone overlap, NDA & full IP transfer.
-- [How We Work](https://brynex.in/how-we-work): 6-phase agile delivery process with weekly demos.
-- [Contact](https://brynex.in/contact): Free consultation; response within 6 business hours. Email: hello@brynex.in
+- [Clinizy Care](https://clinizy.in): Hospital management software for Indian clinics, nursing homes and small hospitals, built and operated by Brynex Labs; not affiliated with Clinzy, ClinzyCare, Clinicia, Clinicea or Klinify.
+- [How we built Clinizy Care](${SITE}/products/clinizy-care): Architecture and lessons from running a live multi-tenant SaaS.
 
-## Resources
+## Case studies
 
-- [Case Studies](https://brynex.in/case-studies): Four published case studies, each built around AI agents — Clinizy Care (our own hospital management SaaS, with six AI agents), a five-product healthcare AI platform with a 24-month AI agent roadmap, RegorTalent (AI interviewing & ATS platform), and ExamPapers (AI exam-prep platform).
-- [Five-product healthcare AI platform](https://brynex.in/case-studies/healthcare-ai-platform-agent-roadmap): Engineering a healthcare AI platform with five products (clinical documentation, dictation, referral tracking, patient texting, payer-rate benchmarking): LLM agents for clinical notes, deterministic engines elsewhere, and the 24-month AI agent roadmap ahead (quarterly plan, autonomy ceilings, evaluation loop, risk register).
-- [Clinizy Care case study](https://brynex.in/case-studies/clinizy-care): In-house case study of building and operating Clinizy Care.
-- [Healthcare software engineering](https://brynex.in/industries/healthcare): Healthcare software development services from the team that built Clinizy Care.
-- [Blog](https://brynex.in/blog): Guides on AI agents, RAG, SaaS architecture, cloud engineering, and SaaS SEO.
-- [About](https://brynex.in/about): A product studio based in India, working globally.
+${caseLines}
 
-## Authors
+## Guides (blog)
 
-- [Abhi Pandey](https://brynex.in/authors/abhi-pandey): Founder & CTO — leads product and engineering for Clinizy Care; writes on multi-tenant SaaS architecture, AI agents, RAG, cloud and DevOps.
-- [Shashi Tiwari](https://brynex.in/authors/shashi-tiwari): Head of SEO — SaaS SEO, technical SEO, and generative engine optimization (GEO).
+${postLines}
+
+## Company
+
+- [About](${SITE}/about) · [How we work](${SITE}/how-we-work) · [Careers](${SITE}/careers)
+- [Contact](${SITE}/contact): Free consultation; reply within one business day. Email hello@brynex.in · Call/WhatsApp ${SITE_PHONE_DISPLAY}.
+- [Abhi Pandey](${SITE}/authors/abhi-pandey): Founder & CTO; writes on AI agents, RAG, multi-tenant SaaS, cloud and DevOps.
+- [Shashi Tiwari](${SITE}/authors/shashi-tiwari): Head of SEO; writes on SaaS SEO, technical SEO and generative engine optimisation.
 
 ## Full reference
 
-- [llms-full.txt](https://brynex.in/llms-full.txt): Expanded company, service, pricing, and FAQ reference for AI grounding.
+- [llms-full.txt](${SITE}/llms-full.txt): Expanded company, service, pricing and FAQ reference.
 `;
 
-export function GET() {
-    return new Response(LLMS_TXT, {
+    return new Response(body, {
         headers: {
             'content-type': 'text/plain; charset=utf-8',
             'cache-control': 'public, max-age=3600',

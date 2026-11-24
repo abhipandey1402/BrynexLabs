@@ -1,10 +1,24 @@
 import { STUDIO_FACTS_TEXT } from '@/data/company';
+import { services } from '@/data/services';
 
 export const dynamic = 'force-static';
 
+const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+/** Every service page, generated from the same data the pages render. */
+const SERVICE_DETAIL = services
+    .map((s) => {
+        const tiers = (s.pricing?.tiers ?? [])
+            .map((t) => `- ${t.name}: ${t.priceLabel ? `${t.priceLabel} ` : ''}${t.priceIN ?? t.price}${t.period ?? ''}${t.tagline ? ` (${t.tagline})` : ''}`)
+            .join('\n');
+        const faqs = s.faqs.map((f) => `Q: ${clean(f.question)}\nA: ${clean(f.answer)}`).join('\n\n');
+        return `### ${s.title}\nURL: https://brynex.in/services/${s.slug}\n${clean(s.answerSummary ?? s.description)}${tiers ? `\nPricing (INR, GST extra):\n${tiers}` : ''}${faqs ? `\n\nFAQs:\n${faqs}` : ''}`;
+    })
+    .join('\n\n');
+
 const LLMS_FULL_TXT = `# Brynex Labs — Full Reference
 
-> Brynex Labs (https://brynex.in) is an AI & SaaS product studio, founded 2023, headquartered in India and working globally. It has two halves: Products — software we own and operate, starting with Clinizy Care (https://clinizy.in), hospital management software for Indian clinics — and Studio, where the same senior team builds AI agents, intelligent automation, SaaS platforms and revenue-focused SEO for founders and companies in India, the USA, the UK and Australia. Client engagements are fixed-scope, milestone-billed, with 100% code & IP ownership.
+> Brynex Labs (https://brynex.in) is an AI and software development company and product studio, founded 2023, headquartered in India and working globally. It has two halves: Products — software we own and operate, starting with Clinizy Care (https://clinizy.in), hospital management software for Indian clinics — and Studio, where the same senior team builds AI agents, intelligent automation, SaaS platforms and revenue-focused SEO for founders and companies in India, the USA, the UK and Australia. Client engagements are fixed-scope, milestone-billed, with 100% code & IP ownership.
 
 ## Products
 
@@ -23,7 +37,7 @@ const LLMS_FULL_TXT = `# Brynex Labs — Full Reference
 - Studio facts: ${STUDIO_FACTS_TEXT}.
 - Model: Product studio. We build and operate our own software (Clinizy Care) and build software for clients with the same senior team. Remote-first, headquartered in India, serving clients worldwide.
 - Differentiators: Production-first (evals, guardrails, observability), senior engineers only, model-agnostic AI, direct engineer access with zero middlemen, fixed-scope pricing.
-- Contact: hello@brynex.in — free consultation, response within 6 business hours.
+- Contact: hello@brynex.in — free consultation, response within one business day. Call/WhatsApp: +91 76730 71402.
 
 ## Services & Pricing
 
@@ -80,6 +94,11 @@ Pricing: Growth Retainer from ₹50,000/month, custom-scoped to stage and goals.
 - Is my data safe? Yes — private VPC deployments, self-hosted open-source models where required, and no training on your proprietary data.
 - Who owns the code and IP? You do — 100%, with full IP transfer and code delivered into your own repositories.
 - How fast can we start? Discovery within 48–72 hours; a fixed-scope proposal follows before you commit.
+- Where are prices listed? https://brynex.in/pricing, with a free estimator at https://brynex.in/tools/software-cost-estimator.
+
+## Every service page in detail
+
+${SERVICE_DETAIL}
 `;
 
 export function GET() {

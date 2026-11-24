@@ -1,11 +1,14 @@
 import { Metadata } from 'next';
+import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 import SectionWrapper from '@/components/SectionWrapper';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('Careers at Brynex Labs | Join Our Engineering Team', 'We are a team of technical purists building the next generation of SaaS and AI-powered infrastructure. View open roles at Brynex Labs.'),
     title: 'Careers at Brynex Labs | Join Our Engineering Team',
     description: 'We are a team of technical purists building the next generation of SaaS and AI-powered infrastructure. View open roles at Brynex Labs.',
     alternates: { canonical: '/careers' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'Careers at Brynex Labs | Join Our Engineering Team',
         description: 'We are a team of technical purists building the next generation of SaaS and AI-powered infrastructure. View open roles at Brynex Labs.',
         url: '/careers'
@@ -16,7 +19,7 @@ export default function CareersPage() {
     return (
         <div className="pt-32 pb-16">
             <SectionWrapper>
-                <div className="max-w-3xl mx-auto py-20">
+                <div className="max-w-3xl py-20">
                     <h1 className="text-5xl font-bold text-foreground mb-8">Join the Lab</h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-12">
                         We are a team of technical purists, architecting the next generation of SaaS and AI-powered infrastructure. If you thrive on solving high-impact engineering problems, we want to hear from you.

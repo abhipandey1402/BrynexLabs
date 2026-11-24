@@ -17,11 +17,11 @@ export default function ArticleProse({ content }: { content: string }) {
             max-w-none
 
             /* Headings */
-            prose-headings:font-black
+            prose-headings:font-bold
             prose-headings:tracking-tight
             prose-headings:text-foreground
             prose-h2:text-3xl md:prose-h2:text-4xl
-            prose-h2:mt-16 prose-h2:mb-6
+            prose-h2:mt-16 prose-h2:mb-6 prose-h2:scroll-mt-28
             prose-h3:text-2xl md:prose-h3:text-3xl
             prose-h3:mt-10 prose-h3:mb-4
 

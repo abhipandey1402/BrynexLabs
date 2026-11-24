@@ -9,7 +9,9 @@ const AI_CRAWLERS = [
   'OAI-SearchBot', // ChatGPT search index
   'ChatGPT-User', // ChatGPT live browsing
   'ClaudeBot', // Anthropic crawler
-  'Claude-Web', // Claude live browsing
+  'Claude-SearchBot', // Claude search index
+  'Claude-User', // Claude live browsing
+  'Claude-Web', // legacy Claude agent
   'anthropic-ai',
   'PerplexityBot', // Perplexity index
   'Perplexity-User', // Perplexity live browsing
@@ -23,6 +25,7 @@ const AI_CRAWLERS = [
   'cohere-ai',
   'meta-externalagent', // Meta AI
   'CCBot', // Common Crawl (feeds many LLMs)
+  'MistralAI-User', // Le Chat live browsing
 ];
 
 export default function robots(): MetadataRoute.Robots {

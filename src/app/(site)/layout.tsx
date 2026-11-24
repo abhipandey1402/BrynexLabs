@@ -1,7 +1,15 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
+import WhatsAppFAB from '@/components/WhatsAppFAB';
 import { getOrganizationJsonLd } from '@/lib/seo';
+import { services } from '@/data/services';
+
+const serviceLinks = services.map((s) => ({
+    slug: s.slug,
+    title: s.shortTitle ?? s.title,
+    description: s.cardDescription ?? s.description,
+}));
 
 /**
  * Public website chrome. Admin routes (/super-admin, served as
@@ -20,13 +28,14 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 Skip to main content
             </a>
 
-            <Navbar />
+            <Navbar serviceLinks={serviceLinks} />
 
             <main id="main-content" role="main">
                 {children}
             </main>
 
             <StickyCTA />
+            <WhatsAppFAB />
             <Footer />
         </>
     );

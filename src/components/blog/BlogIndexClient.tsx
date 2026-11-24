@@ -57,7 +57,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
             </div>
 
             {/* Post Grid — keyed by category so each switch replays a staggered fade-in */}
-            <div key={category} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div key={category} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filtered.length > 0 ? (
                     filtered.map((post, index) => (
                         <div

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getServiceBySlug, getAllServiceSlugs } from '@/lib/serviceService';
 import ServicePageClient from '@/components/ServicePageClient';
-import { absoluteUrl, getBreadcrumbJsonLd } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, DEFAULT_OG } from '@/lib/seo';
 
 interface PageProps {
     params: {
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             canonical: `/services/${service.slug}`,
         },
         openGraph: {
+        ...DEFAULT_OG,
             title: seo.title,
             description: seo.metaDescription,
             url: `/services/${service.slug}`,
@@ -96,7 +97,7 @@ export default async function ServicePage({ params }: PageProps) {
                     "name": "Brynex Labs",
                     "url": "https://brynex.in"
                 },
-                "areaServed": { "@type": "Country", "name": "India" },
+                "areaServed": ["India", "United States", "United Kingdom", "Australia", "Canada"].map((name) => ({ "@type": "Country", name })),
                 "url": `https://brynex.in/services/${service.slug}`,
                 ...(offers.length > 0 ? { "offers": offers } : {})
             },

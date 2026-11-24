@@ -24,13 +24,28 @@ function AnalyticsInner() {
         if (pathname) recordPageVisit(pathname);
     }, [pathname]);
 
-    // Track pageviews automatically
+    // One page_view per route (initial load included). The init below sets
+    // send_page_view:false so the first view isn't counted twice. gtag is
+    // queued through dataLayer, so this works even before gtag.js has loaded.
     useEffect(() => {
-        if (pathname && gaId && typeof window !== 'undefined' && (window as any).gtag) {
-            (window as any).gtag('config', gaId, {
-                page_path: pathname + (searchParams.toString() ? `?${searchParams.toString()}` : ''),
-            });
+        if (!pathname || !gaId || typeof window === 'undefined') return;
+        const w = window as any;
+        w.dataLayer = w.dataLayer || [];
+        if (!w.__bxGaInit) {
+            // Must match gtag's own stub exactly: GA only processes the arguments
+            // object, and silently ignores a rest-parameter array.
+            // eslint-disable-next-line prefer-rest-params
+            w.gtag = w.gtag || function gtag() { w.dataLayer.push(arguments); };
+            w.gtag('js', new Date());
+            w.gtag('config', gaId, { send_page_view: false });
+            w.__bxGaInit = true;
         }
+        const query = searchParams.toString();
+        w.gtag('event', 'page_view', {
+            page_path: pathname + (query ? `?${query}` : ''),
+            page_location: window.location.href,
+            page_title: document.title,
+        });
     }, [pathname, searchParams, gaId]);
 
     return (
@@ -38,17 +53,8 @@ function AnalyticsInner() {
             {/* Google Analytics 4 */}
             {gaId && (
                 <>
+                    {/* Init + page_view are queued in the effect above; this loads the library. */}
                     <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-                    <Script id="google-analytics" strategy="afterInteractive">
-                        {`
-                            window.dataLayer = window.dataLayer || [];
-                            function gtag(){window.dataLayer.push(arguments);}
-                            gtag('js', new Date());
-                            gtag('config', '${gaId}', {
-                                page_path: window.location.pathname,
-                            });
-                        `}
-                    </Script>
                 </>
             )}
 

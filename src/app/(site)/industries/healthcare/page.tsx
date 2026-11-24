@@ -8,7 +8,7 @@ import AIFeatureShowcase from '@/components/AIFeatureShowcase';
 import StartProjectButton from '@/components/StartProjectButton';
 import { BrowserFrame } from '@/components/DeviceFrame';
 import { CLINIZY, HEALTHCARE_CAPABILITIES } from '@/data/products';
-import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/industries/healthcare';
 const TITLE = 'Healthcare Software Development | Makers of Clinizy Care';
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: PATH },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: 'website' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: PATH, type: 'website' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -34,8 +35,8 @@ const builds = [
 
 const pricing = [
     { label: 'AI agent pilot', value: 'from ₹49,999', href: '/services/ai-agents-automation' },
-    { label: 'Production-ready MVP', value: 'from ₹99,999', href: '/services/ai-native-software-engineering' },
-    { label: 'Multi-tenant SaaS platform', value: 'from ₹2,49,999', href: '/services/ai-native-software-engineering' },
+    { label: 'Production-ready MVP', value: 'from ₹99,999', href: '/services/mvp-development' },
+    { label: 'Custom healthcare software', value: 'from ₹2,49,999', href: '/services/healthcare-software-development' },
 ];
 
 const faqs = [

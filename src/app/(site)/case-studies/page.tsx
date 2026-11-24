@@ -7,7 +7,7 @@ import StartProjectButton from '@/components/StartProjectButton';
 import CaseThumb from '@/components/case-studies/CaseThumb';
 import CaseIcon from '@/components/case-studies/CaseIcon';
 import { caseStudies, type CaseStudy } from '@/data/case-studies';
-import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
+import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd, DEFAULT_OG } from '@/lib/seo';
 
 const TITLE = 'Case Studies: AI Agents & SaaS Platforms | Brynex Labs';
 const DESCRIPTION =
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: '/case-studies' },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: '/case-studies' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: '/case-studies' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 

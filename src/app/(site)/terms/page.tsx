@@ -1,12 +1,15 @@
 import SectionWrapper from '@/components/SectionWrapper';
+import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('Terms of Service | Brynex Labs', 'The legal agreement governing your use of Brynex Labs website and services. Read our terms, conditions, and service standards.'),
     title: 'Terms of Service | Brynex Labs',
     description: 'The legal agreement governing your use of Brynex Labs website and services. Read our terms, conditions, and service standards.',
     alternates: { canonical: '/terms' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'Terms of Service | Brynex Labs',
         description: 'The legal agreement governing your use of Brynex Labs website and services. Read our terms, conditions, and service standards.',
         url: '/terms'

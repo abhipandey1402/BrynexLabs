@@ -22,20 +22,13 @@ export default function ProductsBand() {
             <div className="relative">
                 <div className="mb-10 grid gap-6 md:mb-14 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
-                            <span className="relative flex h-2 w-2" aria-hidden="true">
-                                <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                            </span>
-                            Our products · AI-powered, built and run by Brynex Labs
-                        </span>
-                        <h2 className="text-3xl font-bold leading-[1.05] tracking-tight text-foreground md:text-5xl">
-                            Built here. Running in the real world.
+                        <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-[2.6rem] md:leading-[1.1]">
+                            We build and run our own product, too
                         </h2>
                     </div>
                     <p className="max-w-xl text-base leading-relaxed text-foreground-secondary md:text-lg lg:col-span-5">
-                        Before we build software for anyone else, we build and run our own. Clinizy Care is the first
-                        product out of the studio: AI-powered hospital software, live today.
+                        Clinizy Care is hospital software for Indian clinics that our team designed, built and operates.
+                        It is where our multi-tenant, AI and WhatsApp work gets tested by real users every day.
                     </p>
                 </div>
 

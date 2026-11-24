@@ -19,9 +19,22 @@ export interface ContactSubmissionInput {
     name: string;
     email: string;
     phone?: string;
-    preferredDate: string;
-    preferredTime: string;
+    /** Optional preferred call slot (step 2 of the lead form). */
+    preferredDate?: string;
+    preferredTime?: string;
     timezone: string;
+    /** What they need (LEAD_NEEDS value in src/data/site.ts). */
+    need?: string;
+    /** Budget band (LEAD_BUDGETS value). Added in step 2. */
+    budget?: string;
+    /** Timeline (LEAD_TIMELINES value). Added in step 2. */
+    timeline?: string;
+    /** Which CTA opened the form, e.g. "Hero Primary Button". */
+    ctaSource?: string;
+    /** Google Ads click id, when present on the landing URL. */
+    gclid?: string;
+    /** ISO time the visitor completed the optional step 2. */
+    qualifiedAt?: string;
     projectDetails?: string;
     /** Page path the form was submitted from (e.g. "/services/ai-agents-automation"). */
     sourcePath?: string;
@@ -128,6 +141,43 @@ export async function recordEmailResult(
             $inc: { emailAttempts: result.attempts },
         },
     );
+}
+
+export interface LeadQualification {
+    budget?: string;
+    timeline?: string;
+    projectDetails?: string;
+    preferredDate?: string;
+    preferredTime?: string;
+    leadScore?: number;
+}
+
+/**
+ * Step 2 of the public lead form. Only qualification fields can be written,
+ * only once, and only within 6 hours of the lead being created, so a leaked
+ * id can't be used to rewrite a lead later.
+ */
+export async function addQualification(id: string, q: LeadQualification): Promise<ContactSubmission | null> {
+    if (!ObjectId.isValid(id)) return null;
+    const col = await collection();
+    const now = new Date();
+    const cutoff = new Date(now.getTime() - 6 * 60 * 60 * 1000).toISOString();
+    const $set: Record<string, unknown> = { qualifiedAt: now.toISOString(), updatedAt: now.toISOString() };
+    for (const [key, value] of Object.entries(q)) {
+        if (value !== undefined && value !== '') $set[key] = value;
+    }
+    const doc = await col.findOneAndUpdate(
+        { _id: new ObjectId(id), qualifiedAt: { $exists: false }, createdAt: { $gte: cutoff } },
+        { $set },
+        { returnDocument: 'after' },
+    );
+    return doc ? toSubmission(doc) : null;
+}
+
+export async function setLeadScore(id: string, leadScore: number): Promise<void> {
+    if (!ObjectId.isValid(id)) return;
+    const col = await collection();
+    await col.updateOne({ _id: new ObjectId(id) }, { $set: { leadScore } });
 }
 
 export async function getSubmissions(options?: { limit?: number }): Promise<ContactSubmission[]> {

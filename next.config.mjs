@@ -10,11 +10,14 @@ const securityHeaders = [
         key: 'Content-Security-Policy',
         value: [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            // Analytics vendors must be allow-listed here or the browser silently
+            // drops their scripts and beacons (GA4 recorded nothing on brynex.in
+            // until these were added).
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://*.clarity.ms https://connect.facebook.net https://va.vercel-scripts.com",
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data: https:",
             "font-src 'self' data:",
-            "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+            "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net",
             "frame-ancestors 'self'",
             "base-uri 'self'",
             "form-action 'self'",

@@ -6,7 +6,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import BlogCard from '@/components/blog/BlogCard';
 import { getAuthorBySlug, getAllAuthorSlugs, getAuthorForCategory } from '@/data/authors';
 import { getAllPosts } from '@/lib/blogService';
-import { absoluteUrl, getBreadcrumbJsonLd, getPersonJsonLd, SITE_NAME } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, getPersonJsonLd, SITE_NAME, DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 interface PageProps {
     params: { slug: string };
@@ -21,13 +21,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!author) return { title: 'Author Not Found | Brynex Labs' };
 
     const title = `${author.name} — ${author.jobTitle} | ${SITE_NAME}`;
+    // Bios run long; keep the SERP description within ~155 chars on a word boundary.
+    const description = author.bio.length > 155 ? `${author.bio.slice(0, 152).replace(/\s+\S*$/, '')}…` : author.bio;
     return {
         title,
-        description: author.bio,
+        description,
+        twitter: twitterCard(title, description),
         alternates: { canonical: `/authors/${author.slug}` },
         openGraph: {
+        ...DEFAULT_OG,
             title,
-            description: author.bio,
+            description,
             url: `/authors/${author.slug}`,
             type: 'profile',
         },
@@ -77,8 +81,8 @@ export default async function AuthorPage({ params }: PageProps) {
                     ]}
                 />
 
-                <div className="mx-auto max-w-3xl">
-                    <div className="flex flex-col items-center text-center">
+                <div className="max-w-4xl">
+                    <div className="flex flex-col items-start">
                         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-accent-gradient text-2xl font-black text-white" aria-hidden="true">
                             {author.name.split(' ').map((n) => n[0]).join('')}
                         </div>
@@ -88,7 +92,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         <p className="mt-2 text-lg font-semibold text-accent">{author.jobTitle}</p>
                         <p className="mt-6 text-lg leading-relaxed text-foreground-secondary">{author.bio}</p>
                         {author.profileLinks && author.profileLinks.length > 0 && (
-                            <ul className="mt-8 flex flex-wrap items-center justify-center gap-3" aria-label={`${author.name} elsewhere`}>
+                            <ul className="mt-8 flex flex-wrap items-center gap-3" aria-label={`${author.name} elsewhere`}>
                                 {author.profileLinks.map((link) => (
                                     <li key={link.href}>
                                         <a
@@ -111,10 +115,10 @@ export default async function AuthorPage({ params }: PageProps) {
 
                 {posts.length > 0 && (
                     <div className="mt-20">
-                        <h2 className="mb-10 text-center text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                        <h2 className="mb-10 text-2xl md:text-3xl font-bold tracking-tight text-foreground">
                             Articles by {author.name}
                         </h2>
-                        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                             {posts.map((post) => (
                                 <BlogCard key={post.slug} post={post} />
                             ))}
@@ -122,7 +126,7 @@ export default async function AuthorPage({ params }: PageProps) {
                     </div>
                 )}
 
-                <div className="mt-20 text-center">
+                <div className="mt-20">
                     <Link href="/blog" className="font-semibold text-accent hover:text-accent-light transition-colors">
                         &larr; Back to all articles
                     </Link>

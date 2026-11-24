@@ -3,13 +3,14 @@ import SectionWrapper from '@/components/SectionWrapper';
 import StudioFacts from '@/components/StudioFacts';
 import Link from 'next/link';
 import { authors } from '@/data/authors';
-import { absoluteUrl, getBreadcrumbJsonLd, getPersonJsonLd, getWebPageJsonLd, organizationRef } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, getPersonJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG } from '@/lib/seo';
 
 export const metadata: Metadata = {
     title: 'About Brynex Labs | AI & SaaS Product Studio from India',
     description: 'Brynex Labs is a product studio from India. We build and run Clinizy Care, and the same senior team builds AI agents, SaaS and SEO for clients.',
     alternates: { canonical: '/about' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'About Brynex Labs | AI & SaaS Product Studio from India',
         description: 'A product studio from India: we build and run Clinizy Care, and build AI agents, SaaS platforms and SEO for clients worldwide.',
         url: '/about'
@@ -92,7 +93,7 @@ export default function AboutPage() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
             />
             <SectionWrapper>
-                <div className="max-w-6xl mx-auto">
+                <div>
                     {/* Hero Section */}
                     <div className="mb-32 relative">
                         <div className="absolute -top-24 -left-24 w-96 h-96 bg-accent/10 rounded-full blur-[120px]" />

@@ -8,7 +8,7 @@ import type { ArchitectureLayer } from '@/data/case-studies';
  */
 export default function ArchitectureStack({ layers }: { layers: ArchitectureLayer[] }) {
     return (
-        <ol className="mx-auto max-w-5xl">
+        <ol>
             {layers.map((l, i) => (
                 <li key={l.layer}>
                     <div

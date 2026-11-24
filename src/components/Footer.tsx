@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ThemeToggle } from './ThemeToggle';
 import { services } from '@/data/services';
+import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
 import { CLINIZY } from '@/data/products';
 
 export default function Footer() {
@@ -23,12 +24,15 @@ export default function Footer() {
                             </div>
                         </Link>
                         <p className="text-foreground-secondary text-base leading-relaxed max-w-sm mb-8">
-                            A product studio from India. We build and run our own software, starting with Clinizy Care, and the same senior team builds AI agents, SaaS platforms and SEO for founders worldwide.
+                            An AI and software development company from India. Senior engineers who build AI agents, LLM apps, SaaS products and MVPs for clients worldwide, and run our own product, Clinizy Care.
                         </p>
                         
                         <div className="space-y-4">
                             <a href="mailto:hello@brynex.in" className="block text-foreground font-bold hover:text-accent transition-colors">
                                 hello@brynex.in
+                            </a>
+                            <a href={whatsappHref()} target="_blank" rel="noopener" className="block text-foreground-secondary text-sm font-semibold hover:text-accent transition-colors">
+                                Call / WhatsApp {SITE_PHONE_DISPLAY}
                             </a>
                             <div className="flex gap-4">
                                 <a href="https://www.linkedin.com/company/brynexlabs" target="_blank" rel="noopener noreferrer" className="text-foreground-muted hover:text-foreground transition-colors">
@@ -93,7 +97,10 @@ export default function Footer() {
                             {[
                                 { label: 'About', href: '/about' },
                                 { label: 'Case Studies', href: '/case-studies' },
+                                { label: 'Pricing', href: '/pricing' },
+                                { label: 'Cost Estimator', href: '/tools/software-cost-estimator' },
                                 { label: 'Hire AI Developers', href: '/hire-ai-developers' },
+                                { label: 'Healthcare Software', href: '/industries/healthcare' },
                                 { label: 'AI Development in India', href: '/ai-development-company-in-india' },
                                 { label: 'Careers', href: '/careers' },
                                 { label: 'Blog', href: '/blog' },

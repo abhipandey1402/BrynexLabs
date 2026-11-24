@@ -2,6 +2,7 @@ import type { BlogPost } from '@/data/blog';
 import type { CaseStudy } from '@/data/case-studies';
 import { getAuthorBySlug, getAuthorForCategory, type Author } from '@/data/authors';
 import { CLINIZY } from '@/data/products';
+import { SITE_PHONE_E164 } from '@/data/site';
 
 export const SITE_URL = 'https://brynex.in';
 export const SITE_NAME = 'Brynex Labs';
@@ -15,6 +16,29 @@ export const SITE_SOCIAL_PROFILES = [
 export function absoluteUrl(path = '/'): string {
     if (path.startsWith('http://') || path.startsWith('https://')) return path;
     return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+/**
+ * Open Graph defaults every page spreads first. In the App Router a page's
+ * `openGraph` replaces the root one wholesale, so without this most pages
+ * shipped no og:image, site name or locale. Page-specific values override.
+ */
+export const DEFAULT_OG = {
+    siteName: SITE_NAME,
+    locale: 'en_IN',
+    type: 'website' as const,
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Brynex Labs: AI and software development company in India' }],
+};
+
+/** Twitter card for a page; the root one would otherwise leak the homepage title. */
+export function twitterCard(title: string, description: string) {
+    return {
+        card: 'summary_large_image' as const,
+        site: '@brynexlabs',
+        title,
+        description,
+        images: ['/opengraph-image'],
+    };
 }
 
 /** Dedicated brand logo (distinct from the favicon/apple-icon) for schema + publisher marks. */
@@ -75,6 +99,7 @@ export function getOrganizationJsonLd() {
         logo: logoImageObject(),
         image: absoluteUrl('/opengraph-image'),
         email: SITE_EMAIL,
+        telephone: SITE_PHONE_E164,
         foundingDate: SITE_FOUNDING_YEAR,
         description:
             'Brynex Labs is an AI & SaaS product studio from India. It builds and operates its own software — Clinizy Care, hospital management software for Indian clinics and nursing homes — and builds AI agents, intelligent automation, SaaS platforms and revenue-focused SEO for clients in India, the USA, the UK and Australia.',
@@ -97,6 +122,7 @@ export function getOrganizationJsonLd() {
             '@type': 'ContactPoint',
             contactType: 'sales',
             email: SITE_EMAIL,
+            telephone: SITE_PHONE_E164,
             areaServed: ['US', 'IN', 'GB', 'AU', 'CA'],
             availableLanguage: ['English', 'Hindi'],
         },

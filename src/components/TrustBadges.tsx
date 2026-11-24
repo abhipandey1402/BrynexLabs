@@ -13,7 +13,7 @@ export default function TrustBadges() {
             </div>
             <div className="flex items-center text-xs sm:text-sm font-medium text-foreground-secondary gap-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                24h Response
+                Reply within 1 business day
             </div>
         </div>
     );

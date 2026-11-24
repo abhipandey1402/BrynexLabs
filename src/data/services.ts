@@ -1,214 +1,23 @@
-export interface ServiceDetail {
-    slug: string;
-    title: string;
-    description: string;
-    shortTitle?: string;
-    cardDescription?: string;
-    seo: {
-        title: string;
-        metaDescription: string;
-    };
-    challenges: string[];
-    solutions: string[];
-    techStack: { name: string; icon: string }[];
-    faqs: { question: string; answer: string }[];
-    metrics?: { value: string; label: string }[];
-    hook?: string;
-    badge?: string;
-    problemHeading?: string;
-    problemSummary?: string;
-    processHeading?: string;
-    processSummary?: string;
-    subServices?: {
-        heading: string;
-        subheading?: string;
-        items: { title: string; intro?: string; points: string[] }[];
-    };
-    whyUs?: {
-        heading: string;
-        items: { title: string; description: string }[];
-    };
-    comparison?: {
-        heading: string;
-        rows: { typical: string; ours: string }[];
-    };
-    pricing?: {
-        heading: string;
-        subheading?: string;
-        tiers: {
-            name: string;
-            tagline?: string;
-            priceLabel?: string;
-            price: string;
-            priceIN?: string;
-            period?: string;
-            features: string[];
-            highlighted?: boolean;
-            buttonText: string;
-        }[];
-        assurances?: string[];
-    };
-    /**
-     * India-market copy and pricing overrides. These are now rendered on the
-     * canonical /services/[slug] page; legacy /in/services/[slug] URLs redirect.
-     */
-    marketIN?: {
-        seo?: { title: string; metaDescription: string };
-        hook?: string;
-        pricingSubheading?: string;
-        assurances?: string[];
-        ctaSubtitle?: string;
-        pricingNote?: string;
-        faqs?: { question: string; answer: string }[];
-    };
-    process?: { title: string; description: string }[];
-    targetAudience?: { for: string[]; notFor: string[] };
-    testimonial?: { quote: string; author: string; role: string; avatar?: string };
-    customCta?: { title: string; subtitle: string; buttonText: string; bullets?: string[] };
-    /**
-     * Presentation config edited from the super-admin Design panel. Optional:
-     * code-defined services omit it and fall back to DEFAULT_SERVICE_THEME, so
-     * the look is unchanged until an admin customises it.
-     */
-    theme?: ServiceTheme;
-    /**
-     * Admin-authored blocks beyond the built-in sections. Each is placed in the
-     * section order (theme.sections) by its id, so it can be reordered, hidden,
-     * and re-backgrounded exactly like a built-in section.
-     */
-    customSections?: CustomSection[];
-}
+import { EXTRA_SERVICES } from './service-pages';
+import type { ServiceDetail } from './service-types';
 
-/** On-brand layouts a custom section can use. */
-export type CustomSectionLayout = 'text' | 'cards' | 'list' | 'cta';
+export * from './service-types';
 
-export interface CustomSection {
-    /** Stable id, referenced from theme.sections. Format: "custom-<token>". */
-    id: string;
-    layout: CustomSectionLayout;
-    /** Small uppercase label above the heading (optional). */
-    eyebrow?: string;
-    heading?: string;
-    subheading?: string;
-    /** Body copy for 'text' and 'cta' layouts (blank lines separate paragraphs). */
-    body?: string;
-    /** Cards ('cards') or checklist lines ('list'). */
-    items?: { title: string; description?: string }[];
-    /** CTA button label for the 'cta' layout. */
-    buttonText?: string;
-}
-
-export const CUSTOM_SECTION_LAYOUTS: { value: CustomSectionLayout; label: string; hint: string }[] = [
-    { value: 'text', label: 'Text block', hint: 'Heading + paragraphs, centered.' },
-    { value: 'cards', label: 'Card grid', hint: 'Heading + a grid of titled cards.' },
-    { value: 'list', label: 'Checklist', hint: 'Heading + a two-column ticked list.' },
-    { value: 'cta', label: 'CTA banner', hint: 'Accent banner with a button.' },
-];
-
-/** True when a section-order key refers to a custom section rather than a built-in. */
-export function isCustomSectionKey(key: string): boolean {
-    return key.startsWith('custom-');
-}
-
-/** Body sections that can be reordered, hidden, or re-backgrounded per service. */
-export type ServiceSectionKey =
-    | 'metrics'
-    | 'problem'
-    | 'solutions'
-    | 'subServices'
-    | 'process'
-    | 'targetAudience'
-    | 'pricing'
-    | 'whyUs'
-    | 'testimonial'
-    | 'techStack'
-    | 'comparison'
-    | 'faqs';
-
-export type HeroLayout = 'centered' | 'split' | 'minimal';
-export type ServiceButtonStyle = 'gradient' | 'solid' | 'outline';
-export type ServiceDensity = 'compact' | 'comfortable' | 'spacious';
-export type SectionBackground = 'default' | 'secondary' | 'muted' | 'accent';
-
-export interface ServiceSectionConfig {
-    /** A built-in ServiceSectionKey, or a custom section id ("custom-…"). */
-    key: string;
-    visible: boolean;
-    /** Surface tint behind the section; 'default' is the page background. */
-    background?: SectionBackground;
-}
-
-export interface ServiceTheme {
-    /** Hex (e.g. "#C2410C"). Overrides --accent for this page only. */
-    accentColor?: string;
-    /** Optional lighter gradient stop; derived from accentColor when omitted. */
-    accentLight?: string;
-    heroLayout?: HeroLayout;
-    buttonStyle?: ServiceButtonStyle;
-    density?: ServiceDensity;
-    /** Section order + visibility + per-section background. */
-    sections?: ServiceSectionConfig[];
-}
-
-/**
- * Canonical section order with human labels and the default surface tint each
- * section ships with today — so an un-customised page looks exactly as it does
- * now, and the admin's per-section choice overrides only when changed.
- */
-export const SERVICE_SECTIONS: { key: ServiceSectionKey; label: string; defaultBackground: SectionBackground }[] = [
-    { key: 'metrics', label: 'Metrics', defaultBackground: 'default' },
-    { key: 'problem', label: 'The Problem', defaultBackground: 'muted' },
-    { key: 'solutions', label: 'How We Solve It', defaultBackground: 'default' },
-    { key: 'subServices', label: 'Sub-Services', defaultBackground: 'muted' },
-    { key: 'process', label: 'Process / Methodology', defaultBackground: 'secondary' },
-    { key: 'targetAudience', label: 'Who This Is For', defaultBackground: 'default' },
-    { key: 'pricing', label: 'Pricing', defaultBackground: 'default' },
-    { key: 'whyUs', label: 'Why Us', defaultBackground: 'secondary' },
-    { key: 'testimonial', label: 'Testimonial', defaultBackground: 'default' },
-    { key: 'techStack', label: 'Tech Stack', defaultBackground: 'default' },
-    { key: 'comparison', label: 'Comparison Table', defaultBackground: 'default' },
-    { key: 'faqs', label: 'FAQs', defaultBackground: 'secondary' },
-];
-
-export const DEFAULT_SERVICE_THEME: Required<Omit<ServiceTheme, 'accentColor' | 'accentLight'>> = {
-    heroLayout: 'centered',
-    buttonStyle: 'gradient',
-    density: 'comfortable',
-    sections: SERVICE_SECTIONS.map((s) => ({ key: s.key, visible: true, background: s.defaultBackground })),
-};
-
-/**
- * Merge a (possibly partial) theme onto the defaults and reconcile the section
- * list: saved built-in/custom keys keep their order, visibility, and background;
- * any built-in or custom section missing from the saved list is appended visible
- * so the page never silently drops a section. `customIds` are the ids of the
- * service's custom sections — passed in because they live outside the theme.
- */
-export function resolveServiceTheme(theme?: ServiceTheme, customIds: string[] = []): Required<ServiceTheme> {
-    const saved = theme?.sections ?? DEFAULT_SERVICE_THEME.sections;
-    const validKeys = new Set<string>([...SERVICE_SECTIONS.map((d) => d.key), ...customIds]);
-    const seen = new Set(saved.map((s) => s.key));
-    const sections: ServiceSectionConfig[] = [
-        ...saved.filter((s) => validKeys.has(s.key)),
-        ...SERVICE_SECTIONS.filter((d) => !seen.has(d.key)).map((d) => ({ key: d.key, visible: true, background: d.defaultBackground })),
-        ...customIds.filter((id) => !seen.has(id)).map((id) => ({ key: id, visible: true, background: 'default' as SectionBackground })),
-    ];
-    return {
-        accentColor: theme?.accentColor ?? '',
-        accentLight: theme?.accentLight ?? '',
-        heroLayout: theme?.heroLayout ?? DEFAULT_SERVICE_THEME.heroLayout,
-        buttonStyle: theme?.buttonStyle ?? DEFAULT_SERVICE_THEME.buttonStyle,
-        density: theme?.density ?? DEFAULT_SERVICE_THEME.density,
-        sections,
-    };
-}
-
-export const services: ServiceDetail[] = [
+const coreServices: ServiceDetail[] = [
     {
         slug: 'ai-agents-automation',
         title: 'Agentic AI & Intelligent Automation',
         description: 'Autonomous AI agents that reason, use tools, and execute complex workflows end-to-end — built on LangChain, LangGraph, RAG, and your own business data.',
         badge: 'AI Agent Development',
+        answerSummary: 'Brynex Labs builds production AI agents in India for businesses in India, the USA and the UK: tool-using agents that resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. A single-workflow pilot starts at ₹49,999 and goes live in 2–4 weeks; production agent systems start at ₹1,49,999.',
+        relatedLinks: [
+            { label: 'Generative AI & LLM development', href: '/services/generative-ai-development', description: 'LLM apps, copilots and integrations into your product.' },
+            { label: 'RAG development', href: '/services/rag-development', description: 'Grounded answers over your documents and databases.' },
+            { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Website and WhatsApp chatbots that hand off to people.' },
+            { label: 'How much do AI agents cost?', href: '/blog/how-much-do-ai-agents-cost-2026', description: 'Build tiers, monthly run costs and a worked ROI example.' },
+            { label: 'AI agent guardrails & evals', href: '/blog/ai-agent-guardrails-evals-production', description: 'How we keep agents accurate and safe in production.' },
+            { label: 'Estimate your project', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, every assumption shown.' },
+        ],
         hook: 'Automate the work that eats your team\'s week. We build autonomous AI agents that reason, use tools, and execute complete workflows on your own business data — safely, measurably, in production.',
         metrics: [
             { value: '2–6 wks', label: 'First agent in production' },
@@ -482,6 +291,15 @@ export const services: ServiceDetail[] = [
         title: 'AI-Native Software Engineering',
         description: 'Full-cycle product engineering — custom software, SaaS platforms, web & mobile apps, cloud infrastructure, and legacy modernization — built AI-first for speed and scale.',
         badge: 'Custom Software & SaaS Development',
+        answerSummary: 'Brynex Labs is a custom software development company in India that builds web apps, multi-tenant SaaS platforms and modernisation projects with senior engineers and AI-assisted delivery. A production-ready MVP starts at ₹99,999 (6–10 weeks) and a SaaS platform with subscription billing starts at ₹2,49,999 (3–5 months), fixed scope with full IP ownership.',
+        relatedLinks: [
+            { label: 'MVP development', href: '/services/mvp-development', description: 'From idea to a launched product in 6–10 weeks.' },
+            { label: 'SaaS development', href: '/services/saas-development', description: 'Multi-tenant platforms built to onboard paying customers.' },
+            { label: 'Healthcare software development', href: '/services/healthcare-software-development', description: 'HMS, clinic and EMR software from the team behind Clinizy Care.' },
+            { label: 'How we built a multi-tenant HMS', href: '/blog/how-we-built-multi-tenant-hms-indian-clinics', description: 'Architecture lessons from running our own SaaS.' },
+            { label: 'MVP to production roadmap', href: '/blog/mvp-to-production-saas-roadmap', description: 'What changes between a demo and a product people pay for.' },
+            { label: 'Pricing', href: '/pricing', description: 'Every published price and what moves it.' },
+        ],
         hook: 'Your product, engineered for scale. Full-cycle custom software — SaaS platforms, web & mobile apps, and cloud infrastructure — shipped by senior engineers at AI-accelerated speed.',
         metrics: [
             { value: '8–12 wks', label: 'MVP to production' },
@@ -762,6 +580,13 @@ export const services: ServiceDetail[] = [
         description: 'Turn Organic Traffic into Pipeline, Demo Requests & Revenue. We help B2B SaaS companies turn SEO into a predictable revenue channel—not just a traffic source.',
         hook: 'Turn Organic Traffic into Pipeline, Demo Requests & Revenue. We help B2B SaaS companies turn SEO into a predictable revenue channel—not just a traffic source.',
         badge: 'Revenue-Focused SEO',
+        answerSummary: 'Brynex Labs is a SaaS SEO agency in India for B2B software companies that want demo requests, not just traffic: bottom-of-funnel keywords, comparison and use-case pages, technical SEO, AI-search (GEO) optimisation and conversion work. Retainers start at ₹50,000 per month and are scoped to your stage and goals.',
+        relatedLinks: [
+            { label: 'Pricing', href: '/pricing', description: 'SaaS SEO from ₹50,000/month, and what each retainer includes.' },
+            { label: 'SaaS development', href: '/services/saas-development', description: 'We build SaaS too, so we understand your funnel and product.' },
+            { label: 'Clinizy Care case study', href: '/case-studies/clinizy-care', description: 'The SaaS we run, including its own SEO and content engine.' },
+            { label: 'Blog', href: '/blog', description: 'Guides on AI, SaaS engineering and search.' },
+        ],
         problemHeading: 'The Problem with Most SaaS SEO Agencies',
         problemSummary: 'more visitors, but no meaningful increase in pipeline',
         processHeading: 'Our Approach: Revenue-Led SaaS SEO Framework',
@@ -813,8 +638,8 @@ export const services: ServiceDetail[] = [
                 answer: 'We connect SEO directly to pipeline and revenue, not just rankings.',
             },
             {
-                question: 'How much do SaaS SEO services cost?',
-                answer: 'Engagements typically start at ₹50K/month for growth-stage SaaS companies and scale with scope. Every plan ties deliverables to pipeline metrics — demo requests and signups — not vanity traffic.',
+                question: 'How much does SaaS SEO cost in India?',
+                answer: 'With Brynex Labs, SaaS SEO retainers start at ₹50,000 per month (GST extra) for growth-stage B2B SaaS and scale with scope: number of pages per month, technical work, programmatic templates and CRO. Some Indian SaaS SEO agencies publish retainers starting at ₹1.5 lakh a month. Every plan ties deliverables to pipeline metrics, demo requests and sign-ups, not vanity traffic.',
             },
             {
                 question: 'Do you work with SaaS companies in India?',
@@ -899,3 +724,6 @@ export const services: ServiceDetail[] = [
         }
     },
 ];
+
+/** Core service lines first, then focused landing services (src/data/service-pages). */
+export const services: ServiceDetail[] = [...coreServices, ...EXTRA_SERVICES];

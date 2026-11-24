@@ -8,7 +8,7 @@ import AIFeatureShowcase from '@/components/AIFeatureShowcase';
 import StartProjectButton from '@/components/StartProjectButton';
 import { BrowserFrame, PhoneFrame } from '@/components/DeviceFrame';
 import { CLINIZY, type Screenshot } from '@/data/products';
-import { absoluteUrl, getBreadcrumbJsonLd, organizationRef, SITE_URL } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, organizationRef, SITE_URL, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/products/clinizy-care';
 const TITLE = 'How We Built Clinizy Care | Hospital Software by Brynex Labs';
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: PATH },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: 'article' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: PATH, type: 'article' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -244,7 +245,7 @@ export default function ClinizyCareProductPage() {
                                 patient on the app they already use. You can see{' '}
                                 <a href={CLINIZY.links.features} className={inlineLink}>every Clinizy Care module and feature</a>{' '}
                                 on clinizy.in, and{' '}
-                                <a href={CLINIZY.links.pricing} className={inlineLink}>plans start at ₹1,999 a month</a>{' '}
+                                <a href={CLINIZY.links.pricing} className={inlineLink}>plans start at ₹1,499 a month</a>{' '}
                                 (excluding GST).
                             </p>
                         </div>
