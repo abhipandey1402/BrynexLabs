@@ -5,25 +5,25 @@ import SectionHeader from '../SectionHeader';
 /** Three ways to work with us, each with a real starting price and where to read more. */
 const models = [
     {
-        title: 'Fixed-scope project',
+        title: 'AI pilot',
         price: 'from ₹49,999',
-        bestFor: 'A pilot, MVP or defined feature',
-        description: 'Agreed scope, timeline and price before work starts, billed by milestone.',
+        bestFor: 'Proving AI on one workflow first',
+        description: 'One workflow automated end to end, with evaluations and guardrails, live in 2–4 weeks.',
+        link: { label: 'AI agent development', href: '/services/ai-agents-automation' },
+    },
+    {
+        title: 'Fixed-scope build',
+        price: 'from ₹99,999',
+        bestFor: 'An MVP, SaaS platform or production AI system',
+        description: 'Agreed scope, timeline and price before work starts, billed by milestone and shipped weekly.',
         link: { label: 'See project prices', href: '/pricing' },
     },
     {
         title: 'Dedicated engineer',
         price: 'from $3,000/month',
-        bestFor: 'International teams that need ongoing capacity',
+        bestFor: 'Teams that need ongoing engineering capacity',
         description: 'A senior AI or full-stack engineer working only on your product, with US or UK overlap.',
         link: { label: 'Hire AI developers', href: '/hire-ai-developers' },
-    },
-    {
-        title: 'Growth retainer',
-        price: 'from ₹50,000/month',
-        bestFor: 'B2B SaaS that wants pipeline from search',
-        description: 'SaaS SEO, content and conversion work, measured on demos and sign-ups.',
-        link: { label: 'SaaS SEO service', href: '/services/saas-seo' },
     },
 ];
 

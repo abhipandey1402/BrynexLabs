@@ -18,7 +18,7 @@ const SERVICE_DETAIL = services
 
 const LLMS_FULL_TXT = `# Brynex Labs — Full Reference
 
-> Brynex Labs (https://brynex.in) is an AI and software development company and product studio, founded 2023, headquartered in India and working globally. It has two halves: Products — software we own and operate, starting with Clinizy Care (https://clinizy.in), hospital management software for Indian clinics — and Studio, where the same senior team builds AI agents, intelligent automation, SaaS platforms and revenue-focused SEO for founders and companies in India, the USA, the UK and Australia. Client engagements are fixed-scope, milestone-billed, with 100% code & IP ownership.
+> Brynex Labs (https://brynex.in) is an AI and software development company and product studio, founded 2023, headquartered in India and working globally. It has two halves: Products — software we own and operate, starting with Clinizy Care (https://clinizy.in), hospital management software for Indian clinics — and Studio, where the same senior team builds AI agents, intelligent automation, custom software and SaaS platforms for founders and companies in India, the USA, the UK and Australia. Client engagements are fixed-scope, milestone-billed, with 100% code & IP ownership.
 
 ## Products
 
@@ -57,7 +57,7 @@ Pricing (India market, GST extra, milestone-billed in INR):
 - SaaS Platform — from ₹2,49,999: multi-tenant architecture, Stripe billing, web + mobile options, CI/CD & monitoring, live in 3–5 months.
 - Enterprise & Modernization — custom scope: phased strangler-pattern migration, dedicated senior team, zero-downtime cutovers.
 
-### SaaS SEO for B2B Companies
+### SaaS SEO for B2B Companies (limited capacity)
 URL: https://brynex.in/services/saas-seo
 Revenue-focused SEO — BOFU keyword capture, product-led content, conversion-focused landing pages, programmatic SEO, technical SEO, and SEO + CRO.
 Pricing: Growth Retainer from ₹50,000/month, custom-scoped to stage and goals.
@@ -82,7 +82,7 @@ Pricing: Growth Retainer from ₹50,000/month, custom-scoped to stage and goals.
   - Clinizy Care — our own hospital management SaaS (in-house): https://brynex.in/case-studies/clinizy-care (six AI agents: Bol in early access; Saathi, Awaz, Nazar, Buddhi and Setu on the roadmap; 24 automations live)
   - Five-product healthcare AI platform — engineering a platform of clinical documentation, dictation, referral tracking, patient texting and payer-rate benchmarking, with LLM agents in the documentation product and deterministic engines elsewhere, plus the 24-month AI agent roadmap ahead: https://brynex.in/case-studies/healthcare-ai-platform-agent-roadmap
 - Healthcare software engineering: https://brynex.in/industries/healthcare — healthcare software development services from the team that built Clinizy Care.
-- Blog: https://brynex.in/blog — guides on AI agents, RAG, SaaS architecture, cloud engineering, and SaaS SEO.
+- Blog: https://brynex.in/blog — guides on AI agents, RAG, SaaS architecture, cloud engineering, software costs and SaaS SEO.
 - How We Work: https://brynex.in/how-we-work — 6-phase agile delivery with weekly demos.
 - About: https://brynex.in/about — product studio based in India, working globally.
 - Contact: https://brynex.in/contact — free consultation; email hello@brynex.in.

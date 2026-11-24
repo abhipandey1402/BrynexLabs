@@ -13,19 +13,19 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
     title: 'AI, SaaS & Software Engineering Blog | Brynex Labs',
-    description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering, and SaaS SEO — written by the senior engineers at Brynex Labs.',
+    description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering and software costs, written by the senior engineers at Brynex Labs.',
     alternates: { canonical: '/blog' },
     openGraph: {
         ...DEFAULT_OG,
         title: 'AI, SaaS & Software Engineering Blog | Brynex Labs',
-        description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering, and SaaS SEO — written by the senior engineers at Brynex Labs.',
+        description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering and software costs, written by the senior engineers at Brynex Labs.',
         url: '/blog',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
         title: 'AI, SaaS & Software Engineering Blog | Brynex Labs',
-        description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering, and SaaS SEO from Brynex Labs.',
+        description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering and software costs from Brynex Labs.',
     },
 };
 

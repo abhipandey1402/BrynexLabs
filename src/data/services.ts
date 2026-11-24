@@ -964,4 +964,9 @@ const coreServices: ServiceDetail[] = [
 ];
 
 /** Core service lines first, then focused landing services (src/data/service-pages). */
-export const services: ServiceDetail[] = [...coreServices, ...EXTRA_SERVICES];
+/** Development and AI first; SaaS SEO is a lower-priority, limited-capacity service and always lists last. */
+const allServices = [...coreServices, ...EXTRA_SERVICES];
+export const services: ServiceDetail[] = [
+    ...allServices.filter((s) => s.slug !== 'saas-seo'),
+    ...allServices.filter((s) => s.slug === 'saas-seo'),
+];

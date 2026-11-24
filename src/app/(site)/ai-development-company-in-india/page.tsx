@@ -25,7 +25,7 @@ const offerings = [
     { title: 'Custom Software & SaaS Development', href: '/services/ai-native-software-engineering', description: 'Full-cycle product engineering: multi-tenant SaaS platforms, web & mobile apps, and cloud infrastructure — built AI-first with Next.js, Python, and AWS/GCP.' },
     { title: 'Generative AI & AI Chatbots', href: '/services/generative-ai-development', description: 'LLM-powered features, copilots and website or WhatsApp chatbots built on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
     { title: 'MVP Development', href: '/services/mvp-development', description: 'A production-ready MVP in 6–10 weeks from ₹99,999, fixed scope, built by senior engineers and ready for real users.' },
-    { title: 'SaaS SEO & Organic Growth', href: '/services/saas-seo', description: 'Revenue-focused SEO for B2B SaaS companies — BOFU keywords, programmatic SEO, and CRO that turn organic traffic into demos and pipeline.' },
+    { title: 'Healthcare Software Development', href: '/services/healthcare-software-development', description: 'HMS, EMR and clinic software from the team that built and runs Clinizy Care: multi-tenant, DPDP-aware and WhatsApp-ready.' },
 ];
 
 const reasons = [

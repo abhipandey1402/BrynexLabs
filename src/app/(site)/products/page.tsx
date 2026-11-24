@@ -170,7 +170,7 @@ export default function ProductsPage() {
                 <div className="rounded-[2rem] border border-border bg-background-secondary/60 px-7 py-14 text-center md:px-16">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Want this team on your product?</h2>
                     <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground-secondary">
-                        The engineers who built Clinizy Care build AI agents, SaaS platforms and SEO for founders worldwide.
+                        The engineers who built Clinizy Care build AI agents, SaaS platforms and custom software for founders worldwide.
                         Building in healthcare? See our{' '}
                         <Link href="/industries/healthcare" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
                             healthcare software engineering

@@ -25,15 +25,15 @@ const GROUPS: { title: string; blurb: string; items: { name: string; what: strin
             { name: 'MVP development', what: 'A launchable first version in 6–10 weeks', href: '/services/mvp-development' },
             { name: 'SaaS development', what: 'Multi-tenant platforms with billing built in', href: '/services/saas-development' },
             { name: 'Custom software', what: 'Web apps, integrations and modernisation', href: '/services/ai-native-software-engineering' },
-            { name: 'Hire AI developers', what: 'A senior engineer embedded in your team', href: '/hire-ai-developers' },
         ],
     },
     {
-        title: 'Specialist work',
-        blurb: 'Where we bring experience from running our own product.',
+        title: 'Teams & industries',
+        blurb: 'Senior capacity for your team, and depth where we run our own product.',
         items: [
+            { name: 'Hire AI developers', what: 'A senior engineer embedded in your team', href: '/hire-ai-developers' },
             { name: 'Healthcare software', what: 'HMS, EMR and clinic software, DPDP-aware', href: '/services/healthcare-software-development' },
-            { name: 'SaaS SEO', what: 'Organic search that brings demos, not just traffic', href: '/services/saas-seo' },
+            { name: 'AI development in India', what: 'How we work with Indian and offshore teams', href: '/ai-development-company-in-india' },
         ],
     },
 ];
@@ -70,6 +70,13 @@ export default function Services() {
                     </section>
                 ))}
             </div>
+            <p className="mt-6 text-sm text-foreground-muted">
+                We also take on a small number of{' '}
+                <Link href="/services/saas-seo" className="font-medium text-foreground-secondary underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-accent">
+                    SaaS SEO
+                </Link>{' '}
+                engagements, usually for products we have built.
+            </p>
         </SectionWrapper>
     );
 }

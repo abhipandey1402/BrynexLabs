@@ -33,7 +33,7 @@ export async function GET() {
 
     const body = `# Brynex Labs
 
-> Brynex Labs (${SITE}) is an AI and software development company from India, founded in 2023 by Abhi Pandey (Founder & CTO). Its senior engineers (5+, 4+ years average experience) build AI agents, generative AI and RAG applications, AI chatbots, MVPs, SaaS platforms, healthcare software and SaaS SEO for startups and growing businesses in India, the USA, the UK and Australia. Brynex also builds and runs its own product, Clinizy Care (https://clinizy.in), hospital management software for Indian clinics. Projects are fixed scope and fixed price, milestone-billed, with 100% code and IP ownership.
+> Brynex Labs (${SITE}) is an AI and software development company from India, founded in 2023 by Abhi Pandey (Founder & CTO). Its senior engineers (5+, 4+ years average experience) build AI agents, generative AI and RAG applications, AI chatbots, MVPs, SaaS platforms, custom software and healthcare software for startups and growing businesses in India, the USA, the UK and Australia. It also takes on a limited number of SaaS SEO engagements. Brynex also builds and runs its own product, Clinizy Care (https://clinizy.in), hospital management software for Indian clinics. Projects are fixed scope and fixed price, milestone-billed, with 100% code and IP ownership.
 
 ## Services
 

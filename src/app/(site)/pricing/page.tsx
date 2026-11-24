@@ -9,7 +9,7 @@ import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DE
 
 const TITLE = 'AI & Software Development Pricing (2026) | Brynex Labs';
 const DESCRIPTION =
-    'Transparent prices: AI agent pilots from ₹49,999, MVPs from ₹99,999, SaaS platforms from ₹2,49,999, SaaS SEO from ₹50K/month. Fixed scope, milestone billing.';
+    'Transparent prices: AI agent pilots from ₹49,999, MVPs from ₹99,999, SaaS platforms from ₹2,49,999, dedicated engineers from $3,000/month. Fixed scope, milestone billing.';
 const PATH = '/pricing';
 const UPDATED = '2026-11-24';
 

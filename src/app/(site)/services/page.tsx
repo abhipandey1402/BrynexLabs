@@ -17,9 +17,9 @@ const servicesJsonLd = {
     '@graph': [
         getWebPageJsonLd({
             type: 'CollectionPage',
-            name: 'AI Development, Custom Software & SaaS SEO Services',
+            name: 'AI & Custom Software Development Services',
             description:
-                'Brynex Labs services: AI agents, generative AI and RAG, AI chatbots, AI consulting, MVP and SaaS development, healthcare software and SaaS SEO.',
+                'Brynex Labs services: AI agents, generative AI and RAG, AI chatbots, AI consulting, MVP and SaaS development, custom software and healthcare software.',
             path: '/services',
         }),
         getItemListJsonLd(
@@ -33,18 +33,18 @@ const servicesJsonLd = {
 
 export const metadata: Metadata = {
     title: 'AI & Software Development Services in India | Brynex Labs',
-    description: 'AI agents, generative AI, RAG, chatbots, MVP and SaaS development, healthcare software and SaaS SEO from senior engineers in India. Pilots from ₹49,999.',
+    description: 'AI agents, generative AI, RAG, chatbots, MVP and SaaS development, custom and healthcare software from senior engineers in India. Pilots from ₹49,999.',
     alternates: { canonical: '/services' },
     openGraph: {
         ...DEFAULT_OG,
         title: 'AI & Software Development Services in India | Brynex Labs',
-        description: 'AI agents, generative AI, RAG, chatbots, MVP and SaaS development, healthcare software and SaaS SEO from senior engineers in India. Pilots from ₹49,999.',
+        description: 'AI agents, generative AI, RAG, chatbots, MVP and SaaS development, custom and healthcare software from senior engineers in India. Pilots from ₹49,999.',
         url: '/services'
     },
     twitter: {
         card: 'summary_large_image',
         title: 'AI & Software Development Services in India | Brynex Labs',
-        description: 'AI agents, generative AI, RAG, chatbots, MVP and SaaS development, healthcare software and SaaS SEO from senior engineers in India. Pilots from ₹49,999.',
+        description: 'AI agents, generative AI, RAG, chatbots, MVP and SaaS development, custom and healthcare software from senior engineers in India. Pilots from ₹49,999.',
     },
 };
 
@@ -63,7 +63,7 @@ export default function ServicesIndex() {
                     </h1>
                     <p className="text-xl text-foreground-secondary max-w-3xl leading-relaxed">
                         Senior engineers in India who build AI agents, generative AI and RAG apps, chatbots, MVPs, SaaS platforms and
-                        healthcare software, and grow them with SaaS SEO. Every project is fixed scope, priced up front, and yours to own.
+                        healthcare software. Every project is fixed scope, priced up front, and yours to own.
                     </p>
                 </div>
 

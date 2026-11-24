@@ -12,7 +12,7 @@ const contactJsonLd = {
             type: 'ContactPage',
             name: 'Contact Brynex Labs',
             description:
-                'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs replies within 2 hours.',
+                'Get a free consultation for AI agents, custom software, MVPs or SaaS products. Brynex Labs replies within 2 hours.',
             path: '/contact',
         }),
         {
@@ -36,14 +36,14 @@ const contactJsonLd = {
 };
 
 export const metadata: Metadata = {
-    twitter: twitterCard('Contact Brynex Labs | Hire AI & Software Development Experts', 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.'),
+    twitter: twitterCard('Contact Brynex Labs | Hire AI & Software Development Experts', 'Get a free consultation for AI agents, custom software, MVPs or SaaS products. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.'),
     title: 'Contact Brynex Labs | Hire AI & Software Development Experts',
-    description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.',
+    description: 'Get a free consultation for AI agents, custom software, MVPs or SaaS products. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.',
     alternates: { canonical: '/contact' },
     openGraph: {
         ...DEFAULT_OG,
         title: 'Contact Brynex Labs | Hire AI & Software Development Experts',
-        description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. We respond within 2 hours.',
+        description: 'Get a free consultation for AI agents, custom software, MVPs or SaaS products. We respond within 2 hours.',
         url: '/contact'
     }
 };

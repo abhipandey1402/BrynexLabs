@@ -53,8 +53,8 @@ export default function TermsPage() {
                             <ul className="list-disc pl-6 space-y-2 text-foreground-secondary">
                                 <li>Agentic AI & Intelligent Automation</li>
                                 <li>AI-Native Software Engineering</li>
-                                <li>SaaS SEO & Organic Growth</li>
                                 <li>Technical Architecture Consulting</li>
+                                <li>SaaS SEO & Organic Growth</li>
                             </ul>
                         </section>
 

@@ -102,7 +102,7 @@ export function getOrganizationJsonLd() {
         telephone: SITE_PHONE_E164,
         foundingDate: SITE_FOUNDING_YEAR,
         description:
-            'Brynex Labs is an AI & SaaS product studio from India. It builds and operates its own software — Clinizy Care, hospital management software for Indian clinics and nursing homes — and builds AI agents, intelligent automation, SaaS platforms and revenue-focused SEO for clients in India, the USA, the UK and Australia.',
+            'Brynex Labs is an AI & SaaS product studio from India. It builds and operates its own software — Clinizy Care, hospital management software for Indian clinics and nursing homes — and builds AI agents, generative AI applications, custom software and SaaS platforms for clients in India, the USA, the UK and Australia.',
         slogan: 'We build our own products. Then we build yours.',
         founder: founderPersonNode(),
         subOrganization: clinizyOrganizationNode(),
@@ -135,13 +135,13 @@ export function getOrganizationJsonLd() {
             'custom software development',
             'SaaS product engineering',
             'cloud infrastructure',
-            'SaaS SEO',
             'healthcare software',
             'hospital management software',
             'DPDP Act compliance',
             'multi-tenant SaaS architecture',
             'WhatsApp Business API integration',
             'GST billing software',
+            'SaaS SEO',
         ],
         sameAs: SITE_SOCIAL_PROFILES,
     };

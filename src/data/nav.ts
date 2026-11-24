@@ -33,14 +33,14 @@ export const SERVICE_GROUPS: NavGroup[] = [
             { label: 'MVP development', href: '/services/mvp-development', desc: 'A launchable first version in 6–10 weeks', icon: 'Rocket' },
             { label: 'SaaS development', href: '/services/saas-development', desc: 'Multi-tenant platforms with billing', icon: 'Layers' },
             { label: 'Custom software', href: '/services/ai-native-software-engineering', desc: 'Web apps, integrations, modernisation', icon: 'Code2' },
-            { label: 'Hire AI developers', href: '/hire-ai-developers', desc: 'A senior engineer in your team', icon: 'Users' },
         ],
     },
     {
-        title: 'Specialist work',
+        title: 'Teams & industries',
         items: [
+            { label: 'Hire AI developers', href: '/hire-ai-developers', desc: 'A senior engineer in your team', icon: 'Users' },
             { label: 'Healthcare software', href: '/services/healthcare-software-development', desc: 'HMS, EMR and clinic software', icon: 'HeartPulse' },
-            { label: 'SaaS SEO', href: '/services/saas-seo', desc: 'Search that brings demos, not just traffic', icon: 'TrendingUp' },
+            { label: 'SaaS SEO', href: '/services/saas-seo', desc: 'Search growth for SaaS products', icon: 'TrendingUp' },
         ],
     },
 ];
