@@ -1,5 +1,5 @@
 import TopGlow from '@/components/TopGlow';
-import { whatsappHref, SITE_PHONE_DISPLAY, SITE_PHONE_E164 } from '@/data/site';
+import { whatsappHref, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SUPPORT_HOURS_SCHEMA } from '@/data/site';
 import { Metadata } from 'next';
 import SectionWrapper from '@/components/SectionWrapper';
 import ContactForm from '@/components/ContactForm';
@@ -12,7 +12,7 @@ const contactJsonLd = {
             type: 'ContactPage',
             name: 'Contact Brynex Labs',
             description:
-                'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs replies within one business day.',
+                'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs replies within 2 hours.',
             path: '/contact',
         }),
         {
@@ -23,6 +23,7 @@ const contactJsonLd = {
                 contactType: 'sales',
                 email: SITE_EMAIL,
                 telephone: SITE_PHONE_E164,
+                hoursAvailable: SUPPORT_HOURS_SCHEMA,
                 areaServed: ['US', 'IN', 'GB', 'AU', 'CA'],
                 availableLanguage: ['English', 'Hindi'],
             },
@@ -35,14 +36,14 @@ const contactJsonLd = {
 };
 
 export const metadata: Metadata = {
-    twitter: twitterCard('Contact Brynex Labs | Hire AI & Software Development Experts', 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within one business day.'),
+    twitter: twitterCard('Contact Brynex Labs | Hire AI & Software Development Experts', 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.'),
     title: 'Contact Brynex Labs | Hire AI & Software Development Experts',
-    description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within one business day.',
+    description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.',
     alternates: { canonical: '/contact' },
     openGraph: {
         ...DEFAULT_OG,
         title: 'Contact Brynex Labs | Hire AI & Software Development Experts',
-        description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. We respond within one business day.',
+        description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. We respond within 2 hours.',
         url: '/contact'
     }
 };
@@ -55,7 +56,7 @@ export default function ContactPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
             />
-            <SectionWrapper>
+            <SectionWrapper animate={false}>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
                     {/* Content Column */}
                     <div>
@@ -89,16 +90,16 @@ export default function ContactPage() {
                                 >
                                     {SITE_PHONE_DISPLAY}
                                 </a>
-                                <p className="text-foreground-secondary mt-2">Talk directly to an engineer. Mon–Sat, 10:00–19:00 IST.</p>
+                                <p className="text-foreground-secondary mt-2">Talk directly to an engineer, every day from 8 am to 11 pm IST.</p>
                             </div>
 
                             {/* Response Time */}
                             <div>
                                 <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Response Time</p>
                                 <p className="text-2xl font-bold text-foreground">
-                                    Within one business day
+                                    Within 2 hours
                                 </p>
-                                <p className="text-foreground-secondary mt-1">Usually within a few hours, from a senior engineer, with a ballpark estimate where we can.</p>
+                                <p className="text-foreground-secondary mt-1">Every day from 8 am to 11 pm IST, from a senior engineer, with a ballpark estimate where we can.</p>
                             </div>
 
                             {/* Location */}
@@ -129,7 +130,7 @@ export default function ContactPage() {
                         <div className="absolute -inset-4 bg-accent/5 blur-3xl rounded-full opacity-50" />
                         <div className="relative bg-background-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl">
                             <h2 className="text-2xl font-bold text-foreground mb-2">Get a free project estimate</h2>
-                            <p className="text-sm text-foreground-secondary mb-7">Takes 30 seconds. We reply within one business day.</p>
+                            <p className="text-sm text-foreground-secondary mb-7">Takes 30 seconds. We reply within 2 hours, every day from 8 am to 11 pm IST.</p>
                             <ContactForm />
                         </div>
                     </div>

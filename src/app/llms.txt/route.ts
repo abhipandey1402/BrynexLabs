@@ -64,7 +64,7 @@ ${postLines}
 ## Company
 
 - [About](${SITE}/about) · [How we work](${SITE}/how-we-work) · [Careers](${SITE}/careers)
-- [Contact](${SITE}/contact): Free consultation; reply within one business day. Email hello@brynex.in · Call/WhatsApp ${SITE_PHONE_DISPLAY}.
+- [Contact](${SITE}/contact): Free consultation; reply within 2 hours, every day 8 am–11 pm IST. Email hello@brynex.in · Call/WhatsApp ${SITE_PHONE_DISPLAY}.
 - [Abhi Pandey](${SITE}/authors/abhi-pandey): Founder & CTO; writes on AI agents, RAG, multi-tenant SaaS, cloud and DevOps.
 - [Shashi Tiwari](${SITE}/authors/shashi-tiwari): Head of SEO; writes on SaaS SEO, technical SEO and generative engine optimisation.
 

@@ -61,7 +61,7 @@ export default function HowWeWorkPage() {
     return (
         <div className="relative isolate pt-32 pb-16">
             <TopGlow />
-            <SectionWrapper>
+            <SectionWrapper animate={false}>
                 <div>
                     {/* Header */}
                     <div className="mb-24 text-center">

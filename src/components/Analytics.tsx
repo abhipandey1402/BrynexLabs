@@ -60,7 +60,7 @@ function AnalyticsInner() {
 
             {/* Microsoft Clarity (UX Heatmaps/Recordings) */}
             {clarityId && (
-                <Script id="microsoft-clarity" strategy="afterInteractive">
+                <Script id="microsoft-clarity" strategy="lazyOnload">
                     {`
                         (function(c,l,a,r,i,t,y){
                             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -73,7 +73,7 @@ function AnalyticsInner() {
 
             {/* Meta (Facebook) Pixel */}
             {metaId && (
-                <Script id="meta-pixel" strategy="afterInteractive">
+                <Script id="meta-pixel" strategy="lazyOnload">
                     {`
                         !function(f,b,e,v,n,t,s)
                         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?

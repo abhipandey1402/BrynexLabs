@@ -13,7 +13,7 @@ const SHIPPED = [
     { name: 'ExamPapers', what: 'AI exam-prep and mock-test platform', href: '/case-studies/exampapers-ai-exam-prep-platform' },
 ];
 
-const TRUST = ['Fixed price, agreed up front', 'You own 100% of the code', 'Reply within one business day'];
+const TRUST = ['Fixed price, agreed up front', 'You own 100% of the code', 'Reply within 2 hours'];
 
 export default function Hero() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function Hero() {
             </div>
 
             <div className="relative mx-auto grid max-w-container items-center gap-14 lg:grid-cols-12 lg:gap-16">
-                <div className="lg:col-span-7 animate-fade-in-up">
+                <div className="lg:col-span-7">
                     <Link
                         href="/ai-development-company-in-india"
                         className="inline-flex items-center gap-2 rounded-full border border-border bg-background-card/70 px-3.5 py-1.5 text-sm font-medium text-foreground-secondary backdrop-blur transition-colors hover:border-accent/50 hover:text-foreground"
@@ -78,7 +78,7 @@ export default function Hero() {
                     </ul>
                 </div>
 
-                <section aria-labelledby="shipped-heading" className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
+                <section aria-labelledby="shipped-heading" className="lg:col-span-5">
                     <div className="rounded-3xl border border-border bg-background-card/80 p-7 backdrop-blur sm:p-8">
                         <h2 id="shipped-heading" className="text-base font-semibold text-foreground">Shipped to production</h2>
                         <p className="mt-1 text-sm text-foreground-muted">Products our team has designed, built and launched.</p>

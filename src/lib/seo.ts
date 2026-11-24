@@ -2,7 +2,7 @@ import type { BlogPost } from '@/data/blog';
 import type { CaseStudy } from '@/data/case-studies';
 import { getAuthorBySlug, getAuthorForCategory, type Author } from '@/data/authors';
 import { CLINIZY } from '@/data/products';
-import { SITE_PHONE_E164 } from '@/data/site';
+import { SITE_PHONE_E164, SUPPORT_HOURS_SCHEMA } from '@/data/site';
 
 export const SITE_URL = 'https://brynex.in';
 export const SITE_NAME = 'Brynex Labs';
@@ -123,6 +123,7 @@ export function getOrganizationJsonLd() {
             contactType: 'sales',
             email: SITE_EMAIL,
             telephone: SITE_PHONE_E164,
+            hoursAvailable: SUPPORT_HOURS_SCHEMA,
             areaServed: ['US', 'IN', 'GB', 'AU', 'CA'],
             availableLanguage: ['English', 'Hindi'],
         },

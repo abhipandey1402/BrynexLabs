@@ -37,7 +37,7 @@ const LLMS_FULL_TXT = `# Brynex Labs — Full Reference
 - Studio facts: ${STUDIO_FACTS_TEXT}.
 - Model: Product studio. We build and operate our own software (Clinizy Care) and build software for clients with the same senior team. Remote-first, headquartered in India, serving clients worldwide.
 - Differentiators: Production-first (evals, guardrails, observability), senior engineers only, model-agnostic AI, direct engineer access with zero middlemen, fixed-scope pricing.
-- Contact: hello@brynex.in — free consultation, response within one business day. Call/WhatsApp: +91 76730 71402.
+- Contact: hello@brynex.in — free consultation, response within 2 hours, every day 8 am–11 pm IST. Call/WhatsApp: +91 76730 71402.
 
 ## Services & Pricing
 

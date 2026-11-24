@@ -229,7 +229,7 @@ export default function RichTextEditor({ initialContent, onChange }: RichTextEdi
         <div className="rounded-xl border border-border bg-background-card focus-within:border-accent transition-colors">
             <Toolbar editor={editor} />
             <EditorContent editor={editor} />
-            <div className="flex items-center justify-end gap-3 px-4 py-2 border-t border-border/60 text-xs font-semibold text-foreground-muted">
+            <div className="flex items-center justify-end gap-3 px-4 py-2 border-t border-border text-xs font-semibold text-foreground-muted">
                 <span>{words.toLocaleString()} word{words === 1 ? '' : 's'}</span>
                 <span aria-hidden="true">·</span>
                 <span>{Math.max(1, Math.round(words / 200))} min read</span>

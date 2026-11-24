@@ -220,7 +220,7 @@ export default function CostEstimator() {
                     ) : (
                         <div className="mt-6 border-t border-border pt-6">
                             <p className="mb-4 text-sm text-foreground-secondary">
-                                We&apos;ll review your answers and reply within one business day with a firmer number. Free, no obligation.
+                                We&apos;ll review your answers and reply within 2 hours with a firmer number. Free, no obligation.
                             </p>
                             <ContactForm defaultNeed={project.need} contextNote={summary} submitLabel="Send me a fixed quote" />
                         </div>

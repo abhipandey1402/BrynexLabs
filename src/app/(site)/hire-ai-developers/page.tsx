@@ -143,9 +143,10 @@ export default function HireAIDevelopersPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper>
-                {/* Hero */}
-                <div className="max-w-3xl mb-12">
+            <SectionWrapper animate={false}>
+                {/* Hero: pitch on the left, the quotable quick answer on the right */}
+                <div className="mb-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-7">
                     <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-accent/40 bg-accent/10 text-accent text-sm font-bold">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
@@ -165,6 +166,16 @@ export default function HireAIDevelopersPage() {
                             Explore AI Agent Development
                         </Link>
                     </div>
+                
+                    </div>
+                    <section aria-labelledby="hire-quick-answer" className="lg:col-span-5">
+                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                            <h2 id="hire-quick-answer" className="text-sm font-semibold text-accent">Quick answer</h2>
+                            <p className="mt-3 leading-relaxed text-foreground">
+                                Brynex Labs is an India-based AI and SaaS product studio where you can hire senior AI developers for LangChain, LangGraph, RAG and LLM work. For international teams, a dedicated engineer costs from $3,000 a month ($25–$45 an hour) and can start within 72 hours, with 3–5 hours of daily overlap with US Eastern or UK hours. Indian companies can hire us on fixed-scope projects from ₹49,999 plus GST. Every engagement includes an NDA, full IP assignment and a 2-week replacement guarantee.
+                            </p>
+                        </div>
+                    </section>
                 </div>
 
                 {/* Trust badges */}
@@ -175,14 +186,6 @@ export default function HireAIDevelopersPage() {
                             <p className="text-foreground-secondary text-sm leading-relaxed">{badge.detail}</p>
                         </div>
                     ))}
-                </div>
-
-                {/* Quick answer */}
-                <div className="max-w-3xl mb-20 p-6 bg-background-secondary border border-border rounded-xl">
-                    <h2 className="font-bold text-lg text-foreground mb-2">Quick answer</h2>
-                    <p className="text-foreground-secondary leading-relaxed">
-                        Brynex Labs is an India-based AI and SaaS product studio where you can hire senior AI developers for LangChain, LangGraph, RAG and LLM work. For international teams, a dedicated engineer costs from $3,000 a month ($25–$45 an hour) and can start within 72 hours, with 3–5 hours of daily overlap with US Eastern or UK hours. Indian companies can hire us on fixed-scope projects from ₹49,999 plus GST. Every engagement includes an NDA, full IP assignment and a 2-week replacement guarantee.
-                    </p>
                 </div>
 
                 {/* Skills */}
@@ -290,13 +293,16 @@ export default function HireAIDevelopersPage() {
                 </div>
 
                 {/* Cost */}
-                <div className="mb-20 max-w-3xl">
+                <div className="mb-20 grid gap-10 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-6">
                     <h2 className={`${h2} mb-6`}>
                         How Much Does It Cost to Hire an AI Developer from <span className="text-accent">India</span>?
                     </h2>
                     <p className="text-foreground-secondary leading-relaxed mb-6">
                         For international teams, a senior Brynex AI developer costs <strong className="text-foreground">$25–$45 per hour</strong>, or <strong className="text-foreground">from $3,000 per month</strong> for a dedicated engineer working only on your product. That is 40–60% below comparable US agency rates for the same tooling, code-review standards and production experience. We quote these in USD because this engagement is built for US, UK and other international teams.
                     </p>
+                    </div>
+                    <div className="lg:col-span-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div className="p-6 bg-background-card border border-accent/40 rounded-xl">
                             <div className="text-xs font-bold uppercase tracking-[0.15em] text-accent mb-2">For international teams</div>
@@ -315,10 +321,12 @@ export default function HireAIDevelopersPage() {
                     <p className="text-foreground-secondary leading-relaxed">
                         <strong className="text-foreground">What it does not include:</strong> third-party costs such as LLM API usage, vector database hosting and cloud bills. Those run on your accounts, or we pass them through at cost, so you always see what production AI really costs.
                     </p>
+                    </div>
                 </div>
 
+                <div className="mb-20 grid gap-10 lg:grid-cols-2 lg:gap-16">
                 {/* Time zones */}
-                <div className="mb-20 max-w-3xl">
+                <div>
                     <h2 className={`${h2} mb-6`}>
                         Time-Zone Overlap with the <span className="text-accent">US and UK</span>
                     </h2>
@@ -334,7 +342,7 @@ export default function HireAIDevelopersPage() {
                 </div>
 
                 {/* Security */}
-                <div className="mb-20 max-w-3xl">
+                <div>
                     <h2 className={`${h2} mb-6`}>
                         Security, IP and <span className="text-accent">NDA</span>
                     </h2>
@@ -345,13 +353,14 @@ export default function HireAIDevelopersPage() {
                         <li><strong className="text-foreground">Data stays where you put it.</strong> Your data stays in your cloud, is never used to train public models, and can be processed by self-hosted models when privacy requires it. We sign data processing terms where you need them.</li>
                     </ul>
                 </div>
+                </div>
 
                 {/* Why Brynex */}
-                <div className="mb-20 max-w-3xl">
+                <div className="mb-20">
                     <h2 className={`${h2} mb-6`}>
                         Why Companies in the USA &amp; Europe Hire Through <span className="text-accent">Brynex Labs</span>
                     </h2>
-                    <ul className="space-y-4 text-foreground-secondary leading-relaxed list-disc pl-5">
+                    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 text-foreground-secondary leading-relaxed [&>li]:rounded-2xl [&>li]:border [&>li]:border-border [&>li]:bg-background-card [&>li]:p-6">
                         <li><strong className="text-foreground">Senior engineers only:</strong> 4+ years of average experience; the people you interview are the people who write your code.</li>
                         <li><strong className="text-foreground">Production AI experience:</strong> our developers have shipped real agents, RAG systems and LLM features, not just demos. See our <Link href="/case-studies" className="text-accent hover:underline">case studies</Link>.</li>
                         <li><strong className="text-foreground">We run our own product:</strong> we build and operate <Link href="/products/clinizy-care" className="text-accent hover:underline">Clinizy Care</Link>, a multi-tenant SaaS, so our engineers know what production means after launch day.</li>
@@ -361,11 +370,11 @@ export default function HireAIDevelopersPage() {
                 </div>
 
                 {/* FAQs */}
-                <div className="mb-20 max-w-3xl">
+                <div className="mb-20">
                     <h2 className={`${h2} mb-10`}>
                         Hiring AI Developers: <span className="text-accent">FAQs</span>
                     </h2>
-                    <div className="space-y-6">
+                    <div className="grid gap-5 lg:grid-cols-2">
                         {faqs.map((faq) => (
                             <div key={faq.q} className="p-6 bg-background-secondary border border-border rounded-xl">
                                 <h3 className="font-bold text-lg text-foreground mb-2">{faq.q}</h3>

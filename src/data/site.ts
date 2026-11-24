@@ -8,6 +8,17 @@ export const SITE_WHATSAPP_NUMBER = '917673071402';
 export const SITE_PHONE_DISPLAY = '+91 76730 71402';
 export const SITE_PHONE_E164 = '+917673071402';
 
+/** Response promise, used everywhere it is stated (keep wording consistent). */
+export const REPLY_TIME = 'within 2 hours';
+export const SUPPORT_HOURS = 'every day, 8 am–11 pm IST';
+/** schema.org hours for ContactPoint.hoursAvailable (times are IST). */
+export const SUPPORT_HOURS_SCHEMA = {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '08:00',
+    closes: '23:00',
+};
+
 export function whatsappHref(message?: string): string {
     const base = `https://wa.me/${SITE_WHATSAPP_NUMBER}`;
     return message ? `${base}?text=${encodeURIComponent(message)}` : base;

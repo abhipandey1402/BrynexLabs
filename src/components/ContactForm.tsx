@@ -141,7 +141,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">Thanks, {contact.name.split(' ')[0] || 'there'}. We&apos;re on it.</h3>
                 <p className="text-foreground-secondary mb-5 leading-relaxed">
-                    A senior engineer (not a salesperson) will reply within one business day with next steps and, where we can, a ballpark estimate.
+                    A senior engineer (not a salesperson) will reply within 2 hours with next steps and, where we can, a ballpark estimate.
                 </p>
                 <ol className="mx-auto mb-6 max-w-sm space-y-2 text-left text-sm text-foreground-secondary">
                     <li><span className="font-semibold text-foreground">1.</span> We review what you sent and check fit.</li>
@@ -384,7 +384,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
             </button>
 
             <p className="text-center text-xs text-foreground-muted">
-                Free, no obligation. NDA on request. Reply within one business day. Or call/WhatsApp{' '}
+                Free, no obligation. NDA on request. Reply within 2 hours (8 am–11 pm IST, every day). Or call/WhatsApp{' '}
                 <a href={whatsappHref()} target="_blank" rel="noopener" className="font-semibold text-foreground-secondary hover:text-accent">
                     {SITE_PHONE_DISPLAY}
                 </a>

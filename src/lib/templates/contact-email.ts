@@ -74,7 +74,7 @@ export const contactEmailTemplate = (input: ContactEmailInput): string => {
           </div>
           <h2 style="color: #F5F5F5; margin:0 0 12px; font-size: 22px; font-weight: 700;">${esc(heading)}</h2>
           <p style="font-size:15px; line-height:1.6; margin:0 0 32px; color:#A3A3A3;">
-            Reply within a few hours: speed-to-lead is the biggest lever on conversion.
+            Promise on site: reply within 2 hours (8 am–11 pm IST). Speed-to-lead is the biggest lever on conversion.
           </p>
           <table cellpadding="0" cellspacing="0" style="width:100%; font-size:14px; line-height:1.6; border-collapse: separate; border-spacing: 0;">${rows}
           </table>

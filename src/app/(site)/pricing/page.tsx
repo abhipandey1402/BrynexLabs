@@ -258,7 +258,7 @@ export default function PricingPage() {
                 <div className="rounded-[2rem] border border-border bg-background-card px-6 py-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Get a fixed quote for your project</h2>
                     <p className="mx-auto mt-4 max-w-2xl text-lg text-foreground-secondary">
-                        Tell us what you are building. A senior engineer replies within one business day with a ballpark, then a fixed quote after a short call.
+                        Tell us what you are building. A senior engineer replies within 2 hours with a ballpark, then a fixed quote after a short call.
                     </p>
                     <div className="mt-8 flex justify-center">
                         <StartProjectButton source="Pricing Footer" label="Get my free estimate" />

@@ -54,9 +54,9 @@ export default async function BlogIndex() {
     return (
         <div className="relative isolate">
         <TopGlow />
-        <SectionWrapper className="pt-32 pb-24">
+        <SectionWrapper animate={false} className="pt-32 pb-24">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <div className="text-center mb-16 animate-fade-in-up">
+            <div className="text-center mb-16">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight mb-6 mt-6">
                     AI &amp; Software Engineering <span className="text-accent">Guides</span>
                 </h1>

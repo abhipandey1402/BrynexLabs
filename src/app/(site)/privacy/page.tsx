@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     return (
         <div className="relative isolate pt-32 pb-24">
             <TopGlow />
-            <SectionWrapper>
+            <SectionWrapper animate={false}>
                 <div className="max-w-4xl mx-auto">
                     {/* Header */}
                     <div className="mb-16 border-b border-border pb-12">

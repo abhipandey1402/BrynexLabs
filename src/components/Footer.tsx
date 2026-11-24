@@ -115,7 +115,7 @@ export default function Footer() {
 
                         <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5 text-[13px] font-medium text-white/85 ring-1 ring-white/10">
                             <Clock size={13} className={ACCENT} aria-hidden="true" />
-                            Reply within one business day · Mon–Sat, 10:00–19:00 IST
+                            Reply within 2 hours · Every day, 8 am–11 pm IST
                         </p>
 
                         <div className="mt-6 flex items-center gap-2">

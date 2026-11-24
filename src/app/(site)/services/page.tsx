@@ -2,9 +2,14 @@ import TopGlow from '@/components/TopGlow';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import SectionWrapper from '@/components/SectionWrapper';
-import ServiceCard from '@/components/ServiceCard';
 import { services } from '@/data/services';
 import StartProjectButton from '@/components/StartProjectButton';
+import { SERVICE_GROUPS } from '@/data/nav';
+
+/** Fuller one-line descriptions from each service page, keyed by URL. */
+const DESCRIPTIONS: Record<string, string> = Object.fromEntries(
+    services.map((s) => [`/services/${s.slug}`, s.cardDescription ?? s.description]),
+);
 import { getItemListJsonLd, getWebPageJsonLd, DEFAULT_OG } from '@/lib/seo';
 
 const servicesJsonLd = {
@@ -51,27 +56,38 @@ export default function ServicesIndex() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
             />
-            <SectionWrapper>
-                <div className="text-center mb-16">
+            <SectionWrapper animate={false}>
+                <div className="mb-14 max-w-4xl">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
                         AI &amp; software development <span className="text-accent">services</span>
                     </h1>
-                    <p className="text-xl text-foreground-secondary max-w-3xl mx-auto leading-relaxed">
+                    <p className="text-xl text-foreground-secondary max-w-3xl leading-relaxed">
                         Senior engineers in India who build AI agents, generative AI and RAG apps, chatbots, MVPs, SaaS platforms and
                         healthcare software, and grow them with SaaS SEO. Every project is fixed scope, priced up front, and yours to own.
                     </p>
                 </div>
 
-                <h2 className="sr-only">All services</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {services.map((service, index) => (
-                        <ServiceCard
-                            key={service.slug}
-                            title={service.shortTitle ?? service.title}
-                            description={service.cardDescription ?? service.description}
-                            href={`/services/${service.slug}`}
-                            index={index}
-                        />
+                {/* Grouped by what the visitor wants to do; same groups as the header menu. */}
+                <div className="grid gap-5 lg:grid-cols-3">
+                    {SERVICE_GROUPS.map((group) => (
+                        <section key={group.title} aria-labelledby={`grp-${group.title}`} className="flex flex-col rounded-3xl border border-border bg-background-card p-6 sm:p-7">
+                            <h2 id={`grp-${group.title}`} className="text-lg font-semibold text-foreground">{group.title}</h2>
+                            <ul className="mt-4 divide-y divide-border">
+                                {group.items.map((item) => (
+                                    <li key={item.href}>
+                                        <Link href={item.href} className="group block py-4">
+                                            <span className="flex items-center justify-between gap-3 font-semibold text-foreground transition-colors group-hover:text-accent">
+                                                {item.label}
+                                                <span aria-hidden="true" className="text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">&rsaquo;</span>
+                                            </span>
+                                            <span className="mt-1 block text-sm leading-relaxed text-foreground-secondary">
+                                                {DESCRIPTIONS[item.href] ?? item.desc}
+                                            </span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
                     ))}
                 </div>
 

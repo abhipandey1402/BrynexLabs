@@ -116,9 +116,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             />
 
             {/* Header: left-aligned on the shared container edge. */}
-            <SectionWrapper className="!pt-6 !pb-10 border-b border-border/40">
+            <SectionWrapper animate={false} className="!pt-6 !pb-10 border-b border-border">
                 <Breadcrumbs items={breadcrumbItems} className="" />
-                <div className="mt-8 max-w-4xl animate-fade-in-up">
+                <div className="mt-8 max-w-4xl">
                     <p className="flex flex-wrap items-center gap-3 text-sm font-medium text-foreground-secondary">
                         <span className="rounded-full border border-accent/20 bg-accent/10 px-3 py-1 font-semibold text-accent">{post.category}</span>
                         <span>{post.readTime}</span>
@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                 </div>
             </SectionWrapper>
 
-            <SectionWrapper className="!pt-12">
+            <SectionWrapper animate={false} className="!pt-12">
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
                     {/* Article column: a comfortable reading measure. */}
                     <div className="min-w-0 lg:col-span-8">
@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                         <ArticleProse content={articleHtml} />
 
                         {post.techTags && post.techTags.length > 0 && (
-                            <div className="mt-16 border-t border-border/40 pt-8">
+                            <div className="mt-16 border-t border-border pt-8">
                                 <h2 className="mb-4 text-sm font-semibold text-foreground">Technologies covered</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {post.techTags.map((tag) => (
@@ -214,7 +214,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                             <div className="rounded-2xl border border-border bg-background-card p-6">
                                 <p className="text-lg font-semibold text-foreground">Planning something like this?</p>
                                 <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
-                                    Tell us what you&apos;re building. A senior engineer replies within one business day with next steps and a ballpark price.
+                                    Tell us what you&apos;re building. A senior engineer replies within 2 hours with next steps and a ballpark price.
                                 </p>
                                 <div className="mt-5">
                                     <StartProjectButton source={`Blog rail: ${post.slug}`} label="Get a free estimate" size="md" className="w-full justify-center" />
@@ -241,7 +241,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                 </div>
 
                 {relatedPosts.length > 0 && (
-                    <div className="mt-20 border-t border-border/40 pt-12">
+                    <div className="mt-20 border-t border-border pt-12">
                         <h2 className="mb-8 text-2xl font-bold tracking-tight text-foreground md:text-3xl">Read next</h2>
                         <div className="grid gap-5 md:grid-cols-3">
                             {relatedPosts.map((related) => (

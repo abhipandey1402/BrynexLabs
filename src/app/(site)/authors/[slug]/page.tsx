@@ -73,9 +73,9 @@ export default async function AuthorPage({ params }: PageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper>
+            <SectionWrapper animate={false}>
                 <Breadcrumbs
-                    className="max-w-3xl mx-auto mb-10"
+                    className="mb-10"
                     items={[
                         { label: 'Home', href: '/' },
                         { label: 'Blog', href: '/blog' },
@@ -83,8 +83,8 @@ export default async function AuthorPage({ params }: PageProps) {
                     ]}
                 />
 
-                <div className="max-w-4xl">
-                    <div className="flex flex-col items-start">
+                <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="flex flex-col items-start lg:col-span-7">
                         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-accent-gradient text-2xl font-black text-white" aria-hidden="true">
                             {author.name.split(' ').map((n) => n[0]).join('')}
                         </div>
@@ -113,6 +113,31 @@ export default async function AuthorPage({ params }: PageProps) {
                             </ul>
                         )}
                     </div>
+                    <section aria-label={`About ${author.name}`} className="lg:col-span-5">
+                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                            <dl className="divide-y divide-border">
+                                <div className="flex items-baseline justify-between gap-4 py-3">
+                                    <dt className="text-foreground-secondary">Role</dt>
+                                    <dd className="text-right font-medium text-foreground">{author.jobTitle}, Brynex Labs</dd>
+                                </div>
+                                <div className="flex items-baseline justify-between gap-4 py-3">
+                                    <dt className="text-foreground-secondary">Articles</dt>
+                                    <dd className="font-medium text-foreground">{posts.length}</dd>
+                                </div>
+                                {posts.length > 0 && (
+                                    <div className="flex items-baseline justify-between gap-4 py-3">
+                                        <dt className="text-foreground-secondary">Writes about</dt>
+                                        <dd className="text-right font-medium text-foreground">
+                                            {Array.from(new Set(posts.map((p) => p.category))).join(', ')}
+                                        </dd>
+                                    </div>
+                                )}
+                            </dl>
+                            <Link href="/contact" className="mt-5 inline-flex text-sm font-semibold text-accent hover:underline underline-offset-4">
+                                Work with {author.name.split(' ')[0]} and the team
+                            </Link>
+                        </div>
+                    </section>
                 </div>
 
                 {posts.length > 0 && (

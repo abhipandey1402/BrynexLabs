@@ -52,7 +52,7 @@ function StudyCard({ study, featured = false }: { study: CaseStudy; featured?: b
         <Link
             href={`/case-studies/${study.slug}`}
             className={`group flex overflow-hidden rounded-3xl border border-border bg-background-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card-hover ${
-                featured ? 'flex-col lg:col-span-2 lg:flex-row' : 'flex-col'
+                featured ? 'flex-col md:col-span-2 lg:col-span-3 lg:flex-row' : 'flex-col'
             }`}
         >
             <CaseThumb study={study} className={featured ? 'lg:w-[48%] lg:aspect-auto lg:min-h-[340px]' : ''} />
@@ -119,7 +119,8 @@ export default function CaseStudiesIndex() {
             </SectionWrapper>
 
             <SectionWrapper animate={false} ariaLabel="Case studies" className="!pt-4">
-                <div className="grid gap-6 lg:grid-cols-2">
+                {/* Featured study spans the row; the other three share the next row evenly. */}
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {featured && <StudyCard study={featured} featured />}
                     {rest.map((study) => (
                         <StudyCard key={study.slug} study={study} />

@@ -465,7 +465,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                     />
 
                     <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-                        <div className="lg:col-span-7 animate-fade-in-up">
+                        <div className="lg:col-span-7">
                             {service.badge && (
                                 <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background-card/70 px-3.5 py-1.5 text-sm font-medium text-foreground-secondary backdrop-blur">
                                     <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
@@ -490,7 +490,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                             </div>
 
                             <ul className="mt-8 flex flex-col gap-2.5 text-sm text-foreground-secondary sm:flex-row sm:flex-wrap sm:gap-x-7">
-                                {['Fixed price, agreed up front', 'You own 100% of the code', 'Reply within one business day'].map((item) => (
+                                {['Fixed price, agreed up front', 'You own 100% of the code', 'Reply within 2 hours'].map((item) => (
                                     <li key={item} className="flex items-center gap-2">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-accent" aria-hidden="true">
                                             <path d="M20 6 9 17l-5-5" />
@@ -501,7 +501,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                             </ul>
                         </div>
 
-                        <section className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '0.15s' }} aria-label="In short">
+                        <section className="lg:col-span-5" aria-label="In short">
                             <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
                                 <p className="text-sm font-semibold text-accent">In short</p>
                                 <p className="mt-3 leading-relaxed text-foreground">{answerSummary}</p>
@@ -558,7 +558,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                                 {service.customCta?.title ?? `Let\u2019s scope your ${service.shortTitle ?? service.title}`}
                             </h2>
                             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground-secondary">
-                                {inV?.ctaSubtitle ?? service.customCta?.subtitle ?? 'Tell us what you are building. A senior engineer replies within one business day with next steps and a ballpark price.'}
+                                {inV?.ctaSubtitle ?? service.customCta?.subtitle ?? 'Tell us what you are building. A senior engineer replies within 2 hours with next steps and a ballpark price.'}
                             </p>
                             {service.customCta?.bullets && service.customCta.bullets.length > 0 && (
                                 <ul className="mt-8 grid gap-3 sm:grid-cols-1">
@@ -579,7 +579,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                                 <h3 className="text-base font-semibold text-foreground">What happens next</h3>
                                 <ol className="mt-5 space-y-4">
                                     {[
-                                        { t: 'We reply within one business day', d: 'A senior engineer reads your note, not a salesperson.' },
+                                        { t: 'We reply within 2 hours', d: 'A senior engineer reads your note, not a salesperson.' },
                                         { t: 'Free 30-minute scoping call', d: 'We map the workflow, data and risks with you.' },
                                         { t: 'Fixed quote within 72 hours', d: 'Scope, timeline and price in writing. No obligation.' },
                                     ].map((step, i) => (

@@ -89,11 +89,12 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper>
-                {/* Hero */}
-                <div className="max-w-3xl mb-20">
+            <SectionWrapper animate={false}>
+                {/* Hero: pitch left, facts right */}
+                <div className="mb-20 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-7">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        AI Development Company in <span className="text-accent">India</span>, Trusted Globally
+                        AI Development Company in <span className="text-accent">India</span>, for Teams Worldwide
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
                         Brynex Labs builds production-grade AI agents, LLM applications, and custom software from India for startups and enterprises in the USA, UK, Australia, and India — senior engineers, fixed-scope pricing, and full IP ownership.
@@ -104,9 +105,31 @@ export default function AIDevelopmentCompanyIndiaPage() {
                             See pricing
                         </Link>
                         <Link href="/case-studies" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
-                            See Our Results
+                            See our work
                         </Link>
                     </div>
+                
+                    </div>
+                    <section aria-labelledby="india-glance" className="lg:col-span-5">
+                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                            <h2 id="india-glance" className="text-sm font-semibold text-accent">At a glance</h2>
+                            <dl className="mt-4 divide-y divide-border">
+                                {[
+                                    ['Based in', 'India, working with teams worldwide'],
+                                    ['Team', '5+ senior engineers, 4+ years average experience'],
+                                    ['AI agent pilot', 'from ₹49,999 + GST, live in 2–4 weeks'],
+                                    ['MVP', 'from ₹99,999 + GST, live in 6–10 weeks'],
+                                    ['International teams', 'USD invoicing, 3–5 hours US/UK overlap'],
+                                    ['Response', 'Reply within 2 hours, every day 8 am–11 pm IST'],
+                                ].map(([k, v]) => (
+                                    <div key={k} className="grid grid-cols-5 gap-4 py-3 text-[15px]">
+                                        <dt className="col-span-2 text-foreground-secondary">{k}</dt>
+                                        <dd className="col-span-3 font-medium text-foreground">{v}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </div>
+                    </section>
                 </div>
 
                 {/* What we build */}
@@ -140,11 +163,11 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 </div>
 
                 {/* FAQs */}
-                <div className="mb-20 max-w-3xl">
+                <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
                         Frequently Asked <span className="text-accent">Questions</span>
                     </h2>
-                    <div className="space-y-6">
+                    <div className="grid gap-5 lg:grid-cols-2">
                         {faqs.map((faq) => (
                             <div key={faq.q} className="p-6 bg-background-secondary border border-border rounded-xl">
                                 <h3 className="font-bold text-lg text-foreground mb-2">{faq.q}</h3>

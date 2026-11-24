@@ -22,7 +22,7 @@ export default function FinalCTA() {
                             Tell us what you&apos;re building.
                         </h2>
                         <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground-secondary">
-                            A senior engineer replies within one business day with next steps and, where we can, a ballpark price. Free, with no obligation.
+                            A senior engineer replies within 2 hours with next steps and, where we can, a ballpark price. Free, with no obligation.
                         </p>
                     </div>
                     <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">

@@ -1,77 +1,64 @@
 import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
-import SectionWrapper from '@/components/SectionWrapper';
-import StudioFacts from '@/components/StudioFacts';
 import Link from 'next/link';
+import SectionWrapper from '@/components/SectionWrapper';
+import SectionHeader from '@/components/SectionHeader';
+import StudioFacts from '@/components/StudioFacts';
+import StartProjectButton from '@/components/StartProjectButton';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import FinalCTA from '@/components/sections/FinalCTA';
 import { authors } from '@/data/authors';
-import { absoluteUrl, getBreadcrumbJsonLd, getPersonJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, getPersonJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG, twitterCard } from '@/lib/seo';
+
+const TITLE = 'About Brynex Labs | AI & Software Development Company';
+const DESCRIPTION =
+    'Brynex Labs is a senior AI and software engineering team from India, founded in 2023. We build for clients worldwide and run our own SaaS, Clinizy Care.';
 
 export const metadata: Metadata = {
-    title: 'About Brynex Labs | AI & SaaS Product Studio from India',
-    description: 'Brynex Labs is a product studio from India. We build and run Clinizy Care, and the same senior team builds AI agents, SaaS and SEO for clients.',
+    title: TITLE,
+    description: DESCRIPTION,
     alternates: { canonical: '/about' },
-    openGraph: {
-        ...DEFAULT_OG,
-        title: 'About Brynex Labs | AI & SaaS Product Studio from India',
-        description: 'A product studio from India: we build and run Clinizy Care, and build AI agents, SaaS platforms and SEO for clients worldwide.',
-        url: '/about'
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: 'About Brynex Labs | AI & SaaS Product Studio from India',
-        description: 'A product studio from India: we build and run Clinizy Care, and build AI agents, SaaS platforms and SEO for clients worldwide.',
-    },
+    openGraph: { ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: '/about' },
+    twitter: twitterCard(TITLE, DESCRIPTION),
 };
 
-const values = [
+const WHAT_WE_DO = [
     {
-        title: "Code is a Liability",
-        description: "We believe functionality is an asset, but code is a liability. We aim for the simplest, most maintainable architecture that solves the problem.",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
-            </svg>
-        )
+        title: 'We build AI that does real work',
+        body: 'AI agents, RAG systems and chatbots that run on your data, with evaluations and guardrails so they hold up after launch.',
+        link: { label: 'AI services', href: '/services/ai-agents-automation' },
     },
     {
-        title: "Ship with Integrity",
-        description: "We ship fast, but we never break production. Our reputation is built on stable, production-grade systems that scale from day one.",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-        )
+        title: 'We build products people pay for',
+        body: 'MVPs, multi-tenant SaaS platforms and custom software, scoped and priced up front and shipped in weekly increments.',
+        link: { label: 'Product engineering', href: '/services/mvp-development' },
     },
     {
-        title: "Zero Middlemen",
-        description: "You get direct access to the engineers building your product. No bloated management layers, just clear, technical communication.",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-        )
+        title: 'We run our own product',
+        body: 'Clinizy Care, hospital software for Indian clinics, is built and operated by us. It keeps our engineering honest.',
+        link: { label: 'About Clinizy Care', href: '/products/clinizy-care' },
     },
-    {
-        title: "Budget Respect",
-        description: "We treat your budget like our own capital. We optimize for high-impact features and avoid over-engineering unnecessary complexity.",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-            </svg>
-        )
-    }
+];
+
+const PRINCIPLES = [
+    { title: 'Senior people only', body: 'The engineers who scope your project are the ones who build and support it. No hand-offs to a junior bench.' },
+    { title: 'Simple beats clever', body: 'Code is a liability; working features are the asset. We choose the simplest architecture that will still be right in two years.' },
+    { title: 'Prices in writing', body: 'Fixed scope and price before work starts, billed by milestone. If scope changes, we re-quote first.' },
+    { title: 'Yours to keep', body: 'Code in your repositories from day one, documentation, and a clean handover. You own 100% of the IP.' },
+];
+
+const TODAY = [
+    'Founded in 2023, based in India, working with teams in India, the US and the UK',
+    'Products shipped: Clinizy Care, RegorTalent and ExamPapers',
+    'One live SaaS we own and operate every day',
+    'Published prices, from a ₹49,999 AI agent pilot',
+    'Reply within 2 hours, every day from 8 am to 11 pm IST',
 ];
 
 const aboutJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-        getWebPageJsonLd({
-            type: 'AboutPage',
-            name: 'About Brynex Labs',
-            description:
-                'Brynex Labs is an AI & SaaS product studio based in India. It builds and operates Clinizy Care, hospital management software for Indian clinics, and builds AI agents, SaaS platforms and SEO for clients in India, the USA, the UK and Australia.',
-            path: '/about',
-        }),
+        getWebPageJsonLd({ type: 'AboutPage', name: 'About Brynex Labs', description: DESCRIPTION, path: '/about' }),
         {
             ...organizationRef(),
             '@type': ['Organization', 'ProfessionalService'],
@@ -88,191 +75,135 @@ const aboutJsonLd = {
 
 export default function AboutPage() {
     return (
-        <div className="relative isolate pt-32 pb-24 overflow-hidden">
+        <div className="relative isolate pb-8">
             <TopGlow />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
-            />
-            <SectionWrapper>
-                <div>
-                    {/* Hero Section */}
-                    <div className="mb-32 relative">
-                        <div className="absolute -top-24 -left-24 w-96 h-96 bg-accent/10 rounded-full blur-[120px]" />
-                        <div className="relative z-10 max-w-4xl">
-                            <h1 className="text-5xl md:text-8xl font-bold text-foreground mb-8 tracking-tighter leading-[0.9]">
-                                A product studio that ships its own software first.
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
+
+            {/* Hero */}
+            <section className="px-6 pb-12 pt-28 md:px-8 md:pb-16 md:pt-32">
+                <div className="mx-auto max-w-container">
+                    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} className="" />
+                    <div className="mt-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                        <div className="lg:col-span-7">
+                            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                                We build software for clients, and run our own.
                             </h1>
-                            <p className="text-xl md:text-3xl text-foreground-secondary leading-relaxed max-w-3xl">
-                                Brynex Labs is a senior engineering team from India. We build and run{' '}
-                                <Link href="/products/clinizy-care" className="text-foreground font-semibold hover:text-accent transition-colors">Clinizy Care</Link>
-                                , our hospital management software, and we build AI agents, SaaS platforms and SEO for founders worldwide.
+                            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
+                                Brynex Labs is a small, senior AI and software engineering team from India, founded in 2023. We build AI
+                                agents, SaaS products and MVPs for startups and growing businesses in India, the US and the UK, and we
+                                build and operate our own SaaS, Clinizy Care.
                             </p>
-                        </div>
-                    </div>
-
-                    {/* Founder Story / Manifesto */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32 items-start">
-                        <div className="sticky top-32">
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50 mb-6">
-                                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                                <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">Our story</span>
-                            </div>
-                            <h2 className="text-4xl font-bold text-foreground mb-8 tracking-tight">The Brynex Story</h2>
-                            <div className="space-y-6 text-lg text-foreground-secondary leading-relaxed">
-                                <p>
-                                    Brynex Labs didn&apos;t start in a boardroom. It started from a frustration with the status quo of software outsourcing. 
-                                </p>
-                                <p>
-                                    We saw a world where big agencies over-promised with senior sales reps and under-delivered with junior developers. We saw bloated contracts, missed deadlines, and architectures that crumbled under pressure.
-                                </p>
-                                <p className="font-medium text-foreground italic border-l-2 border-accent pl-6">
-                                    &quot;We wanted to build the antidote. A lean, senior-only collective where engineering excellence and product strategy live in the same room.&quot;
-                                </p>
-                                <p>
-                                    Then we did the thing most agencies never do: we built and launched a product of our own.{' '}
-                                    <Link href="/products/clinizy-care" className="text-foreground font-semibold hover:text-accent transition-colors">Clinizy Care</Link>{' '}
-                                    is hospital management software for India&apos;s clinics and nursing homes, a live multi-tenant SaaS with AI, WhatsApp automation and an SEO engine we run ourselves.
-                                </p>
-                                <p>
-                                    That changes how we work for clients. We don&apos;t just sell engineering hours. Every service we sell, we&apos;ve already shipped for ourselves, and we treat your product with the same care we give our own.
-                                </p>
-                            </div>
-                        </div>
-                        <div className="relative pt-12 lg:pt-0">
-                            <div className="absolute inset-0 bg-accent/5 rounded-[40px] -rotate-3" />
-                            <div className="relative bg-background-card border border-border rounded-[40px] p-10 md:p-14 shadow-2xl">
-                                <div className="space-y-12">
-                                    <div>
-                                        <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
-                                        <p className="text-foreground-secondary leading-relaxed">
-                                            To empower high-growth teams with production-grade engineering that transforms technological complexity into sustainable competitive advantage.
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
-                                        <p className="text-foreground-secondary leading-relaxed">
-                                            A small portfolio of software products that Indian businesses rely on every day, and the same engineering, applied to every client we take on.
-                                        </p>
-                                    </div>
-                                    <StudioFacts className="pt-8 border-t border-border" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Values Grid */}
-                    <div className="mb-32">
-                        <div className="text-center mb-20">
-                            <h2 className="text-4xl font-bold text-foreground mb-4 tracking-tight">Core Values & DNA</h2>
-                            <p className="text-foreground-secondary text-lg">The principles that guide every commit we make.</p>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {values.map((v) => (
-                                <div key={v.title} className="p-8 md:p-10 rounded-3xl bg-background-secondary border border-border hover:border-accent/40 transition-all duration-300 group">
-                                    <div className="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform duration-300">
-                                        {v.icon}
-                                    </div>
-                                    <h3 className="text-xl font-bold text-foreground mb-4 tracking-tight">{v.title}</h3>
-                                    <p className="text-foreground-secondary leading-relaxed">{v.description}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Methodology Section */}
-                    <div className="bg-accent-gradient rounded-[48px] p-12 md:p-20 text-white relative overflow-hidden mb-32">
-                        <div className="absolute inset-0 bg-black/10 backdrop-blur-[2px]" />
-                        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                            <div>
-                                <h2 className="text-4xl font-bold mb-6 tracking-tight">The Delivery Methodology</h2>
-                                <p className="text-white/80 text-xl leading-relaxed mb-10">
-                                    We combine Agile speed with Enterprise precision. Our methodology is designed for rapid iteration without sacrificing architectural integrity.
-                                </p>
-                                <div className="space-y-4 mb-10">
-                                    {[
-                                        "Phase 1: Deep Discovery & Technical Audit",
-                                        "Phase 2: Architectural Mapping & PoC",
-                                        "Phase 3: High-Velocity Parallel Development",
-                                        "Phase 4: Production Hardening & CI/CD"
-                                    ].map((step) => (
-                                        <div key={step} className="flex items-center gap-3">
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-white">
-                                                <polyline points="20 6 9 17 4 12" />
-                                            </svg>
-                                            <span className="font-semibold">{step}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                                <Link 
-                                    href="/services"
-                                    className="inline-flex items-center gap-2 px-8 py-4 bg-white text-accent font-bold rounded-2xl hover:bg-white/90 transition-all"
-                                >
-                                    Learn How We Work
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M5 12h14M12 5l7 7-7 7" />
-                                    </svg>
-                                </Link>
-                            </div>
-                            <div className="hidden lg:block relative">
-                                <div className="aspect-square border-4 border-white/20 rounded-full animate-pulse-slow" />
-                                <div className="absolute inset-12 border-4 border-white/40 rounded-full animate-spin-slow" />
-                                <div className="absolute inset-24 bg-white/10 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/30">
-                                    <span className="text-5xl font-black italic tracking-tighter">B·L</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Team — named humans for E-E-A-T */}
-                    <div className="mb-32">
-                        <div className="text-center mb-16">
-                            <h2 className="text-4xl font-bold text-foreground mb-4 tracking-tight">The People Behind Brynex</h2>
-                            <p className="text-foreground-secondary text-lg max-w-2xl mx-auto">The people who scope your project are the ones who ship it, and who run our own product.</p>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                            {authors.map((person) => (
+                            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                                <StartProjectButton source="About Hero" label="Get a free estimate" />
                                 <Link
-                                    key={person.slug}
-                                    href={`/authors/${person.slug}`}
-                                    className="group flex items-start gap-5 p-8 rounded-3xl bg-background-secondary border border-border hover:border-accent/40 transition-all duration-300"
+                                    href="/case-studies"
+                                    className="inline-flex items-center justify-center rounded-button border border-border bg-background-card/60 px-8 py-4 text-lg font-medium text-foreground backdrop-blur transition-colors hover:border-border-hover hover:bg-background-tertiary"
                                 >
-                                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent-gradient text-xl font-black text-white" aria-hidden="true">
-                                        {person.name.split(' ').map((n) => n[0]).join('')}
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-foreground group-hover:text-accent transition-colors">{person.name}</h3>
-                                        <p className="text-sm font-semibold text-accent mb-3">{person.jobTitle}</p>
-                                        <p className="text-sm text-foreground-secondary leading-relaxed">{person.bio}</p>
-                                    </div>
+                                    See our work
                                 </Link>
-                            ))}
+                            </div>
                         </div>
-                    </div>
-
-                    {/* Final CTA */}
-                    <div className="text-center py-20 relative">
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[100px]" />
-                        <div className="relative z-10">
-                            <h2 className="text-4xl md:text-6xl font-black text-foreground mb-8 tracking-tighter">
-                                Start your <span className="text-accent">new chapter</span> today.
-                            </h2>
-                            <p className="text-foreground-secondary text-xl mb-12 max-w-2xl mx-auto">
-                                Let&apos;s discuss how Brynex Labs can turn your biggest technical obstacles into your greatest market advantages.
-                            </p>
-                            <Link 
-                                href="/contact"
-                                className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-white font-bold rounded-2xl hover:bg-accent-hover transition-all shadow-2xl shadow-accent/40 text-lg"
-                            >
-                                Get in touch
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M5 12h14M12 5l7 7-7 7" />
-                                </svg>
-                            </Link>
-                        </div>
+                        <section aria-label="Studio facts" className="lg:col-span-5">
+                            <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                                <StudioFacts className="!grid-cols-2" />
+                            </div>
+                        </section>
                     </div>
                 </div>
+            </section>
+
+            {/* What we do */}
+            <SectionWrapper ariaLabel="What we do">
+                <SectionHeader title="What we do" intro="Two kinds of work, one team. The product we run makes us better at the projects we build." />
+                <div className="grid gap-5 md:grid-cols-3">
+                    {WHAT_WE_DO.map((item) => (
+                        <article key={item.title} className="flex flex-col rounded-3xl border border-border bg-background-card p-7">
+                            <h3 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h3>
+                            <p className="mt-3 flex-1 leading-relaxed text-foreground-secondary">{item.body}</p>
+                            <Link href={item.link.href} className="mt-6 text-sm font-semibold text-accent hover:underline underline-offset-4">
+                                {item.link.label}
+                            </Link>
+                        </article>
+                    ))}
+                </div>
             </SectionWrapper>
+
+            {/* How we work */}
+            <SectionWrapper ariaLabel="How we work">
+                <SectionHeader title="How we work" action={{ label: 'Our delivery process', href: '/how-we-work' }} />
+                <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+                    {PRINCIPLES.map((p) => (
+                        <li key={p.title} className="border-t-2 border-border pt-6 first:border-accent">
+                            <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
+                            <p className="mt-2 leading-relaxed text-foreground-secondary">{p.body}</p>
+                        </li>
+                    ))}
+                </ul>
+            </SectionWrapper>
+
+            {/* Story + today */}
+            <SectionWrapper ariaLabel="Our story">
+                <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-7">
+                        <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-[2.6rem] md:leading-[1.1]">Why we started</h2>
+                        <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground-secondary">
+                            <p>
+                                Too many software projects are sold by senior people and built by junior ones. We started Brynex Labs to
+                                do the opposite: a small team of senior engineers who scope, build and support the work themselves.
+                            </p>
+                            <p>
+                                Then we built a product of our own. Running <Link href="/products/clinizy-care" className="font-semibold text-foreground hover:text-accent">Clinizy Care</Link>{' '}
+                                every day, with real clinics, real data and real support tickets, taught us what production actually asks
+                                of a system: multi-tenancy, billing, WhatsApp at scale, and AI that has to be right.
+                            </p>
+                            <p>
+                                We bring those lessons to every client project, and we publish what we learn on our{' '}
+                                <Link href="/blog" className="font-semibold text-foreground hover:text-accent">engineering blog</Link>.
+                            </p>
+                        </div>
+                    </div>
+                    <section aria-labelledby="today" className="lg:col-span-5">
+                        <div className="rounded-3xl border border-border bg-background-card p-7 sm:p-8">
+                            <h3 id="today" className="text-sm font-semibold text-accent">Where we are today</h3>
+                            <ul className="mt-4 space-y-3">
+                                {TODAY.map((line) => (
+                                    <li key={line} className="flex gap-3 leading-relaxed text-foreground">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mt-1 shrink-0 text-accent" aria-hidden="true">
+                                            <path d="M20 6 9 17l-5-5" />
+                                        </svg>
+                                        {line}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+            </SectionWrapper>
+
+            {/* People */}
+            <SectionWrapper ariaLabel="Our people">
+                <SectionHeader title="The people you will work with" intro="Named people who write, build and answer for the work." />
+                <div className="grid gap-5 md:grid-cols-2">
+                    {authors.map((person) => (
+                        <Link
+                            key={person.slug}
+                            href={`/authors/${person.slug}`}
+                            className="group flex items-start gap-5 rounded-3xl border border-border bg-background-card p-7 transition-colors hover:border-accent/40"
+                        >
+                            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent-gradient text-lg font-bold text-white" aria-hidden="true">
+                                {person.name.split(' ').map((n) => n[0]).join('')}
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-semibold text-foreground transition-colors group-hover:text-accent">{person.name}</h3>
+                                <p className="text-sm font-medium text-accent">{person.jobTitle}</p>
+                                <p className="mt-3 text-sm leading-relaxed text-foreground-secondary">{person.bio}</p>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
+            </SectionWrapper>
+
+            <FinalCTA />
         </div>
     );
 }
