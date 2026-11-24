@@ -54,3 +54,9 @@ Research inputs (session scratchpad, summarised here): live technical/schema/GEO
 - Capabilities named as offered (not past work): Razorpay UPI AutoPay, HL7 FHIR mapping, DPAs, HubSpot/Zoho/Salesforce/Shopify/Freshdesk/Zendesk integrations, Hindi embeddings.
 - Clinizy: single-clinic restore described as not self-serve.
 - Exchange rates in posts are labelled planning rates (₹88/₹90) with a note that the market rate was ~₹93 on 2026-11-24.
+
+## Round 2 (same day): optimisation pass — extra items to confirm
+- Core service pages now promise: eval set of 50–200 real cases; agents start read-only, then shadow mode; written 90-day SEO plan by week 3; monthly SEO report and call; SEO access read-only with no export of customer personal data; "digital PR and link earning" offered under SaaS SEO.
+- Removed as unverifiable: "40–60% below US agency rates" (metric), "ship at twice the pace". The hire page still says "40–60% below US agency rates" in copy: confirm or remove.
+- Accessibility: axe-core reports zero WCAG A/AA violations on the audited pages (light + dark). Re-run after any colour change: dark muted text is rgb(140,140,140), dark orange text #FB923C, light muted rgb(107,107,107).
+- claude-blog scores after the pass: 74–84/100 (13 posts "Strong"). Remaining deductions are heuristics we chose not to game (Flesch "too easy", markdown-only definition detection, no inline images).
