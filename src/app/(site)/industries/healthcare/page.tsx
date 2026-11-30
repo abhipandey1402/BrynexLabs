@@ -11,7 +11,7 @@ import { CLINIZY, HEALTHCARE_CAPABILITIES } from '@/data/products';
 import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/industries/healthcare';
-const TITLE = 'Healthcare Software Development | Makers of Clinizy Care';
+const TITLE = 'Healthcare software development | Makers of Clinizy Care';
 const DESCRIPTION =
     'Healthcare software engineering from the team that built Clinizy Care: multi-tenant HMS & EMR, GST billing, WhatsApp API and DPDP-aligned data handling.';
 
@@ -29,7 +29,7 @@ const builds = [
     { title: 'Patient-facing apps & portals', body: 'Online booking, patient portals with OTP sign-in, reports and prescriptions delivered where patients already are.' },
     { title: 'Billing, GST & collections', body: 'Correct CGST/SGST/IGST, exempt and taxable lines, MRP-inclusive pharmacy pricing, day-close and accounting exports.' },
     { title: 'WhatsApp patient communication', body: 'Reminders, recalls, receipts and reports over the WhatsApp Business API, with templates, quotas and opt-outs handled.' },
-    { title: 'AI clinical workflows', body: 'Documentation assistants and agents with guardrails and a clinician in the loop, the pattern behind SayRx.' },
+    { title: 'AI clinical workflows', body: 'Documentation assistants and agents with guardrails and a clinician in the loop. In SayRx, the doctor reviews every draft before it is saved.' },
     { title: 'Automation & alerts', body: 'Scheduled and event-driven workflows for recalls, critical results, stock and discharge, with per-site controls.' },
 ];
 
@@ -42,19 +42,19 @@ const pricing = [
 const faqs = [
     {
         q: 'Do you only build healthcare software for India?',
-        a: 'No. Clinizy Care is built for India, which is where our GST, Hindi and WhatsApp experience comes from, but the architecture underneath it (multi-tenancy, role-based access, audit trails and AI with guardrails) applies anywhere. We work with healthcare teams in India and internationally.',
+        a: 'No. We work with healthcare teams in India and internationally. Clinizy Care is built for India, which is where our GST, Hindi and WhatsApp experience comes from. The architecture underneath it applies anywhere: multi-tenancy, role-based access, audit trails and AI with guardrails.',
     },
     {
         q: 'How do you handle patient data?',
-        a: 'We design for data protection from the first sprint: hosting in the region you need, encryption in transit, role-based access, two-factor sign-in, audit trails and strict tenant isolation. These are the controls we run in Clinizy Care, which is built to be DPDP Act 2023 aligned. Legal compliance stays with the data fiduciary; we build the controls that make it achievable.',
+        a: 'We design for data protection from the first sprint: hosting in the region you need, encryption in transit, role-based access, two-factor sign-in, audit trails and strict tenant isolation. These are the controls we run in Clinizy Care, which is built to align with the DPDP Act 2023. Legal compliance stays with the data fiduciary. We build the controls that make it achievable.',
     },
     {
         q: 'Can you extend or fix an existing HMS or EMR?',
-        a: 'Yes. We can audit an existing system, stabilise it, add modules such as GST billing, WhatsApp messaging or AI documentation, or plan a phased migration to a new platform without stopping the clinic.',
+        a: 'Yes. We can audit an existing system and stabilise it. We can add modules such as GST billing, WhatsApp messaging or AI documentation. Or we can plan a phased migration to a new platform without stopping the clinic. Either way, you get a fixed-scope proposal after a free discovery call.',
     },
     {
         q: 'How much does healthcare software development cost?',
-        a: 'Most projects start with a fixed-scope MVP from ₹99,999. Multi-tenant SaaS platforms start from ₹2,49,999 and AI agent pilots from ₹49,999, with GST extra and milestone billing in INR. We send a fixed-scope proposal after a free discovery call.',
+        a: 'Most healthcare projects start with a fixed-scope MVP from ₹99,999. Multi-tenant SaaS platforms start from ₹2,49,999, and AI agent pilots from ₹49,999. GST is extra, and billing is in INR by milestone. We send a fixed-scope proposal after a free discovery call.',
     },
 ];
 
@@ -110,11 +110,11 @@ export default function HealthcarePage() {
                 <div className="relative z-10 max-w-5xl">
                     <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Healthcare' }]} />
                     <h1 className="text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl md:text-7xl">
-                        Healthcare software engineering — from the team that built Clinizy
+                        Healthcare software development, from the makers of Clinizy Care
                     </h1>
                     <p className="mt-7 max-w-3xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
-                        We build hospital, clinic and patient-facing software for healthcare founders and providers, on the
-                        architecture we already run in production for Clinizy Care: multi-tenant, AI-assisted, GST-ready and
+                        We build hospital, clinic and patient-facing software for healthcare founders and providers. It runs on
+                        the architecture we already use in production for Clinizy Care: multi-tenant, AI-assisted, GST-ready and
                         WhatsApp-native.
                     </p>
                     <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -156,8 +156,8 @@ export default function HealthcarePage() {
                             <p className="mt-6 text-lg leading-relaxed text-foreground-secondary">
                                 Clinizy Care is our own{' '}
                                 <a href={CLINIZY.homeUrl} className={inlineLink}>hospital management software for Indian clinics</a>
-                                , built and run by Brynex Labs: eleven modules on one patient record, 24 built-in automations,
-                                WhatsApp built in, and an interface in English, Hindi and Hinglish.
+                                , built and run by Brynex Labs. It has eleven modules on one patient record, 24 built-in
+                                automations, WhatsApp built in, and an interface in English, Hindi and Hinglish.
                             </p>
                             <ul className="mt-6 space-y-2 text-foreground-secondary">
                                 <li>
@@ -243,7 +243,7 @@ export default function HealthcarePage() {
                 <div className="rounded-[2rem] border border-border bg-background-card px-7 py-14 text-center shadow-card md:px-16">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Building healthcare software?</h2>
                     <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground-secondary">
-                        Tell us what you&apos;re building. You&apos;ll talk to the engineers who built Clinizy Care, and get a
+                        Tell us what you&apos;re building. You&apos;ll talk to the engineers who built Clinizy Care and get a
                         fixed-scope proposal before you commit.
                     </p>
                     <div className="mt-9 flex justify-center">

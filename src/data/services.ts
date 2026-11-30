@@ -29,22 +29,22 @@ const AGENT_FAQS: Faq[] = [
     {
         question: 'How long does it take to build an AI agent?',
         answer:
-            'A pilot on one workflow goes live in 2–4 weeks. A production system with several integrations, multi-step logic and monitoring takes 6–10 weeks. You see a working demo every week from the first sprint. Slow access to systems, messy data or a missing process owner are the usual causes of delay, so we size those on the first call and write the realistic date into your quote.',
+            'A pilot on one workflow goes live in 2–4 weeks. A production system with several integrations, multi-step logic and monitoring takes 6–10 weeks. You see a working demo every week from the first sprint. Slow system access, messy data or a missing process owner usually cause delays. We size those risks on the first call and write a realistic date into your quote.',
     },
     {
         question: 'What does your AI agent development process look like?',
         answer:
-            'Six steps. A free call where we score your workflow and send a fixed quote. A week mapping the process and collecting 50–200 real cases as a test set. Connecting data and tools with narrow permissions. Building the agent with weekly demos. Testing against the eval set, including prompt-injection attempts. Then a staged launch that starts in draft or shadow mode, with tracing and cost dashboards from day one.',
+            'Our process has six steps. A free call scores your workflow and ends in a fixed quote. A week maps the process and collects 50–200 real cases as a test set. We connect data and tools with narrow permissions, then build the agent with weekly demos. We test it against the eval set, including prompt-injection attempts. Launch is staged, starting in draft or shadow mode, with tracing and cost dashboards from day one.',
     },
     {
         question: 'What is the difference between an AI agent, a chatbot and workflow automation?',
         answer:
-            'Workflow automation, in n8n, Zapier or plain code, follows fixed rules: when X happens, do Y. A chatbot answers questions. An AI agent reads messy input, decides which steps to take, calls your systems through tools and finishes the task, escalating when unsure. Agents cost more to build and run, so we use them only where the cases are too varied for a fixed workflow.',
+            'Workflow automation follows fixed rules, a chatbot answers questions, and an AI agent finishes tasks. Automation in n8n, Zapier or plain code means "when X happens, do Y". An agent reads messy input, decides which steps to take, calls your systems through tools and escalates when unsure. Agents cost more to build and run, so we use them only where cases are too varied for a fixed workflow.',
     },
     {
         question: 'Which LLMs and frameworks do you use, and how do you choose?',
         answer:
-            'We are model-agnostic. We pick GPT, Claude, Gemini or an open-source model for each step by testing on your eval set for accuracy, speed and cost, and we often mix them: a small model to classify, a larger one to reason. Orchestration is usually LangGraph or plain Python with FastAPI. Retrieval uses pgvector, Qdrant or Pinecone. Self-hosted models on vLLM or Ollama suit data that cannot leave your cloud.',
+            'We are model-agnostic. We pick GPT, Claude, Gemini or an open-source model for each step by testing on your eval set for accuracy, speed and cost. We often mix them: a small model to classify, a larger one to reason. Orchestration is usually LangGraph or plain Python with FastAPI. Retrieval uses pgvector, Qdrant or Pinecone. Self-hosted models on vLLM or Ollama suit data that cannot leave your cloud.',
     },
     {
         question: 'What does an AI agent cost to run each month?',
@@ -54,17 +54,17 @@ const AGENT_FAQS: Faq[] = [
     {
         question: 'How do you keep an AI agent accurate and stop it doing something wrong?',
         answer:
-            'Three layers. Every agent is tested against an eval set of real cases before launch and after each change. Each action runs through a narrow tool with input checks, so the agent can only do what you approved, and actions that move money, change records or contact customers can require a person to approve them. In production, tracing records every step and low-confidence cases go to your team.',
+            'We use three layers of control. First, every agent is tested against an eval set of real cases before launch and after each change. Second, each action runs through a narrow tool with input checks, so the agent can only do what you approved. Actions that move money, change records or contact customers can require a person to approve them. Third, tracing records every step in production, and low-confidence cases go to your team.',
     },
     {
         question: 'Is our data safe, and do you support DPDP Act obligations?',
         answer:
-            'We sign an NDA before seeing data, deploy in your cloud account where possible, send models only the fields a step needs and keep personal data out of logs. Major API providers do not train on API inputs by default, and we confirm current terms for your use. Where data must stay in India, we use Indian cloud regions or self-hosted models. Builds support DPDP needs such as purpose limits, access control, audit logs and deletion.',
+            'Yes. We sign an NDA before seeing data, deploy in your cloud account where possible and send models only the fields a step needs. Personal data stays out of logs. Major API providers do not train on API inputs by default, and we confirm current terms for your use. Where data must stay in India, we use Indian cloud regions or self-hosted models. Builds support DPDP needs such as purpose limits, access control, audit logs and deletion.',
     },
     {
         question: 'Which systems can your AI agents integrate with?',
         answer:
-            'Anything with an API or a database we can safely reach: CRMs such as HubSpot, Zoho or Salesforce, helpdesks like Freshdesk and Zendesk, email, Slack, WhatsApp Business, Google Workspace, ERPs and your own backend. Each integration becomes a narrow, typed tool. We usually start read-only, then add write actions once the eval set shows the agent gets them right. MCP is an option where your tools support it.',
+            'Our agents integrate with anything that has an API or a database we can safely reach. That includes CRMs such as HubSpot, Zoho or Salesforce, helpdesks like Freshdesk and Zendesk, email, Slack, WhatsApp Business, Google Workspace, ERPs and your own backend. Each integration becomes a narrow, typed tool. We usually start read-only, then add write actions once the eval set shows the agent gets them right. MCP is an option where your tools support it.',
     },
     {
         question: 'Who owns the code, prompts and data?',
@@ -74,7 +74,7 @@ const AGENT_FAQS: Faq[] = [
     {
         question: 'What support do you provide after an AI agent goes live?',
         answer:
-            'Pilots include 30 days of support and production systems include 90 days. In that time we watch traces, review escalated and failed cases, fix tool and prompt issues, and re-run the eval set after every change. Models and APIs change often, so a monthly support arrangement afterwards is common. A documented handover to your own engineers is just as fine.',
+            'Pilots include 30 days of support and production systems include 90 days. In that time we watch traces, review escalated and failed cases, fix tool and prompt issues, and re-run the eval set after every change. Models and APIs change often, so many clients keep monthly support afterwards. A documented handover to your own engineers works just as well.',
     },
     {
         question: 'How do I choose an AI agent development company in India?',
@@ -110,17 +110,17 @@ const SOFTWARE_FAQS: Faq[] = [
     {
         question: 'What is your software development process?',
         answer:
-            'A free 30-minute call, then a fixed quote within 72 hours. Week one is discovery: user journeys, data model, architecture and a signed scope. Week two is design, with a clickable prototype. Then come build sprints with a weekly demo on staging, a hardening phase with tests, a security pass and the production deploy, and finally 30 or 90 days of support depending on the package.',
+            'Our process starts with a free 30-minute call and a fixed quote within 72 hours. Week one is discovery: user journeys, data model, architecture and a signed scope. Week two is design, with a clickable prototype. Build sprints follow, with a weekly demo on staging. A hardening phase adds tests, a security pass and the production deploy. Then come 30 or 90 days of support, depending on the package.',
     },
     {
         question: 'Which tech stack do you use, and why?',
         answer:
-            'Our default is TypeScript with Next.js and Node.js on PostgreSQL, deployed to AWS, Google Cloud, Azure or Vercel, with React Native or Flutter for mobile and Python where AI work needs it. It is a mainstream choice on purpose: easy to hire for in India and abroad, well supported, and able to scale well past launch. If your product needs something else, we explain the trade-off in writing.',
+            'Our default is TypeScript with Next.js and Node.js on PostgreSQL, deployed to AWS, Google Cloud, Azure or Vercel. Mobile apps use React Native or Flutter, and Python handles AI work where needed. It is a mainstream choice on purpose: easy to hire for in India and abroad, well supported, and able to scale well past launch. If your product needs something else, we explain the trade-off in writing.',
     },
     {
         question: 'What does "AI-native" software engineering mean?',
         answer:
-            'Two things. First, our engineers use AI coding tools for boilerplate, tests and reviews, with a senior engineer accountable for every line, which keeps a small team fast. Second, we design your data model and APIs so AI features such as search, summaries or agents can be added cleanly later. We do not add AI where ordinary code does the job better.',
+            '"AI-native" means two things. First, our engineers use AI coding tools for boilerplate, tests and reviews, with a senior engineer accountable for every line, which keeps a small team fast. Second, we design your data model and APIs so AI features such as search, summaries or agents can be added cleanly later. We do not add AI where ordinary code does the job better.',
     },
     {
         question: 'Who owns the source code and IP?',
@@ -130,12 +130,12 @@ const SOFTWARE_FAQS: Faq[] = [
     {
         question: 'Is our data secure, and can you build for the DPDP Act?',
         answer:
-            'Every build gets encryption in transit, role-based access, backups, error tracking and secrets kept out of the code. For Indian products we can host in AWS Mumbai (ap-south-1), the region Clinizy Care runs in, so personal data stays in India. Where you handle sensitive data, we add audit logs and consent, export and deletion flows in line with the DPDP Act. Your lawyer confirms the legal position.',
+            'Yes. Every build gets encryption in transit, role-based access, backups, error tracking and secrets kept out of the code. For Indian products we can host in AWS Mumbai (ap-south-1), the region Clinizy Care runs in, so personal data stays in India. Where you handle sensitive data, we add audit logs and consent, export and deletion flows in line with the DPDP Act. Your lawyer confirms the legal position.',
     },
     {
         question: 'Do you provide support and maintenance after launch?',
         answer:
-            'Yes. Launch MVPs include 30 days of support and SaaS platforms include 90 days, covering bugs, small fixes and monitoring. After that you can keep us for ongoing development and maintenance, quoted the same fixed-scope way, or take the product in-house with a proper handover: documentation, architecture notes and a walkthrough for your engineers.',
+            'Yes. Launch MVPs include 30 days of support and SaaS platforms include 90 days, covering bugs, small fixes and monitoring. After that you can keep us for ongoing development and maintenance, quoted the same fixed-scope way. Or take the product in-house with a proper handover: documentation, architecture notes and a walkthrough for your engineers.',
     },
     {
         question: 'Can you modernise or take over an existing application?',
@@ -243,10 +243,12 @@ const SAAS_SEO_FAQS: Faq[] = [
 const coreServices: ServiceDetail[] = [
     {
         slug: 'ai-agents-automation',
-        title: 'Agentic AI & Intelligent Automation',
-        description: 'Autonomous AI agents that reason, use tools, and execute complex workflows end-to-end, built on LangChain, LangGraph, RAG, and your own business data.',
+        title: 'AI agent development that does real work, safely',
+        shortTitle: 'AI Agent Development',
+        description: 'AI agent development for teams that want whole workflows automated, not just answered. We build agents that reason, use tools and finish multi-step tasks on your own business data, with LangChain, LangGraph and RAG. Pilots start at ₹49,999 and go live in 2–4 weeks; production systems start at ₹1,49,999.',
+        cardDescription: 'AI agents that reason, use tools and run whole workflows on your own data, with evals and guardrails built in.',
         badge: 'AI Agent Development',
-        answerSummary: 'Brynex Labs is an AI agent development company in India that builds production AI agents for businesses in India, the USA and the UK: tool-using agents that resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. A single-workflow pilot starts at ₹49,999 (GST extra) and goes live in 2–4 weeks; production agent systems start at ₹1,49,999 and take 6–10 weeks.',
+        answerSummary: 'Brynex Labs is an AI agent development company in India building production AI agents for businesses in India, the USA and the UK. Our tool-using agents resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. A single-workflow pilot starts at ₹49,999 (GST extra) and goes live in 2–4 weeks. Production agent systems start at ₹1,49,999 and take 6–10 weeks.',
         relatedLinks: [
             { label: 'Estimate your project', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, every assumption shown.' },
             { label: 'Pricing', href: '/pricing', description: 'Every published Brynex price, and what moves a quote.' },
@@ -257,23 +259,23 @@ const coreServices: ServiceDetail[] = [
             { label: 'AI agent guardrails & evals', href: '/blog/ai-agent-guardrails-evals-production', description: 'How we keep agents accurate and safe in production.' },
             { label: 'Healthcare AI platform case study', href: '/case-studies/healthcare-ai-platform-agent-roadmap', description: 'Five products engineered, and the agent roadmap that comes next.' },
         ],
-        hook: 'Automate the work that eats your team\'s week. We build AI agents that reason, use tools and complete whole workflows on your own business data, safely and measurably, in production.',
+        hook: 'Automate the work that eats your team\'s week. Our AI agents use your tools and data to finish whole workflows in production, with every step tested and traced.',
         metrics: [
             { value: '₹49,999', label: 'Pilots from' },
             { value: '2–4 wks', label: 'To a live pilot' },
             { value: '100%', label: 'Code & IP ownership' },
             { value: '5+', label: 'Senior engineers' },
         ],
-        problemHeading: 'Why Most AI Agent Projects Stall',
-        problemSummary: 'Result: AI stays a demo on someone\'s laptop while your team keeps adding headcount instead of throughput.',
-        processHeading: 'How We Take an AI Agent From Idea to Production',
-        processSummary: 'This is the production path. A pilot runs the same steps on one workflow in 2–4 weeks; a production system with integrations takes 6–10 weeks.',
+        problemHeading: 'Why most AI agent projects stall',
+        problemSummary: 'Result: AI stays a demo on someone\'s laptop, and you keep adding headcount instead of throughput.',
+        processHeading: 'How we take an AI agent from idea to production',
+        processSummary: 'This is the production path. A pilot runs the same steps on one workflow in 2–4 weeks. A production system with integrations takes 6–10 weeks.',
         subServices: {
-            heading: 'Our AI Agent Development Services',
-            subheading: 'From one automated workflow to agents running across departments. Each engagement starts with the smallest agent that can prove its value.',
+            heading: 'Our AI agent development services',
+            subheading: 'From one automated workflow to agents across departments. Every engagement starts with the smallest agent that can prove its value.',
             items: [
                 {
-                    title: 'Custom AI Agent Development',
+                    title: 'Custom AI agent development',
                     intro: 'Agents built around one real workflow:',
                     points: [
                         'Tool-using agents that read, decide and act in your CRM, helpdesk or database',
@@ -282,7 +284,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'AI Workflow Automation',
+                    title: 'AI workflow automation',
                     intro: 'For high-volume back-office work:',
                     points: [
                         'Document intake: invoices, forms and emails turned into structured records',
@@ -291,7 +293,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'RAG & Knowledge Agents',
+                    title: 'RAG & knowledge agents',
                     intro: 'Answers from your own documents:',
                     points: [
                         'PDFs, wikis, tickets and shared drives parsed, chunked and indexed with metadata',
@@ -300,7 +302,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Support & WhatsApp Agents',
+                    title: 'Support & WhatsApp agents',
                     intro: 'Agents that resolve, not deflect:',
                     points: [
                         'Order, booking and account lookups through your APIs',
@@ -309,7 +311,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Multi-Agent Orchestration',
+                    title: 'Multi-agent orchestration',
                     intro: 'Only when one agent is not enough:',
                     points: [
                         'Planner, worker and reviewer patterns in LangGraph or CrewAI',
@@ -318,7 +320,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Evaluation, Guardrails & AgentOps',
+                    title: 'Evaluation, guardrails & AgentOps',
                     intro: 'The part most agencies skip:',
                     points: [
                         'An eval set of real cases, run automatically before every release',
@@ -329,17 +331,17 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         whyUs: {
-            heading: 'Why Companies Choose Brynex as Their AI Agent Development Company',
+            heading: 'Why teams choose Brynex for AI agent development',
             items: [
-                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 24 automations today. Its SayRx add-on, live now, turns a doctor’s Hindi, English or Hinglish dictation into a prescription draft that the doctor reviews before anything is saved.' },
-                { title: 'We say no to AI when it is wrong', description: 'For a healthcare AI platform company we engineered five products. Only one runs LLM agents today, because deterministic engines were the better answer for the rest. Its roadmap adds agents in the order easiest to verify.' },
+                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 24 automations today. Its SayRx add-on, live now, turns a doctor’s Hindi, English or Hinglish dictation into a prescription draft. The doctor reviews it before anything is saved.' },
+                { title: 'We say no to AI when it is wrong', description: 'For a healthcare AI platform company we engineered five products. Only one runs LLM agents today, because deterministic engines suited the rest better. Its roadmap adds agents in the order easiest to verify.' },
                 { title: 'People stay in the loop', description: 'For RegorTalent we built three agents that screen resumes, match candidates on meaning and run first-round interviews. Every output shows its evidence, and recruiters make every decision.' },
-                { title: 'Prices on the page', description: 'Pilots start at ₹49,999 and production systems at ₹1,49,999, fixed scope and milestone billed. You should not need three sales calls to find out what an agent costs.' },
-                { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. The engineer who scores your use case is the one who builds, tests and supports your agent.' },
+                { title: 'Prices on the page', description: 'Pilots start at ₹49,999 and production systems at ₹1,49,999, with fixed scope and milestone billing. You should not need three sales calls to learn what an agent costs.' },
+                { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. The engineer who scores your use case builds, tests and supports your agent.' },
             ],
         },
         comparison: {
-            heading: 'Brynex vs a Typical AI Agent Agency',
+            heading: 'Brynex vs a typical AI agent agency',
             rows: [
                 { typical: 'A demo on clean, hand-picked examples', ours: 'An eval set of your real cases, scored before launch' },
                 { typical: 'An agent with admin access to everything', ours: 'Narrow tools, read-only first, approvals for risky actions' },
@@ -350,8 +352,8 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         pricing: {
-            heading: 'AI Agent Development Pricing',
-            subheading: 'Fixed-scope, milestone-billed projects. You know the full investment before we write a line of code:',
+            heading: 'AI agent development pricing',
+            subheading: 'Fixed-scope, milestone-billed projects. You know the full cost before we write a line of code:',
             tiers: [
                 {
                     name: 'Agent Pilot',
@@ -367,7 +369,7 @@ const coreServices: ServiceDetail[] = [
                         'Live in 2–4 weeks',
                         '30 days of post-launch support',
                     ],
-                    buttonText: 'Start with a Pilot',
+                    buttonText: 'Start with a pilot',
                 },
                 {
                     name: 'Production Agent System',
@@ -384,7 +386,7 @@ const coreServices: ServiceDetail[] = [
                         'Observability + cost monitoring dashboard',
                         'Live in 6–10 weeks · 90 days support',
                     ],
-                    buttonText: 'Scope My Agent System',
+                    buttonText: 'Scope my agent system',
                 },
                 {
                     name: 'Enterprise AI Automation',
@@ -398,7 +400,7 @@ const coreServices: ServiceDetail[] = [
                         'SLAs & dedicated senior team',
                         'Security review & compliance support',
                     ],
-                    buttonText: 'Talk to an Architect',
+                    buttonText: 'Talk to an architect',
                 },
             ],
             assurances: [
@@ -410,7 +412,7 @@ const coreServices: ServiceDetail[] = [
         },
         marketIN: {
             seo: AGENT_SEO,
-            hook: 'Automate the work that eats your team\'s week. We build production AI agents for Indian startups, D2C brands and enterprises, working on your own business data, at pricing that makes sense for the Indian market.',
+            hook: 'Automate the work that eats your team\'s week. We build production AI agents for Indian startups, D2C brands and enterprises, on your own data, at prices set for the Indian market.',
             pricingSubheading: 'Fixed scope and milestone billing in INR, with a GST invoice. Model and hosting usage is billed at cost:',
             assurances: [
                 'Free discovery call & ROI mapping',
@@ -418,14 +420,14 @@ const coreServices: ServiceDetail[] = [
                 'Milestone billing: pay as we deliver',
                 '100% code & IP ownership',
             ],
-            ctaSubtitle: 'Book a free use-case mapping call, in English or Hindi. We will tell you honestly which workflows are agent-ready, and which are not worth your money yet.',
+            ctaSubtitle: 'Book a free use-case mapping call, in English or Hindi. We will tell you honestly which workflows are agent-ready and which are not worth your money yet.',
             pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
             faqs: AGENT_FAQS,
         },
         targetAudience: {
             for: [
-                'Operations teams handling hundreds of similar tickets, documents or requests every week',
-                'Support teams that answer the same questions daily and want an agent that resolves, not just replies',
+                'Operations teams handling hundreds of similar tickets, documents or requests a week',
+                'Support teams answering the same questions daily who want an agent that resolves, not just replies',
                 'Businesses with knowledge spread across PDFs, tickets, wikis and shared drives',
                 'SaaS companies adding agent features their customers will pay for',
                 'Companies in India, the US and the UK that want senior AI engineers at India rates',
@@ -438,9 +440,9 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         customCta: {
-            title: 'Ready to Put AI Agents to Work?',
-            subtitle: 'Book a free use-case mapping call. We will tell you honestly which workflows are agent-ready, and which are not.',
-            buttonText: 'Map Your AI Use Case: Free',
+            title: 'Ready to put AI agents to work?',
+            subtitle: 'Book a free use-case mapping call. We will tell you honestly which workflows are agent-ready and which are not.',
+            buttonText: 'Map your AI use case for free',
             bullets: [
                 'A workflow automated end-to-end, not a demo',
                 'Grounded answers on your own business data',
@@ -450,19 +452,19 @@ const coreServices: ServiceDetail[] = [
         seo: AGENT_SEO,
         challenges: [
             'Pilots that impress in a demo, then fail on the messy 20% of real cases nobody tested',
-            'Agents given broad access to email, CRM or databases, with no limit on what they can change',
-            'No test set, so nobody can say whether a prompt change made the agent better or worse',
-            'Model bills that grow faster than usage because every step calls the largest model',
+            'Agents with broad access to email, CRM or databases, and no limit on what they can change',
+            'No test set, so nobody knows if a prompt change made the agent better or worse',
+            'Model bills that outgrow usage because every step calls the largest model',
             'Company knowledge locked in PDFs, tickets and wikis, so the agent answers from guesswork',
-            'Chatbots that can only reply, while the real work of updating records and raising refunds still needs a person',
+            'Chatbots that only reply, while people still update records and raise refunds by hand',
         ],
         solutions: [
-            'A scored use-case review before any build: volume, rules, data quality and risk. When a rules-based workflow in n8n or plain code is the better answer, we say so',
-            'An eval set of 50–200 real cases with known outcomes, run on every change, so accuracy is a number rather than a feeling',
-            'Narrow, typed tools for each action (look up an order, draft a reply, create a ticket), with read-only access first and human approval for anything that moves money or data',
-            'Retrieval over your documents with citations and permission filters, so answers come from your sources, not the model\'s memory',
-            'Model routing: small, fast models for classification and extraction, larger ones only for steps that need reasoning, with cost per task tracked',
-            'Tracing for every run, so you can see what the agent did, why it did it and what it cost',
+            'A scored review of volume, rules, data and risk before any build, and a straight answer if n8n or plain code fits better',
+            'An eval set of 50–200 real cases, run on every change, so accuracy is a number, not a feeling',
+            'Narrow, typed tools per action, read-only first, with human approval for anything that moves money or data',
+            'Retrieval with citations and permission filters, so answers come from your sources, not the model\'s memory',
+            'Model routing: small models to classify and extract, larger ones only to reason, with cost per task tracked',
+            'Tracing on every run, so you see what the agent did, why and at what cost',
         ],
         techStack: [
             { name: 'LangChain', icon: 'LC' },
@@ -489,21 +491,23 @@ const coreServices: ServiceDetail[] = [
             { name: 'Redis', icon: 'Rd' },
         ],
         process: [
-            { title: 'Week 0: Free call and use-case scoring', description: 'A 30-minute call with a senior engineer. We score your workflow on volume, rules, data and risk, tell you whether an agent or simple automation fits, and send a fixed written quote.' },
-            { title: 'Week 1: Workflow mapping and eval set', description: 'We sit with the process owner, map every step and exception, and collect 50–200 real cases with the correct outcome. That set becomes the test every version must pass.' },
-            { title: 'Weeks 1–2: Data and tool layer', description: 'Your documents are indexed for retrieval, and each system the agent touches is wrapped as a narrow, typed tool. Access starts read-only; write actions are added once proven.' },
+            { title: 'Week 0: Free call and use-case scoring', description: 'A 30-minute call with a senior engineer. We score your workflow on volume, rules, data and risk and tell you whether an agent or simple automation fits. Then we send a fixed written quote.' },
+            { title: 'Week 1: Workflow mapping and eval set', description: 'We sit with the process owner and map every step and exception. We collect 50–200 real cases with the correct outcome, and that set becomes the test every version must pass.' },
+            { title: 'Weeks 1–2: Data and tool layer', description: 'We index your documents for retrieval and wrap each system the agent touches as a narrow, typed tool. Access starts read-only, and write actions are added once proven.' },
             { title: 'Weeks 2–6: Agent build with weekly demos', description: 'We build the agent loop in LangGraph or plain Python, choose a model for each step and add approval checkpoints. You watch it work on real cases every week.' },
-            { title: 'Before launch: Evaluate and harden', description: 'The agent runs the full eval set plus prompt-injection and edge-case tests. We set confidence thresholds for escalation and measure cost per task at realistic volume.' },
-            { title: 'Launch: Shadow mode, then live', description: 'The agent first drafts while your team decides, then takes a growing share of real work. Tracing, cost dashboards and weekly reviews continue through 30 or 90 days of support.' },
+            { title: 'Before launch: Evaluate and harden', description: 'The agent runs the full eval set, plus prompt-injection and edge-case tests. We set confidence thresholds for escalation and measure cost per task at realistic volume.' },
+            { title: 'Launch: Shadow mode, then live', description: 'First the agent drafts while your team decides. Then it takes a growing share of real work. Tracing, cost dashboards and weekly reviews continue through 30 or 90 days of support.' },
         ],
         faqs: AGENT_FAQS,
     },
     {
         slug: 'ai-native-software-engineering',
-        title: 'AI-Native Software Engineering',
-        description: 'Full-cycle product engineering: custom software, SaaS platforms, web & mobile apps, cloud infrastructure, and legacy modernization, built AI-first for speed and scale.',
+        title: 'Custom software development that ships every week',
+        shortTitle: 'Custom Software Development',
+        description: 'Custom software development for startups and SMEs: web apps, SaaS platforms, mobile apps, cloud infrastructure and legacy modernisation. Senior engineers build it AI-first, with a demo every week and full IP ownership. MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999.',
+        cardDescription: 'Custom software, SaaS platforms, web and mobile apps, cloud and modernisation, built AI-first by senior engineers.',
         badge: 'Custom Software & SaaS Development',
-        answerSummary: 'Brynex Labs is a custom software development company in India that builds web apps, multi-tenant SaaS platforms, mobile apps and modernisation projects with senior engineers and AI-assisted delivery. A production-ready MVP starts at ₹99,999 (6–10 weeks) and a SaaS platform with subscription billing starts at ₹2,49,999 (3–5 months), both GST extra, with a fixed quote within 72 hours and full IP ownership.',
+        answerSummary: 'Brynex Labs is a custom software development company in India. Senior engineers, using AI-assisted delivery, build web apps, multi-tenant SaaS platforms, mobile apps and modernisation projects. A production-ready MVP starts at ₹99,999 (6–10 weeks). A SaaS platform with subscription billing starts at ₹2,49,999 (3–5 months). Both are GST extra, with a fixed quote within 72 hours and full IP ownership.',
         relatedLinks: [
             { label: 'Software cost estimator', href: '/tools/software-cost-estimator', description: 'An indicative range for your project in two minutes.' },
             { label: 'Pricing', href: '/pricing', description: 'Every published price and what moves it.' },
@@ -514,23 +518,23 @@ const coreServices: ServiceDetail[] = [
             { label: 'MVP to production roadmap', href: '/blog/mvp-to-production-saas-roadmap', description: 'What changes between a demo and a product people pay for.' },
             { label: 'RegorTalent case study', href: '/case-studies/regortalent-ai-recruitment-platform', description: 'An AI interviewing and ATS platform we built end to end.' },
         ],
-        hook: 'Your product, engineered for scale. Full-cycle custom software, from SaaS platforms and web and mobile apps to cloud infrastructure, shipped by senior engineers with AI-assisted speed.',
+        hook: 'Your product, engineered for scale. Senior engineers build your SaaS platform, web or mobile app and cloud setup, with AI-assisted speed and a working demo every week.',
         metrics: [
             { value: '₹99,999', label: 'MVPs from' },
             { value: '6–10 wks', label: 'Idea to launched MVP' },
             { value: '100%', label: 'Code & IP ownership' },
             { value: '5+', label: 'Senior engineers' },
         ],
-        problemHeading: 'Why Custom Software Projects Go Sideways',
-        problemSummary: 'Result: slow roadmaps, rising maintenance bills, and a product that falls behind faster competitors.',
-        processHeading: 'How We Deliver Custom Software',
-        processSummary: 'The common path for a new product. Modernisation projects add an audit first and ship in phases, so the old system keeps running until each new piece is proven.',
+        problemHeading: 'Why custom software projects go sideways',
+        problemSummary: 'Result: slow roadmaps, rising maintenance bills and a product that falls behind faster competitors.',
+        processHeading: 'How we deliver custom software',
+        processSummary: 'The usual path for a new product. Modernisation adds an audit first and ships in phases, so the old system keeps running until each new piece is proven.',
         subServices: {
-            heading: 'Our Custom Software Development Services',
-            subheading: 'One senior team across the full product lifecycle, so you are not coordinating separate vendors for web, mobile, cloud and AI.',
+            heading: 'Our custom software development services',
+            subheading: 'One senior team for the whole product lifecycle, so you never juggle separate vendors for web, mobile, cloud and AI.',
             items: [
                 {
-                    title: 'Custom Web Application Development',
+                    title: 'Custom web application development',
                     intro: 'Software shaped around how your team works:',
                     points: [
                         'Internal tools, customer portals, dashboards and workflow systems',
@@ -539,7 +543,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'SaaS Product Engineering',
+                    title: 'SaaS product engineering',
                     intro: 'Platforms built to sell from day one:',
                     points: [
                         'Multi-tenant architecture with data isolation enforced on every query',
@@ -548,7 +552,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Web & Mobile App Development',
+                    title: 'Web & mobile app development',
                     intro: 'One backend, every screen:',
                     points: [
                         'Next.js web apps built for speed and good Core Web Vitals',
@@ -557,7 +561,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'AI Features in Your Product',
+                    title: 'AI features in your product',
                     intro: 'Where AI earns its cost:',
                     points: [
                         'Search, summaries and assistants grounded in your own data',
@@ -566,7 +570,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Legacy Modernisation & Rescue',
+                    title: 'Legacy modernisation & rescue',
                     intro: 'Old system to modern stack, without a risky cutover:',
                     points: [
                         'Code and infrastructure audit with a written fix-or-replace plan',
@@ -575,7 +579,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Cloud, DevOps & Maintenance',
+                    title: 'Cloud, DevOps & maintenance',
                     intro: 'Infrastructure that stays boring:',
                     points: [
                         'AWS, Google Cloud or Azure, set up as code with Terraform',
@@ -586,17 +590,17 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         whyUs: {
-            heading: 'Why Companies Choose Brynex as Their Software Development Company',
+            heading: 'Why companies choose Brynex for custom software development',
             items: [
-                { title: 'We build and run our own SaaS', description: 'Clinizy Care is a multi-tenant hospital SaaS we operate: 11 modules on one patient record, GST billing, three interface languages, and a fail-closed tenant guard on every database query. We are on call for it.' },
-                { title: 'Whole products, not just tickets', description: 'For RegorTalent we built the web apps, APIs, AI agents, cloud and support system as one team. For ExamPapers we built an AI exam-prep platform designed around exam-eve traffic spikes.' },
+                { title: 'We build and run our own SaaS', description: 'Clinizy Care is a multi-tenant hospital SaaS we operate. It has 11 modules on one patient record, GST billing, three interface languages and a fail-closed tenant guard on every database query. We are on call for it.' },
+                { title: 'Whole products, not just tickets', description: 'For RegorTalent we built the web apps, APIs, AI agents, cloud and support system as one team. For ExamPapers we built an AI exam-prep platform designed for exam-eve traffic spikes.' },
                 { title: 'Prices on the page', description: 'MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999. You get a fixed quote within 72 hours of the first call, and any change is priced before it is built.' },
                 { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. No juniors learning on your budget: the person who scopes your project writes its code.' },
                 { title: 'Code you can hand over', description: 'Your repository from the first commit, tests on critical paths, CI/CD, documentation and a mainstream stack. Any good engineer can pick it up, including your own future hires.' },
             ],
         },
         comparison: {
-            heading: 'Brynex vs a Typical Software Development Company',
+            heading: 'Brynex vs a typical software development company',
             rows: [
                 { typical: 'Junior-heavy teams behind a senior salesperson', ours: 'Senior engineers from the first call to the last commit' },
                 { typical: 'A low quote, then hourly billing for every change', ours: 'Fixed scope and price; changes priced before they are built' },
@@ -607,8 +611,8 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         pricing: {
-            heading: 'Custom Software Development Pricing',
-            subheading: 'Transparent, fixed-scope pricing. Know your full investment before development starts:',
+            heading: 'Custom software development pricing',
+            subheading: 'Transparent, fixed-scope pricing. Know your full cost before development starts:',
             tiers: [
                 {
                     name: 'Launch MVP',
@@ -624,7 +628,7 @@ const coreServices: ServiceDetail[] = [
                         'Live in 6–10 weeks',
                         '30 days of post-launch support',
                     ],
-                    buttonText: 'Scope My MVP',
+                    buttonText: 'Scope my MVP',
                 },
                 {
                     name: 'SaaS Platform',
@@ -641,7 +645,7 @@ const coreServices: ServiceDetail[] = [
                         'CI/CD, automated tests & monitoring',
                         'Live in 3–5 months · 90 days support',
                     ],
-                    buttonText: 'Plan My Platform',
+                    buttonText: 'Plan my platform',
                 },
                 {
                     name: 'Enterprise & Modernization',
@@ -655,7 +659,7 @@ const coreServices: ServiceDetail[] = [
                         'SLAs, security review & compliance',
                         'Zero-downtime cutovers',
                     ],
-                    buttonText: 'Talk to an Architect',
+                    buttonText: 'Talk to an architect',
                 },
             ],
             assurances: [
@@ -667,7 +671,7 @@ const coreServices: ServiceDetail[] = [
         },
         marketIN: {
             seo: SOFTWARE_SEO,
-            hook: 'Your product, engineered for scale. SaaS platforms, web and mobile apps, and cloud infrastructure for Indian startups and businesses, built by senior engineers to global standards at Indian-market prices.',
+            hook: 'Your product, engineered for scale. Senior engineers build SaaS platforms, web and mobile apps and cloud infrastructure for Indian startups and businesses, to global standards at Indian-market prices.',
             pricingSubheading: 'Fixed scope, weekly demos and milestone billing in INR, with a GST invoice:',
             assurances: [
                 'Free discovery call & architecture review',
@@ -695,9 +699,9 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         customCta: {
-            title: 'Ready to Build Production-Grade Software?',
+            title: 'Ready to build production-grade software?',
             subtitle: 'Tell us what you are building. You will get a senior engineer\'s honest assessment and a fixed-scope proposal within 72 hours.',
-            buttonText: 'Get Your Proposal: Free',
+            buttonText: 'Get your free proposal',
             bullets: [
                 'A senior team shipping weekly from day one',
                 'Fixed-scope pricing with full IP transfer',
@@ -706,20 +710,20 @@ const coreServices: ServiceDetail[] = [
         },
         seo: SOFTWARE_SEO,
         challenges: [
-            'Off-the-shelf tools force your team into workarounds: spreadsheets, copy-paste between systems and WhatsApp groups as a workflow engine',
+            'Off-the-shelf tools that force workarounds: spreadsheets, copy-paste and WhatsApp groups as a workflow engine',
             'Quotes that look low until every change request is billed by the hour',
             'Junior teams behind a senior salesperson, discovered only after the contract is signed',
-            'Code with no tests or documentation, so every release breaks something and nobody else can take it over',
+            'Code with no tests or docs, so every release breaks something and nobody else can take over',
             'Legacy systems that are slow and risky to change, but too important to switch off',
-            'AI added as a demo feature, with no plan for accuracy, running cost or data privacy',
+            'AI added as a demo feature, with no plan for accuracy, running cost or privacy',
         ],
         solutions: [
-            'A one-week discovery that turns your idea into a written scope, data model and milestone plan, backed by a fixed quote within 72 hours of the first call',
-            'A mainstream stack (TypeScript, Next.js, Node.js, PostgreSQL) that is easy to hire for in India and abroad, with any exception explained in writing',
-            'Weekly demos on a live staging URL, so you click through working software instead of reading status reports',
-            'Production basics in every build: tests on critical paths, CI/CD, error tracking, backups, role-based access and secrets kept out of the code',
-            'Phased modernisation with the strangler pattern: new modules run beside the old system until each one is proven, then the old part is switched off',
-            'AI features designed with an evaluation set and cost tracking from the start, or left out when ordinary code does the job better',
+            'A fixed quote within 72 hours, then a one-week discovery that writes down scope, data model and milestones',
+            'A mainstream stack (TypeScript, Next.js, Node.js, PostgreSQL) that is easy to hire for, with exceptions explained in writing',
+            'Weekly demos on a live staging URL: click through working software, not status reports',
+            'Production basics in every build: tests on critical paths, CI/CD, error tracking, backups, role-based access and secrets kept out of code',
+            'Strangler-pattern modernisation: new modules run beside the old system until proven, then the old part is switched off',
+            'AI features with an evaluation set and cost tracking from day one, or none if ordinary code works better',
         ],
         techStack: [
             { name: 'Next.js', icon: 'Next' },
@@ -750,20 +754,20 @@ const coreServices: ServiceDetail[] = [
         ],
         process: [
             { title: 'Week 0: Free call and fixed quote', description: 'A 30-minute call with a senior engineer. Within 72 hours you get a written scope, a fixed price, a milestone plan and a list of what is deliberately left out.' },
-            { title: 'Week 1: Discovery and architecture', description: 'We map user journeys, roles and integrations, draft the data model and choose the architecture. For existing systems we audit the code and infrastructure first. You sign off the scope before any build.' },
-            { title: 'Week 2: Design and clickable prototype', description: 'Figma screens for the main flows, clickable end to end. Changes are cheapest this week, so we put the prototype in front of real users where we can.' },
+            { title: 'Week 1: Discovery and architecture', description: 'We map user journeys, roles and integrations, draft the data model and choose the architecture. Existing systems get a code and infrastructure audit first. You sign off the scope before any build.' },
+            { title: 'Week 2: Design and clickable prototype', description: 'Clickable Figma screens for the main flows. Changes are cheapest this week, so we test the prototype with real users where we can.' },
             { title: 'Build sprints with weekly demos', description: 'A staging URL goes live early and grows every week. You review working software in a weekly demo and can reorder priorities inside the agreed scope.' },
-            { title: 'Harden and launch', description: 'Tests on critical paths, a security pass, load checks where traffic matters, backups, monitoring and a zero-downtime deploy to your cloud, with handover documents.' },
+            { title: 'Harden and launch', description: 'Tests on critical paths, a security pass, load checks where traffic matters, backups and monitoring. Then a zero-downtime deploy to your cloud, with handover documents.' },
             { title: 'Support and the next phase', description: '30 or 90 days of support for bugs and small changes, then ongoing development on the same fixed-scope basis, or a clean handover to your own team.' },
         ],
         faqs: SOFTWARE_FAQS,
     },
     {
         slug: 'saas-seo',
-        title: 'SaaS SEO Services for B2B Companies',
-        shortTitle: 'SaaS SEO & Organic Growth',
-        cardDescription: 'Scale your MRR with sustainable, high-converting organic traffic strategies tailored for SaaS companies.',
-        description: 'Turn Organic Traffic into Pipeline, Demo Requests & Revenue. We help B2B SaaS companies turn SEO into a predictable revenue channel, not just a traffic source.',
+        title: 'SaaS SEO services for B2B companies',
+        shortTitle: 'SaaS SEO',
+        cardDescription: 'Grow MRR from organic search with buyer-intent pages, technical SEO and reporting tied to sign-ups.',
+        description: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies make SEO a predictable revenue channel, not just a traffic source.',
         hook: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies make SEO a predictable revenue channel, not just a traffic source.',
         badge: 'Revenue-Focused SEO',
         answerSummary: 'Brynex Labs is a SaaS SEO agency in India for B2B software companies that want sign-ups and demo requests, not just traffic. We build comparison, alternative and use-case pages, fix technical SEO in your codebase, optimise for AI search (GEO) and tie reporting to pipeline. Retainers start at ₹50,000 per month (GST extra), scoped to your stage and goals.',
@@ -780,9 +784,9 @@ const coreServices: ServiceDetail[] = [
             { value: '90 days', label: 'Written plan from week 3' },
             { value: '100%', label: 'Content & pages you own' },
         ],
-        problemHeading: 'The Problem with Most SaaS SEO Agencies',
+        problemHeading: 'The problem with most SaaS SEO agencies',
         problemSummary: 'Result: more visitors, but no meaningful increase in sign-ups, demo requests or pipeline.',
-        processHeading: 'Our Approach: Revenue-Led SaaS SEO',
+        processHeading: 'Our approach: revenue-led SaaS SEO',
         processSummary: 'This is how SEO becomes a pipeline engine rather than a content activity. The order matters: pages closest to revenue come first.',
         seo: SAAS_SEO_SEO,
         challenges: [
@@ -847,11 +851,11 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         subServices: {
-            heading: 'Our SaaS SEO Services',
+            heading: 'Our SaaS SEO services',
             subheading: 'Everything a B2B SaaS needs to turn search into sign-ups, run by one team that understands both the product and the code.',
             items: [
                 {
-                    title: 'SaaS Keyword Research & Strategy',
+                    title: 'SaaS keyword research & strategy',
                     intro: 'Mapped to buyer intent, not search volume alone:',
                     points: [
                         'ICP and sales-call input turned into a keyword map by funnel stage',
@@ -860,7 +864,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Comparison & Bottom-of-Funnel Pages',
+                    title: 'Comparison & bottom-of-funnel pages',
                     intro: 'The pages buyers read just before they decide:',
                     points: [
                         '"X alternative" and "X vs Y" pages that compare honestly',
@@ -878,7 +882,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'Product-Led Content & Authority',
+                    title: 'Product-led content & authority',
                     intro: 'Content that shows your product doing the job:',
                     points: [
                         'Topic clusters that support your money pages with internal links',
@@ -896,7 +900,7 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'AI Search (GEO) & Conversion',
+                    title: 'AI search (GEO) & conversion',
                     intro: 'Get quoted, then get the sign-up:',
                     points: [
                         'Answer-first sections, structured data and llms.txt',
@@ -907,7 +911,7 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         pricing: {
-            heading: 'SaaS SEO Pricing (Monthly Retainer)',
+            heading: 'SaaS SEO pricing (monthly retainer)',
             subheading: 'One monthly retainer, scoped to your stage and goals. GST extra. Scope is agreed in writing before work starts:',
             tiers: [
                 {
@@ -919,7 +923,7 @@ const coreServices: ServiceDetail[] = [
                     period: '/month',
                     highlighted: true,
                     features: ['Custom scope based on your stage & goals', 'Focus on ROI, not deliverables', 'Long-term growth partnership'],
-                    buttonText: 'Discuss Your Plan',
+                    buttonText: 'Discuss your plan',
                 },
             ],
             assurances: [
@@ -930,9 +934,9 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         whyUs: {
-            heading: 'Why Choose Us Over a Typical SaaS SEO Agency',
+            heading: 'Why choose us over a typical SaaS SEO agency',
             items: [
-                { title: 'We run SEO for our own SaaS', description: 'We build the content and SEO engine for Clinizy Care: module pages such as OPD queue and GST billing software, comparison and automation pages, a plain-language blog for clinic owners, and llms.txt for AI search.' },
+                { title: 'We run SEO for our own SaaS', description: 'We build the content and SEO engine for Clinizy Care. That includes module pages such as OPD queue and GST billing software, comparison and automation pages, a plain-language blog for clinic owners, and llms.txt for AI search.' },
                 { title: 'Engineers, not just writers', description: 'We build SaaS products, so technical SEO means fixing rendering, indexing and Core Web Vitals in your codebase, not sending your developers a spreadsheet of issues.' },
                 { title: 'Price on the page', description: 'Retainers start at ₹50,000 a month, while some Indian SaaS SEO agencies publish retainers starting at ₹1.5 lakh. Your scope is written down before work starts.' },
                 { title: 'Built around your buyer', description: 'We start from your ICP, sales calls and product use cases, so the first pages we build are the ones your sales team would happily send to a prospect.' },
@@ -940,7 +944,7 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         comparison: {
-            heading: 'How We Differ from Other SaaS SEO Agencies',
+            heading: 'How we differ from other SaaS SEO agencies',
             rows: [
                 { typical: 'Traffic and rankings as the headline number', ours: 'Sign-ups, demos and pipeline as the headline number' },
                 { typical: 'Blog-heavy plans aimed at top-of-funnel readers', ours: 'Bottom-of-funnel pages first: comparisons, alternatives, use cases' },
@@ -951,9 +955,9 @@ const coreServices: ServiceDetail[] = [
             ],
         },
         customCta: {
-            title: 'Ready to Turn SEO into a Revenue Channel?',
-            subtitle: 'Tell us about your product and ICP. We will look at your site and come back with a custom growth plan: what to fix, which pages to build first, and what it would cost.',
-            buttonText: 'Get Your Custom Growth Plan',
+            title: 'Ready to turn SEO into a revenue channel?',
+            subtitle: 'Tell us about your product and ICP. We will review your site and send a custom growth plan: what to fix, which pages to build first and what it would cost.',
+            buttonText: 'Get your custom growth plan',
             bullets: [
                 'More demo requests, not just more traffic',
                 'Technical fixes shipped by engineers',

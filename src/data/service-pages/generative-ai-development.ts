@@ -2,11 +2,11 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'generative-ai-development',
-    title: 'Generative AI Development Services & LLM Integration',
+    title: 'Generative AI development that survives real users',
     shortTitle: 'Generative AI Development',
     badge: 'Generative AI & LLM Development',
     description:
-        'Generative AI development services from an India-based product studio: LLM features built into real products, on GPT, Claude, Gemini or open-source models, with evals, guardrails and cost controls.',
+        'Generative AI development services from Brynex Labs, an India-based product studio. We build LLM features into real products on GPT, Claude, Gemini or open-source models. Every feature ships with an eval set, guardrails and a cost budget per request. Pilots start at ₹49,999 and go live in 2–4 weeks.',
     cardDescription:
         'LLM apps, copilots, document extraction and RAG search, built into your product with evals and a per-request cost budget.',
     seo: {
@@ -15,39 +15,39 @@ const service: ServiceDetail = {
             'Generative AI development services from India for global teams: LLM apps, copilots and RAG on GPT, Claude or Gemini. Pilots from ₹49,999, live in 2–4 weeks.',
     },
     hook:
-        'Most generative AI projects stop at a good demo. We build the version that survives real users: structured outputs, evaluation sets, guardrails, fallbacks and a cost per request you agreed before we started.',
+        'For product teams whose AI demo never reached real users. We ship LLM features with eval sets, guardrails, fallbacks and a cost per request agreed before we start.',
     answerSummary:
-        'Brynex Labs is a generative AI development company in India that builds LLM features into real products: document extraction, summarisation, drafting, in-product copilots and search over your own data. It is for startups, SaaS teams and SMBs in India, the USA and the UK who want a feature in production, not a prototype. Pilots start at ₹49,999 (GST extra) and go live in 2–4 weeks; production systems start at ₹1,49,999 and take 6–10 weeks.',
+        'Brynex Labs is a generative AI development company in India. We build LLM features into real products: document extraction, summarisation, drafting, in-product copilots and search over your own data. We work with startups, SaaS teams and SMBs in India, the USA and the UK. Pilots start at ₹49,999 (GST extra) and go live in 2–4 weeks. Production systems start at ₹1,49,999 and take 6–10 weeks.',
     metrics: [
         { value: '₹49,999', label: 'Pilots from' },
         { value: '2–4 wks', label: 'To a live pilot' },
         { value: '100%', label: 'Code & IP ownership' },
         { value: '5+', label: 'Senior engineers' },
     ],
-    problemHeading: 'Why Generative AI Features Stall Between Demo and Production',
+    problemHeading: 'Why generative AI features stall between demo and production',
     problemSummary:
-        'A feature that worked in a notebook gets switched off after launch because nobody can say how often it is wrong or what it costs.',
+        'A feature that worked in a notebook gets switched off after launch. Nobody can say how often it is wrong or what it costs.',
     challenges: [
-        'The prototype answered ten test prompts well, but nobody measured it on a few hundred real inputs, so quality is a guess',
-        'Free-text model output breaks the code downstream, because the app expected clean fields and got a paragraph',
-        'The token bill grows with every new user, and there is no budget per request or cheaper model for the easy cases',
-        'One provider outage or model update quietly changes behaviour, with no fallback, version pinning or regression test',
-        'Legal and security teams block the launch because nobody can explain where customer data goes and how long it is kept',
+        'Quality is a guess: the prototype passed ten test prompts but never faced a few hundred real inputs',
+        'Free-text model output breaks downstream code that expected clean fields, not a paragraph',
+        'The token bill grows with every user, with no per-request budget or cheaper model for easy cases',
+        'A provider outage or model update quietly changes behaviour: no fallback, version pinning or regression test',
+        'Legal and security block the launch: nobody can say where customer data goes or how long it stays',
     ],
     solutions: [
-        'An evaluation set of real inputs, written with your team, that every prompt or model change must pass before release',
-        'Structured outputs validated against a schema, with retries and a safe fallback when the model returns something unusable',
-        'Model routing: a small, cheap model for classification and routing, a frontier model only where reasoning quality pays for itself',
-        'A per-request cost estimate in rupees before build, then prompt caching, batching and token limits to hold it in production',
-        'A model gateway with version pinning, provider fallback and tracing, so a vendor change never reaches users untested',
-        'A written data-flow map: what reaches the model, under which provider terms, where it is logged and when it is deleted',
+        'An eval set of real inputs, written with your team, that every prompt or model change must pass',
+        'Structured outputs validated against a schema, with retries and a safe fallback for unusable responses',
+        'Model routing: a cheap model for classification, a frontier model only where reasoning quality pays off',
+        'A rupee cost per request agreed before build, then held with prompt caching, batching and token limits',
+        'A model gateway with version pinning, provider fallback and tracing, so vendor changes never reach users untested',
+        'A written data-flow map: what reaches the model, under which terms, and where it is logged and deleted',
     ],
     subServices: {
-        heading: 'Our Generative AI Development Services',
+        heading: 'Our generative AI development services',
         subheading: 'Six kinds of work we build most often. Each one ships with an eval set and a cost budget.',
         items: [
             {
-                title: 'LLM Integration Into Existing Products',
+                title: 'LLM integration into existing products',
                 intro: 'Add AI to the app you already run:',
                 points: [
                     'A thin AI service beside your backend, so the core product does not depend on one model vendor',
@@ -56,7 +56,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Document Extraction & Processing',
+                title: 'Document extraction and processing',
                 intro: 'Turn PDFs, scans and emails into clean data:',
                 points: [
                     'Invoices, contracts, forms, KYC documents and reports parsed into typed fields',
@@ -65,16 +65,16 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Copilots & Drafting Assistants',
+                title: 'Copilots and drafting assistants',
                 intro: 'Help your users write and decide faster:',
                 points: [
                     'Draft replies, reports, summaries and notes in your house style, for a person to approve',
-                    'Context pulled from your own records, never invented, with empty gaps left visible',
+                    'Context pulled from your own records, never invented; missing details stay visibly blank',
                     'Edit tracking, so you can see how much of each draft people actually keep',
                 ],
             },
             {
-                title: 'RAG Search Over Your Data',
+                title: 'RAG search over your data',
                 intro: 'Answers grounded in your documents:',
                 points: [
                     'Ingestion, chunking and hybrid search across PDFs, wikis, tickets and drives',
@@ -83,7 +83,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Content Generation Pipelines',
+                title: 'Content generation pipelines',
                 intro: 'Volume with a quality gate:',
                 points: [
                     'Generation, validation and review as separate stages, not one long prompt',
@@ -92,7 +92,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Model Selection, Fine-Tuning & Self-Hosting',
+                title: 'Model selection, fine-tuning and self-hosting',
                 intro: 'The right model for the job and the budget:',
                 points: [
                     'Side-by-side tests of GPT, Claude, Gemini and open-source models on your eval set',
@@ -102,28 +102,28 @@ const service: ServiceDetail = {
             },
         ],
     },
-    processHeading: 'How We Take a Generative AI Feature to Production',
+    processHeading: 'How we take a generative AI feature to production',
     processSummary: 'Every stage ends with something you can see and test, not a status report.',
     process: [
         {
             title: 'Use case and success bar',
             description:
-                'We pick one job, agree what "good" means in numbers (accuracy on a test set, time saved, cost per request) and list the failure modes that matter most to your business.',
+                'We pick one job and agree what "good" means in numbers: accuracy on a test set, time saved, cost per request. Then we list the failure modes that matter most to your business.',
         },
         {
             title: 'Evaluation set first',
             description:
-                'Before any prompt is tuned, we collect 50 to 200 real, anonymised examples with the expected output. This set decides every later choice, including which model to use.',
+                'Before we tune any prompt, we collect 50 to 200 real, anonymised examples with the expected output. This set decides every later choice, including the model.',
         },
         {
             title: 'Prototype on two or three models',
             description:
-                'We run the same task on a frontier model and a cheaper one, compare quality, latency and cost on the eval set, and show you the trade-off before committing.',
+                'We run the same task on a frontier model and a cheaper one. You see quality, latency and cost side by side on the eval set before we commit.',
         },
         {
             title: 'Build the production path',
             description:
-                'Schema-validated outputs, retries, fallbacks, caching, tracing and a review step where errors are expensive. The feature is wired into your product behind a flag.',
+                'Schema-validated outputs, retries, fallbacks, caching, tracing and a review step where errors are expensive. We wire the feature into your product behind a flag.',
         },
         {
             title: 'Guardrails and security review',
@@ -133,7 +133,7 @@ const service: ServiceDetail = {
         {
             title: 'Launch, monitor, improve',
             description:
-                'A staged rollout with cost and quality dashboards. Failures from real use become new eval examples, so the feature gets measurably better after launch.',
+                'A staged rollout with cost and quality dashboards. Failures from real use become new eval examples, so the feature measurably improves after launch.',
         },
     ],
     targetAudience: {
@@ -152,7 +152,7 @@ const service: ServiceDetail = {
         ],
     },
     pricing: {
-        heading: 'Generative AI Development Pricing',
+        heading: 'Generative AI development pricing',
         subheading:
             'Fixed scope and milestone billing in INR. GST extra. Model, hosting and API usage are billed at cost, so you see what production really costs:',
         tiers: [
@@ -170,7 +170,7 @@ const service: ServiceDetail = {
                     'Guardrails and structured outputs',
                     'Live in 2–4 weeks · 30 days support',
                 ],
-                buttonText: 'Start with a Pilot',
+                buttonText: 'Start with a pilot',
             },
             {
                 name: 'Production AI System',
@@ -187,7 +187,7 @@ const service: ServiceDetail = {
                     'Tracing, cost and quality dashboards',
                     'Live in 6–10 weeks · 90 days support',
                 ],
-                buttonText: 'Scope My AI System',
+                buttonText: 'Scope my AI system',
             },
             {
                 name: 'Enterprise Generative AI',
@@ -202,7 +202,7 @@ const service: ServiceDetail = {
                     'Security review and audit logging',
                     'SLAs and a dedicated senior team',
                 ],
-                buttonText: 'Talk to an Architect',
+                buttonText: 'Talk to an architect',
             },
         ],
         assurances: [
@@ -213,12 +213,12 @@ const service: ServiceDetail = {
         ],
     },
     whyUs: {
-        heading: 'Why Teams Choose Brynex for Generative AI Development',
+        heading: 'Why teams choose Brynex for generative AI development',
         items: [
             {
                 title: 'We run AI in our own product',
                 description:
-                    'Clinizy Care, our hospital software, has SayRx live as an add-on: Hindi, English or Hinglish dictation in, a prescription draft out, reviewed and edited by the doctor before it is saved.',
+                    'Clinizy Care, our hospital software, has SayRx live as an add-on. A doctor dictates in Hindi, English or Hinglish, gets a prescription draft, and reviews and edits it before saving.',
             },
             {
                 title: 'Evals before prompts',
@@ -243,7 +243,7 @@ const service: ServiceDetail = {
         ],
     },
     comparison: {
-        heading: 'Brynex vs a Typical Generative AI Agency',
+        heading: 'Brynex vs a typical generative AI agency',
         rows: [
             { typical: 'Demo tuned on a handful of prompts', ours: 'Eval set of real inputs, scored on every change' },
             { typical: 'Free-text output pasted into the UI', ours: 'Schema-validated fields with retries and fallback' },
@@ -282,27 +282,27 @@ const service: ServiceDetail = {
         {
             question: 'How long does it take to build a generative AI application?',
             answer:
-                'A focused pilot goes live in 2–4 weeks. A production system wired into your product, with guardrails, dashboards and a staged rollout, takes 6–10 weeks. The biggest variable is data: clean, digital records keep it short, while scanned documents or scattered sources add a data-preparation phase that we size during the free review.',
+                'A focused pilot goes live in 2–4 weeks. A production system wired into your product, with guardrails, dashboards and a staged rollout, takes 6–10 weeks. The biggest variable is data. Clean, digital records keep it short. Scanned documents or scattered sources add a data-preparation phase, which we size during the free review.',
         },
         {
             question: 'Which model should we use: OpenAI, Claude, Gemini or open-source?',
             answer:
-                'We decide with your eval set, not brand preference. Frontier models from OpenAI, Anthropic and Google lead on complex reasoning and long documents. Smaller and open-source models are often good enough, and far cheaper, for classification, extraction and routing. Many production systems use two: a cheap model for most requests and a stronger one for hard cases.',
+                'We decide with your eval set, not brand preference. Frontier models from OpenAI, Anthropic and Google lead on complex reasoning and long documents. Smaller and open-source models are often good enough, and far cheaper, for classification, extraction and routing. Many production systems use two: a cheap model for most requests, a stronger one for hard cases.',
         },
         {
             question: 'What does it cost to run an LLM feature every month?',
             answer:
-                'Run cost is tokens per request multiplied by requests and the model\'s price, plus hosting. Before build we estimate a rupee cost per request from your real inputs. Then we cut it with prompt caching, shorter context, batch processing for non-urgent jobs and routing easy requests to smaller models. You see usage on a dashboard, billed at cost.',
+                'Monthly run cost is tokens per request, times the number of requests, times the model\'s price, plus hosting. Before build we estimate a rupee cost per request from your real inputs. Then we cut it with prompt caching, shorter context, batch processing for non-urgent jobs and routing easy requests to smaller models. You see usage on a dashboard, billed at cost.',
         },
         {
             question: 'Do we need fine-tuning, or is prompting and RAG enough?',
             answer:
-                'Most business use cases do not need fine-tuning. If the model lacks your facts, use retrieval (RAG). If it lacks the task, improve the prompt and examples. Fine-tuning helps when you need a fixed output format, a specific tone or a smaller, cheaper model to match a larger one, and you have hundreds of good examples to train on.',
+                'Most business use cases do not need fine-tuning. If the model lacks your facts, use retrieval (RAG). If it lacks the task, improve the prompt and examples. Fine-tuning helps when you need a fixed output format, a specific tone, or a smaller, cheaper model that matches a larger one. You also need hundreds of good examples to train on.',
         },
         {
             question: 'How do you stop the model from making things up?',
             answer:
-                'We reduce hallucination at several layers. The model is given your source data and told to answer only from it. Outputs are validated against a schema and checked by rules or a second model. Uncertain cases go to a person. Then we measure the error rate on the eval set, so you know how often it still happens.',
+                'We give the model your source data and instruct it to answer only from that data. Outputs are validated against a schema and checked by rules or a second model. Uncertain cases go to a person. Then we measure the error rate on the eval set, so you know how often mistakes still happen.',
         },
         {
             question: 'Is our data safe, and do you support DPDP Act obligations?',
@@ -336,7 +336,7 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Have a Generative AI Feature in Mind?',
+        title: 'Have a generative AI feature in mind?',
         subtitle:
             'Book a free 30-minute feasibility review. We will tell you which model fits, what it will cost per request, and whether a pilot is worth it.',
         buttonText: 'Get a free estimate',

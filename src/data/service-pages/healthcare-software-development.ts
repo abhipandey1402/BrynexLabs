@@ -2,11 +2,11 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'healthcare-software-development',
-    title: 'Healthcare Software Development Company in India',
+    title: 'Healthcare software development by the makers of Clinizy Care',
     shortTitle: 'Healthcare Software Development',
     badge: 'HMS, EMR & Clinic Software Development',
     description:
-        'Custom hospital management, EMR, clinic and telemedicine software for Indian hospital groups, clinic chains and health-tech startups, from the team that built and runs Clinizy Care.',
+        'Healthcare software development at Brynex Labs means custom hospital management (HMS), EMR, clinic and telemedicine software. We build for Indian hospital groups, clinic chains and health-tech startups, and we built and run Clinizy Care. Custom builds start at ₹99,999, India-hosted and DPDP-aligned by default.',
     cardDescription:
         'Custom HMS, EMR and telemedicine software from the team that runs Clinizy Care. DPDP-aligned, India-hosted, from ₹99,999.',
     seo: {
@@ -15,34 +15,34 @@ const service: ServiceDetail = {
             'Healthcare software development company in India: custom HMS, EMR and telemedicine for India, US & UK, from the team behind Clinizy Care. From ₹99,999.',
     },
     hook:
-        "We don't just build healthcare software. We run it. Clinizy Care, our own hospital management software, handles OPD queues, GST billing, prescriptions, pharmacy, IPD and lab for Indian clinics. We build custom systems for hospital groups and health-tech companies on the same foundations.",
+        "We don't just build healthcare software, we run it: our own HMS, Clinizy Care, handles OPD queues, GST billing, prescriptions, pharmacy, IPD and lab for Indian clinics. Hospital groups and health-tech companies get custom systems on the same foundations.",
     answerSummary:
-        'Brynex Labs is a healthcare software development company in India that builds custom hospital management (HMS), EMR, clinic management and telemedicine software for hospital groups, clinic chains and health-tech startups in India, the US and the UK. Custom builds start at ₹99,999 for a focused MVP (6–10 weeks) and ₹2,49,999 for a multi-module platform (3–5 months), plus GST. Clinics that only need ready-made software can use Clinizy Care, which we built and run, from ₹1,499 a month plus GST.',
+        'Brynex Labs is a healthcare software development company in India. We build custom hospital management (HMS), EMR, clinic and telemedicine software for hospital groups, clinic chains and health-tech startups in India, the US and the UK. A focused MVP starts at ₹99,999 (6–10 weeks); a multi-module platform starts at ₹2,49,999 (3–5 months), plus GST. Clinics needing ready-made software can use our Clinizy Care, from ₹1,499 a month plus GST.',
     metrics: [
         { value: '11', label: 'Modules in our own HMS' },
         { value: '₹99,999', label: 'Custom builds from' },
         { value: '100%', label: 'Code & IP ownership' },
     ],
-    problemHeading: 'Why Healthcare Software Projects Stall in India',
+    problemHeading: 'Why healthcare software projects stall in India',
     problemSummary:
         "Result: software the front desk works around, numbers the owner can't trust, and a compliance story nobody can explain to an auditor.",
     challenges: [
-        "Off-the-shelf HMS that doesn't fit how your OPD, pharmacy or multi-branch setup actually runs",
-        'Vendors who talk about HIPAA but have never handled GST on a pharmacy bill or a Hindi-speaking front desk',
+        "Off-the-shelf HMS that doesn't fit how your OPD, pharmacy or branches actually run",
+        'Vendors who talk HIPAA but have never handled GST on a pharmacy bill or a Hindi-speaking front desk',
         'Patient data spread across spreadsheets, paper registers and WhatsApp chats, with no audit trail',
-        "The DPDP Act's core obligations commence in May 2027, and most hospital systems have no consent or deletion workflow",
-        "ABDM and NABH come up in every conversation, with few straight answers about what software can and can't do",
+        "The DPDP Act's core obligations commence in May 2027; most hospital systems lack consent or deletion workflows",
+        "ABDM and NABH come up constantly, with few straight answers on what software can and can't do",
     ],
     solutions: [
-        'Custom HMS, EMR and clinic software built on one shared patient record across reception, doctor, pharmacy, lab and IPD',
-        'Indian billing done correctly: GST by place of supply, exempt consultations, MRP-inclusive pharmacy pricing and invoice numbering by financial year',
-        'DPDP-aligned data handling: India hosting on AWS Mumbai, role-based access, two-factor sign-in, an audit trail of every change, and export and deletion workflows',
+        'Custom HMS, EMR and clinic software on one patient record across reception, doctor, pharmacy, lab and IPD',
+        'Indian billing done right: GST by place of supply, exempt consultations, MRP-inclusive pharmacy and financial-year invoice numbers',
+        'DPDP-aligned handling: AWS Mumbai hosting, role-based access, two-factor sign-in, audit trails, export and deletion',
         'WhatsApp Business API for reminders, reports and recalls, with approved English and Hindi templates, opt-outs and quiet hours',
-        'Interfaces in English, Hindi and Hinglish, with a test that fails the build if any screen is missing a translation',
-        'Data models designed for ABDM integration readiness, and records that make NABH documentation easier: timestamps, audit trails, medication and lab history',
+        'English, Hindi and Hinglish interfaces, with a test that fails the build if a translation is missing',
+        'Data models built for ABDM integration readiness, plus timestamped audit, medication and lab records that ease NABH documentation',
     ],
     subServices: {
-        heading: 'Healthcare Software Development Services',
+        heading: 'Healthcare software development services',
         subheading: 'Built for Indian care settings first, with the controls international clients expect.',
         items: [
             {
@@ -86,7 +86,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Patient apps & portals',
+                title: 'Patient apps and portals',
                 intro: 'Where patients already are:',
                 points: [
                     "Online booking from the clinic's own link",
@@ -96,7 +96,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Healthcare AI & automation',
+                title: 'Healthcare AI and automation',
                 intro: 'AI with a clinician in the loop:',
                 points: [
                     'Clinical notes drafted from dictation, reviewed before signing',
@@ -107,14 +107,14 @@ const service: ServiceDetail = {
             },
         ],
     },
-    processHeading: 'How We Build Healthcare Software',
+    processHeading: 'How we build healthcare software',
     processSummary:
         'A focused clinic, patient or telemedicine MVP fits in 6–10 weeks. A multi-module HMS for a hospital group runs 3–5 months or more, released module by module.',
     process: [
         {
             title: 'Week 1: Workflow discovery',
             description:
-                'We map how a patient moves from registration to billing with your reception, doctors, pharmacy and owner, and find where the minutes and the money leak, before anyone writes a spec.',
+                'With your reception, doctors, pharmacy and owner, we map how a patient moves from registration to billing. We find where minutes and money leak before anyone writes a spec.',
         },
         {
             title: 'Week 2: Compliance and data design',
@@ -124,12 +124,12 @@ const service: ServiceDetail = {
         {
             title: 'Weeks 3–4: Prototype the busiest screens',
             description:
-                'The OPD queue, the prescription and the bill come first, tested with the staff who will use them at 11 am on a Monday, not just with management.',
+                'The OPD queue, the prescription and the bill come first. We test them with the staff who use them at 11 am on a Monday, not just with management.',
         },
         {
             title: 'Build sprints with weekly demos',
             description:
-                'The shared patient record, roles and audit trail are built first, then modules in order of impact. You see a working demo every week on a staging environment with fictional data.',
+                'We build the shared patient record, roles and audit trail first, then modules in order of impact. You see a working demo every week on staging, with fictional data.',
         },
         {
             title: 'Go-live: migration, parallel run and training',
@@ -158,7 +158,7 @@ const service: ServiceDetail = {
         ],
     },
     pricing: {
-        heading: 'Healthcare Software Development Cost in India',
+        heading: 'Healthcare software development cost in India',
         subheading:
             'Fixed-scope, milestone-billed pricing for custom builds. Prices exclude 18% GST. Need ready-made clinic software instead? Clinizy Care starts at ₹1,499/month + GST.',
         tiers: [
@@ -176,7 +176,7 @@ const service: ServiceDetail = {
                     'Live in 6–10 weeks',
                     '30 days of post-launch support',
                 ],
-                buttonText: 'Scope My Healthcare MVP',
+                buttonText: 'Scope my healthcare MVP',
             },
             {
                 name: 'SaaS Platform',
@@ -193,7 +193,7 @@ const service: ServiceDetail = {
                     'WhatsApp, English & Hindi interfaces',
                     'Live in 3–5 months · 90 days support',
                 ],
-                buttonText: 'Plan My Platform',
+                buttonText: 'Plan my platform',
             },
             {
                 name: 'Enterprise',
@@ -207,7 +207,7 @@ const service: ServiceDetail = {
                     'DPDP Act controls & audit evidence',
                     'Dedicated senior team & SLAs',
                 ],
-                buttonText: 'Talk to an Architect',
+                buttonText: 'Talk to an architect',
             },
         ],
         assurances: [
@@ -218,7 +218,7 @@ const service: ServiceDetail = {
         ],
     },
     whyUs: {
-        heading: 'Why Choose Brynex as Your Healthcare Software Development Company',
+        heading: 'Why choose Brynex as your healthcare software development company',
         items: [
             {
                 title: 'We built and run an HMS',
@@ -248,7 +248,7 @@ const service: ServiceDetail = {
         ],
     },
     comparison: {
-        heading: 'How We Compare with Typical Healthcare Software Vendors',
+        heading: 'How we compare with typical healthcare software vendors',
         rows: [
             { typical: 'HIPAA slides, no plan for Indian law', ours: 'DPDP Act, NABH documentation and ABDM readiness mapped to features' },
             { typical: '"ABDM compliant" with no certificate behind it', ours: 'ABDM described as readiness until certification is complete' },
@@ -288,7 +288,7 @@ const service: ServiceDetail = {
         {
             question: 'Should we build custom software or use Clinizy Care?',
             answer:
-                "If you run a clinic, nursing home or small hospital (up to about 50 beds) and need standard OPD, billing, pharmacy, IPD, lab and WhatsApp, use Clinizy Care, from ₹1,499 a month plus GST. It's ready today. Hire Brynex for a custom build when you run a hospital group with unusual workflows, need deep integrations, or are building your own health-tech product.",
+                "Use Clinizy Care if you run a clinic, nursing home or small hospital (up to about 50 beds) with standard needs. That means OPD, billing, pharmacy, IPD, lab and WhatsApp, from ₹1,499 a month plus GST, ready today. Hire Brynex for a custom build when you run a hospital group with unusual workflows, need deep integrations, or are building your own health-tech product.",
         },
         {
             question: 'How long does it take to build hospital management software?',
@@ -298,7 +298,7 @@ const service: ServiceDetail = {
         {
             question: 'Is the software you build DPDP Act compliant?',
             answer:
-                'We build software aligned with the DPDP Act, but no vendor can make you compliant: the hospital or clinic is usually the data fiduciary and stays responsible. We ship the controls the Act and the DPDP Rules, 2025 point to: India hosting, encryption, role-based access, logs, breach-response support, and export and deletion. The core obligations commence in May 2027.',
+                'We build software aligned with the DPDP Act, but no vendor can make you compliant. The hospital or clinic is usually the data fiduciary and stays responsible. We ship the controls the Act and the DPDP Rules, 2025 point to: India hosting, encryption, role-based access, logs, breach-response support, and export and deletion. The core obligations commence in May 2027.',
         },
         {
             question: 'Do you support ABDM and ABHA integration?',
@@ -308,7 +308,7 @@ const service: ServiceDetail = {
         {
             question: 'Can your software help with NABH accreditation?',
             answer:
-                'Software can support NABH readiness, but it cannot earn accreditation for you. Assessors look at processes and records, so we build what makes evidence easy to produce: an audit trail on every change, role-based access, consent records, timestamped medication and lab history, and exportable reports. Your quality team still runs the accreditation itself.',
+                'Software can support NABH readiness, but it cannot earn accreditation for you. Assessors look at processes and records, so we make evidence easy to produce. That means an audit trail on every change, role-based access, consent records, timestamped medication and lab history, and exportable reports. Your quality team still runs the accreditation itself.',
         },
         {
             question: 'Do you build to HIPAA for US healthcare clients?',
@@ -323,17 +323,17 @@ const service: ServiceDetail = {
         {
             question: 'Can you integrate WhatsApp for reminders and reports?',
             answer:
-                'Yes. We integrate directly with the WhatsApp Cloud API, the same way Clinizy Care does: approved utility templates in English and Hindi, a queue with retries and dead-letter handling, signed webhooks, quiet hours and opt-outs. Patients get reminders, queue updates, reports and follow-ups on the app they already use, and you see the delivery status of every message.',
+                'Yes. We integrate directly with the WhatsApp Cloud API, the same way Clinizy Care does. That includes approved utility templates in English and Hindi, a queue with retries and dead-letter handling, signed webhooks, quiet hours and opt-outs. Patients get reminders, queue updates, reports and follow-ups on the app they already use, and you see the delivery status of every message.',
         },
         {
             question: 'Which tech stack do you use for healthcare software?',
             answer:
-                'Typically Next.js and TypeScript on the front end, Node.js APIs, and MongoDB or PostgreSQL depending on how structured the clinical data is, all on AWS. Slow work such as WhatsApp messages, PDFs and reports runs through SQS queues. Mobile apps use React Native. Where interoperability matters, we shape records around HL7 FHIR resources. Every choice is documented.',
+                'We typically use Next.js and TypeScript on the front end, Node.js APIs, and MongoDB or PostgreSQL depending on how structured the clinical data is, all on AWS. Slow work such as WhatsApp messages, PDFs and reports runs through SQS queues. Mobile apps use React Native. Where interoperability matters, we shape records around HL7 FHIR resources. Every choice is documented.',
         },
         {
             question: 'Who owns the code and the patient data?',
             answer:
-                'You own 100% of the code and IP, and patient data belongs to your organisation, never to us. We sign an NDA and a data processing agreement before touching real records, use fictional data for development and demos, and hand over source code, infrastructure access and documentation on final payment.',
+                'You own 100% of the code and IP, and patient data belongs to your organisation, never to us. We sign an NDA and a data processing agreement before touching real records. We use fictional data for development and demos, and hand over source code, infrastructure access and documentation on final payment.',
         },
         {
             question: 'What support do you provide after go-live?',
@@ -347,10 +347,10 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Planning Custom Healthcare Software?',
+        title: 'Planning custom healthcare software?',
         subtitle:
             'Tell us about your hospital, clinic group or product. An engineer who works on Clinizy Care will reply with an honest build-or-buy view and a fixed quote within 72 hours.',
-        buttonText: 'Get a Free Estimate',
+        buttonText: 'Get a free estimate',
         bullets: [
             'Built by the team that runs a live HMS',
             'DPDP-aligned and India-hosted by default',

@@ -2,11 +2,11 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'mvp-development',
-    title: 'MVP Development Company in India for Startups',
+    title: 'MVP development in India: a real product in 6–10 weeks',
     shortTitle: 'MVP Development',
     badge: 'MVP Development Services',
     description:
-        "Startup MVP development from India: senior engineers turn your idea into a production-ready product real users can sign up for, live in 6–10 weeks from ₹99,999.",
+        'MVP development means building the smallest product that can prove your idea with real users. Brynex Labs is an India-based studio whose senior engineers build production-ready MVPs that people can actually sign up for. A Launch MVP starts at ₹99,999 and goes live in 6–10 weeks, with a fixed quote and 100% code and IP ownership.',
     cardDescription:
         'Production-ready MVPs for startups, live in 6–10 weeks from ₹99,999. Fixed quote, weekly demos, 100% code and IP ownership.',
     seo: {
@@ -15,17 +15,17 @@ const service: ServiceDetail = {
             'MVP development company in India for startups in India, the US and UK. Launch MVPs from ₹99,999, live in 6–10 weeks, with 100% code and IP ownership.',
     },
     hook:
-        "Get a real product in front of real users in about eight weeks. We cut your MVP down to the one journey that proves demand, build it on a stack you can scale, and hand you every line of code.",
+        'For founders who want real users on a real product in about eight weeks. We cut scope to the one journey that proves demand, build on a stack that scales, and hand you every line of code.',
     answerSummary:
-        "Brynex Labs is an MVP development company in India that builds production-ready MVPs for founders in India, the US and the UK. A Launch MVP starts at ₹99,999 (GST extra) and goes live in 6–10 weeks; a focused product usually lands around week 8. You get a fixed quote within 72 hours, a demo every week, and 100% of the code and IP.",
+        "Brynex Labs is an MVP development company in India that builds production-ready MVPs for founders in India, the US and the UK. A Launch MVP starts at ₹99,999 (GST extra) and goes live in 6–10 weeks. A focused product usually lands around week 8. You get a fixed quote within 72 hours, a demo every week, and 100% of the code and IP.",
     metrics: [
         { value: '₹99,999', label: 'Launch MVP from' },
         { value: '6–10 wks', label: 'Idea to live product' },
         { value: '100%', label: 'Code & IP ownership' },
     ],
-    problemHeading: 'Why So Many MVPs Miss',
+    problemHeading: 'Why so many MVPs miss',
     problemSummary:
-        'Result: months and lakhs spent, and still no clear answer to the only question an MVP exists to answer: will people use this?',
+        'Result: months and lakhs spent, and still no answer to the one question an MVP exists for. Will people use this?',
     challenges: [
         'Scope grows from five features to twenty-five before a single user has tried version one',
         'Cheap builds that pass the demo and break with the first hundred real users',
@@ -34,15 +34,15 @@ const service: ServiceDetail = {
         "No product analytics, so after launch you still can't tell what users actually did",
     ],
     solutions: [
-        "A one-week discovery that cuts your feature list to the single journey that proves demand, with everything else parked on a written 'later' list",
-        'A fixed price and a signed scope before development starts, so a change is a conversation about trade-offs, not a surprise invoice',
-        'A boring, proven stack (Next.js, TypeScript, PostgreSQL) that any good engineer can pick up and that scales well past your first thousand users',
-        'Weekly demos on a live staging URL from week 3, so you see working software every week, not a status report',
-        'Production basics in every build: automated tests on the critical paths, error tracking, backups, and secrets kept out of the code',
-        'Product analytics wired in before launch, so the first week of real usage tells you what to build next',
+        "A one-week discovery that finds the journey proving demand and parks the rest on a written 'later' list",
+        'A fixed price and signed scope up front, so changes are trade-off conversations, not surprise invoices',
+        'A boring, proven stack (Next.js, TypeScript, PostgreSQL) that any good engineer can pick up and scale',
+        'Weekly demos on a live staging URL from week 3: working software, not status reports',
+        'Production basics in every build: tests on critical paths, error tracking, backups, secrets kept out of code',
+        'Product analytics wired in before launch, so week one of real usage shows what to build next',
     ],
     subServices: {
-        heading: 'MVP Development Services: What We Build',
+        heading: 'MVP development services: what we build',
         subheading:
             'Every engagement starts from the smallest product that can prove your idea. Here is what that usually includes, and what moves the price.',
         items: [
@@ -108,9 +108,9 @@ const service: ServiceDetail = {
             },
         ],
     },
-    processHeading: 'How We Build an MVP in 8 Weeks',
+    processHeading: 'How we build an MVP in 8 weeks',
     processSummary:
-        'This is the common case. A simple MVP can ship in 6 weeks; one with payments, AI features or a mobile app takes closer to 10. Your quote states the realistic date up front.',
+        'This is the common case. A simple MVP can ship in 6 weeks. One with payments, AI features or a mobile app takes closer to 10. Your quote states the realistic date up front.',
     process: [
         {
             title: 'Week 0: Free call and fixed quote',
@@ -120,7 +120,7 @@ const service: ServiceDetail = {
         {
             title: 'Week 1: Discovery and scope lock',
             description:
-                'We map the core user journey, pick the one metric that proves demand, split features into "now" and "later", and draft the data model. You sign off the scope before any code.',
+                'We map the core user journey and pick the one metric that proves demand. We split features into "now" and "later" and draft the data model. You sign off the scope before any code.',
         },
         {
             title: 'Week 2: Design and clickable prototype',
@@ -135,12 +135,12 @@ const service: ServiceDetail = {
         {
             title: 'Week 8: Harden and launch',
             description:
-                'Tests on the critical paths, a security pass, analytics events checked, backups on, production deploy, and handover docs your next engineer can follow.',
+                'Tests on the critical paths, a security pass, analytics checks, backups and the production deploy. You also get handover docs your next engineer can follow.',
         },
         {
             title: 'Weeks 9–12: 30 days of support',
             description:
-                'We fix bugs, make small changes and read the first usage data with you, so version two is based on what users did, not what anyone guessed.',
+                'We fix bugs, make small changes and read the first usage data with you. Version two is then based on what users did, not what anyone guessed.',
         },
     ],
     targetAudience: {
@@ -159,7 +159,7 @@ const service: ServiceDetail = {
         ],
     },
     pricing: {
-        heading: 'MVP Development Cost in India',
+        heading: 'MVP development cost in India',
         subheading:
             'Fixed-scope, milestone-billed pricing. You see the full number before we start. Prices exclude 18% GST; hosting and AI model usage are billed at cost.',
         tiers: [
@@ -177,7 +177,7 @@ const service: ServiceDetail = {
                     'Live in 6–10 weeks',
                     '30 days of post-launch support',
                 ],
-                buttonText: 'Scope My MVP',
+                buttonText: 'Scope my MVP',
             },
             {
                 name: 'SaaS Platform',
@@ -194,7 +194,7 @@ const service: ServiceDetail = {
                     'CI/CD, automated tests & monitoring',
                     'Live in 3–5 months · 90 days support',
                 ],
-                buttonText: 'Plan My Platform',
+                buttonText: 'Plan my platform',
             },
             {
                 name: 'Enterprise',
@@ -208,7 +208,7 @@ const service: ServiceDetail = {
                     'Dedicated senior engineering team',
                     'SLAs and security review',
                 ],
-                buttonText: 'Talk to an Architect',
+                buttonText: 'Talk to an architect',
             },
         ],
         assurances: [
@@ -219,7 +219,7 @@ const service: ServiceDetail = {
         ],
     },
     whyUs: {
-        heading: 'Why Founders Pick Brynex as Their MVP Development Company',
+        heading: 'Why founders pick Brynex as their MVP development company',
         items: [
             {
                 title: 'We run our own SaaS',
@@ -229,7 +229,7 @@ const service: ServiceDetail = {
             {
                 title: 'Prices on the page',
                 description:
-                    'Launch MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999. Most agencies make you sit through three calls for a number. We publish ours.',
+                    'Launch MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999. Many agencies make you sit through three calls for a number. We publish ours.',
             },
             {
                 title: 'Senior engineers only',
@@ -244,12 +244,12 @@ const service: ServiceDetail = {
             {
                 title: 'AI-native from day one',
                 description:
-                    'AI-assisted engineering helps a small senior team move fast, and we can tell you where an LLM feature helps your product and where it only adds cost.',
+                    'AI-assisted engineering helps a small senior team move fast. We can also tell you where an LLM feature helps your product and where it only adds cost.',
             },
         ],
     },
     comparison: {
-        heading: 'Brynex vs Other Ways to Build an MVP',
+        heading: 'Brynex vs other ways to build an MVP',
         rows: [
             { typical: 'Freelancer: cheap, but one person and no backup', ours: 'A senior team with shared knowledge of your codebase' },
             { typical: 'No-code: fast to start, hard to scale or hand over', ours: 'Real code in your repo that any engineer can extend' },
@@ -290,12 +290,12 @@ const service: ServiceDetail = {
         {
             question: 'Can you build an MVP in 8 weeks?',
             answer:
-                'Yes, for most web MVPs. Our Launch MVPs run 6–10 weeks, and a focused product with one core journey usually lands around week 8: one week of discovery, one of design, five of build sprints and one of hardening and launch. Payments, AI features or a mobile app push it toward 10 weeks. The realistic date is in your quote, not a surprise later.',
+                'Yes, for most web MVPs. Our Launch MVPs run 6–10 weeks, and a focused product with one core journey usually lands around week 8. That is one week of discovery, one of design, five of build sprints and one of hardening and launch. Payments, AI features or a mobile app push it toward 10 weeks. The realistic date is in your quote, not a surprise later.',
         },
         {
             question: 'What is included in the ₹99,999 Launch MVP?',
             answer:
-                'One core user journey built end to end, a simple admin view, sign-up and login, a PostgreSQL database, transactional email, product analytics, error tracking, deployment to AWS or Vercel, and 30 days of support. Native mobile apps, multi-tenant accounts, several integrations and data migration sit outside the starting price. Your quote lists every feature in and out.',
+                'The ₹99,999 Launch MVP covers one core user journey built end to end, a simple admin view, and sign-up and login. It also includes a PostgreSQL database, transactional email, product analytics, error tracking, deployment to AWS or Vercel, and 30 days of support. Native mobile apps, multi-tenant accounts, several integrations and data migration sit outside the starting price. Your quote lists every feature in and out.',
         },
         {
             question: 'What makes an MVP cost more than the starting price?',
@@ -305,22 +305,22 @@ const service: ServiceDetail = {
         {
             question: 'Which tech stack do you use for MVPs, and why?',
             answer:
-                "Our default is Next.js and TypeScript on PostgreSQL, deployed on AWS or Vercel, with React Native when you need mobile. It's a boring choice on purpose: it ships fast, it's easy to hire for in India and abroad, and it scales well past an MVP without a rewrite. If your product needs something else, we change it and explain the trade-off in writing.",
+                "Our default is Next.js and TypeScript on PostgreSQL, deployed on AWS or Vercel, with React Native when you need mobile. It's a boring choice on purpose. It ships fast, it's easy to hire for in India and abroad, and it scales well past an MVP without a rewrite. If your product needs something else, we change it and explain the trade-off in writing.",
         },
         {
             question: 'Who owns the code and IP of my MVP?',
             answer:
-                'You do, 100%. We sign an NDA before you share details, the contract assigns all IP to you, and the code lives in your own GitHub or GitLab repository from the first commit. On final payment you hold everything: source code, designs, cloud access and documentation. There is no licence fee and no lock-in.',
+                'You do, 100%. We sign an NDA before you share details, and the contract assigns all IP to you. The code lives in your own GitHub or GitLab repository from the first commit. On final payment you hold everything: source code, designs, cloud access and documentation. There is no licence fee and no lock-in.',
         },
         {
             question: 'What support do I get after the MVP launches?',
             answer:
-                'Every Launch MVP includes 30 days of post-launch support for bugs, small fixes and help reading your first usage data. SaaS Platform builds include 90 days. After that you can keep us for the next phase of development, quoted the same fixed-scope way, or move the product to your own team with a proper handover.',
+                'Every Launch MVP includes 30 days of post-launch support for bugs, small fixes and help reading your first usage data. SaaS Platform builds include 90 days. After that, you can keep us for the next phase, quoted the same fixed-scope way. Or you can move the product to your own team with a proper handover.',
         },
         {
             question: 'What are your payment terms?',
             answer:
-                'We bill by milestone, not by the hour. A first milestone payment books the team, and the rest is tied to delivered work such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice (18% extra) and can pay by bank transfer or UPI. The exact milestone split is written into your proposal.',
+                'We bill by milestone, not by the hour. A first milestone payment books the team. The rest is tied to delivered work, such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice (18% extra) and can pay by bank transfer or UPI. The exact milestone split is written into your proposal.',
         },
         {
             question: 'Do you build MVPs for startups in the US and UK?',
@@ -335,7 +335,7 @@ const service: ServiceDetail = {
         {
             question: 'Can you build an AI MVP?',
             answer:
-                "Yes. If AI is your product's core, we build it into the MVP from the start: LLM features on GPT, Claude or Gemini, RAG over your documents, and an evaluation set so you know answer quality before users do. We track model cost per user from week one. If AI is only a nice-to-have, we usually suggest leaving it for version two.",
+                "Yes. If AI is your product's core, we build it in from the start. That means LLM features on GPT, Claude or Gemini, RAG over your documents, and an evaluation set so you know answer quality before users do. We track model cost per user from week one. If AI is only a nice-to-have, we usually suggest leaving it for version two.",
         },
         {
             question: 'We already have a prototype or no-code app. Can you take it over?',
@@ -349,10 +349,10 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Ready to Build Your MVP?',
+        title: 'Ready to build your MVP?',
         subtitle:
             'Tell us your idea in a few lines. A senior engineer will reply with honest feedback and a fixed-scope quote within 72 hours.',
-        buttonText: 'Get a Free MVP Estimate',
+        buttonText: 'Get a free MVP estimate',
         bullets: [
             'A production-ready MVP live in 6–10 weeks',
             'Fixed price from ₹99,999, milestone billed',

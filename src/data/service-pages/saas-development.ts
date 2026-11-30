@@ -2,11 +2,11 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'saas-development',
-    title: 'SaaS Development Company in India That Runs Its Own SaaS',
+    title: 'SaaS development in India, by a team that runs its own SaaS',
     shortTitle: 'SaaS Development',
     badge: 'SaaS Application Development Services',
     description:
-        'Multi-tenant SaaS product development from India: architecture, subscription billing, GST invoicing and AI features, built by the team that runs Clinizy Care. Platforms from ₹2,49,999.',
+        'SaaS development from Brynex Labs, an India-based studio that builds multi-tenant B2B products: architecture, subscription billing, GST invoicing and AI features. We run our own SaaS, Clinizy Care, so we build what we operate. SaaS MVPs start at ₹99,999 (6–10 weeks) and full platforms at ₹2,49,999 (3–5 months), plus GST.',
     cardDescription:
         'Multi-tenant B2B SaaS with Razorpay or Stripe billing and GST invoices, from the team that runs Clinizy Care. From ₹2,49,999.',
     seo: {
@@ -15,15 +15,15 @@ const service: ServiceDetail = {
             'SaaS development company in India building multi-tenant B2B SaaS for India, US & UK. MVPs from ₹99,999, platforms from ₹2,49,999. We run our own SaaS.',
     },
     hook:
-        'Plenty of agencies have built a SaaS. Few have to keep one running. We build and operate Clinizy Care, a multi-tenant hospital SaaS for Indian clinics, and we bring the same playbook to your product.',
+        'Plenty of agencies have built a SaaS; few have to keep one running. We run Clinizy Care, a multi-tenant SaaS for Indian clinics, and bring that playbook to your B2B product.',
     answerSummary:
-        'Brynex Labs is a SaaS development company in India that builds multi-tenant B2B SaaS products for startups and businesses in India, the US and the UK. A SaaS MVP starts at ₹99,999 (6–10 weeks) and a full multi-tenant platform with subscription billing starts at ₹2,49,999 (3–5 months), plus GST. We also run our own SaaS, Clinizy Care, so the architecture we build for you is one we operate ourselves.',
+        'Brynex Labs is a SaaS development company in India that builds multi-tenant B2B SaaS products for startups and businesses in India, the US and the UK. A SaaS MVP starts at ₹99,999 (6–10 weeks) and a full multi-tenant platform with subscription billing starts at ₹2,49,999 (3–5 months), plus GST. We also run our own SaaS, Clinizy Care, so we build the same architecture we operate.',
     metrics: [
         { value: '₹2,49,999', label: 'Multi-tenant SaaS from' },
         { value: '3–5 mo', label: 'Full platform build' },
         { value: '100%', label: 'Code & IP ownership' },
     ],
-    problemHeading: 'Where SaaS Builds Go Wrong',
+    problemHeading: 'Where SaaS builds go wrong',
     problemSummary:
         'Result: a product that sells in the demo, then costs more to run, support and fix with every customer you add.',
     challenges: [
@@ -34,15 +34,15 @@ const service: ServiceDetail = {
         'Every new customer needs manual setup from an engineer',
     ],
     solutions: [
-        'A tenancy model chosen for your price point and customers: shared tables with a fail-closed guard, a schema per tenant, or dedicated databases for enterprise accounts',
-        'Subscription billing on Razorpay for Indian customers and Stripe for international ones, with GST-correct invoices, trials, upgrades and failed-payment retries',
+        'Tenancy that fits your pricing: shared tables with a fail-closed guard, per-tenant schemas or dedicated enterprise databases',
+        'Razorpay billing for Indian customers, Stripe for international: GST-correct invoices, trials, upgrades, failed-payment retries',
         'Self-serve onboarding: sign-up, workspace creation, invites and roles without an engineer in the loop',
         "Background queues for heavy work (imports, PDFs, WhatsApp, email), so one tenant's job never blocks another tenant's screen",
         'Audit logs, role-based access and SSO-ready auth, so you can answer enterprise security reviews',
         'AI features designed in from the start, with per-tenant usage limits and cost tracking',
     ],
     subServices: {
-        heading: 'Our SaaS Development Services',
+        heading: 'Our SaaS development services',
         subheading: 'From the first version to the platform your customers depend on every day.',
         items: [
             {
@@ -66,7 +66,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Subscription billing & GST invoicing',
+                title: 'Subscription billing and GST invoicing',
                 intro: 'Get paid without spreadsheets:',
                 points: [
                     'Razorpay subscriptions with UPI AutoPay and card mandates for India',
@@ -96,7 +96,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'SaaS modernisation & scaling',
+                title: 'SaaS modernisation and scaling',
                 intro: 'For products that already have customers:',
                 points: [
                     'Move single-tenant installs onto one multi-tenant platform',
@@ -107,7 +107,7 @@ const service: ServiceDetail = {
             },
         ],
     },
-    processHeading: 'How We Build a SaaS Platform in 3–5 Months',
+    processHeading: 'How we build a SaaS platform in 3–5 months',
     processSummary:
         'This is the shape of a SaaS Platform build. A SaaS MVP compresses the same steps into 6–10 weeks.',
     process: [
@@ -134,7 +134,7 @@ const service: ServiceDetail = {
         {
             title: 'Final 2–3 weeks: Harden and launch',
             description:
-                'Load test the busiest screens, run a security review, rehearse a backup restore, set up monitoring and alerts, then launch and onboard your first customers with you.',
+                'We load test the busiest screens, run a security review and rehearse a backup restore. Then we set up monitoring and alerts, launch, and onboard your first customers together.',
         },
         {
             title: '90 days after launch: Support and iterate',
@@ -158,7 +158,7 @@ const service: ServiceDetail = {
         ],
     },
     pricing: {
-        heading: 'SaaS Development Cost in India',
+        heading: 'SaaS development cost in India',
         subheading:
             'Fixed-scope, milestone-billed pricing. You know the full investment before we write code. Prices exclude 18% GST; hosting and third-party fees are billed at cost.',
         tiers: [
@@ -176,7 +176,7 @@ const service: ServiceDetail = {
                     'Live in 6–10 weeks',
                     '30 days of post-launch support',
                 ],
-                buttonText: 'Scope My SaaS MVP',
+                buttonText: 'Scope my SaaS MVP',
             },
             {
                 name: 'SaaS Platform',
@@ -193,7 +193,7 @@ const service: ServiceDetail = {
                     'CI/CD, automated tests & monitoring',
                     'Live in 3–5 months · 90 days support',
                 ],
-                buttonText: 'Plan My Platform',
+                buttonText: 'Plan my platform',
             },
             {
                 name: 'Enterprise',
@@ -207,7 +207,7 @@ const service: ServiceDetail = {
                     'Dedicated senior engineering team',
                     'SLAs & compliance support',
                 ],
-                buttonText: 'Talk to an Architect',
+                buttonText: 'Talk to an architect',
             },
         ],
         assurances: [
@@ -218,12 +218,12 @@ const service: ServiceDetail = {
         ],
     },
     whyUs: {
-        heading: 'Why Choose Brynex as Your SaaS Development Company',
+        heading: 'Why choose Brynex as your SaaS development company',
         items: [
             {
                 title: 'We run a multi-tenant SaaS in production',
                 description:
-                    "In Clinizy Care, 70 of 98 data models are tenant-scoped by default, and a 23-case integration suite on a real database proves one clinic can't read another clinic's data.",
+                    "In Clinizy Care, 70 of 98 data models are tenant-scoped by default. A 23-case integration suite on a real database proves one clinic can't read another clinic's data.",
             },
             {
                 title: 'Indian billing, done properly',
@@ -248,7 +248,7 @@ const service: ServiceDetail = {
         ],
     },
     comparison: {
-        heading: 'How We Differ from Typical SaaS Development Agencies',
+        heading: 'How we differ from typical SaaS development agencies',
         rows: [
             { typical: 'Tenant isolation as a coding convention', ours: 'A fail-closed tenant guard plus isolation tests in CI' },
             { typical: 'Stripe-only billing that ignores GST and UPI', ours: 'Razorpay and Stripe, with GST-correct invoices' },
@@ -291,7 +291,7 @@ const service: ServiceDetail = {
         {
             question: 'How long does it take to build a SaaS product?',
             answer:
-                'A SaaS MVP with one core workflow takes 6–10 weeks. A full multi-tenant platform with subscription billing, roles, an admin console and integrations takes 3–5 months. A staging URL is live from the first month and you get a demo every week, so you can bring in design partners well before the official launch.',
+                'A SaaS MVP with one core workflow takes 6–10 weeks. A full multi-tenant platform with subscription billing, roles, an admin console and integrations takes 3–5 months. A staging URL is live from the first month, with a demo every week. You can bring in design partners well before the official launch.',
         },
         {
             question: 'What is multi-tenant SaaS, and do I need it?',
@@ -316,7 +316,7 @@ const service: ServiceDetail = {
         {
             question: 'Who owns the code, data and IP?',
             answer:
-                "You do, 100%. We sign an NDA up front, the contract assigns all IP to you, and the code lives in your repositories and runs in your cloud account from day one. On final payment you hold everything: source, infrastructure, designs and documentation. Your customers' data never sits in our accounts.",
+                "You do, 100%. We sign an NDA up front and the contract assigns all IP to you. The code lives in your repositories and runs in your cloud account from day one. On final payment you hold everything: source, infrastructure, designs and documentation. Your customers' data never sits in our accounts.",
         },
         {
             question: 'Where is the data hosted, and what about the DPDP Act?',
@@ -336,12 +336,12 @@ const service: ServiceDetail = {
         {
             question: 'Can you add AI features to our SaaS?',
             answer:
-                "Yes, and we design them per tenant. Copilots, summaries, smart search or document extraction only see the current customer's data, have usage limits per plan, and log model cost per tenant so your margins hold. Each feature ships with an evaluation set. For deeper automation, our AI agents team builds tool-using agents inside your product.",
+                "Yes, and we design them per tenant. Copilots, summaries, smart search or document extraction see only the current customer's data. Each has usage limits per plan and logs model cost per tenant, so your margins hold. Each feature ships with an evaluation set. For deeper automation, our AI agents team builds tool-using agents inside your product.",
         },
         {
             question: 'Can you migrate our single-tenant product to multi-tenant SaaS?',
             answer:
-                'Yes. We map your current installs, design the target tenancy model and migrate in phases: new customers go onto the platform first, then existing customers move one at a time with their data verified. No big-bang cutover. Migrations are quoted as Enterprise projects after an architecture review, because the effort depends on how far the installs have drifted apart.',
+                'Yes. We map your current installs, design the target tenancy model and migrate in phases. New customers go onto the platform first; existing customers then move one at a time, with their data verified. No big-bang cutover. Migrations are quoted as Enterprise projects after an architecture review, because the effort depends on how far the installs have drifted apart.',
         },
         {
             question: 'Do you work with SaaS companies outside India?',
@@ -350,10 +350,10 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Planning a SaaS Product?',
+        title: 'Planning a SaaS product?',
         subtitle:
             "Tell us who it's for and how you plan to charge. A senior engineer will reply with an architecture view and a fixed-scope quote within 72 hours.",
-        buttonText: 'Get a Free SaaS Estimate',
+        buttonText: 'Get a free SaaS estimate',
         bullets: [
             'Multi-tenant architecture from the team that runs Clinizy Care',
             'Razorpay or Stripe billing with GST-correct invoices',

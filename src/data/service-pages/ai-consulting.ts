@@ -2,53 +2,53 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'ai-consulting',
-    title: 'AI Consulting Services in India, from Strategy to Pilot',
+    title: 'AI consulting that ends in a pilot, not a slide deck',
     shortTitle: 'AI Consulting',
     badge: 'AI Strategy & Readiness',
     description:
-        'AI consulting services from an India-based studio that also builds: a free 30-minute AI feasibility review, an AI readiness assessment and an implementation roadmap, then a fixed-price pilot to prove it.',
+        'AI consulting from an India-based studio that also builds what it recommends. We start with a free 30-minute AI feasibility review, then offer an AI readiness assessment and an implementation roadmap. The top use case is proved with a fixed-price pilot from ₹49,999.',
     cardDescription:
-        'A free 30-minute AI feasibility review, a readiness assessment and a roadmap written by engineers who build what they recommend.',
+        'A free 30-minute AI feasibility review, a readiness assessment and a roadmap from engineers who build what they recommend.',
     seo: {
         title: 'AI Consulting Services India & AI Strategy | Brynex Labs',
         metaDescription:
             'AI consulting services in India for teams worldwide: a free 30-minute AI feasibility review, readiness assessment and roadmap, then a pilot from ₹49,999.',
     },
     hook:
-        'Most AI strategy decks end in a slide called "next steps". Ours end in a pilot. We start with a free 30-minute feasibility review, tell you plainly which ideas are worth building and which are not, and back the plan with engineering, not opinions.',
+        'For founders and leadership teams who need a straight answer on AI. A free 30-minute review shows which ideas are worth building, and a fixed-price pilot proves the best one.',
     answerSummary:
-        'Brynex Labs offers AI consulting services in India for companies in India, the USA and the UK: AI strategy, readiness assessments, AI agent feasibility checks and implementation roadmaps, written by engineers who build AI systems in production. It starts with a free 30-minute AI feasibility review. Paid work begins with a fixed-scope pilot from ₹49,999 (GST extra), live in 2–4 weeks; full roadmaps and builds are quoted after scoping.',
+        'Brynex Labs offers AI consulting services in India for companies in India, the USA and the UK. Engineers who build production AI systems deliver AI strategy, readiness assessments, AI agent feasibility checks and implementation roadmaps. It starts with a free 30-minute feasibility review. Paid work begins with a fixed-scope pilot from ₹49,999 (GST extra), live in 2–4 weeks. Full roadmaps and builds are quoted after scoping.',
     metrics: [
         { value: 'Free', label: '30-min feasibility review' },
         { value: '₹49,999', label: 'Pilots from' },
         { value: '100%', label: 'Roadmap & IP ownership' },
         { value: '5+', label: 'Senior engineers' },
     ],
-    problemHeading: 'Why AI Strategy So Often Goes Nowhere',
+    problemHeading: 'Why AI strategy so often goes nowhere',
     problemSummary:
-        'Months pass, money is spent on tools and workshops, and nothing reaches production that anyone could measure.',
+        'Months pass. Money goes on tools and workshops, and nothing measurable reaches production.',
     challenges: [
-        'Leadership wants "an AI strategy", but nobody has listed the specific tasks where AI would save time or money',
-        'A long list of use cases, with no way to compare value, feasibility and risk, so the loudest idea wins',
-        'Advice from consultants who have never shipped an AI system, so the roadmap ignores data, cost and evaluation',
-        'Pilots that start without a definition of done, so they never finish and never get switched off',
-        'Uncertainty about data privacy, the DPDP Act and vendor terms stops legal from approving anything',
-        'Fear of lock-in: the vendor who writes the strategy also wants to sell you their platform',
+        'Leadership asks for "an AI strategy", but nobody has listed where AI would save time or money',
+        'A long list of use cases and no way to compare them, so the loudest idea wins',
+        'Advisers who have never shipped AI, so the roadmap ignores data, cost and evaluation',
+        'Pilots with no definition of done, so they never finish and never get switched off',
+        'Open questions on data privacy, the DPDP Act and vendor terms stop legal from approving anything',
+        'Fear of lock-in, because the vendor writing the strategy also wants to sell you a platform',
     ],
     solutions: [
-        'A free 30-minute review that tests one or two ideas against data, risk and cost, and gives you a straight answer',
-        'A use-case scorecard that ranks every idea on value, feasibility, risk and how easy the output is to check',
-        'A readiness assessment of your data, systems, team and compliance position, with the gaps that block each use case',
-        'An AI agent feasibility check: is the task bounded, are the tools available, what does an error cost?',
-        'A sequenced implementation roadmap, starting where outputs are easiest to verify, with a definition of done per stage',
-        'A vendor-neutral plan that you own outright and can build with us, in-house or with anyone else',
+        'A free 30-minute review that tests one or two ideas on data, risk and cost, with a straight answer',
+        'A scorecard that ranks every idea on value, feasibility, risk and how easy outputs are to check',
+        'A readiness assessment of data, systems, team and compliance, listing the gaps per use case',
+        'An AI agent feasibility check: is the task bounded, are the tools there, what does an error cost?',
+        'A sequenced roadmap that starts where outputs are easiest to verify, with a definition of done per stage',
+        'A vendor-neutral plan you own outright and can build with us, in-house or with anyone else',
     ],
     subServices: {
-        heading: 'Our AI Consulting Services',
+        heading: 'Our AI consulting services',
         subheading: 'Pick the piece you need, or run them in order from review to pilot.',
         items: [
             {
-                title: 'Free AI Feasibility Review (30 min)',
+                title: 'Free AI feasibility review (30 min)',
                 intro: 'A quick, honest first answer:',
                 points: [
                     'One or two ideas tested for data, risk, cost and build-vs-buy',
@@ -57,16 +57,16 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'AI Readiness Assessment',
+                title: 'AI readiness assessment',
                 intro: 'Where you stand, area by area:',
                 points: [
                     'Data: where it lives, how clean it is, who owns it, what you may legally use',
-                    'Systems: APIs and integrations an AI feature would need',
-                    'People and process: who reviews outputs, who owns the result',
+                    'Systems: the APIs and integrations an AI feature would need',
+                    'People and process: who reviews outputs and who owns the result',
                 ],
             },
             {
-                title: 'AI Strategy & Use-Case Prioritisation',
+                title: 'AI strategy & use-case prioritisation',
                 intro: 'From a long list to the right first project:',
                 points: [
                     'Workshops with the teams who do the work, not only leadership',
@@ -75,7 +75,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'AI Agent Feasibility',
+                title: 'AI agent feasibility',
                 intro: 'Should this be an agent, or ordinary code?',
                 points: [
                     'Task mapping: steps, tools, inputs and where judgement is needed',
@@ -84,16 +84,16 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'AI Implementation Roadmap',
+                title: 'AI implementation roadmap',
                 intro: 'A plan engineers can actually build:',
                 points: [
-                    'Sequencing by value and how easy each output is to check',
-                    'A shared layer of guardrails, audit logging and evaluation reused by every feature',
-                    'Stages from shadow mode to pilot to rollout, with a shutdown rule for each',
+                    'Use cases ordered by value and by how easy each output is to check',
+                    'One shared layer of guardrails, audit logs and evaluation for every feature',
+                    'Stages from shadow mode to pilot to rollout, each with a shutdown rule',
                 ],
             },
             {
-                title: 'Data, Privacy & Vendor Guidance',
+                title: 'Data, privacy & vendor guidance',
                 intro: 'So legal and security can say yes:',
                 points: [
                     'A data boundary: what may reach a model, under which provider terms',
@@ -103,42 +103,42 @@ const service: ServiceDetail = {
             },
         ],
     },
-    processHeading: 'How an AI Consulting Engagement Works',
-    processSummary: 'Short, concrete steps. You can stop after any of them and keep everything we have produced.',
+    processHeading: 'How an AI consulting engagement works',
+    processSummary: 'Short, concrete steps. Stop after any of them and keep everything we have produced.',
     process: [
         {
             title: 'Free 30-minute feasibility review',
             description:
-                'You describe one or two ideas and the data behind them. We ask hard questions about volume, error cost and who checks the output, then give you a straight verdict and a rough cost range.',
+                'You describe one or two ideas and the data behind them. We ask hard questions about volume, error cost and who checks the output. You get a straight verdict and a rough cost range.',
         },
         {
             title: 'Discovery with the people who do the work',
             description:
-                'If you go further, we map where the minutes actually go: the front desk, operations, support or finance, task by task, with real examples and real data samples under NDA.',
+                'If you go further, we map where the minutes actually go in the front desk, operations, support or finance. We work task by task, with real examples and data samples under NDA.',
         },
         {
             title: 'Readiness and scorecard',
             description:
-                'Every candidate use case is scored on value, feasibility, risk and verifiability. Data, system and compliance gaps are listed against each one, so the blockers are clear.',
+                'We score every candidate use case on value, feasibility, risk and verifiability. Data, system and compliance gaps are listed against each one, so the blockers are clear.',
         },
         {
             title: 'Roadmap and definition of done',
             description:
-                'A sequenced plan: which use case first, the evaluation bar it must clear to leave pilot, the autonomy limit, the shutdown rule, and what the next stages depend on.',
+                'A sequenced plan: which use case goes first, the evaluation bar it must clear to leave pilot, its autonomy limit, its shutdown rule and what later stages depend on.',
         },
         {
             title: 'Pilot to prove it',
             description:
-                'The top use case is built as a fixed-scope pilot from ₹49,999, live in 2–4 weeks, measured against the bar agreed in the roadmap. Results decide the next step, not enthusiasm.',
+                'We build the top use case as a fixed-scope pilot from ₹49,999, live in 2–4 weeks. It is measured against the bar agreed in the roadmap. Results decide the next step, not enthusiasm.',
         },
     ],
     targetAudience: {
         for: [
             'Founders and leadership teams asked "what is our AI strategy?" with no clear answer yet',
             'Indian SMBs who want to know if AI can save real money in their operations',
-            'CTOs choosing between several AI ideas and needing a defensible first pick',
+            'CTOs choosing between several AI ideas who need a defensible first pick',
             'Product companies planning AI agents across several products or teams',
-            'Teams in regulated areas such as healthcare or finance who need a careful rollout',
+            'Teams in regulated areas such as healthcare or finance that need a careful rollout',
         ],
         notFor: [
             'You want a slide deck for a board meeting with no intent to build',
@@ -148,7 +148,7 @@ const service: ServiceDetail = {
         ],
     },
     pricing: {
-        heading: 'AI Consulting Pricing',
+        heading: 'AI consulting pricing',
         subheading:
             'Start free, then pay for what proves itself. INR pricing, GST extra, milestone billing:',
         tiers: [
@@ -165,7 +165,7 @@ const service: ServiceDetail = {
                     'Rough cost range and next step',
                     'No obligation, NDA on request',
                 ],
-                buttonText: 'Book the Free Review',
+                buttonText: 'Book the free review',
             },
             {
                 name: 'AI Pilot',
@@ -182,7 +182,7 @@ const service: ServiceDetail = {
                     'Results report with a go or no-go',
                     'Live in 2–4 weeks · 30 days support',
                 ],
-                buttonText: 'Start with a Pilot',
+                buttonText: 'Start with a pilot',
             },
             {
                 name: 'Roadmap & Build',
@@ -197,7 +197,7 @@ const service: ServiceDetail = {
                     'Staged builds, from ₹1,49,999 per system',
                     'Quarterly roadmap reviews',
                 ],
-                buttonText: 'Scope a Roadmap',
+                buttonText: 'Scope a roadmap',
             },
         ],
         assurances: [
@@ -208,17 +208,17 @@ const service: ServiceDetail = {
         ],
     },
     whyUs: {
-        heading: 'Why Teams Choose Brynex for AI Consulting',
+        heading: 'Why teams choose Brynex for AI consulting',
         items: [
             {
                 title: 'Consultants who build',
                 description:
-                    'For a healthcare AI platform company, we engineered five products and the AI inside them, then mapped a 24-month roadmap that adds seven agents in the order that is easiest to verify.',
+                    'For a healthcare AI platform company, we engineered five products and the AI inside them. Then we mapped a 24-month roadmap that adds seven agents, easiest to verify first.',
             },
             {
                 title: 'We run AI in our own product',
                 description:
-                    'Clinizy Care, our hospital software, runs 24 automations today and has SayRx, AI voice prescriptions, live as an add-on. Five more AI features are labelled Roadmap until they ship.',
+                    'Clinizy Care, our hospital software, runs 24 automations today. Its SayRx AI voice prescriptions are live as an add-on. Five more AI features stay labelled Roadmap until they ship.',
             },
             {
                 title: 'We will tell you not to',
@@ -233,12 +233,12 @@ const service: ServiceDetail = {
             {
                 title: 'Senior engineers only',
                 description:
-                    'A team of 5+ engineers with 4+ years average experience. The person on your review call is someone who builds AI systems.',
+                    'A team of 5+ engineers with 4+ years of average experience. The person on your review call builds AI systems.',
             },
         ],
     },
     comparison: {
-        heading: 'Brynex vs a Typical AI Consulting Firm',
+        heading: 'Brynex vs a typical AI consulting firm',
         rows: [
             { typical: 'Paid discovery before any honest answer', ours: 'Free 30-minute feasibility review' },
             { typical: 'A strategy deck with generic use cases', ours: 'A scored shortlist tied to your data and tasks' },
@@ -268,57 +268,57 @@ const service: ServiceDetail = {
         {
             question: 'How much do AI consulting services cost in India?',
             answer:
-                'The first step is free: a 30-minute AI feasibility review with a senior engineer. Paid work starts with a fixed-scope AI pilot from ₹49,999, live in 2–4 weeks, which proves the top use case on your real data. Readiness assessments, full roadmaps and multi-system builds are quoted after scoping, with production systems from ₹1,49,999. GST is extra.',
+                'AI consulting with Brynex starts free, with a 30-minute feasibility review by a senior engineer. Paid work begins with a fixed-scope AI pilot from ₹49,999, live in 2–4 weeks, which proves the top use case on your real data. Readiness assessments, full roadmaps and multi-system builds are quoted after scoping. Production systems start at ₹1,49,999. GST is extra.',
         },
         {
             question: 'What happens in the free 30-minute AI feasibility review?',
             answer:
-                'You describe one or two ideas, the data behind them and who would use the result. We ask about volume, the cost of an error and who checks the output. You leave with a plain verdict (build now, fix something first, or do not use AI here), a rough cost range and a suggested next step. There is no obligation.',
+                'You describe one or two ideas, the data behind them and who would use the result. We ask about volume, the cost of an error and who checks the output. You leave with a plain verdict: build now, fix something first, or do not use AI here. You also get a rough cost range and a suggested next step, with no obligation.',
         },
         {
             question: 'What is an AI readiness assessment?',
             answer:
-                'It is a structured look at whether your organisation can make a specific AI use case work. We review data (location, quality, ownership and legal basis), systems and APIs, the people who would review outputs, and compliance needs such as the DPDP Act. The output is a list of gaps per use case and what it takes to close them.',
+                'An AI readiness assessment is a structured check of whether your organisation can make a specific AI use case work. We review your data (location, quality, ownership and legal basis), systems and APIs, the people who would review outputs, and compliance needs such as the DPDP Act. You get a list of gaps per use case and what it takes to close them.',
         },
         {
             question: 'How do you decide whether an AI agent is feasible?',
             answer:
-                'We check five things: the task is bounded and repeatable, the inputs are available digitally, the tools the agent needs have APIs, the output can be checked quickly by a person or rule, and an error costs less than the time saved. If any fail, we price the simpler alternative, often ordinary automation, side by side.',
+                'An AI agent is feasible when five things hold. The task is bounded and repeatable. The inputs are available digitally. The tools the agent needs have APIs. A person or a rule can check the output quickly. And an error costs less than the time saved. If any of these fail, we price the simpler alternative, often ordinary automation, side by side.',
         },
         {
             question: 'What does an AI implementation roadmap include?',
             answer:
-                'A ranked list of use cases with the reasoning, the order to build them in, the shared guardrail, audit and evaluation layer they will reuse, and for each stage: the success bar to leave pilot, the autonomy limit, the shutdown rule and its dependencies. Our healthcare AI platform case study shows a 24-month roadmap built this way.',
+                'An AI implementation roadmap ranks your use cases, explains the reasoning and sets the order to build them. It defines one shared guardrail, audit and evaluation layer that every use case reuses. For each stage it sets the success bar to leave pilot, the autonomy limit, the shutdown rule and the dependencies. Our healthcare AI platform case study shows a 24-month roadmap built this way.',
         },
         {
             question: 'Do we need clean data before starting with AI?',
             answer:
-                'Not perfectly clean, but you need to know where it is and be allowed to use it. Many useful AI features work on messy documents and emails. What blocks projects is data nobody owns, data you lack consent to process, or numbers that live only in spreadsheets on one laptop. The readiness assessment finds these early.',
+                'Not perfectly clean, but you need to know where your data is and be allowed to use it. Many useful AI features work on messy documents and emails. What blocks projects is data nobody owns, data you lack consent to process, or numbers that live only in spreadsheets on one laptop. The readiness assessment finds these problems early.',
         },
         {
             question: 'Will you tell us if AI is the wrong answer?',
             answer:
-                'Yes. If rules, a better form, a report or simple automation would solve the problem more cheaply and reliably, we say so and price that option. In the healthcare platform we engineered, three of five products run on deterministic engines because that was the right call.',
+                'Yes. If rules, a better form, a report or simple automation would solve the problem more cheaply and reliably, we say so and price that option. In the healthcare platform we engineered, three of five products run on deterministic engines, because that was the right call.',
         },
         {
             question: 'Do we have to hire Brynex to build what you recommend?',
             answer:
-                'No. The roadmap, scorecard and assessment are yours to keep and use with any team, in-house or another vendor. We would like to build it, and our pilot pricing makes that easy to test, but the advice is written to stand on its own.',
+                'No. The roadmap, scorecard and assessment are yours to keep and use with any team, in-house or another vendor. We would like to build it, and our pilot pricing makes that easy to test. But the advice is written to stand on its own.',
         },
         {
             question: 'Which AI models and vendors do you recommend?',
             answer:
-                'We are vendor-neutral. OpenAI, Anthropic and Google lead on hard reasoning tasks; smaller and open-source models are often enough for extraction, classification and routing, at a fraction of the cost. We compare options on your own examples and factor in price, latency, data terms and whether data must stay in India or your cloud.',
+                'We are vendor-neutral. OpenAI, Anthropic and Google lead on hard reasoning tasks. Smaller and open-source models are often enough for extraction, classification and routing, at a fraction of the cost. We compare options on your own examples and weigh price, latency, data terms and whether data must stay in India or in your cloud.',
         },
         {
             question: 'How do you handle our data and the DPDP Act during consulting?',
             answer:
-                'We sign an NDA before seeing anything, ask for the minimum sample needed, and prefer anonymised examples. The roadmap includes a data boundary for every use case: what personal data may reach a model, under which provider terms, how consent and deletion work, and what stays inside your systems, so your obligations under India\'s DPDP Act are planned in.',
+                'We sign an NDA before seeing anything, ask for the minimum sample needed and prefer anonymised examples. Every use case in the roadmap gets a data boundary: what personal data may reach a model, under which provider terms, how consent and deletion work, and what stays in your systems. That way your obligations under India\'s DPDP Act are planned in from the start.',
         },
         {
             question: 'How long does an AI strategy and roadmap take?',
             answer:
-                'The feasibility review is 30 minutes. A roadmap for one team or product is a matter of weeks, not months; one spanning several products or departments takes longer because we interview the people who do the work. We give you a fixed timeline and quote after the free review, and a pilot then goes live in 2–4 weeks.',
+                'The feasibility review takes 30 minutes. A roadmap for one team or product takes weeks, not months. One that spans several products or departments takes longer, because we interview the people who do the work. We give you a fixed timeline and quote after the free review, and a pilot then goes live in 2–4 weeks.',
         },
         {
             question: 'Do you offer AI consulting to companies outside India?',
@@ -327,9 +327,9 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Not Sure Where AI Fits in Your Business?',
+        title: 'Not sure where AI fits in your business?',
         subtitle:
-            'Book a free 30-minute AI feasibility review with a senior engineer. Bring one or two ideas; leave with a straight answer and a next step.',
+            'Book a free 30-minute AI feasibility review with a senior engineer. Bring one or two ideas, and leave with a straight answer and a next step.',
         buttonText: 'Book a free feasibility review',
         bullets: [
             'A plain verdict: build now, fix first, or skip it',

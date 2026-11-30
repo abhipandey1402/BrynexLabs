@@ -10,7 +10,7 @@ import { BrowserFrame } from '@/components/DeviceFrame';
 import { CLINIZY } from '@/data/products';
 import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd, DEFAULT_OG } from '@/lib/seo';
 
-const TITLE = 'Products by Brynex Labs | Software We Build and Run';
+const TITLE = 'Products by Brynex Labs | Software we build and run';
 const DESCRIPTION =
     'Brynex Labs builds and runs its own software. Clinizy Care, AI-powered hospital software for Indian clinics, is the first product from our studio.';
 
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
 const reasons = [
     {
         title: 'We carry the pager',
-        body: 'When a token queue stalls or an invoice looks wrong mid-morning, it is our product and our problem. That operating experience comes with every client build.',
+        body: 'When a token queue stalls or an invoice looks wrong mid-morning, it is our product and our problem. You get that operating experience in every client build.',
     },
     {
         title: 'Every playbook is tested on us first',
-        body: 'Multi-tenant architecture, AI documentation, WhatsApp automation, GST billing and SEO: we shipped each one for our own product before recommending it to anyone else.',
+        body: 'Multi-tenant architecture, AI documentation, WhatsApp automation, GST billing and SEO: we shipped each one in our own product before recommending it to you.',
     },
     {
         title: 'We pay the cloud bill',
-        body: 'A plan that starts at ₹1,499 a month only works on lean, well-designed infrastructure. We design for running cost from day one, because our own margins depend on it.',
+        body: 'A plan that starts at ₹1,499 a month only works on lean infrastructure. We design for running cost from day one, because our own margins depend on it.',
     },
 ];
 
@@ -69,8 +69,8 @@ export default function ProductsPage() {
                         Products we build and run
                     </h1>
                     <p className="mt-7 max-w-3xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
-                        Brynex Labs is a product studio. Alongside client work, we build and operate software of our own,
-                        so the architecture, AI and automation we recommend to you has already run in our own production.
+                        Brynex Labs is a product studio. Alongside client work, we build and run our own software. So the
+                        architecture, AI and automation we recommend to you has already run in our own production.
                     </p>
                 </div>
             </SectionWrapper>
@@ -138,9 +138,9 @@ export default function ProductsPage() {
                 <div className="mb-10 max-w-3xl">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">AI where it saves a clinic real time</h2>
                     <p className="mt-4 text-lg leading-relaxed text-foreground-secondary">
-                        SayRx, live today as an add-on, drafts a prescription from a doctor&apos;s dictation in Hindi, English or
-                        Hinglish, for the doctor to review and finalize. Saathi, Awaz, Nazar, Buddhi and Setu are next on our roadmap. Each one
-                        uses the same agent-plus-guardrails pattern we build for{' '}
+                        SayRx is live today as an add-on. It drafts a prescription from a doctor&apos;s dictation in Hindi, English or
+                        Hinglish, and the doctor reviews and finalizes it. Saathi, Awaz, Nazar, Buddhi and Setu are next on our roadmap.
+                        They are designed around the same agent-plus-guardrails pattern we build for{' '}
                         <Link href="/services/ai-agents-automation" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
                             clients who need AI agents in production
                         </Link>
@@ -170,7 +170,7 @@ export default function ProductsPage() {
                 <div className="rounded-[2rem] border border-border bg-background-secondary/60 px-7 py-14 text-center md:px-16">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Want this team on your product?</h2>
                     <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground-secondary">
-                        The engineers who built Clinizy Care build AI agents, SaaS platforms and custom software for founders worldwide.
+                        The engineers who built Clinizy Care also build AI agents, SaaS platforms and custom software for founders worldwide.
                         Building in healthcare? See our{' '}
                         <Link href="/industries/healthcare" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
                             healthcare software engineering
