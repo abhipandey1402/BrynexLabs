@@ -138,27 +138,26 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'problem':
                 return service.challenges.length > 0 ? (
                     <SectionWrapper className={sec('problem')}>
-                        <div>
-                            <div className="mb-12 max-w-4xl">
-                                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.problemHeading ?? 'Challenges You Face'}</h2>
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mb-10">
-                                {service.challenges.map((challenge, i) => (
-                                    <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-background-card hover:border-red-500/30 hover:shadow-card transition-all duration-300 group">
-                                        <span className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-red-500/10 flex items-center justify-center group-hover:bg-red-500/20 transition-colors">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-red-500/70"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
-                                        </span>
-                                        <span className="text-foreground-secondary leading-relaxed">{challenge}</span>
-                                    </div>
-                                ))}
-                            </div>
-                            {service.problemSummary && (
-                                <div className="p-6 rounded-2xl border border-border bg-background-card">
-                                    <p className="text-foreground-secondary text-lg">
-                                        <span className="font-semibold text-foreground">Result:</span> {service.problemSummary.replace(/^Result:\s*/i, '')}
+                        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+                            <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+                                <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-4xl">{service.problemHeading ?? 'Challenges you face'}</h2>
+                                {service.problemSummary && (
+                                    <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground-secondary">
+                                        <span className="font-semibold text-foreground">The result: </span>
+                                        {service.problemSummary.replace(/^Result:\s*/i, '')}
                                     </p>
-                                </div>
-                            )}
+                                )}
+                            </div>
+                            <ul className="divide-y divide-border border-y border-border lg:col-span-7">
+                                {service.challenges.map((challenge, i) => (
+                                    <li key={i} className="flex items-start gap-4 py-5">
+                                        <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-red-500/10" aria-hidden="true">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-red-600 dark:text-red-400"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+                                        </span>
+                                        <span className="text-[1.05rem] leading-relaxed text-foreground-secondary md:text-lg">{challenge}</span>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </SectionWrapper>
                 ) : null;
@@ -166,20 +165,20 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
             case 'solutions':
                 return service.solutions.length > 0 ? (
                     <SectionWrapper className={sec('solutions')}>
-                        <div>
-                            <div className="mb-12 max-w-4xl">
-                                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">How do we solve it?</h2>
+                        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+                            <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+                                <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-4xl">How do we solve it?</h2>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                            <ul className="divide-y divide-border border-y border-border lg:col-span-7">
                                 {service.solutions.map((solution, i) => (
-                                    <div key={i} className="flex items-start gap-4 p-5 rounded-2xl border border-border bg-background-card hover:border-accent/40 hover:shadow-card transition-all duration-300 group">
-                                        <span className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-accent"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                    <li key={i} className="flex items-start gap-4 py-5">
+                                        <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent/10" aria-hidden="true">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-accent"><path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                                         </span>
-                                        <span className="text-foreground-secondary leading-relaxed">{solution}</span>
-                                    </div>
+                                        <span className="text-[1.05rem] leading-relaxed text-foreground-secondary md:text-lg">{solution}</span>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </div>
                     </SectionWrapper>
                 ) : null;
@@ -197,10 +196,10 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                             {service.subServices.items.map((item, i) => (
                                 <div key={i} className="rounded-2xl border border-border bg-background-card p-6 hover:border-accent/40 hover:shadow-card-hover transition-all duration-300 group">
                                     <h3 className="text-lg font-bold text-foreground mb-3 group-hover:text-accent transition-colors">{item.title}</h3>
-                                    {item.intro && <p className="text-foreground-secondary text-sm mb-4">{item.intro}</p>}
+                                    {item.intro && <p className="mb-4 text-foreground-secondary">{item.intro}</p>}
                                     <ul className="space-y-2.5">
                                         {item.points.map((point, j) => (
-                                            <li key={j} className="flex items-start gap-2 text-sm text-foreground-secondary">
+                                            <li key={j} className="flex items-start gap-2 text-[0.95rem] leading-relaxed text-foreground-secondary">
                                                 <span className="text-accent mt-0.5 flex-shrink-0 font-bold">›</span>
                                                 <span>{point}</span>
                                             </li>
@@ -217,7 +216,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                     <SectionWrapper className={sec('process')}>
                         <div>
                             <div className="mb-12 max-w-4xl">
-                                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.processHeading ?? 'Our Methodology'}</h2>
+                                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{service.processHeading ?? 'How we work'}</h2>
                                 <p className="text-foreground-secondary text-lg">What happens, in order, from first call to launch.</p>
                             </div>
                             <ol className="grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
