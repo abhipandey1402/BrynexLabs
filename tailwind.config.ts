@@ -42,7 +42,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
       },
       maxWidth: {
         container: '1600px',

@@ -1,14 +1,29 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import CustomAnalytics from '@/components/Analytics';
 
-const inter = Inter({
-  subsets: ['latin'],
+// Self-hosted, subset variable fonts (Latin + ₹ + punctuation). Loading them
+// locally keeps the build deterministic: next/font/google fetched Inter at build
+// time and the server and client halves of a Vercel build could end up with
+// different class hashes, leaving the live site in the browser's serif fallback.
+const inter = localFont({
+  src: '../fonts/inter-var-latin.woff2',
   variable: '--font-inter',
+  weight: '100 900',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+});
+
+/** Display face for page and section headings (Bricolage Grotesque, opsz 48). */
+const display = localFont({
+  src: '../fonts/bricolage-grotesque-var-latin.woff2',
+  variable: '--font-display',
+  weight: '200 800',
+  display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
@@ -61,9 +76,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
       <body
-      className={`${inter.className} bg-background text-foreground antialiased selection:bg-accent selection:text-white transition-colors duration-300`}
+      className={`font-sans bg-background text-foreground antialiased selection:bg-accent selection:text-white transition-colors duration-300`}
       suppressHydrationWarning
     >
         {/* Flag JS availability before paint so scroll-reveal only hides content
