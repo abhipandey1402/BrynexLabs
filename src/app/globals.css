@@ -95,13 +95,12 @@ body {
 }
 
 /* ===== Typography ===== */
-/* Page and section headings use the display face; h3 and below stay in Inter,
-   which reads better at small sizes. Balanced wrapping avoids one-word last
-   lines in headings, and `pretty` does the same for paragraphs. */
+/* One family (Geist). Headings get a semibold weight and slightly tighter
+   tracking; balanced wrapping avoids one-word last lines in headings, and
+   `pretty` does the same for paragraphs. */
 h1,
 h2 {
-  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
-  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
 }
 h1, h2, h3 {
   text-wrap: balance;
@@ -110,33 +109,67 @@ p, li, dd, figcaption {
   text-wrap: pretty;
 }
 
-/* ===== Hero agent run (components/hero/AgentRun.tsx) =====
-   One orchestrated sequence, ~5 s: message in, five steps, rail fills, reply,
-   status flips to Resolved. CSS only, so it runs without JS; static (final
-   state) for people who prefer reduced motion. */
-@keyframes runIn {
-  from { opacity: 0; transform: translateY(8px); }
+/* ===== Hero (components/sections/Hero.tsx, components/hero/AgentRun.tsx) =====
+   One orchestrated load: the window rises in, the trace plays in real time
+   (about 5 s), the reply lands and the status flips to Resolved. CSS only, so
+   it runs without JS; under reduced motion the finished run is shown. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(var(--foreground), 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--foreground), 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 72%);
+}
+.hero-aura {
+  background:
+    radial-gradient(closest-side, rgba(234, 88, 12, 0.22), transparent),
+    radial-gradient(closest-side, rgba(245, 158, 11, 0.16), transparent);
+  background-size: 55% 75%, 45% 60%;
+  background-position: 30% 35%, 72% 10%;
+  background-repeat: no-repeat;
+  filter: blur(20px);
+  animation: heroDrift 16s ease-in-out infinite alternate;
+}
+.dark .hero-aura { opacity: 0.8; }
+@keyframes heroDrift {
+  from { transform: translate3d(-2%, 0, 0) scale(1); }
+  to { transform: translate3d(2%, 3%, 0) scale(1.06); }
+}
+
+@keyframes arRise {
+  from { opacity: 0; transform: translateY(48px) rotateX(16deg) scale(0.97); }
   to { opacity: 1; transform: none; }
 }
-@keyframes runRail {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-}
-@keyframes runShow { from { opacity: 0; } to { opacity: 1; } }
-@keyframes runHide { from { opacity: 1; } to { opacity: 0; } }
+@keyframes arIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes arFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes arGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes arDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-3px); opacity: 1; } }
 
-.run .run-msg { animation: runIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
-.run .run-step { animation: runIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.7s + var(--i) * 0.7s); }
-.run .run-rail { transform: scaleY(0); animation: runRail 3.2s cubic-bezier(0.45, 0, 0.55, 1) 0.75s forwards; }
-.run .run-reply { animation: runIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 4.3s both; }
-.run .run-status-live { animation: runHide 0.3s ease 4.6s forwards; }
-.run .run-status-done { opacity: 0; animation: runShow 0.35s ease 4.6s forwards; }
+.ar-stage { perspective: 1800px; }
+/* With JS, hold every step at its start until the window is on screen. */
+.js .ar:not(.ar-play),
+.js .ar:not(.ar-play) * { animation-play-state: paused; }
+.ar-window { transform-origin: 50% 0; animation: arRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.ar .ar-msg { animation: arIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
+.ar .ar-typing { animation: arFade 0.25s ease 1.1s both, arOut 0.2s ease 5.9s forwards; }
+.ar .ar-dot { animation: arDot 1s ease-in-out infinite; }
+.ar .ar-reply { animation: arIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 6s both; }
+.ar .ar-row { animation: arIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) calc(1s + var(--s)) both; }
+.ar .ar-bar { transform-origin: left center; animation: arGrow max(0.3s, var(--d)) linear calc(1s + var(--s)) both; }
+.ar .ar-time { animation: arFade 0.3s ease calc(1s + var(--s) + var(--d)) both; }
+.ar .ar-live { animation: arOut 0.3s ease 6.1s forwards; }
+.ar .ar-done { opacity: 0; animation: arFade 0.35s ease 6.1s forwards; }
+.ar .ar-summary { animation: arFade 0.4s ease 6.2s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .run .run-msg, .run .run-step, .run .run-reply { animation: none; opacity: 1; transform: none; }
-  .run .run-rail { animation: none; transform: none; }
-  .run .run-status-live { animation: none; opacity: 0; }
-  .run .run-status-done { animation: none; opacity: 1; }
+  .hero-aura, .ar-window, .ar .ar-msg, .ar .ar-reply, .ar .ar-row, .ar .ar-bar, .ar .ar-time, .ar .ar-summary, .ar .ar-dot {
+    animation: none; opacity: 1; transform: none;
+  }
+  .ar .ar-typing, .ar .ar-live { animation: none; opacity: 0; visibility: hidden; }
+  .ar .ar-done { animation: none; opacity: 1; }
 }
 
 /* ===== Skip to Content ===== */

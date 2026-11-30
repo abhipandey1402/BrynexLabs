@@ -155,7 +155,7 @@ export default function HireAIDevelopersPage() {
                         2-week replacement guarantee
                     </div>
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        Hire AI developers in India who ship to <span className="text-accent">production</span>
+                        Hire AI developers in India who ship to production
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
                         Hire the senior engineers behind our <Link href="/services/ai-agents-automation" className="text-accent hover:underline">Agentic AI &amp; Intelligent Automation</Link> and <Link href="/services/ai-native-software-engineering" className="text-accent hover:underline">AI-Native Software Engineering</Link> services, as a dedicated developer or a small team. Start within 72 hours, from $3,000 a month, with full IP ownership and US and UK time-zone overlap.
@@ -191,7 +191,7 @@ export default function HireAIDevelopersPage() {
                 {/* Skills */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-10`}>
-                        What our AI developers <span className="text-accent">do best</span>
+                        What our AI developers do best
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {skills.map((skill) => (
@@ -206,7 +206,7 @@ export default function HireAIDevelopersPage() {
                 {/* How hiring works */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-4`}>
-                        How hiring works: from brief to <span className="text-accent">first commit</span>
+                        How hiring works: from brief to first commit
                     </h2>
                     <p className="text-foreground-secondary text-lg leading-relaxed max-w-3xl mb-10">
                         Most teams go from first call to an engineer committing code in about a week. Here is what happens, step by step.
@@ -227,7 +227,7 @@ export default function HireAIDevelopersPage() {
                 {/* Toolkit */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-4`}>
-                        A senior Brynex AI engineer&apos;s <span className="text-accent">toolkit</span>
+                        A senior Brynex AI engineer&apos;s toolkit
                     </h2>
                     <p className="text-foreground-secondary text-lg leading-relaxed max-w-3xl mb-10">
                         Senior means knowing when not to use a tool. Our engineers pick from a standard kit and explain each choice in writing. They default to the simplest option that meets your accuracy, privacy and cost targets.
@@ -245,7 +245,7 @@ export default function HireAIDevelopersPage() {
                 {/* Engagement models */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-10`}>
-                        Three ways to <span className="text-accent">work with us</span>
+                        Three ways to work with us
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {engagementModels.map((model) => (
@@ -261,7 +261,7 @@ export default function HireAIDevelopersPage() {
                 {/* Comparison */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-4`}>
-                        Dedicated engineer vs fixed project vs freelancer vs <span className="text-accent">in-house</span>
+                        Dedicated engineer vs fixed project vs freelancer vs in-house
                     </h2>
                     <p className="text-foreground-secondary text-lg leading-relaxed max-w-3xl mb-8">
                         An honest comparison. Each option is right for someone, and we will tell you if a freelancer or an in-house hire suits you better.
@@ -296,7 +296,7 @@ export default function HireAIDevelopersPage() {
                 <div className="mb-20 grid gap-10 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-6">
                     <h2 className={`${h2} mb-6`}>
-                        How much does it cost to hire an AI developer from <span className="text-accent">India</span>?
+                        How much does it cost to hire an AI developer from India?
                     </h2>
                     <p className="text-foreground-secondary leading-relaxed mb-6">
                         For international teams, a senior Brynex AI developer costs <strong className="text-foreground">$25–$45 per hour</strong>, or <strong className="text-foreground">from $3,000 per month</strong> for a dedicated engineer working only on your product. We quote in USD because this engagement is built for US, UK and other international teams.
@@ -328,7 +328,7 @@ export default function HireAIDevelopersPage() {
                 {/* Time zones */}
                 <div>
                     <h2 className={`${h2} mb-6`}>
-                        Time-zone overlap with the <span className="text-accent">US and UK</span>
+                        Time-zone overlap with the US and UK
                     </h2>
                     <p className="text-foreground-secondary leading-relaxed mb-6">
                         India Standard Time is 5 hours 30 minutes ahead of GMT and 10 hours 30 minutes ahead of US Eastern Standard Time. Planned well, that gap works in your favour. Your engineer builds while you sleep, and you overlap for standups, reviews and decisions.
@@ -344,7 +344,7 @@ export default function HireAIDevelopersPage() {
                 {/* Security */}
                 <div>
                     <h2 className={`${h2} mb-6`}>
-                        Security, IP and <span className="text-accent">NDA</span>
+                        Security, IP and NDA
                     </h2>
                     <ul className="space-y-4 text-foreground-secondary leading-relaxed list-disc pl-5">
                         <li><strong className="text-foreground">NDA before the brief.</strong> We sign your NDA, or ours, before you share product details.</li>
@@ -358,7 +358,7 @@ export default function HireAIDevelopersPage() {
                 {/* Why Brynex */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-6`}>
-                        Why companies in the USA &amp; Europe hire through <span className="text-accent">Brynex Labs</span>
+                        Why companies in the USA &amp; Europe hire through Brynex Labs
                     </h2>
                     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 text-foreground-secondary leading-relaxed [&>li]:rounded-2xl [&>li]:border [&>li]:border-border [&>li]:bg-background-card [&>li]:p-6">
                         <li><strong className="text-foreground">Senior engineers only:</strong> 4+ years of average experience; the people you interview are the people who write your code.</li>
@@ -372,7 +372,7 @@ export default function HireAIDevelopersPage() {
                 {/* FAQs */}
                 <div className="mb-20">
                     <h2 className={`${h2} mb-10`}>
-                        Hiring AI developers: <span className="text-accent">FAQs</span>
+                        Hiring AI developers: FAQs
                     </h2>
                     <div className="grid gap-5 lg:grid-cols-2">
                         {faqs.map((faq) => (

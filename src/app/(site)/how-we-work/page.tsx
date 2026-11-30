@@ -69,8 +69,8 @@ export default function HowWeWorkPage() {
                             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                             <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">The methodology</span>
                         </div>
-                        <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-8 tracking-tighter">
-                            A software development process that ships <span className="text-accent italic">every week.</span>
+                        <h1 className="text-5xl md:text-7xl font-semibold text-foreground mb-8 tracking-[-0.04em]">
+                            A software development process that ships every week.
                         </h1>
                         <p className="text-xl md:text-2xl text-foreground-secondary leading-relaxed max-w-3xl mx-auto">
                             Six phases, from discovery to scaling. We plan the architecture before the first line of code, then show you working software every week.
@@ -137,7 +137,7 @@ export default function HowWeWorkPage() {
                             </svg>
                         </div>
                         <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-8 tracking-tight px-4">
-                            Ready to scope your <span className="text-accent underline decoration-accent/20 underline-offset-8">project?</span>
+                            Ready to scope your project?
                         </h2>
                         <Link 
                             href="/contact"

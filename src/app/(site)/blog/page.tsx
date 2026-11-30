@@ -74,7 +74,7 @@ export default async function BlogIndex() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <div className="text-center mb-16">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight mb-6 mt-6">
-                    AI &amp; Software Engineering <span className="text-accent">Guides</span>
+                    AI &amp; software engineering guides
                 </h1>
                 <p className="text-lg md:text-xl text-foreground-secondary max-w-2xl mx-auto">
                     Practical, sourced guides on AI agents, RAG, SaaS architecture, MVPs and what it all costs, written by the engineers who build it.

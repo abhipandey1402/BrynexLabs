@@ -56,7 +56,7 @@ export const theme = {
     button: '0 0 20px rgba(194, 65, 12, 0.3)',
   },
   fonts: {
-    sans: 'var(--font-inter)',
+    sans: 'var(--font-sans)',
   },
   fontSize: {
     xs: '0.75rem',

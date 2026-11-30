@@ -94,7 +94,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 <div className="mb-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        AI development company in <span className="text-accent">India</span> that ships to production
+                        AI development company in India that ships to production
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
                         Brynex Labs builds production AI agents, LLM applications and custom software from India for startups and enterprises in the USA, UK, Australia and India. You get senior engineers, fixed-scope pricing and full IP ownership.
@@ -135,7 +135,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 {/* What we build */}
                 <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
-                        AI &amp; software services we <span className="text-accent">deliver</span>
+                        AI &amp; software services we deliver
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {offerings.map((offering) => (
@@ -150,7 +150,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 {/* Why India / Why Brynex */}
                 <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
-                        Why global companies choose <span className="text-accent">Brynex Labs</span>
+                        Why global companies choose Brynex Labs
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {reasons.map((reason) => (
@@ -165,7 +165,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 {/* FAQs */}
                 <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
-                        Frequently asked <span className="text-accent">questions</span>
+                        Frequently asked questions
                     </h2>
                     <div className="grid gap-5 lg:grid-cols-2">
                         {faqs.map((faq) => (
