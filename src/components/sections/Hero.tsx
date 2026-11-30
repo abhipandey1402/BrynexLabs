@@ -1,106 +1,108 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Button from '../Button';
 import ContactModal from '../ContactModal';
 import { trackConversion_StartProjectClick } from '@/lib/tracking';
-import TrustBadges from '../TrustBadges';
+
+/** Real shipped work: the proof panel beside the headline. */
+const SHIPPED = [
+    { name: 'Clinizy Care', what: 'Hospital software we build and run ourselves', href: '/case-studies/clinizy-care' },
+    { name: 'RegorTalent', what: 'AI interviewing and hiring platform', href: '/case-studies/regortalent-ai-recruitment-platform' },
+    { name: 'ExamPapers', what: 'AI exam-prep and mock-test platform', href: '/case-studies/exampapers-ai-exam-prep-platform' },
+];
+
+const TRUST = ['Fixed price, agreed up front', 'You own 100% of the code', 'Reply within 2 hours'];
 
 export default function Hero() {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
-        <section
-            id="hero"
-            aria-label="Hero"
-            className="relative min-h-[82vh] flex items-center justify-center px-6 md:px-8 pt-28 pb-16 overflow-hidden"
-        >
+        <section id="hero" aria-label="Hero" className="relative overflow-hidden px-6 pt-24 pb-8 md:px-8 md:pt-28 md:pb-10">
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
-            {/* Background glow effect — replicating the Framer site's radial glow */}
-            <div
-                className="absolute inset-0 pointer-events-none"
-                aria-hidden="true"
-            >
-                {/* Large central glow */}
-                <div className="absolute top-[0%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-hero-glow animate-glow-pulse" />
-                {/* Subtle secondary glow — wider and dimmer */}
-                <div className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[1200px] h-[800px] bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.06)_0%,transparent_60%)]" />
-                {/* Subtle grid pattern overlay */}
-                <div
-                    className="absolute inset-0 opacity-[0.03] dark:opacity-[0.03] invert dark:invert-0"
-                    style={{
-                        backgroundImage: `linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px)`,
-                        backgroundSize: '60px 60px',
-                    }}
-                />
+            {/* One soft glow, offset towards the headline. */}
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+                <div className="absolute -top-24 left-[-10%] h-[620px] w-[820px] bg-hero-glow opacity-80" />
             </div>
 
-            <div className="relative z-10 mx-auto max-w-container text-center">
-                {/* AI-first lead-in */}
-                <div className="mb-7 flex justify-center animate-fade-in-up">
+            <div className="relative mx-auto grid max-w-container items-center gap-14 lg:grid-cols-12 lg:gap-16">
+                <div className="lg:col-span-7">
                     <Link
-                        href="/products"
-                        className="group inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-background-card/70 py-1.5 pl-2 pr-4 text-sm font-medium text-foreground-secondary backdrop-blur transition-colors hover:border-accent/60 hover:text-foreground"
+                        href="/ai-development-company-in-india"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background-card/70 px-3.5 py-1.5 text-sm font-medium text-foreground-secondary backdrop-blur transition-colors hover:border-accent/50 hover:text-foreground"
                     >
-                        <span className="rounded-full bg-accent-gradient px-2.5 py-0.5 text-xs font-bold text-white">AI</span>
-                        AI-native product studio · Makers of Clinizy Care
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-0.5">
-                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                        AI development company in India
                     </Link>
+
+                    {/* The only h1 on the page; carries the primary commercial keywords. */}
+                    <h1 className="mt-8 max-w-[15ch] text-[2.5rem] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4.6rem]">
+                        AI agents and custom software, built for production.
+                    </h1>
+
+                    <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-foreground-secondary md:text-xl">
+                        Senior engineers who build AI agents, LLM apps, SaaS products and MVPs for teams in India, the US and the UK.
+                        Fixed-scope pilots start at ₹49,999.
+                    </p>
+
+                    <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <Button
+                            onClick={() => {
+                                trackConversion_StartProjectClick('Hero Primary Button');
+                                setIsModalOpen(true);
+                            }}
+                            variant="primary"
+                            size="lg"
+                        >
+                            Get a free estimate
+                        </Button>
+                        <Link
+                            href="/case-studies"
+                            className="inline-flex items-center justify-center rounded-button border border-border px-8 py-4 text-lg font-medium text-foreground transition-colors hover:border-border-hover hover:bg-background-tertiary"
+                        >
+                            See our work
+                        </Link>
+                    </div>
+
+                    <ul className="mt-10 flex flex-col gap-2.5 text-sm text-foreground-secondary sm:flex-row sm:flex-wrap sm:gap-x-7">
+                        {TRUST.map((item) => (
+                            <li key={item} className="flex items-center gap-2">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-accent" aria-hidden="true">
+                                    <path d="M20 6 9 17l-5-5" />
+                                </svg>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
-                {/* H1 — only h1 on the page */}
-                <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground tracking-tight leading-[1.05] mb-7 max-w-5xl mx-auto animate-fade-in-up">
-                    We build our own products.
-                    <br className="hidden sm:block" />{' '}
-                    Then we build yours.
-                </h1>
-
-                {/* Subtitle */}
-                <p className="text-foreground-secondary text-base md:text-lg lg:text-xl max-w-[46rem] mx-auto leading-relaxed mb-10 animate-fade-in-up" style={{ animationDelay: '0.15s' }}>
-                    Brynex Labs is the team behind{' '}
-                    <Link href="/products/clinizy-care" className="text-foreground font-semibold underline decoration-accent/40 underline-offset-4 hover:decoration-accent transition-colors">
-                        Clinizy Care
-                    </Link>
-                    , hospital management software built for India&apos;s clinics and nursing homes. The same senior engineers ship AI agents, SaaS platforms and SEO for founders worldwide.
-                </p>
-
-                {/* CTAs */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                    <Button
-                        onClick={() => {
-                            trackConversion_StartProjectClick('Hero Primary Button');
-                            setIsModalOpen(true);
-                        }}
-                        variant="primary" size="lg"
-                    >
-                        Start a project
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </Button>
-                    <Link
-                        href="/products/clinizy-care"
-                        className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg rounded-button bg-transparent text-foreground font-medium border border-border hover:border-border-hover hover:bg-background-tertiary transition-all duration-200 whitespace-nowrap"
-                    >
-                        See Clinizy Care <span aria-hidden="true">&rarr;</span>
-                    </Link>
-                </div>
-
-                {/* Embedded Trust Badges */}
-                <div>
-                    <TrustBadges />
-                </div>
+                <section aria-labelledby="shipped-heading" className="lg:col-span-5">
+                    <div className="rounded-3xl border border-border bg-background-card/80 p-7 backdrop-blur sm:p-8">
+                        <h2 id="shipped-heading" className="text-base font-semibold text-foreground">Shipped to production</h2>
+                        <p className="mt-1 text-sm text-foreground-muted">Products our team has designed, built and launched.</p>
+                        <ul className="mt-6 divide-y divide-border">
+                            {SHIPPED.map((item) => (
+                                <li key={item.name}>
+                                    <Link href={item.href} className="group flex items-center justify-between gap-4 py-4">
+                                        <span>
+                                            <span className="block font-semibold text-foreground transition-colors group-hover:text-accent">{item.name}</span>
+                                            <span className="mt-0.5 block text-sm text-foreground-secondary">{item.what}</span>
+                                        </span>
+                                        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
+                                            <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href="/case-studies" className="mt-2 inline-block text-sm font-semibold text-accent hover:underline">
+                            Read the case studies
+                        </Link>
+                    </div>
+                </section>
             </div>
-
-            {/* Bottom fade to content */}
-            <div
-                className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none"
-                aria-hidden="true"
-            />
         </section>
     );
 }

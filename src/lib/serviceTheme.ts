@@ -4,7 +4,7 @@ import type {
     ServiceButtonStyle,
     ServiceDensity,
     ServiceTheme,
-} from '@/data/services';
+} from '@/data/service-types';
 
 /** Clamp helper for channel math. */
 function clamp(n: number): number {

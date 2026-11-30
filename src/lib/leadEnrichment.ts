@@ -62,6 +62,8 @@ export interface ScoreInput {
     landingPage?: string;
     hasUtm: boolean;
     country?: string;
+    budget?: string;
+    timeline?: string;
 }
 
 /**
@@ -82,5 +84,9 @@ export function computeLeadScore(input: ScoreInput): number {
     if (paths.some((p) => HIGH_INTENT_PATHS.some((h) => p.startsWith(h) || p === h.replace(/\/$/, '')))) score += 10;
     if (input.hasUtm) score += 5;
     if (input.country && TARGET_MARKETS.has(input.country)) score += 5;
+    // Stated intent from the optional qualification step.
+    if (input.budget === '20l-plus' || input.budget === '5-20l') score += 15;
+    else if (input.budget === '1-5l') score += 8;
+    if (input.timeline === 'asap' || input.timeline === '1-3m') score += 10;
     return Math.min(100, score);
 }

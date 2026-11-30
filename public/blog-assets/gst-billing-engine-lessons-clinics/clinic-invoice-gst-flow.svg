@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="gst-title gst-desc">
+  <title id="gst-title">How GST applies to each line of a clinic invoice in India</title>
+  <desc id="gst-desc">Flow diagram. First check whether the clinic is GST-registered; if not, no line carries GST. For services: cosmetic or non-reconstructive plastic surgery and hair transplant are taxable at 18 percent; a non-ICU room charged above 5,000 rupees a day attracts 5 percent GST without input tax credit; other healthcare services such as consultations, treatment and ICU rooms are exempt and go on a bill of supply. For goods: medicines and consumables given to an in-patient during treatment are part of the exempt healthcare supply; medicines sold over the counter are taxed at the item rate, mostly 5 percent, with 33 life-saving drugs at nil since 22 September 2025. A bill mixing exempt and taxable lines for an unregistered patient can be one invoice-cum-bill of supply. Sources: CBIC Notification 12/2017-Central Tax (Rate) entry 74, Notifications 03/2022 and 04/2022-Central Tax (Rate), CGST Rules 46A and 49, PIB and BUSY. Not tax advice.</desc>
+  <defs>
+    <marker id="gst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#525252"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="758" rx="20" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+    <text x="40" y="58" font-size="28" font-weight="700" fill="#171717">How one clinic invoice line is taxed</text>
+    <text x="40" y="90" font-size="19" fill="#525252">A simplified decision path for a GST billing engine. Not tax advice: confirm with your CA.</text>
+
+    <!-- Row A -->
+    <rect x="40" y="118" width="200" height="64" rx="32" fill="#171717"/>
+    <text x="140" y="157" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Invoice line</text>
+    <line x1="240" y1="150" x2="306" y2="150" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <rect x="310" y="118" width="380" height="64" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
+    <text x="500" y="157" font-size="20" font-weight="600" fill="#171717" text-anchor="middle">Is the clinic GST-registered?</text>
+    <line x1="690" y1="150" x2="756" y2="150" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <text x="723" y="140" font-size="18" fill="#525252" text-anchor="middle">No</text>
+    <rect x="760" y="112" width="400" height="76" rx="10" fill="#F5F5F5" stroke="#D4D4D4" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="778" y="144" font-weight="700">No GST on any line.</tspan>
+      <tspan x="778" y="170">It cannot collect tax (CGST Act s.32).</tspan>
+    </text>
+
+    <!-- split -->
+    <line x1="500" y1="182" x2="500" y2="206" stroke="#525252" stroke-width="2"/>
+    <text x="512" y="202" font-size="18" fill="#525252">Yes</text>
+    <line x1="315" y1="206" x2="900" y2="206" stroke="#525252" stroke-width="2"/>
+    <line x1="315" y1="206" x2="315" y2="226" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <line x1="900" y1="206" x2="900" y2="226" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+
+    <!-- Column headers -->
+    <rect x="40" y="230" width="550" height="44" rx="8" fill="#C2410C"/>
+    <text x="315" y="259" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Service (SAC 9993)</text>
+    <rect x="640" y="230" width="520" height="44" rx="8" fill="#C2410C"/>
+    <text x="900" y="259" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Goods (pharmacy)</text>
+
+    <!-- Services column -->
+    <rect x="40" y="294" width="320" height="92" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="58" y="324">Cosmetic or plastic surgery</tspan>
+      <tspan x="58" y="348">(not reconstructive), or</tspan>
+      <tspan x="58" y="372">hair transplant?</tspan>
+    </text>
+    <line x1="360" y1="340" x2="396" y2="340" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <rect x="400" y="300" width="190" height="80" rx="10" fill="#F59E0B"/>
+    <text font-size="18" font-weight="700" fill="#171717">
+      <tspan x="416" y="334">Taxable</tspan>
+      <tspan x="416" y="358">18%</tspan>
+    </text>
+    <line x1="200" y1="386" x2="200" y2="404" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <text x="210" y="401" font-size="18" fill="#525252">No</text>
+
+    <rect x="40" y="408" width="320" height="92" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="58" y="440">Non-ICU room charged</tspan>
+      <tspan x="58" y="464">above ₹5,000 a day?</tspan>
+    </text>
+    <line x1="360" y1="454" x2="396" y2="454" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <rect x="400" y="414" width="190" height="80" rx="10" fill="#F59E0B"/>
+    <text font-size="18" font-weight="700" fill="#171717">
+      <tspan x="416" y="448">5% GST, no</tspan>
+      <tspan x="416" y="472">input tax credit</tspan>
+    </text>
+    <line x1="200" y1="500" x2="200" y2="518" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <text x="210" y="515" font-size="18" fill="#525252">No</text>
+
+    <rect x="40" y="522" width="320" height="92" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="58" y="552">Consultation, treatment,</tspan>
+      <tspan x="58" y="576">ICU room or other</tspan>
+      <tspan x="58" y="600">healthcare service</tspan>
+    </text>
+    <line x1="360" y1="568" x2="396" y2="568" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <rect x="400" y="528" width="190" height="80" rx="10" fill="#E5E5E5"/>
+    <text font-size="18" font-weight="700" fill="#171717">
+      <tspan x="416" y="562">Exempt: bill</tspan>
+      <tspan x="416" y="586">of supply</tspan>
+    </text>
+
+    <!-- Goods column -->
+    <rect x="640" y="294" width="320" height="92" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="658" y="324">Medicine or consumable</tspan>
+      <tspan x="658" y="348">given to an in-patient</tspan>
+      <tspan x="658" y="372">during treatment?</tspan>
+    </text>
+    <line x1="960" y1="340" x2="976" y2="340" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <rect x="980" y="300" width="180" height="80" rx="10" fill="#E5E5E5"/>
+    <text font-size="18" font-weight="700" fill="#171717">
+      <tspan x="994" y="334">Part of the</tspan>
+      <tspan x="994" y="358">exempt service</tspan>
+    </text>
+    <line x1="800" y1="386" x2="800" y2="404" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <text x="810" y="401" font-size="18" fill="#525252">No</text>
+
+    <rect x="640" y="408" width="320" height="92" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="658" y="440">Sold over the counter</tspan>
+      <tspan x="658" y="464">by the clinic pharmacy</tspan>
+    </text>
+    <line x1="960" y1="454" x2="976" y2="454" stroke="#525252" stroke-width="2" marker-end="url(#gst-arrow)"/>
+    <rect x="980" y="414" width="180" height="80" rx="10" fill="#F59E0B"/>
+    <text font-size="18" font-weight="700" fill="#171717">
+      <tspan x="994" y="448">Item rate:</tspan>
+      <tspan x="994" y="472">mostly 5%</tspan>
+    </text>
+
+    <rect x="640" y="522" width="520" height="92" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="658" y="556">Since 22 Sep 2025: 33 life-saving drugs and</tspan>
+      <tspan x="658" y="580">kits at nil; MRP includes GST, so carve the</tspan>
+      <tspan x="658" y="604">tax out of the printed price.</tspan>
+    </text>
+
+    <!-- Bottom bar -->
+    <rect x="40" y="636" width="1120" height="56" rx="10" fill="#171717"/>
+    <text x="60" y="671" font-size="19" fill="#FFFFFF"><tspan font-weight="700">Mixed bill for an unregistered patient:</tspan> one invoice-cum-bill of supply (CGST Rule 46A).</text>
+
+    <text x="40" y="730" font-size="18" fill="#525252">Sources: CBIC Notification 12/2017-CT(R) entry 74; Notifications 03 and 04/2022-CT(R); CGST Rules 46A, 49; PIB; BUSY.</text>
+  </g>
+</svg>

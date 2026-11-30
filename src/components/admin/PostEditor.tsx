@@ -40,6 +40,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
     const [author, setAuthor] = useState(initialPost?.author ?? 'Brynex Labs Engineering');
     const [category, setCategory] = useState<BlogCategory>(initialPost?.category ?? 'Engineering');
     const [seoDescription, setSeoDescription] = useState(initialPost?.seoDescription ?? '');
+    const [seoTitle, setSeoTitle] = useState(initialPost?.seoTitle ?? '');
     const [content, setContent] = useState(initialPost?.content ?? '');
     const [relatedServices, setRelatedServices] = useState<string[]>(initialPost?.relatedServices ?? []);
     const [techTags, setTechTags] = useState<string[]>(initialPost?.techTags ?? []);
@@ -87,6 +88,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
             author,
             category,
             seoDescription,
+            seoTitle,
             // The editor wraps the CTA marker in a paragraph; the renderer expects the bare token.
             content: content.replace(/<p>\s*\[CTA\]\s*<\/p>/g, '[CTA]'),
             relatedServices,
@@ -304,6 +306,19 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                 {/* SEO */}
                 <div className="rounded-2xl border border-border bg-background-card p-6 space-y-3">
                     <h2 className="text-sm font-black uppercase tracking-widest text-foreground">SEO</h2>
+                    <div>
+                        <label htmlFor="post-seo-title" className={LABEL_CLASS}>SEO Title (optional)</label>
+                        <input
+                            id="post-seo-title"
+                            value={seoTitle}
+                            onChange={(e) => setSeoTitle(e.target.value)}
+                            placeholder="Short title for Google, e.g. AI Agent Cost in India (2026) | Brynex Labs"
+                            className={FIELD_CLASS}
+                        />
+                        <p className={`mt-1.5 text-xs font-semibold ${seoTitle.length > 0 && seoTitle.length <= 60 ? 'text-green-500' : 'text-foreground-muted'}`}>
+                            {seoTitle.length}/60 characters. Leave blank to use the headline + &ldquo;| Brynex Labs&rdquo;.
+                        </p>
+                    </div>
                     <div>
                         <label htmlFor="post-seo" className={LABEL_CLASS}>Meta Description</label>
                         <textarea

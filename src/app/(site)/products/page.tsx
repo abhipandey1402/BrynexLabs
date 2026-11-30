@@ -8,7 +8,7 @@ import AIFeatureShowcase from '@/components/AIFeatureShowcase';
 import StartProjectButton from '@/components/StartProjectButton';
 import { BrowserFrame } from '@/components/DeviceFrame';
 import { CLINIZY } from '@/data/products';
-import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
+import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd, DEFAULT_OG } from '@/lib/seo';
 
 const TITLE = 'Products by Brynex Labs | Software We Build and Run';
 const DESCRIPTION =
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: '/products' },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: '/products', type: 'website' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: '/products', type: 'website' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -60,10 +61,10 @@ export default function ProductsPage() {
         <div className="pb-8">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-32 md:!pt-40 !pb-12 md:!pb-16">
+            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10 max-w-4xl">
-                    <Breadcrumbs className="mb-10" items={[{ label: 'Home', href: '/' }, { label: 'Products' }]} />
+                    <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Products' }]} />
                     <h1 className="text-4xl font-bold leading-[1.02] tracking-tight text-foreground sm:text-5xl md:text-7xl">
                         Products we build and run
                     </h1>
@@ -169,7 +170,7 @@ export default function ProductsPage() {
                 <div className="rounded-[2rem] border border-border bg-background-secondary/60 px-7 py-14 text-center md:px-16">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Want this team on your product?</h2>
                     <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground-secondary">
-                        The engineers who built Clinizy Care build AI agents, SaaS platforms and SEO for founders worldwide.
+                        The engineers who built Clinizy Care build AI agents, SaaS platforms and custom software for founders worldwide.
                         Building in healthcare? See our{' '}
                         <Link href="/industries/healthcare" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
                             healthcare software engineering

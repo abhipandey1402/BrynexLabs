@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="cs-t cs-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<title id="cs-t">Eight-week rollout timeline for an AI customer support agent</title>
+<desc id="cs-d">Gantt-style timeline of an eight-week AI support agent rollout. Weeks 1 to 2: audit 90 days of tickets. Week 2: pick five to ten pilot intents. Weeks 2 to 3: fix the knowledge base. Weeks 3 to 4: connect tools with allowlists and value caps. Weeks 5 to 6: shadow mode where people approve every draft. Weeks 7 to 8: go live one intent at a time and track resolution and CSAT. Weeks 1 to 4 match a Brynex agent pilot build of 2 to 4 weeks from 49,999 rupees plus GST.</desc>
+<rect x="1" y="1" width="1198" height="718" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<text x="48" y="66" font-size="30" fill="#171717" font-weight="700" text-anchor="start">An eight-week rollout for an AI customer support agent</text>
+<text x="48" y="100" font-size="20" fill="#525252" font-weight="400" text-anchor="start">Illustrative plan: the six steps in this guide, from ticket audit to live intents</text>
+<rect x="380" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="427.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 1</text>
+<rect x="478" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="525.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 2</text>
+<rect x="576" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="623.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 3</text>
+<rect x="674" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="721.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 4</text>
+<rect x="772" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="819.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 5</text>
+<rect x="870" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="917.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 6</text>
+<rect x="968" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="1015.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 7</text>
+<rect x="1066" y="140" width="94" height="36" rx="6" fill="#F5F5F5"/>
+<text x="1113.0" y="165" font-size="19" fill="#171717" font-weight="600" text-anchor="middle">Wk 8</text>
+<line x1="48" y1="254" x2="1164" y2="254" stroke="#EEEEEE" stroke-width="1.5"/>
+<text x="48" y="220" font-size="20" fill="#171717" font-weight="600" text-anchor="start">1  Audit 90 days of tickets</text>
+<text x="70" y="244" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Cluster by intent; no AI yet</text>
+<rect x="380" y="204" width="192" height="40" rx="8" fill="#A3A3A3"/>
+<text x="476.0" y="231" font-size="19" fill="#171717" font-weight="700" text-anchor="middle">Prepare</text>
+<line x1="48" y1="316" x2="1164" y2="316" stroke="#EEEEEE" stroke-width="1.5"/>
+<text x="48" y="282" font-size="20" fill="#171717" font-weight="600" text-anchor="start">2  Pick 5–10 pilot intents</text>
+<text x="70" y="306" font-size="18" fill="#525252" font-weight="400" text-anchor="start">High volume, written policy</text>
+<rect x="478" y="266" width="94" height="40" rx="8" fill="#A3A3A3"/>
+<text x="525.0" y="293" font-size="19" fill="#171717" font-weight="700" text-anchor="middle">Prepare</text>
+<line x1="48" y1="378" x2="1164" y2="378" stroke="#EEEEEE" stroke-width="1.5"/>
+<text x="48" y="344" font-size="20" fill="#171717" font-weight="600" text-anchor="start">3  Fix the knowledge base</text>
+<text x="70" y="368" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Retire stale, settle conflicts</text>
+<rect x="478" y="328" width="192" height="40" rx="8" fill="#F59E0B"/>
+<text x="574.0" y="355" font-size="19" fill="#171717" font-weight="700" text-anchor="middle">Build</text>
+<line x1="48" y1="440" x2="1164" y2="440" stroke="#EEEEEE" stroke-width="1.5"/>
+<text x="48" y="406" font-size="20" fill="#171717" font-weight="600" text-anchor="start">4  Connect tools with limits</text>
+<text x="70" y="430" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Allowlist and value caps</text>
+<rect x="576" y="390" width="192" height="40" rx="8" fill="#F59E0B"/>
+<text x="672.0" y="417" font-size="19" fill="#171717" font-weight="700" text-anchor="middle">Build</text>
+<line x1="48" y1="502" x2="1164" y2="502" stroke="#EEEEEE" stroke-width="1.5"/>
+<text x="48" y="468" font-size="20" fill="#171717" font-weight="600" text-anchor="start">5  Shadow mode</text>
+<text x="70" y="492" font-size="18" fill="#525252" font-weight="400" text-anchor="start">People approve every draft</text>
+<rect x="772" y="452" width="192" height="40" rx="8" fill="#EA580C"/>
+<text x="868.0" y="479" font-size="19" fill="#171717" font-weight="700" text-anchor="middle">Shadow</text>
+<line x1="48" y1="564" x2="1164" y2="564" stroke="#EEEEEE" stroke-width="1.5"/>
+<text x="48" y="530" font-size="20" fill="#171717" font-weight="600" text-anchor="start">6  Go live, one intent at a time</text>
+<text x="70" y="554" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Track resolution and CSAT</text>
+<rect x="968" y="514" width="192" height="40" rx="8" fill="#C2410C"/>
+<text x="1064.0" y="541" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle">Live</text>
+<rect x="48" y="590" width="1116" height="70" rx="12" fill="#FFF7ED"/>
+<text x="72" y="618" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Weeks 1–4 match a Brynex agent pilot build (2–4 weeks, from ₹49,999 + GST).</text>
+<text x="72" y="642" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Shadow mode runs 1–2 weeks; an intent goes live only when its drafts need no edits.</text>
+<text x="48" y="692" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Source: Brynex Labs rollout steps and published prices, November 2026. Timings are illustrative.</text>
+</svg>

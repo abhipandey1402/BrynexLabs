@@ -1,79 +1,52 @@
+import Link from 'next/link';
 import SectionWrapper from '../SectionWrapper';
+import SectionHeader from '../SectionHeader';
 
+/** Three ways to work with us, each with a real starting price and where to read more. */
 const models = [
     {
-        title: 'Project Delivery',
-        description: 'Fixed scope, clear deliverables. Perfect for MVPs, specific feature builds, or defined modernization tasks.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
-            </svg>
-        ),
+        title: 'AI pilot',
+        price: 'from ₹49,999',
+        bestFor: 'Proving AI on one workflow first',
+        description: 'One workflow automated end to end, with evaluations and guardrails, live in 2–4 weeks.',
+        link: { label: 'AI agent development', href: '/services/ai-agents-automation' },
     },
     {
-        title: 'Dedicated Teams',
-        description: 'Your own engineering squad. We provide the talent, management, and velocity for long-term product growth.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-        ),
+        title: 'Fixed-scope build',
+        price: 'from ₹99,999',
+        bestFor: 'An MVP, SaaS platform or production AI system',
+        description: 'Agreed scope, timeline and price before work starts, billed by milestone and shipped weekly.',
+        link: { label: 'See project prices', href: '/pricing' },
     },
     {
-        title: 'Staff Augmentation',
-        description: 'Fill skill gaps instantly. Senior React, Node.js, and AI engineers that plug directly into your existing workflow.',
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-        ),
+        title: 'Dedicated engineer',
+        price: 'from $3,000/month',
+        bestFor: 'Teams that need ongoing engineering capacity',
+        description: 'A senior AI or full-stack engineer working only on your product, with US or UK overlap.',
+        link: { label: 'Hire AI developers', href: '/hire-ai-developers' },
     },
 ];
 
 export default function Engagement() {
     return (
-        <SectionWrapper id="engagement" ariaLabel="Engagement models" stagger>
-            <div className="text-center mb-12 md:mb-16">
-                <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                    <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">Engagement</span>
-                </div>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
-                    Partnership Models
-                </h2>
-            </div>
+        <SectionWrapper id="engagement" ariaLabel="Ways to work with us">
+            <SectionHeader
+                title="Ways to work with us"
+                intro="Pick the model that fits your stage. Not sure? The free scoping call will tell you."
+                action={{ label: 'Estimate your project', href: '/tools/software-cost-estimator' }}
+            />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-container mx-auto">
+            <div className="grid gap-5 md:grid-cols-3">
                 {models.map((model) => (
-                    <div
-                        key={model.title}
-                        className="
-              group relative flex flex-col
-              bg-background-card rounded-card p-8
-              border border-border hover:border-border-hover
-              transition-all duration-300
-              hover:bg-background-card-hover hover:-translate-y-1
-            "
-                    >
-                        {/* Subtle glow on hover */}
-                        <div className="absolute inset-0 rounded-card opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-accent-gradient-subtle pointer-events-none" />
-
-                        <div className="relative z-10 flex flex-col flex-grow">
-                            <div className="w-14 h-14 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform duration-300">
-                                {model.icon}
-                            </div>
-                            <h3 className="text-xl font-bold text-foreground mb-3 tracking-tight">
-                                {model.title}
-                            </h3>
-                            <p className="text-foreground-secondary text-base leading-relaxed flex-grow">
-                                {model.description}
-                            </p>
-                        </div>
-                    </div>
+                    <article key={model.title} className="flex flex-col rounded-3xl border border-border bg-background-card p-7">
+                        <h3 className="text-lg font-semibold text-foreground">{model.title}</h3>
+                        <p className="mt-3 text-2xl font-bold tracking-tight text-foreground">{model.price}</p>
+                        <p className="mt-1 text-sm text-foreground-muted">Best for: {model.bestFor}</p>
+                        <p className="mt-5 flex-1 leading-relaxed text-foreground-secondary">{model.description}</p>
+                        <Link href={model.link.href} className="mt-6 text-sm font-semibold text-accent underline-offset-4 hover:underline">
+                            {model.link.label}
+                        </Link>
+                    </article>
                 ))}
             </div>
         </SectionWrapper>

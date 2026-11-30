@@ -1,283 +1,419 @@
 'use client';
 
 import * as React from 'react';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
-import { services } from '@/data/services';
+import {
+    Bot, Sparkles, FileSearch, MessageSquare, Lightbulb, Rocket, Layers, Code2, Users, HeartPulse, TrendingUp,
+    Stethoscope, UserSearch, GraduationCap, Network, Building2, IndianRupee, Calculator, BookOpen, Workflow,
+    Info, Globe2, Briefcase, Mail, ChevronDown, ArrowRight, Menu, X, MessageCircle, type LucideIcon,
+} from 'lucide-react';
 import ContactModal from './ContactModal';
+import {
+    SERVICE_GROUPS, WORK_ITEMS, PRODUCT_ITEMS, RESOURCE_ITEMS, POPULAR_GUIDES, COMPANY_ITEMS, type NavItem,
+} from '@/data/nav';
+import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
+import { trackConversion_StartProjectClick, trackEvent } from '@/lib/tracking';
 
-// Unused variable removed
+const ICONS: Record<string, LucideIcon> = {
+    Bot, Sparkles, FileSearch, MessageSquare, Lightbulb, Rocket, Layers, Code2, Users, HeartPulse, TrendingUp,
+    Stethoscope, UserSearch, GraduationCap, Network, Building2, IndianRupee, Calculator, BookOpen, Workflow,
+    Info, Globe2, Briefcase, Mail,
+};
 
-export default function Navbar() {
+/** Legacy prop kept so existing callers compile; the menu now reads src/data/nav.ts. */
+export interface NavServiceLink {
+    slug: string;
+    title: string;
+    description: string;
+}
+
+const isActivePath = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+const SECTION_MATCH: Record<string, string[]> = {
+    services: ['/services', '/hire-ai-developers'],
+    work: ['/case-studies', '/products', '/industries'],
+    pricing: ['/pricing'],
+    resources: ['/blog', '/tools', '/how-we-work'],
+    company: ['/about', '/careers', '/contact', '/ai-development-company-in-india', '/authors'],
+};
+const sectionActive = (pathname: string, key: string) => !!SECTION_MATCH[key]?.some((p) => isActivePath(pathname, p));
+
+const WA_MESSAGE = 'Hi Brynex Labs, I would like to discuss a project.';
+
+/** One menu entry: icon tile, label (+ badge) and a one-line description. */
+function MenuItem({ item, pathname }: { item: NavItem; pathname: string }) {
+    const Icon = item.icon ? ICONS[item.icon] : undefined;
+    const active = isActivePath(pathname, item.href);
+    return (
+        <NavigationMenu.Link asChild active={active}>
+            <Link
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => trackEvent('nav_click', { label: item.label, href: item.href })}
+                className={`group/item flex items-start gap-3 rounded-xl p-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/40 ${
+                    active ? 'bg-accent/[0.07]' : 'hover:bg-background-secondary focus-visible:bg-background-secondary'
+                }`}
+            >
+                {Icon && (
+                    <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                            active ? 'bg-accent text-white' : 'bg-accent/10 text-accent group-hover/item:bg-accent group-hover/item:text-white'
+                        }`}
+                        aria-hidden="true"
+                    >
+                        <Icon size={18} />
+                    </span>
+                )}
+                <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-2 text-[14.5px] font-semibold leading-snug text-foreground">
+                        {item.label}
+                        {item.badge && <span className="rounded-full bg-accent/10 px-2 py-px text-[11px] font-semibold text-accent">{item.badge}</span>}
+                    </span>
+                    {item.desc && <span className="mt-0.5 block text-[13px] leading-snug text-foreground-secondary">{item.desc}</span>}
+                </span>
+            </Link>
+        </NavigationMenu.Link>
+    );
+}
+
+const GroupLabel = ({ children }: { children: React.ReactNode }) => (
+    <p className="px-2.5 pb-1.5 text-xs font-semibold text-foreground-muted">{children}</p>
+);
+
+/** The strip at the bottom of every panel: one consistent next step per menu. */
+function PanelFooter({ children }: { children: React.ReactNode }) {
+    return (
+        <div className="-mx-6 -mb-6 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border bg-background-secondary/60 px-6 py-4 text-sm">
+            {children}
+        </div>
+    );
+}
+
+const footerLink = 'inline-flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-accent';
+
+const triggerClass = (active: boolean) =>
+    `group flex items-center gap-1 rounded-lg px-3.5 py-2 text-[15px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent/40 data-[state=open]:bg-background-secondary data-[state=open]:text-foreground ${
+        active ? 'font-semibold text-foreground' : 'text-foreground-secondary hover:text-foreground'
+    }`;
+
+const Chevron = () => (
+    <ChevronDown size={14} className="transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
+);
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {}) {
+    const pathname = usePathname() ?? '/';
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileOpen, setIsMobileOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+    const [mobileSection, setMobileSection] = useState<string | null>(null);
 
     useEffect(() => {
-        const onScroll = () => setIsScrolled(window.scrollY > 20);
+        const onScroll = () => setIsScrolled(window.scrollY > 12);
+        onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    // Lock body scroll when mobile menu open
+    // Close the drawer on navigation; lock scroll and support Escape while it is open.
     useEffect(() => {
-        document.body.style.overflow = isMobileOpen ? 'hidden' : '';
-        return () => { document.body.style.overflow = ''; };
+        setIsMobileOpen(false);
+    }, [pathname]);
+    useEffect(() => {
+        if (!isMobileOpen) return;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsMobileOpen(false);
+        };
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = '';
+            document.removeEventListener('keydown', onKey);
+        };
     }, [isMobileOpen]);
 
-    const handleStartProject = (e: React.MouseEvent) => {
-        e.preventDefault();
+    const openEstimate = (source: string) => {
+        trackConversion_StartProjectClick(source);
         setIsMobileOpen(false);
         setIsModalOpen(true);
     };
+
+    const glass = isScrolled || isMobileOpen;
+
+    const mobileSections = [
+        { key: 'services', label: 'Services', groups: SERVICE_GROUPS, footer: { label: 'All services', href: '/services' } },
+        { key: 'work', label: 'Work', groups: [{ title: 'Case studies', items: WORK_ITEMS }, { title: 'Our product', items: PRODUCT_ITEMS }], footer: { label: 'All case studies', href: '/case-studies' } },
+        { key: 'resources', label: 'Resources', groups: [{ title: 'Plan your project', items: RESOURCE_ITEMS }, { title: 'Popular guides', items: POPULAR_GUIDES }], footer: { label: 'All guides', href: '/blog' } },
+        { key: 'company', label: 'Company', groups: [{ title: 'Company', items: COMPANY_ITEMS }], footer: null },
+    ];
 
     return (
         <>
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
-            <header className="fixed top-0 left-0 right-0 z-50">
+            <header className="fixed inset-x-0 top-0 z-50">
                 <div className="nav-gradient-line" aria-hidden="true" />
-
-                <nav
-                    aria-label="Main navigation"
-                    className={`
-          transition-all duration-300
-          ${isScrolled
-                            ? 'bg-background border-b border-border shadow-sm dark:shadow-black/20'
-                            : 'bg-transparent'
-                        }
-        `}
+                <div
+                    className={`transition-[background-color,border-color,box-shadow] duration-300 ${
+                        glass
+                            ? 'border-b border-border bg-background/85 shadow-[0_1px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl supports-[backdrop-filter]:bg-background/70'
+                            : 'border-b border-transparent bg-transparent'
+                    }`}
                 >
-                    <div className="mx-auto max-w-container px-6 md:px-8">
-                        <div className="flex items-center justify-between h-16 md:h-[72px]">
-                            {/* Logo */}
-                            <Link
-                                href="/"
-                                className="flex items-center gap-2 group select-none"
-                                aria-label="Brynex Labs — Home"
+                    <div className="mx-auto flex h-16 max-w-container items-center justify-between gap-6 px-6 md:h-[72px] md:px-8">
+                        <Link href="/" className="flex select-none flex-col items-start leading-none" aria-label="Brynex Labs, home">
+                            <span className="text-2xl font-extrabold tracking-tighter text-foreground">BRYNEX</span>
+                            <span className="ml-0.5 -translate-y-[2px] text-[10px] font-bold uppercase tracking-[0.35em] text-foreground-muted">LABS</span>
+                        </Link>
+
+                        {/* ===== Desktop menu (Radix: hover intent, keyboard, Escape, ARIA) ===== */}
+                        <NavigationMenu.Root className="relative hidden flex-1 justify-center lg:flex" aria-label="Main">
+                            <NavigationMenu.List className="m-0 flex list-none items-center gap-0.5 p-0">
+                                <NavigationMenu.Item>
+                                    <NavigationMenu.Trigger className={triggerClass(sectionActive(pathname, 'services'))}>
+                                        Services <Chevron />
+                                    </NavigationMenu.Trigger>
+                                    <NavigationMenu.Content className="w-[min(980px,calc(100vw-4rem))] p-6">
+                                        <div className="grid grid-cols-3 gap-x-4 gap-y-1">
+                                            {SERVICE_GROUPS.map((group) => (
+                                                <div key={group.title}>
+                                                    <GroupLabel>{group.title}</GroupLabel>
+                                                    <ul className="space-y-0.5">
+                                                        {group.items.map((item) => (
+                                                            <li key={item.href}><MenuItem item={item} pathname={pathname} /></li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <PanelFooter>
+                                            <span className="text-foreground-secondary">
+                                                Not sure where to start?{' '}
+                                                <NavigationMenu.Link asChild>
+                                                    <Link href="/services/ai-consulting" className={footerLink}>Book a free AI feasibility review</Link>
+                                                </NavigationMenu.Link>
+                                            </span>
+                                            <span className="flex items-center gap-5">
+                                                <NavigationMenu.Link asChild>
+                                                    <Link href="/tools/software-cost-estimator" className={footerLink}>Estimate cost</Link>
+                                                </NavigationMenu.Link>
+                                                <NavigationMenu.Link asChild>
+                                                    <Link href="/services" className={footerLink}>All services <ArrowRight size={14} aria-hidden="true" /></Link>
+                                                </NavigationMenu.Link>
+                                            </span>
+                                        </PanelFooter>
+                                    </NavigationMenu.Content>
+                                </NavigationMenu.Item>
+
+                                <NavigationMenu.Item>
+                                    <NavigationMenu.Trigger className={triggerClass(sectionActive(pathname, 'work'))}>
+                                        Work <Chevron />
+                                    </NavigationMenu.Trigger>
+                                    <NavigationMenu.Content className="w-[min(760px,calc(100vw-4rem))] p-6">
+                                        <div className="grid grid-cols-5 gap-6">
+                                            <div className="col-span-3">
+                                                <GroupLabel>Case studies</GroupLabel>
+                                                <ul className="space-y-0.5">
+                                                    {WORK_ITEMS.map((item) => <li key={item.href}><MenuItem item={item} pathname={pathname} /></li>)}
+                                                </ul>
+                                            </div>
+                                            <div className="col-span-2">
+                                                <GroupLabel>Our product</GroupLabel>
+                                                <ul className="space-y-0.5">
+                                                    {PRODUCT_ITEMS.map((item) => <li key={item.href}><MenuItem item={item} pathname={pathname} /></li>)}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <PanelFooter>
+                                            <span className="text-foreground-secondary">Real products, shipped to production.</span>
+                                            <NavigationMenu.Link asChild>
+                                                <Link href="/case-studies" className={footerLink}>All case studies <ArrowRight size={14} aria-hidden="true" /></Link>
+                                            </NavigationMenu.Link>
+                                        </PanelFooter>
+                                    </NavigationMenu.Content>
+                                </NavigationMenu.Item>
+
+                                <NavigationMenu.Item>
+                                    <NavigationMenu.Link asChild active={sectionActive(pathname, 'pricing')}>
+                                        <Link href="/pricing" className={triggerClass(sectionActive(pathname, 'pricing'))}>Pricing</Link>
+                                    </NavigationMenu.Link>
+                                </NavigationMenu.Item>
+
+                                <NavigationMenu.Item>
+                                    <NavigationMenu.Trigger className={triggerClass(sectionActive(pathname, 'resources'))}>
+                                        Resources <Chevron />
+                                    </NavigationMenu.Trigger>
+                                    <NavigationMenu.Content className="w-[min(760px,calc(100vw-4rem))] p-6">
+                                        <div className="grid grid-cols-2 gap-6">
+                                            <div>
+                                                <GroupLabel>Plan your project</GroupLabel>
+                                                <ul className="space-y-0.5">
+                                                    {RESOURCE_ITEMS.map((item) => <li key={item.href}><MenuItem item={item} pathname={pathname} /></li>)}
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <GroupLabel>Popular guides</GroupLabel>
+                                                <ul className="space-y-1">
+                                                    {POPULAR_GUIDES.map((g) => (
+                                                        <li key={g.href}>
+                                                            <NavigationMenu.Link asChild>
+                                                                <Link href={g.href} className="block rounded-lg px-2.5 py-2 text-[14px] font-medium leading-snug text-foreground-secondary transition-colors hover:bg-background-secondary hover:text-foreground">
+                                                                    {g.label}
+                                                                </Link>
+                                                            </NavigationMenu.Link>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <PanelFooter>
+                                            <span className="text-foreground-secondary">Practical guides, written by the engineers who build it.</span>
+                                            <NavigationMenu.Link asChild>
+                                                <Link href="/blog" className={footerLink}>All guides <ArrowRight size={14} aria-hidden="true" /></Link>
+                                            </NavigationMenu.Link>
+                                        </PanelFooter>
+                                    </NavigationMenu.Content>
+                                </NavigationMenu.Item>
+
+                                <NavigationMenu.Item>
+                                    <NavigationMenu.Trigger className={triggerClass(sectionActive(pathname, 'company'))}>
+                                        Company <Chevron />
+                                    </NavigationMenu.Trigger>
+                                    <NavigationMenu.Content className="w-[min(640px,calc(100vw-4rem))] p-6">
+                                        <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5">
+                                            {COMPANY_ITEMS.map((item) => <li key={item.href}><MenuItem item={item} pathname={pathname} /></li>)}
+                                        </ul>
+                                        <PanelFooter>
+                                            <span className="text-foreground-secondary">Talk to an engineer: hello@brynex.in</span>
+                                            <a
+                                                href={whatsappHref(WA_MESSAGE)}
+                                                target="_blank"
+                                                rel="noopener"
+                                                onClick={() => trackEvent('whatsapp_click', { location: 'nav_company' })}
+                                                className={footerLink}
+                                            >
+                                                WhatsApp {SITE_PHONE_DISPLAY}
+                                            </a>
+                                        </PanelFooter>
+                                    </NavigationMenu.Content>
+                                </NavigationMenu.Item>
+                            </NavigationMenu.List>
+
+                            <div className="absolute left-1/2 top-full flex -translate-x-1/2 justify-center pt-3">
+                                <NavigationMenu.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top overflow-hidden rounded-2xl border border-border bg-background-card shadow-[0_24px_60px_-12px_rgba(0,0,0,0.25)] transition-[width,height] duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:fade-in data-[state=open]:zoom-in-95 motion-reduce:transition-none" />
+                            </div>
+                        </NavigationMenu.Root>
+
+                        {/* ===== Right side ===== */}
+                        <div className="flex items-center gap-2">
+                            <a
+                                href={whatsappHref(WA_MESSAGE)}
+                                target="_blank"
+                                rel="noopener"
+                                onClick={() => trackEvent('whatsapp_click', { location: 'header' })}
+                                aria-label="Chat with Brynex Labs on WhatsApp"
+                                className="hidden h-10 w-10 items-center justify-center rounded-full border border-border text-foreground-secondary transition-colors hover:border-accent/40 hover:text-foreground xl:flex"
                             >
-                                <div className="flex flex-col items-start leading-none group-hover:opacity-80 transition-opacity duration-300">
-                                    <span className="font-extrabold text-2xl tracking-tighter text-foreground">
-                                        BRYNEX
-                                    </span>
-                                    <span className="text-[10px] font-bold tracking-[0.35em] text-foreground-muted uppercase ml-0.5 translate-y-[-2px]">
-                                        LABS
-                                    </span>
-                                </div>
-                            </Link>
-
-                            {/* Desktop Navigation Menu */}
-                            <NavigationMenu.Root className="relative hidden md:flex items-center z-50">
-                                <NavigationMenu.List className="flex items-center gap-1 list-none m-0 p-0">
-                                    <NavigationMenu.Item>
-                                        <Link href="/" legacyBehavior passHref>
-                                            <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                Home
-                                            </NavigationMenu.Link>
-                                        </Link>
-                                    </NavigationMenu.Item>
-
-                                    <NavigationMenu.Item>
-                                        <Link href="/about" legacyBehavior passHref>
-                                            <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                About
-                                            </NavigationMenu.Link>
-                                        </Link>
-                                    </NavigationMenu.Item>
-
-                                    <NavigationMenu.Item>
-                                        <NavigationMenu.Trigger className="group flex items-center justify-between gap-1 px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80 outline-none select-none">
-                                            Services
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-data-[state=open]:rotate-180">
-                                                <path d="M6 9l6 6 6-6" />
-                                            </svg>
-                                        </NavigationMenu.Trigger>
-                                        <NavigationMenu.Content className="absolute top-0 left-0 w-auto bg-background-card border border-border ring-1 ring-border/40 rounded-xl shadow-[0_8px_40px_rgba(0,0,0,0.18)] p-6 animate-in fade-in zoom-in-95 duration-200">
-                                            <ul className="m-0 flex flex-col gap-2 w-[400px] list-none p-0">
-                                                {services.map((service) => (
-                                                    <li key={service.slug}>
-                                                        <NavigationMenu.Link asChild>
-                                                            <Link
-                                                                href={`/services/${service.slug}`}
-                                                                className="block p-3 rounded-lg hover:bg-background-secondary/80 transition-colors group"
-                                                            >
-                                                                <div className="font-bold text-foreground mb-1 group-hover:text-accent transition-colors">
-                                                                    {service.shortTitle ?? service.title}
-                                                                </div>
-                                                                <p className="text-xs text-foreground-muted leading-relaxed line-clamp-1">
-                                                                    {service.cardDescription ?? service.description}
-                                                                </p>
-                                                            </Link>
-                                                        </NavigationMenu.Link>
-                                                    </li>
-                                                ))}
-                                                <li className="mt-2 pt-2 border-t border-border">
-                                                    <Link href="/services" className="block p-3 text-center text-xs font-bold uppercase tracking-widest text-accent hover:text-accent-hover transition-colors">
-                                                        View All Services
-                                                    </Link>
-                                                </li>
-                                            </ul>
-                                        </NavigationMenu.Content>
-                                    </NavigationMenu.Item>
-
-                                    <NavigationMenu.Item>
-                                        <Link href="/products" legacyBehavior passHref>
-                                            <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                Products
-                                            </NavigationMenu.Link>
-                                        </Link>
-                                    </NavigationMenu.Item>
-
-                                    <NavigationMenu.Item>
-                                        <Link href="/case-studies" legacyBehavior passHref>
-                                            <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                Case Studies
-                                            </NavigationMenu.Link>
-                                        </Link>
-                                    </NavigationMenu.Item>
-
-                                    <NavigationMenu.Item>
-                                        <Link href="/blog" legacyBehavior passHref>
-                                            <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                Blog
-                                            </NavigationMenu.Link>
-                                        </Link>
-                                    </NavigationMenu.Item>
-
-                                    <NavigationMenu.Item>
-                                        <Link href="/contact" legacyBehavior passHref>
-                                            <NavigationMenu.Link className="px-4 py-2 text-sm text-foreground-secondary hover:text-foreground transition-colors duration-200 rounded-lg hover:bg-background-secondary/80">
-                                                Contact
-                                            </NavigationMenu.Link>
-                                        </Link>
-                                    </NavigationMenu.Item>
-                                </NavigationMenu.List>
-
-                                <div className="perspective-[2000px] absolute top-full left-0 flex w-full justify-center mt-2">
-                                    <NavigationMenu.Viewport className="relative mt-[10px] h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-[6px] border border-border bg-background-card transition-[width,_height] duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:zoom-in-90 data-[state=closed]:zoom-out-95 sm:w-[var(--radix-navigation-menu-viewport-width)]" />
-                                </div>
-                                
-                                <div className="ml-4 pl-4 border-l border-border">
-                                    <button
-                                        onClick={handleStartProject}
-                                        className="
-                                            inline-flex items-center gap-2
-                                            px-5 py-2.5 text-sm font-semibold
-                                            bg-accent-gradient text-white rounded-button
-                                            hover:shadow-button hover:brightness-110
-                                            transition-all duration-200
-                                        "
-                                    >
-                                        Start a project
-                                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </NavigationMenu.Root>
-
-                            {/* Mobile Toggle */}
+                                <MessageCircle size={18} aria-hidden="true" />
+                            </a>
                             <button
-                                className="md:hidden p-2 text-foreground-secondary hover:text-foreground transition-colors rounded-lg"
-                                onClick={() => setIsMobileOpen(!isMobileOpen)}
-                                aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
-                                aria-expanded={isMobileOpen}
+                                type="button"
+                                onClick={() => openEstimate('Header CTA')}
+                                className="hidden items-center gap-2 whitespace-nowrap rounded-button bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-button transition-[filter] hover:brightness-110 sm:inline-flex"
                             >
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                    {isMobileOpen ? (
-                                        <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                                    ) : (
-                                        <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                                    )}
-                                </svg>
+                                Get a free estimate
+                                <ArrowRight size={15} aria-hidden="true" />
+                            </button>
+                            <button
+                                type="button"
+                                className="flex h-10 w-10 items-center justify-center rounded-lg text-foreground lg:hidden"
+                                onClick={() => setIsMobileOpen((v) => !v)}
+                                aria-expanded={isMobileOpen}
+                                aria-controls="mobile-menu"
+                                aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+                            >
+                                {isMobileOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
                             </button>
                         </div>
                     </div>
+                </div>
 
-                    {/* Mobile Menu */}
-                    <div
-                        className={`
-            md:hidden
-            fixed inset-x-0 top-[65px] bottom-0
-            bg-background
-            border-t border-border
-            transition-all duration-300 ease-out overflow-y-auto
-            ${isMobileOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'}
-          `}
-                        aria-hidden={!isMobileOpen}
+                {/* ===== Mobile drawer ===== */}
+                {isMobileOpen && (
+                    <nav
+                        id="mobile-menu"
+                        aria-label="Main"
+                        className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-hidden border-t border-border bg-background md:top-[72px] lg:hidden"
                     >
-                        <div className="px-6 py-8 space-y-2">
-                            <Link href="/" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
-                                Home
-                            </Link>
-                            <Link href="/about" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
-                                About
-                            </Link>
-                            
-                            {/* Mobile Services Dropdown */}
-                            <div>
-                                <button 
-                                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                                    className="flex items-center justify-between w-full px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200"
-                                >
-                                    Services
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`transition-transform duration-200 ${mobileServicesOpen ? 'rotate-180' : ''}`}>
-                                        <path d="M6 9l6 6 6-6" />
-                                    </svg>
-                                </button>
-                                {mobileServicesOpen && (
-                                    <div className="ml-4 space-y-1 mt-1 border-l border-border pl-4">
-                                        {services.map((service) => (
-                                            <Link 
-                                                key={service.slug} 
-                                                href={`/services/${service.slug}`}
-                                                onClick={() => setIsMobileOpen(false)}
-                                                className="block px-4 py-2 text-base text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors"
-                                            >
-                                                {service.shortTitle ?? service.title}
-                                            </Link>
-                                        ))}
-                                        <Link 
-                                            href="/services"
-                                            onClick={() => setIsMobileOpen(false)}
-                                            className="block px-4 py-2 text-sm font-bold text-accent uppercase tracking-widest"
+                        <div className="flex-1 overflow-y-auto px-6 py-2">
+                            {mobileSections.map((section) => {
+                                const open = mobileSection === section.key;
+                                return (
+                                    <div key={section.key} className="border-b border-border">
+                                        <button
+                                            type="button"
+                                            onClick={() => setMobileSection(open ? null : section.key)}
+                                            aria-expanded={open}
+                                            className="flex w-full items-center justify-between py-4 text-left text-lg font-semibold text-foreground"
                                         >
-                                            All Services
-                                        </Link>
+                                            {section.label}
+                                            <ChevronDown size={18} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                                        </button>
+                                        {open && (
+                                            <div className="pb-4">
+                                                {section.groups.map((group) => (
+                                                    <div key={group.title} className="mb-3">
+                                                        <p className="mb-1 text-xs font-semibold text-foreground-muted">{group.title}</p>
+                                                        <ul>
+                                                            {group.items.map((item) => (
+                                                                <li key={item.href}>
+                                                                    <Link
+                                                                        href={item.href}
+                                                                        aria-current={isActivePath(pathname, item.href) ? 'page' : undefined}
+                                                                        className="block rounded-lg py-2.5 text-[15px] text-foreground-secondary hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-accent"
+                                                                    >
+                                                                        {item.label}
+                                                                    </Link>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                ))}
+                                                {section.footer && (
+                                                    <Link href={section.footer.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                                                        {section.footer.label} <ArrowRight size={14} aria-hidden="true" />
+                                                    </Link>
+                                                )}
+                                            </div>
+                                        )}
                                     </div>
-                                )}
-                            </div>
-
-                            <Link href="/products" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
-                                Products
-                            </Link>
-                            <Link href="/case-studies" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
-                                Case Studies
-                            </Link>
-                            <Link href="/blog" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
-                                Blog
-                            </Link>
-                            <Link href="/contact" onClick={() => setIsMobileOpen(false)} className="block px-4 py-3 text-lg text-foreground-secondary hover:text-foreground hover:bg-background-secondary/80 rounded-lg transition-colors duration-200">
-                                Contact
-                            </Link>
-                            
-                            <div className="pt-4">
-                                <button
-                                    onClick={handleStartProject}
-                                    className="
-                                        block w-full text-center px-6 py-3 text-base font-semibold
-                                        bg-accent-gradient text-white rounded-button
-                                        hover:shadow-button
-                                    "
-                                >
-                                    Start a project
-                                </button>
-                            </div>
+                                );
+                            })}
+                            <Link href="/pricing" className="block border-b border-border py-4 text-lg font-semibold text-foreground">Pricing</Link>
                         </div>
-                    </div>
-                </nav>
+                        <div className="grid gap-3 border-t border-border bg-background px-6 py-4">
+                            <button
+                                type="button"
+                                onClick={() => openEstimate('Mobile menu CTA')}
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-button bg-accent-gradient px-5 py-3.5 font-semibold text-white"
+                            >
+                                Get a free estimate <ArrowRight size={16} aria-hidden="true" />
+                            </button>
+                            <a
+                                href={whatsappHref(WA_MESSAGE)}
+                                target="_blank"
+                                rel="noopener"
+                                onClick={() => trackEvent('whatsapp_click', { location: 'mobile_menu' })}
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-button border border-border px-5 py-3 font-semibold text-foreground"
+                            >
+                                <MessageCircle size={16} aria-hidden="true" /> WhatsApp {SITE_PHONE_DISPLAY}
+                            </a>
+                        </div>
+                    </nav>
+                )}
             </header>
         </>
     );

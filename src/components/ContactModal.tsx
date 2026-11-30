@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import ContactForm from './ContactForm';
 import Portal from './Portal';
-import { trackConversion_FormSubmit } from '@/lib/tracking';
 
 interface ContactModalProps {
     isOpen: boolean;
@@ -11,7 +10,7 @@ interface ContactModalProps {
 }
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
-    const [title, setTitle] = useState('Schedule a Consultation');
+    const [title, setTitle] = useState('Get a free project estimate');
 
     // Close on Escape and lock body scroll while the modal is open.
     useEffect(() => {
@@ -77,13 +76,10 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <div className="flex-1 min-h-0 overflow-y-auto px-6 py-6">
                         <ContactForm
                             isModal
-                            onSuccess={() => {
-                                trackConversion_FormSubmit();
-                                setTitle('Request Received');
-                            }}
+                            onSuccess={() => setTitle('Request received')}
                         />
 
-                        {title === 'Request Received' && (
+                        {title === 'Request received' && (
                             <button
                                 onClick={onClose}
                                 className="w-full mt-4 py-2.5 px-4 bg-background-card hover:bg-background-secondary border border-border text-foreground font-medium rounded-lg transition-colors"

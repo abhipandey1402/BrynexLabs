@@ -57,7 +57,7 @@ export default function SectionWrapper({
             id={id}
             aria-label={ariaLabel}
             className={`
-        py-12 md:py-16 lg:py-24
+        py-12 md:py-14 lg:py-20
         px-6 md:px-8
         ${animate ? 'section-animate' : ''}
         ${stagger ? 'stagger-children' : ''}

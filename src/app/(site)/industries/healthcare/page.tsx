@@ -8,7 +8,7 @@ import AIFeatureShowcase from '@/components/AIFeatureShowcase';
 import StartProjectButton from '@/components/StartProjectButton';
 import { BrowserFrame } from '@/components/DeviceFrame';
 import { CLINIZY, HEALTHCARE_CAPABILITIES } from '@/data/products';
-import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/industries/healthcare';
 const TITLE = 'Healthcare Software Development | Makers of Clinizy Care';
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: PATH },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: 'website' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: PATH, type: 'website' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -34,8 +35,8 @@ const builds = [
 
 const pricing = [
     { label: 'AI agent pilot', value: 'from ₹49,999', href: '/services/ai-agents-automation' },
-    { label: 'Production-ready MVP', value: 'from ₹99,999', href: '/services/ai-native-software-engineering' },
-    { label: 'Multi-tenant SaaS platform', value: 'from ₹2,49,999', href: '/services/ai-native-software-engineering' },
+    { label: 'Production-ready MVP', value: 'from ₹99,999', href: '/services/mvp-development' },
+    { label: 'Custom healthcare software', value: 'from ₹2,49,999', href: '/services/healthcare-software-development' },
 ];
 
 const faqs = [
@@ -104,10 +105,10 @@ export default function HealthcarePage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             {/* Hero */}
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-32 md:!pt-40 !pb-12 md:!pb-16">
+            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10 max-w-5xl">
-                    <Breadcrumbs className="mb-10" items={[{ label: 'Home', href: '/' }, { label: 'Healthcare' }]} />
+                    <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Healthcare' }]} />
                     <h1 className="text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl md:text-7xl">
                         Healthcare software engineering — from the team that built Clinizy
                     </h1>

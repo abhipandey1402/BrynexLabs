@@ -34,6 +34,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
 
     return (
         <>
+            <h2 className="sr-only">All articles</h2>
             {/* Category Filter */}
             <div className="flex flex-wrap items-center justify-center gap-3 mb-16 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                 {CATEGORIES.map((cat) => {
@@ -47,7 +48,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
                             className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 border ${
                                 isActive
                                     ? 'bg-accent border-accent text-white shadow-[0_0_20px_rgba(194,65,12,0.4)] scale-105'
-                                    : 'bg-background-secondary border-border/80 hover:border-accent hover:bg-background-card text-foreground-secondary hover:text-foreground'
+                                    : 'bg-background-secondary border-border hover:border-accent hover:bg-background-card text-foreground-secondary hover:text-foreground'
                             }`}
                         >
                             {cat}
@@ -57,7 +58,7 @@ export default function BlogIndexClient({ posts }: { posts: BlogPost[] }) {
             </div>
 
             {/* Post Grid — keyed by category so each switch replays a staggered fade-in */}
-            <div key={category} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            <div key={category} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filtered.length > 0 ? (
                     filtered.map((post, index) => (
                         <div

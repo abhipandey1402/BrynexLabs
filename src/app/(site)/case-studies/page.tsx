@@ -7,7 +7,7 @@ import StartProjectButton from '@/components/StartProjectButton';
 import CaseThumb from '@/components/case-studies/CaseThumb';
 import CaseIcon from '@/components/case-studies/CaseIcon';
 import { caseStudies, type CaseStudy } from '@/data/case-studies';
-import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd } from '@/lib/seo';
+import { getBreadcrumbJsonLd, getItemListJsonLd, getWebPageJsonLd, DEFAULT_OG } from '@/lib/seo';
 
 const TITLE = 'Case Studies: AI Agents & SaaS Platforms | Brynex Labs';
 const DESCRIPTION =
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: '/case-studies' },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: '/case-studies' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: '/case-studies' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -51,7 +52,7 @@ function StudyCard({ study, featured = false }: { study: CaseStudy; featured?: b
         <Link
             href={`/case-studies/${study.slug}`}
             className={`group flex overflow-hidden rounded-3xl border border-border bg-background-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card-hover ${
-                featured ? 'flex-col lg:col-span-2 lg:flex-row' : 'flex-col'
+                featured ? 'flex-col md:col-span-2 lg:col-span-3 lg:flex-row' : 'flex-col'
             }`}
         >
             <CaseThumb study={study} className={featured ? 'lg:w-[48%] lg:aspect-auto lg:min-h-[340px]' : ''} />
@@ -97,10 +98,10 @@ export default function CaseStudiesIndex() {
         <div className="pb-8">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-32 md:!pt-40 !pb-12 md:!pb-16">
+            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10 max-w-4xl">
-                    <Breadcrumbs className="mb-10" items={[{ label: 'Home', href: '/' }, { label: 'Case studies' }]} />
+                    <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Case studies' }]} />
                     <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
                         <CaseIcon name="bot" className="h-3.5 w-3.5" /> AI agents, in production
                     </span>
@@ -118,7 +119,8 @@ export default function CaseStudiesIndex() {
             </SectionWrapper>
 
             <SectionWrapper animate={false} ariaLabel="Case studies" className="!pt-4">
-                <div className="grid gap-6 lg:grid-cols-2">
+                {/* Featured study spans the row; the other three share the next row evenly. */}
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {featured && <StudyCard study={featured} featured />}
                     {rest.map((study) => (
                         <StudyCard key={study.slug} study={study} />

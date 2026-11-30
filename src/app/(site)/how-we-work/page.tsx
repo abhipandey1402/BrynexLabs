@@ -1,14 +1,18 @@
+import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
+import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 import SectionWrapper from '@/components/SectionWrapper';
 import Engagement from '@/components/sections/Engagement';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    title: 'How We Work | Agile Software Development Process | Brynex Labs',
+    twitter: twitterCard('Our Software Development Process | Brynex Labs', 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.'),
+    title: 'Our Software Development Process | Brynex Labs',
     description: 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.',
     alternates: { canonical: '/how-we-work' },
     openGraph: {
-        title: 'How We Work | Agile Software Development Process | Brynex Labs',
+        ...DEFAULT_OG,
+        title: 'Our Software Development Process | Brynex Labs',
         description: 'Our 6-phase agile software development process — from discovery and architecture to deployment and scaling.',
         url: '/how-we-work'
     }
@@ -55,11 +59,12 @@ const phases = [
 
 export default function HowWeWorkPage() {
     return (
-        <div className="pt-32 pb-16">
-            <SectionWrapper>
-                <div className="max-w-6xl mx-auto">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
+            <TopGlow />
+            <SectionWrapper animate={false} className="!pt-0">
+                <div>
                     {/* Header */}
-                    <div className="mb-24 text-center">
+                    <div className="mb-14 text-center md:mb-16">
                         <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                             <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">The Methodology</span>
@@ -74,6 +79,7 @@ export default function HowWeWorkPage() {
 
                     {/* Timeline / Phases */}
                     <div className="relative mb-32">
+                        <h2 className="sr-only">The six phases of a project</h2>
                         {/* Vertical line for desktop */}
                         <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent -translate-x-1/2" />
 
@@ -86,7 +92,7 @@ export default function HowWeWorkPage() {
                                             p-8 md:p-10 bg-background-card border border-border rounded-[40px]
                                             hover:border-accent/30 transition-all duration-300 relative group
                                         `}>
-                                            <div className="absolute top-8 right-8 text-4xl font-black text-white/5 group-hover:text-accent/10 transition-colors">
+                                            <div className="absolute top-8 right-8 text-4xl font-black text-foreground-muted transition-colors group-hover:text-accent">
                                                 {phase.number}
                                             </div>
                                             <h3 className="text-2xl font-bold text-foreground mb-4 tracking-tight">

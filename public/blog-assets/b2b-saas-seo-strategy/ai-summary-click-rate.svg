@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="pew-title pew-desc" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <title id="pew-title">How often Google searchers click a result with and without an AI summary</title>
+  <desc id="pew-desc">Two donut charts from Pew Research Center browsing data of 900 US adults in March 2025. On search pages without an AI summary, 15 percent of visits ended in a click on a traditional result. On pages with an AI summary, 8 percent of visits clicked a traditional result and 1 percent clicked a link inside the AI summary.</desc>
+  <rect x="1" y="1" width="1198" height="598" rx="16" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+
+  <text x="40" y="62" font-size="30" font-weight="700" fill="#171717">AI summaries cut clicks to regular results almost in half</text>
+  <text x="40" y="98" font-size="20" fill="#525252">Share of Google search visits that ended in a click on a traditional result</text>
+
+  <!-- Donut 1: without AI summary, 15% -->
+  <circle cx="330" cy="300" r="120" fill="none" stroke="#D4D4D4" stroke-width="44"/>
+  <circle cx="330" cy="300" r="120" fill="none" stroke="#C2410C" stroke-width="44" stroke-dasharray="113.1 753.98" transform="rotate(-90 330 300)"/>
+  <text x="330" y="320" font-size="56" font-weight="700" fill="#171717" text-anchor="middle">15%</text>
+  <text x="330" y="470" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">Without an AI summary</text>
+  <text x="330" y="502" font-size="20" fill="#525252" text-anchor="middle">15% of visits clicked a result</text>
+
+  <!-- Donut 2: with AI summary, 8% + 1% -->
+  <circle cx="870" cy="300" r="120" fill="none" stroke="#D4D4D4" stroke-width="44"/>
+  <circle cx="870" cy="300" r="120" fill="none" stroke="#C2410C" stroke-width="44" stroke-dasharray="60.32 753.98" transform="rotate(-90 870 300)"/>
+  <circle cx="870" cy="300" r="120" fill="none" stroke="#F59E0B" stroke-width="44" stroke-dasharray="7.54 753.98" stroke-dashoffset="-60.32" transform="rotate(-90 870 300)"/>
+  <text x="870" y="320" font-size="56" font-weight="700" fill="#171717" text-anchor="middle">8%</text>
+  <text x="870" y="470" font-size="22" font-weight="700" fill="#171717" text-anchor="middle">With an AI summary</text>
+  <text x="870" y="502" font-size="20" fill="#525252" text-anchor="middle">8% clicked a result; 1% (amber) clicked a summary link</text>
+
+  <text x="40" y="572" font-size="18" fill="#525252">Source: Pew Research Center, browsing data from 900 US adults, March 2025 (published 22 July 2025).</text>
+</svg>

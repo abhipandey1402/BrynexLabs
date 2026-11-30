@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { caseStudies } from '@/data/case-studies';
 import CaseStudyView from '@/components/case-studies/CaseStudyView';
-import { getBreadcrumbJsonLd, getCaseStudyArticleJsonLd, getCaseStudyImageUrl } from '@/lib/seo';
+import { getBreadcrumbJsonLd, getCaseStudyArticleJsonLd, getCaseStudyImageUrl, DEFAULT_OG } from '@/lib/seo';
 
 interface PageProps {
     params: {
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description: project.seo.metaDescription,
         alternates: { canonical: `/case-studies/${project.slug}` },
         openGraph: {
+        ...DEFAULT_OG,
             title: project.seo.title,
             description: project.seo.metaDescription,
             url: `/case-studies/${project.slug}`,

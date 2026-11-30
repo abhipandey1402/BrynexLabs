@@ -1,13 +1,17 @@
+import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import SectionWrapper from '@/components/SectionWrapper';
-import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef } from '@/lib/seo';
+import StartProjectButton from '@/components/StartProjectButton';
+import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('AI Development Company in India | Brynex Labs', 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.'),
     title: 'AI Development Company in India | Brynex Labs',
     description: 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.',
     alternates: { canonical: '/ai-development-company-in-india' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'AI Development Company in India | Brynex Labs',
         description: 'Top AI development company in India — AI agents, LLM applications, RAG systems & custom software for clients in the USA, UK, Australia & India.',
         url: '/ai-development-company-in-india',
@@ -17,9 +21,11 @@ export const metadata: Metadata = {
 
 const offerings = [
     { title: 'AI Agent Development', href: '/services/ai-agents-automation', description: 'Autonomous, tool-using AI agents built on LangChain, LangGraph, and CrewAI that automate support, operations, and data workflows end-to-end.' },
-    { title: 'RAG & LLM Applications', href: '/services/ai-agents-automation', description: 'Retrieval-Augmented Generation over your documents, tickets, and databases using Pinecone, Qdrant, and pgvector — accurate, grounded AI on your own data.' },
+    { title: 'RAG & LLM Applications', href: '/services/rag-development', description: 'Retrieval-Augmented Generation over your documents, tickets, and databases using Pinecone, Qdrant, and pgvector — accurate, grounded AI on your own data.' },
     { title: 'Custom Software & SaaS Development', href: '/services/ai-native-software-engineering', description: 'Full-cycle product engineering: multi-tenant SaaS platforms, web & mobile apps, and cloud infrastructure — built AI-first with Next.js, Python, and AWS/GCP.' },
-    { title: 'SaaS SEO & Organic Growth', href: '/services/saas-seo', description: 'Revenue-focused SEO for B2B SaaS companies — BOFU keywords, programmatic SEO, and CRO that turn organic traffic into demos and pipeline.' },
+    { title: 'Generative AI & AI Chatbots', href: '/services/generative-ai-development', description: 'LLM-powered features, copilots and website or WhatsApp chatbots built on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
+    { title: 'MVP Development', href: '/services/mvp-development', description: 'A production-ready MVP in 6–10 weeks from ₹99,999, fixed scope, built by senior engineers and ready for real users.' },
+    { title: 'Healthcare Software Development', href: '/services/healthcare-software-development', description: 'HMS, EMR and clinic software from the team that built and runs Clinizy Care: multi-tenant, DPDP-aware and WhatsApp-ready.' },
 ];
 
 const reasons = [
@@ -77,28 +83,53 @@ const jsonLd = {
 
 export default function AIDevelopmentCompanyIndiaPage() {
     return (
-        <div className="pt-32 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper>
-                {/* Hero */}
-                <div className="max-w-3xl mb-20">
+            <SectionWrapper animate={false} className="!pt-0">
+                {/* Hero: pitch left, facts right */}
+                <div className="mb-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-7">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        AI Development Company in <span className="text-accent">India</span>, Trusted Globally
+                        AI Development Company in <span className="text-accent">India</span>, for Teams Worldwide
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
                         Brynex Labs builds production-grade AI agents, LLM applications, and custom software from India for startups and enterprises in the USA, UK, Australia, and India — senior engineers, fixed-scope pricing, and full IP ownership.
                     </p>
                     <div className="flex flex-wrap gap-4">
-                        <Link href="/contact" className="inline-flex items-center px-8 py-4 rounded-full bg-accent text-white font-bold hover:opacity-90 transition-opacity">
-                            Get a Free Consultation
+                        <StartProjectButton source="AI Dev India Hero" label="Get a free estimate" />
+                        <Link href="/pricing" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
+                            See pricing
                         </Link>
                         <Link href="/case-studies" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
-                            See Our Results
+                            See our work
                         </Link>
                     </div>
+                
+                    </div>
+                    <section aria-labelledby="india-glance" className="lg:col-span-5">
+                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                            <h2 id="india-glance" className="text-sm font-semibold text-accent">At a glance</h2>
+                            <dl className="mt-4 divide-y divide-border">
+                                {[
+                                    ['Based in', 'India, working with teams worldwide'],
+                                    ['Team', '5+ senior engineers, 4+ years average experience'],
+                                    ['AI agent pilot', 'from ₹49,999 + GST, live in 2–4 weeks'],
+                                    ['MVP', 'from ₹99,999 + GST, live in 6–10 weeks'],
+                                    ['International teams', 'USD invoicing, 3–5 hours US/UK overlap'],
+                                    ['Response', 'Reply within 2 hours, every day 8 am–11 pm IST'],
+                                ].map(([k, v]) => (
+                                    <div key={k} className="grid grid-cols-5 gap-4 py-3 text-[15px]">
+                                        <dt className="col-span-2 text-foreground-secondary">{k}</dt>
+                                        <dd className="col-span-3 font-medium text-foreground">{v}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </div>
+                    </section>
                 </div>
 
                 {/* What we build */}
@@ -132,11 +163,11 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 </div>
 
                 {/* FAQs */}
-                <div className="mb-20 max-w-3xl">
+                <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
                         Frequently Asked <span className="text-accent">Questions</span>
                     </h2>
-                    <div className="space-y-6">
+                    <div className="grid gap-5 lg:grid-cols-2">
                         {faqs.map((faq) => (
                             <div key={faq.q} className="p-6 bg-background-secondary border border-border rounded-xl">
                                 <h3 className="font-bold text-lg text-foreground mb-2">{faq.q}</h3>
@@ -154,9 +185,9 @@ export default function AIDevelopmentCompanyIndiaPage() {
                     <p className="text-foreground-secondary text-lg max-w-2xl mx-auto mb-8">
                         Free discovery call, fixed-scope proposal within 72 hours, and a team that ships to production — not just prototypes.
                     </p>
-                    <Link href="/contact" className="inline-flex items-center px-8 py-4 rounded-full bg-accent text-white font-bold hover:opacity-90 transition-opacity">
-                        Start Your Project
-                    </Link>
+                    <div className="flex justify-center">
+                        <StartProjectButton source="AI Dev India Footer" label="Start your project" />
+                    </div>
                 </div>
             </SectionWrapper>
         </div>

@@ -1,7 +1,9 @@
+import TopGlow from '@/components/TopGlow';
+import { whatsappHref, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SUPPORT_HOURS_SCHEMA } from '@/data/site';
 import { Metadata } from 'next';
 import SectionWrapper from '@/components/SectionWrapper';
 import ContactForm from '@/components/ContactForm';
-import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, SITE_EMAIL } from '@/lib/seo';
+import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, SITE_EMAIL, DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 const contactJsonLd = {
     '@context': 'https://schema.org',
@@ -10,7 +12,7 @@ const contactJsonLd = {
             type: 'ContactPage',
             name: 'Contact Brynex Labs',
             description:
-                'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs replies within 6 business hours.',
+                'Get a free consultation for AI agents, custom software, MVPs or SaaS products. Brynex Labs replies within 2 hours.',
             path: '/contact',
         }),
         {
@@ -20,6 +22,8 @@ const contactJsonLd = {
                 '@type': 'ContactPoint',
                 contactType: 'sales',
                 email: SITE_EMAIL,
+                telephone: SITE_PHONE_E164,
+                hoursAvailable: SUPPORT_HOURS_SCHEMA,
                 areaServed: ['US', 'IN', 'GB', 'AU', 'CA'],
                 availableLanguage: ['English', 'Hindi'],
             },
@@ -32,24 +36,27 @@ const contactJsonLd = {
 };
 
 export const metadata: Metadata = {
+    twitter: twitterCard('Contact Brynex Labs | Hire AI & Software Development Experts', 'Get a free consultation for AI agents, custom software, MVPs or SaaS products. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.'),
     title: 'Contact Brynex Labs | Hire AI & Software Development Experts',
-    description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. Brynex Labs serves the USA, India & worldwide — reply within 6 business hours.',
+    description: 'Get a free consultation for AI agents, custom software, MVPs or SaaS products. Brynex Labs serves the USA, India & worldwide — reply within 2 hours.',
     alternates: { canonical: '/contact' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'Contact Brynex Labs | Hire AI & Software Development Experts',
-        description: 'Get a free consultation for AI agent development, custom software, or SaaS SEO. We respond within 6 business hours.',
+        description: 'Get a free consultation for AI agents, custom software, MVPs or SaaS products. We respond within 2 hours.',
         url: '/contact'
     }
 };
 
 export default function ContactPage() {
     return (
-        <div className="pt-32 pb-16">
+        <div className="relative isolate pt-24 md:pt-28 pb-16">
+            <TopGlow />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
             />
-            <SectionWrapper>
+            <SectionWrapper animate={false} className="!pt-0">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
                     {/* Content Column */}
                     <div>
@@ -63,7 +70,7 @@ export default function ContactPage() {
                         <div className="space-y-10">
                             {/* Email */}
                             <div className="group">
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Email Us</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Email Us</p>
                                 <a 
                                     href="mailto:hello@brynex.in" 
                                     className="text-2xl md:text-3xl font-bold text-foreground hover:text-accent transition-colors underline decoration-accent/30 underline-offset-8"
@@ -72,18 +79,32 @@ export default function ContactPage() {
                                 </a>
                             </div>
 
+                            {/* Phone / WhatsApp */}
+                            <div>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Call or WhatsApp</p>
+                                <a
+                                    href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="text-2xl md:text-3xl font-bold text-foreground hover:text-accent transition-colors underline decoration-accent/30 underline-offset-8"
+                                >
+                                    {SITE_PHONE_DISPLAY}
+                                </a>
+                                <p className="text-foreground-secondary mt-2">Talk directly to an engineer, every day from 8 am to 11 pm IST.</p>
+                            </div>
+
                             {/* Response Time */}
                             <div>
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Response Time</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Response Time</p>
                                 <p className="text-2xl font-bold text-foreground">
-                                    Within 4-6 business hours
+                                    Within 2 hours
                                 </p>
-                                <p className="text-foreground-secondary mt-1">We value your time as much as our engineering cycles.</p>
+                                <p className="text-foreground-secondary mt-1">Every day from 8 am to 11 pm IST, from a senior engineer, with a ballpark estimate where we can.</p>
                             </div>
 
                             {/* Location */}
                             <div>
-                                <h3 className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Office</h3>
+                                <p className="text-sm font-bold text-foreground-muted uppercase tracking-widest mb-3">Office</p>
                                 <p className="text-2xl font-bold text-foreground">
                                     Remote-First
                                 </p>
@@ -108,7 +129,8 @@ export default function ContactPage() {
                     <div className="relative">
                         <div className="absolute -inset-4 bg-accent/5 blur-3xl rounded-full opacity-50" />
                         <div className="relative bg-background-card border border-border p-8 md:p-10 rounded-3xl shadow-2xl">
-                            <h2 className="text-2xl font-bold text-foreground mb-8">Tell us about your project</h2>
+                            <h2 className="text-2xl font-bold text-foreground mb-2">Get a free project estimate</h2>
+                            <p className="text-sm text-foreground-secondary mb-7">Takes 30 seconds. We reply within 2 hours, every day from 8 am to 11 pm IST.</p>
                             <ContactForm />
                         </div>
                     </div>

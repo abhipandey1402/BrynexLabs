@@ -1,12 +1,16 @@
+import TopGlow from '@/components/TopGlow';
 import SectionWrapper from '@/components/SectionWrapper';
+import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+    twitter: twitterCard('Privacy Policy | Brynex Labs', 'Learn how Brynex Labs collects, uses, and protects your personal data. Our commitment to privacy and data security for our clients and visitors.'),
     title: 'Privacy Policy | Brynex Labs',
     description: 'Learn how Brynex Labs collects, uses, and protects your personal data. Our commitment to privacy and data security for our clients and visitors.',
     alternates: { canonical: '/privacy' },
     openGraph: {
+        ...DEFAULT_OG,
         title: 'Privacy Policy | Brynex Labs',
         description: 'Learn how Brynex Labs collects, uses, and protects your personal data. Our commitment to privacy and data security for our clients and visitors.',
         url: '/privacy'
@@ -15,11 +19,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
     return (
-        <div className="pt-32 pb-24">
-            <SectionWrapper>
+        <div className="relative isolate pt-24 md:pt-28 pb-24">
+            <TopGlow />
+            <SectionWrapper animate={false} className="!pt-0">
                 <div className="max-w-4xl mx-auto">
                     {/* Header */}
-                    <div className="mb-16 border-b border-border pb-12">
+                    <div className="mb-10 border-b border-border pb-8">
                         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
                             Privacy Policy
                         </h1>
@@ -30,7 +35,7 @@ export default function PrivacyPage() {
                         </div>
                     </div>
 
-                    <div className="prose prose-invert prose-lg max-w-none">
+                    <div className="prose prose-lg max-w-none dark:prose-invert">
                         <section className="mb-12">
                             <h2 className="text-2xl font-bold text-foreground mb-4">1. Introduction</h2>
                             <p className="text-foreground-secondary leading-relaxed mb-6">
@@ -109,7 +114,7 @@ export default function PrivacyPage() {
                                     { title: 'Erasure', desc: 'The right to request that we erase your personal data, under certain conditions.' },
                                     { title: 'Restriction', desc: 'The right to request that we restrict the processing of your personal data.' },
                                 ].map((right) => (
-                                    <div key={right.title} className="flex gap-4 p-4 border border-border rounded-xl bg-white/[0.02]">
+                                    <div key={right.title} className="flex gap-4 p-4 border border-border rounded-xl bg-background-card">
                                         <span className="font-bold text-accent min-w-[120px]">{right.title}</span>
                                         <span className="text-foreground-secondary">{right.desc}</span>
                                     </div>

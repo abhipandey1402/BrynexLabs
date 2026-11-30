@@ -8,7 +8,7 @@ import AIFeatureShowcase from '@/components/AIFeatureShowcase';
 import StartProjectButton from '@/components/StartProjectButton';
 import { BrowserFrame, PhoneFrame } from '@/components/DeviceFrame';
 import { CLINIZY, type Screenshot } from '@/data/products';
-import { absoluteUrl, getBreadcrumbJsonLd, organizationRef, SITE_URL } from '@/lib/seo';
+import { absoluteUrl, getBreadcrumbJsonLd, organizationRef, SITE_URL, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/products/clinizy-care';
 const TITLE = 'How We Built Clinizy Care | Hospital Software by Brynex Labs';
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: PATH },
-    openGraph: { title: TITLE, description: DESCRIPTION, url: PATH, type: 'article' },
+    openGraph: {
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: PATH, type: 'article' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
@@ -144,17 +145,17 @@ export default function ClinizyCareProductPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             {/* Hero */}
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-32 md:!pt-40 !pb-12">
+            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10">
                     <Breadcrumbs
-                        className="mb-10"
+                        className="mb-6 md:mb-8"
                         items={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products' }, { label: 'Clinizy Care' }]}
                     />
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
                         <div className="lg:col-span-6">
                             <ClinizyLogo className="w-[190px]" />
-                            <h1 className="mt-8 text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+                            <h1 className="mt-6 text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl md:text-6xl">
                                 How we built Clinizy Care
                             </h1>
                             <p className="mt-6 text-lg leading-relaxed text-foreground-secondary md:text-xl">

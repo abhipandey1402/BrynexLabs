@@ -34,25 +34,19 @@ export const trackEvent = (eventName: string, params?: Record<string, any>) => {
  * High-Level Conversion Shortcuts
  */
 
+let lastCtaSource: string | undefined;
+
+/** The CTA that most recently opened the lead form (stored on the lead). */
+export const getLastCtaSource = (): string | undefined => lastCtaSource;
+
 export const trackConversion_StartProjectClick = (source: string) => {
-    trackEvent('conversion', {
-        send_to: 'AW-PROJ', // Optional: Specific Google Ads conversion label if run later
-        event_category: 'engagement',
-        event_label: 'Start Project Click',
-        button_location: source
-    });
-    // Meta Mapping
-    trackEvent('Lead', { content_name: 'Start Project Triggered', content_category: source });
+    lastCtaSource = source;
+    // A click is intent, not a lead: the lead events fire from ContactForm on submit.
+    trackEvent('cta_click', { cta: source, page: typeof window !== 'undefined' ? window.location.pathname : undefined });
 };
 
-export const trackConversion_FormSubmit = () => {
-    trackEvent('generate_lead', {
-        event_category: 'form',
-        event_label: 'Contact Form Successfully Submitted'
-    });
-    // Meta Mapping
-    trackEvent('Contact', { content_name: 'Contact Modal Completed' });
-};
+/** @deprecated ContactForm fires generate_lead itself; kept as a no-op for old call sites. */
+export const trackConversion_FormSubmit = () => {};
 
 export const trackConversion_ServiceView = (serviceName: string) => {
     trackEvent('view_service', {

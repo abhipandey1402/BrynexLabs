@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="mt-title mt-desc">
+  <title id="mt-title">Multi-tenant hospital management system architecture used in Clinizy Care</title>
+  <desc id="mt-desc">Architecture diagram. Requests come from staff in the browser, a public booking page that resolves the clinic from its slug, and a waiting-room display that resolves it from a display token. Each request passes auth middleware that verifies an RS256 JWT and validates the tenant id with Zod, then runWithTenant stores the clinic in Node's AsyncLocalStorage for the whole request. The 11 product modules call the database through a Mongoose tenant guard that adds a tenantId filter to every find, update, delete, count and aggregate, fails closed when no tenant is present and caps queries at 30 seconds. All clinics share one MongoDB database on AWS ap-south-1 in Mumbai, with tenantId-first indexes. Side effects go to AWS SQS queues with dead-letter queues, drained by a separate worker that sends WhatsApp, SMS, email and PDFs. Cross-tenant jobs must opt out with an explicit flag. Source: Clinizy Care codebase, November 2026.</desc>
+  <defs>
+    <marker id="mt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#525252"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="738" rx="20" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+    <text x="40" y="58" font-size="28" font-weight="700" fill="#171717">One shared database, one tenant per request</text>
+    <text x="40" y="90" font-size="19" fill="#525252">How a request in Clinizy Care stays inside one clinic, from the browser to MongoDB</text>
+
+    <!-- Column labels -->
+    <text x="40" y="132" font-size="18" font-weight="700" fill="#C2410C">REQUEST SOURCE</text>
+    <text x="330" y="132" font-size="18" font-weight="700" fill="#C2410C">API (NODE.JS)</text>
+    <text x="840" y="132" font-size="18" font-weight="700" fill="#C2410C">DATA AND SIDE EFFECTS</text>
+
+    <!-- Left: sources -->
+    <rect x="40" y="148" width="250" height="84" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="56" y="180" font-weight="700">Staff in the browser</tspan>
+      <tspan x="56" y="206">signed-in session (JWT)</tspan>
+    </text>
+    <rect x="40" y="250" width="250" height="84" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="56" y="282" font-weight="700">Public booking page</tspan>
+      <tspan x="56" y="308">clinic from its slug</tspan>
+    </text>
+    <rect x="40" y="352" width="250" height="84" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="56" y="384" font-weight="700">Waiting-room display</tspan>
+      <tspan x="56" y="410">clinic from display token</tspan>
+    </text>
+    <line x1="290" y1="190" x2="326" y2="190" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>
+    <path d="M290 292 H310 V200" fill="none" stroke="#525252" stroke-width="2"/>
+    <path d="M290 394 H310 V292" fill="none" stroke="#525252" stroke-width="2"/>
+
+    <!-- Middle: request pipeline -->
+    <rect x="330" y="148" width="460" height="84" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="348" y="180" font-weight="700">1. Auth middleware</tspan>
+      <tspan x="348" y="206">RS256 JWT verified; tenant id checked by Zod</tspan>
+    </text>
+    <line x1="560" y1="232" x2="560" y2="246" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>
+    <rect x="330" y="250" width="460" height="84" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="348" y="282" font-weight="700">2. runWithTenant(tid)</tspan>
+      <tspan x="348" y="308">AsyncLocalStorage holds the clinic per request</tspan>
+    </text>
+    <line x1="560" y1="334" x2="560" y2="348" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>
+    <rect x="330" y="352" width="460" height="84" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="348" y="384" font-weight="700">3. 11 modules</tspan>
+      <tspan x="348" y="410">OPD, billing, pharmacy, IPD, lab, Rx and more</tspan>
+    </text>
+    <line x1="560" y1="436" x2="560" y2="450" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>
+    <rect x="330" y="454" width="460" height="132" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="3"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="348" y="486" font-weight="700">4. Mongoose tenant guard</tspan>
+      <tspan x="348" y="512">Adds { tenantId } to every find, update,</tspan>
+      <tspan x="348" y="536">delete, count and aggregate</tspan>
+      <tspan x="348" y="566" font-weight="700" fill="#C2410C">No tenant: matches nothing (fails closed)</tspan>
+    </text>
+
+    <!-- Right: queues -->
+    <rect x="840" y="148" width="320" height="120" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="860" y="178" font-weight="700">AWS SQS + dead-letter</tspan>
+      <tspan x="860" y="203">queues; a separate worker</tspan>
+      <tspan x="860" y="228">sends WhatsApp, SMS,</tspan>
+      <tspan x="860" y="253">email and PDFs</tspan>
+    </text>
+    <path d="M790 394 H812 V208 H836" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>
+
+    <!-- Right: DB -->
+    <rect x="840" y="290" width="320" height="296" rx="16" fill="#FAFAFA" stroke="#525252" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="860" y="324" font-weight="700">Shared MongoDB</tspan>
+      <tspan x="860" y="350" fill="#525252">AWS ap-south-1 (Mumbai)</tspan>
+    </text>
+    <rect x="860" y="368" width="280" height="44" rx="8" fill="#F59E0B"/>
+    <text x="876" y="397" font-size="18" fill="#171717">Clinic A docs · tenantId A</text>
+    <rect x="860" y="422" width="280" height="44" rx="8" fill="#D4D4D4"/>
+    <text x="876" y="451" font-size="18" fill="#171717">Clinic B docs · tenantId B</text>
+    <rect x="860" y="476" width="280" height="44" rx="8" fill="#D4D4D4"/>
+    <text x="876" y="505" font-size="18" fill="#171717">Clinic C docs · tenantId C</text>
+    <text x="860" y="560" font-size="18" fill="#525252">tenantId-first indexes</text>
+    <line x1="790" y1="520" x2="836" y2="520" stroke="#C2410C" stroke-width="3" marker-end="url(#mt-arrow)"/>
+
+    <!-- Bottom strip -->
+    <rect x="40" y="610" width="1120" height="64" rx="10" fill="#171717"/>
+    <text x="60" y="649" font-size="19" fill="#FFFFFF"><tspan font-weight="700">Cross-tenant work opts out explicitly:</tspan> scheduled jobs and the admin console set a flag.</text>
+
+    <text x="40" y="712" font-size="18" fill="#525252">Source: Clinizy Care codebase, Nov 2026 (138 of 171 data models use the tenant-scoped schema factory).</text>
+  </g>
+</svg>

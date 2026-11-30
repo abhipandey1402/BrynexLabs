@@ -284,7 +284,7 @@ function Bubble({ from, children, delay, meta }: { from: 'patient' | 'agent'; ch
                 style={agent ? { backgroundColor: `${GREEN}1F` } : undefined}
             >
                 {children}
-                {meta && <span className="mt-0.5 block text-right text-[10px] text-foreground-muted">{meta}</span>}
+                {meta && <span className="mt-0.5 block text-right text-[10px] text-foreground-secondary">{meta}</span>}
             </div>
         </div>
     );

@@ -1,7 +1,10 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import StickyCTA from '@/components/StickyCTA';
+import WhatsAppFAB from '@/components/WhatsAppFAB';
+import RouteChangeHandler from '@/components/RouteChangeHandler';
 import { getOrganizationJsonLd } from '@/lib/seo';
+
 
 /**
  * Public website chrome. Admin routes (/super-admin, served as
@@ -22,11 +25,15 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
             <Navbar />
 
-            <main id="main-content" role="main">
+            <main id="main-content" role="main" tabIndex={-1} className="outline-none">
                 {children}
             </main>
 
-            <StickyCTA />
+            <RouteChangeHandler />
+            <aside aria-label="Quick contact">
+                <StickyCTA />
+                <WhatsAppFAB />
+            </aside>
             <Footer />
         </>
     );

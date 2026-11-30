@@ -255,9 +255,9 @@ const baseStudies: CaseStudy[] = [
         clientName: 'Clinizy Care (in-house product)',
         industry: 'Healthcare SaaS · Our own product',
         summary:
-            'Clinizy Care is the hospital management software Brynex Labs builds and runs for India\'s clinics, nursing homes and small hospitals. We own it end to end: eleven modules on one patient record, 24 built-in automations, WhatsApp built in, AI clinical notes in early access, and a full interface in English, Hindi and Hinglish.',
+            'Clinizy Care is the hospital management software Brynex Labs builds and runs for India\'s clinics, nursing homes and small hospitals. We own it end to end: eleven modules on one patient record, 24 built-in automations, WhatsApp built in, SayRx AI voice prescriptions live as an add-on, and a full interface in English, Hindi and Hinglish.',
         seo: {
-            title: 'Clinizy Care Case Study: Building Our Own Hospital SaaS | Brynex Labs',
+            title: 'Clinizy Care Case Study: Building a Hospital SaaS',
             metaDescription:
                 'How Brynex Labs built and runs Clinizy Care, an AI-powered, multi-tenant hospital SaaS for Indian clinics: 11 modules, 24 automations, 3 languages.',
         },
@@ -405,7 +405,7 @@ const baseStudies: CaseStudy[] = [
         summary:
             'RegorTalent is an AI-powered interviewing and ATS platform. Brynex Labs built it end to end — the recruiter and candidate apps, the backend and APIs, the AI agents that screen, match, and interview candidates, and the cloud it all runs on — plus an Atlassian support system that cut resolution time 30% and support costs 70%.',
         seo: {
-            title: 'RegorTalent Case Study: AI Interviewing & ATS Platform | Brynex Labs',
+            title: 'RegorTalent Case Study: AI Interviewing & ATS',
             metaDescription:
                 'How Brynex Labs built RegorTalent end to end: an AI interviewing and ATS platform spanning frontend, backend, AI agents and cloud.',
         },
@@ -559,7 +559,7 @@ const baseStudies: CaseStudy[] = [
         summary:
             'ExamPapers set out to replace slow, manual test creation with AI. Brynex Labs helped build an end-to-end platform that generates full mock exams from source material and gives learners instant, topic-level feedback — designed to hold up when demand spikes at exam time.',
         seo: {
-            title: 'ExamPapers Case Study: End-to-End AI Exam-Prep Platform | Brynex Labs',
+            title: 'ExamPapers Case Study: AI Exam-Prep Platform',
             metaDescription:
                 'How Brynex Labs built ExamPapers, an end-to-end AI platform that generates full mock exams with instant, topic-level feedback.',
         },

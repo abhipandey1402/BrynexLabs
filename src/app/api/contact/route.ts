@@ -4,6 +4,13 @@ import { contactEmailTemplate } from '@/lib/templates/contact-email';
 import { saveSubmission, recordEmailResult } from '@/lib/contactStore';
 import { deriveCountry, emailMeta, computeLeadScore } from '@/lib/leadEnrichment';
 import { isDbConfigured } from '@/lib/mongodb';
+import { LEAD_NEEDS, LEAD_BUDGETS, LEAD_TIMELINES } from '@/data/site';
+
+/** Accept only known option values; return the human label for emails. */
+function option(list: { value: string; label: string }[], raw: unknown): { value?: string; label?: string } {
+    const found = typeof raw === 'string' ? list.find((o) => o.value === raw) : undefined;
+    return found ? { value: found.value, label: found.label } : {};
+}
 
 export const runtime = 'nodejs';
 
@@ -39,6 +46,15 @@ export async function POST(request: Request) {
     const projectDetails = cap(body.projectDetails, 5000);
     const timezone = cap(body.timezone, 60) || 'Unknown';
     const sourcePath = cap(body.source, 200);
+    const ctaSource = cap(body.ctaSource, 80);
+    const need = option(LEAD_NEEDS, body.need);
+    const budget = option(LEAD_BUDGETS, body.budget);
+    const timeline = option(LEAD_TIMELINES, body.timeline);
+
+    // Honeypot: real visitors never see or fill this field. Pretend success.
+    if (cap(body.website, 200)) {
+        return NextResponse.json({ success: true });
+    }
 
     // First-touch marketing attribution (client-captured) + geo (edge headers).
     const attribution = (body.attribution ?? {}) as Record<string, unknown>;
@@ -49,6 +65,7 @@ export async function POST(request: Request) {
     const utmContent = cap(attribution.utmContent, 160);
     const referrer = cap(attribution.referrer, 300);
     const landingPage = cap(attribution.landingPage, 200);
+    const gclid = cap(attribution.gclid, 200);
 
     // Geo: Vercel edge headers, with phone/timezone fallbacks for country.
     const headerCountry = cap(request.headers.get('x-vercel-ip-country'), 8);
@@ -80,11 +97,14 @@ export async function POST(request: Request) {
         sessionSeconds,
         sourcePath: sourcePath || undefined,
         landingPage: landingPage || undefined,
-        hasUtm: Boolean(utmSource),
+        hasUtm: Boolean(utmSource || gclid),
         country,
+        budget: budget.value,
+        timeline: timeline.value,
     });
 
-    if (!name || !email || !date || !time) {
+    // The call slot is optional now: name + email is enough to be a lead.
+    if (!name || !email) {
         return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -99,9 +119,14 @@ export async function POST(request: Request) {
                 name,
                 email,
                 phone: phone || undefined,
-                preferredDate: date,
-                preferredTime: time,
+                preferredDate: date || undefined,
+                preferredTime: time || undefined,
                 timezone,
+                need: need.value,
+                budget: budget.value,
+                timeline: timeline.value,
+                ctaSource: ctaSource || undefined,
+                gclid: gclid || undefined,
                 projectDetails: projectDetails || undefined,
                 sourcePath: sourcePath || undefined,
                 userAgent: request.headers.get('user-agent')?.slice(0, 300) ?? undefined,
@@ -139,11 +164,20 @@ export async function POST(request: Request) {
         time,
         details: projectDetails,
         timezone,
+        need: need.label,
+        budget: budget.label,
+        timeline: timeline.label,
+        sourcePath,
+        landingPage,
+        ctaSource,
+        country,
+        leadScore,
+        kind: 'new',
     });
 
     const result = await emailService.sendMailWithRetry({
         to: NOTIFY_EMAIL,
-        subject: `New Consultation Request from ${name}`,
+        subject: `New lead (${leadScore}/100): ${name}${need.label ? ` · ${need.label}` : ''}`,
         html: emailHtml,
         replyTo: email,
     });
@@ -159,7 +193,7 @@ export async function POST(request: Request) {
     // The submission is stored — succeed even if the notification email failed
     // after all retries; the admin panel shows it as failed with a retry action.
     if (submissionId || result.ok) {
-        return NextResponse.json({ success: true });
+        return NextResponse.json({ success: true, id: submissionId });
     }
 
     console.error('[contact] No DB and email failed after retries:', result.error);

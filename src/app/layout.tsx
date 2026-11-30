@@ -14,16 +14,16 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL('https://brynex.in'),
   title: {
-    default: 'Brynex Labs | AI & SaaS Product Studio — Makers of Clinizy Care',
+    default: 'AI & Software Development Company in India | Brynex Labs',
     template: '%s',
   },
   description:
-    'Brynex Labs is an AI & SaaS product studio from India. We build and run Clinizy Care, and ship AI agents, SaaS platforms & SEO for founders worldwide.',
+    'Brynex Labs builds AI agents, RAG & LLM apps, SaaS products and MVPs for startups in India, the USA & UK. Senior engineers, pilots from ₹49,999, full IP.',
   applicationName: 'Brynex Labs',
   openGraph: {
-    title: 'Brynex Labs | AI & SaaS Product Studio — Makers of Clinizy Care',
+    title: 'AI & Software Development Company in India | Brynex Labs',
     description:
-      'We build our own products, then we build yours. The team behind Clinizy Care ships AI agents, SaaS platforms and SEO for founders worldwide.',
+      'Senior engineers who build AI agents, LLM apps, SaaS products and MVPs, and run their own live SaaS. Fixed-scope pilots from ₹49,999.',
     type: 'website',
     url: 'https://brynex.in',
     locale: 'en_US',
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     site: '@brynexlabs',
-    title: 'Brynex Labs | AI & SaaS Product Studio — Makers of Clinizy Care',
+    title: 'AI & Software Development Company in India | Brynex Labs',
     description:
-      'We build our own products, then we build yours. The team behind Clinizy Care ships AI agents, SaaS platforms and SEO for founders worldwide.',
+      'Senior engineers who build AI agents, LLM apps, SaaS products and MVPs, and run their own live SaaS. Fixed-scope pilots from ₹49,999.',
   },
   robots: {
     index: true,

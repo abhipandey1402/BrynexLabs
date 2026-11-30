@@ -82,7 +82,7 @@ export default async function AdminDashboard() {
                     {staticPosts.map((post) => {
                         const overridden = dbSlugs.has(post.slug);
                         return (
-                            <div key={post.slug} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border/60 bg-background-secondary/30 px-5 py-3.5">
+                            <div key={post.slug} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-background-secondary/30 px-5 py-3.5">
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2.5">
                                         <p className={`font-bold truncate ${overridden ? 'text-foreground-muted line-through decoration-border' : 'text-foreground-secondary'}`}>{post.title}</p>
