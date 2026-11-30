@@ -31,7 +31,7 @@ export default function Engagement() {
     return (
         <SectionWrapper id="engagement" ariaLabel="Ways to work with us">
             <SectionHeader
-                title="Ways to work with us"
+                title="Pricing and ways to work with us"
                 intro="Pick the model that fits your stage. Not sure? The free scoping call will tell you."
                 action={{ label: 'Estimate your project', href: '/tools/software-cost-estimator' }}
             />

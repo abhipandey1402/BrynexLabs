@@ -7,20 +7,13 @@ import ContactModal from '../ContactModal';
 import AgentRun from '../hero/AgentRun';
 import { trackConversion_StartProjectClick } from '@/lib/tracking';
 
-/** Real shipped work, shown as the proof row under the hero. */
-const SHIPPED = [
-    { name: 'Clinizy Care', what: 'Hospital software we build and run', href: '/case-studies/clinizy-care' },
-    { name: 'RegorTalent', what: 'AI interviewing and hiring platform', href: '/case-studies/regortalent-ai-recruitment-platform' },
-    { name: 'ExamPapers', what: 'AI exam-prep and mock-test platform', href: '/case-studies/exampapers-ai-exam-prep-platform' },
-];
-
 const TRUST = ['Fixed price, agreed up front', 'You own all the code', 'A senior engineer replies within 2 hours'];
 
 export default function Hero() {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
-        <section id="hero" aria-label="Hero" className="relative isolate overflow-hidden px-5 pb-12 pt-28 sm:px-6 md:px-8 md:pb-16 md:pt-32">
+        <section id="hero" aria-label="Hero" className="relative isolate overflow-hidden px-5 pb-16 pt-28 sm:px-6 md:px-8 md:pb-24 md:pt-32">
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
             {/* Backdrop: a faint engineering grid and a slow warm aura. Decorative. */}
@@ -89,27 +82,6 @@ export default function Hero() {
                 <AgentRun />
             </div>
 
-            {/* Proof row: products we have shipped. */}
-            <section aria-labelledby="shipped-heading" className="mx-auto mt-16 max-w-[68rem] md:mt-20">
-                <h2 id="shipped-heading" className="text-center text-sm font-medium tracking-normal text-foreground-muted">
-                    In production today
-                </h2>
-                <ul className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
-                    {SHIPPED.map((item) => (
-                        <li key={item.name} className="bg-background-card">
-                            <Link href={item.href} className="group flex h-full items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-background-card-hover">
-                                <span>
-                                    <span className="block font-semibold text-foreground transition-colors group-hover:text-accent">{item.name}</span>
-                                    <span className="block text-sm text-foreground-secondary">{item.what}</span>
-                                </span>
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
-                                    <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </section>
         </section>
     );
 }

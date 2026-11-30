@@ -7,6 +7,8 @@ import HowWeWork from '@/components/sections/HowWeWork';
 import Engagement from '@/components/sections/Engagement';
 import FAQ, { type FAQItem } from '@/components/sections/FAQ';
 import FinalCTA from '@/components/sections/FinalCTA';
+import Work from '@/components/sections/Work';
+import Guides from '@/components/sections/Guides';
 import { Metadata } from 'next';
 import { getWebSiteJsonLd, DEFAULT_OG } from '@/lib/seo';
 
@@ -67,15 +69,19 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {/* The story a buyer follows: what we do, proof it works, what we build,
+          how a project runs, what it costs, the product we run ourselves,
+          why us, their remaining questions, deeper reading, then the ask. */}
       <Hero />
+      <Work />
       <Services />
       <HowWeWork />
       <Engagement />
+      <ProductsBand />
       <Comparison />
       <Positioning />
-      {/* Our own product, as proof of what we build, after the client story. */}
-      <ProductsBand />
       <FAQ faqs={homeFaqs} />
+      <Guides />
       <FinalCTA />
     </>
   );
