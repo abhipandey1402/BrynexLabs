@@ -182,7 +182,7 @@ export default {
 <p>We are an <a href="/ai-development-company-in-india">AI and software development company in India</a>, founded in 2023, so here is how we measure up against our own checklist. Judge us the way you would judge anyone else.</p>
 <h3>Where we have evidence</h3>
 <ul>
-<li><strong>Production work:</strong> we build and run Clinizy Care, hospital management software for Indian clinics with 11 modules and 24 live automations, sold publicly at clinizy.in. The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> labels every AI feature as live, early access or roadmap. Client builds include RegorTalent, ExamPapers and an anonymised five-product healthcare AI platform.</li>
+<li><strong>Production work:</strong> we build and run Clinizy Care, hospital management software for Indian clinics with 11 modules and 24 live automations, sold publicly at clinizy.in. The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> labels every AI feature as live or roadmap. Client builds include RegorTalent, ExamPapers and an anonymised five-product healthcare AI platform.</li>
 <li><strong>Evaluation:</strong> every AI agent pilot includes an evaluation suite and guardrails.</li>
 <li><strong>Ownership and cost:</strong> full code and IP ownership, with code in your repository from day one. Our prices are published (pilots from ₹49,999, production agent systems from ₹1,49,999, GST extra), and running costs are billed at cost.</li>
 <li><strong>Seniority:</strong> 5+ senior engineers with 4+ years' average experience; the people who scope the work build it.</li>

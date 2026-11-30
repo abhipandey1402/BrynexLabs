@@ -140,7 +140,7 @@ export default {
 <p>Clinizy Care is where we test patterns before we sell them. Two lessons carry straight into RAG work:</p>
 <ul>
 <li><strong>Let the database answer numbers.</strong> In Clinizy's AI design, every figure comes from a database query and the model only ranks and explains. Route "how many" and "how much" questions to structured queries, not document search.</li>
-<li><strong>Keep a person on high-stakes output.</strong> Bol, our clinical-notes agent in early access, drafts a note and the doctor reviews it.</li>
+<li><strong>Keep a person on high-stakes output.</strong> SayRx, our voice-prescription add-on in Clinizy Care, drafts a prescription and the doctor reviews it.</li>
 </ul>
 <p>We have shipped semantic retrieval for clients too. The matching agent in the RegorTalent recruitment platform ranks candidates against roles using embeddings in PostgreSQL with pgvector, and shows the evidence behind every ranking.</p>
 <p>Retrieval is also the core of most support bots. Our <a href="/blog/automating-customer-support-ai-agents-playbook">playbook for AI agents in customer support</a> shows how a RAG layer sits under ticket answers and handoffs. If you only need a grounded assistant that answers, our <a href="/services/ai-chatbot-development">AI chatbot development</a> service covers it. For a full build with an accuracy report before launch, see our <a href="/services/rag-development">RAG development service</a>.</p>

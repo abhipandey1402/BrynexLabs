@@ -224,7 +224,7 @@ const service: ServiceDetail = {
             {
                 title: 'Built for how India types',
                 description:
-                    'Clinizy ships in English, Hindi and Hinglish, and its Bol notes feature (early access) drafts from Hinglish dictation. We test bots on the language your customers actually use.',
+                    'Clinizy ships in English, Hindi and Hinglish, and its SayRx add-on drafts prescriptions from Hinglish dictation. We test bots on the language your customers actually use.',
             },
             {
                 title: 'Honest about build vs buy',

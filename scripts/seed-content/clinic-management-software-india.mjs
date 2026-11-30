@@ -97,7 +97,7 @@ export default {
 
 <h2>Can AI help with prescriptions and notes?</h2>
 <p>Yes, as a drafting assistant, never as the doctor. The useful pattern today is voice-to-draft: the doctor speaks the consultation, the software drafts a structured note or prescription, and the doctor reviews and signs every line. Be wary of any product that claims to diagnose on its own.</p>
-<p>In a demo, test it in the language you actually consult in, including Hinglish. Ask whether the doctor must approve before anything is saved, where the audio goes, whether it is stored, and what happens with non-clinical chatter. In Clinizy Care, our AI notes feature, Bol, is in early access: a doctor dictates in Hinglish, Bol drafts a structured clinical note for review, and a guardrail rejects non-clinical input.</p>
+<p>In a demo, test it in the language you actually consult in, including Hinglish. Ask whether the doctor must approve before anything is saved, where the audio goes, whether it is stored, and what happens with non-clinical chatter. In Clinizy Care, SayRx is a live per-doctor add-on: a doctor dictates in Hindi, English or Hinglish, and SayRx drafts the prescription for the doctor to review and edit before it is saved.</p>
 
 <h2>How much does hospital management software cost in India?</h2>
 <p>Cloud subscriptions typically run from about ₹1,000 to ₹5,000 a month, according to <a href="https://codingclave.com/blog/best-hospital-management-software-india-2026">one vendor's 2026 guide</a>, which also puts custom builds at ₹2-10 lakh and enterprise systems above ₹15 lakh. That publisher sells software in this market, so treat the range as indicative, not a survey. What matters more is what the monthly price includes:</p>
@@ -132,7 +132,7 @@ export default {
 <tr><td>Automation</td><td>Recalls, refill reminders, stock alerts</td><td>24 automations live</td></tr>
 <tr><td>ABDM / ABHA</td><td>Certified and live</td><td>Not live: built, certification pending</td></tr>
 <tr><td>Data location</td><td>India, named region</td><td>AWS Mumbai, encrypted in transit, role-based access, audit log</td></tr>
-<tr><td>AI</td><td>Drafts only; doctor approves</td><td>Bol AI notes in early access</td></tr>
+<tr><td>AI</td><td>Drafts only; doctor approves</td><td>SayRx voice prescriptions, a live add-on; doctor approves</td></tr>
 <tr><td>Devices</td><td>Works on the hardware you have</td><td>Browser-based on desktop and phone; no native apps</td></tr>
 </tbody>
 </table>

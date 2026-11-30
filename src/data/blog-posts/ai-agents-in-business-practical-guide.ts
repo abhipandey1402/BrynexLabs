@@ -92,7 +92,7 @@ const post: BlogPost = {
 <h3>What we have built</h3>
 <p>Our own examples are deliberately bounded. <a href="/case-studies/regortalent-ai-recruitment-platform">RegorTalent, an AI hiring platform</a>, runs three agents we engineered: one screens resumes, one matches candidates to roles on meaning (embeddings in PostgreSQL with pgvector) and one runs structured first-round interviews. Every output shows its evidence, and a recruiter makes every decision.</p>
 
-<p>For ExamPapers, a question-generation agent turns source material into exam-style questions, and a separate validation stage checks them before a learner sees them. In Clinizy Care, the hospital management software we build and run for Indian clinics, Bol drafts a structured clinical note from a doctor's Hinglish dictation for the doctor to review. A guardrail rejects non-clinical input before anything is drafted. Bol is in early access; the 24 rule-based automations in the same product, such as follow-up recalls, use no model at all.</p>
+<p>For ExamPapers, a question-generation agent turns source material into exam-style questions, and a separate validation stage checks them before a learner sees them. In Clinizy Care, the hospital management software we build and run for Indian clinics, SayRx drafts a prescription from a doctor's Hindi, English or Hinglish dictation, and the doctor reviews and edits it before anything is saved. SayRx is live as a per-doctor add-on; the 24 rule-based automations in the same product, such as follow-up recalls, use no model at all.</p>
 
 <p>The pattern across all three builds: one workflow, one human who signs off, and a check that runs before the output reaches anyone. Scope predicted success more than model choice did. Projects that stall start with "an agent for the whole department" and never find a metric to prove it worked.</p>
 
@@ -107,7 +107,7 @@ const post: BlogPost = {
 <ul>
     <li><strong>WhatsApp-first customer service.</strong> 91% of online adults in India chat with a business every week, according to a Kantar study <a href="https://about.fb.com/news/2026/05/introducing-business-ai-on-whatsapp-for-small-businesses-in-india/">cited by Meta</a>, which launched Business AI on WhatsApp for Indian small businesses in May 2026. An agent that books, answers and hands off on WhatsApp is often the natural first build.</li>
     <li><strong>GST and finance reconciliation.</strong> Matching purchase invoices against GSTR-2B, checking e-invoice numbers, flagging TDS mismatches and posting to Tally or Zoho Books, with a person approving anything that moves money.</li>
-    <li><strong>Hindi and Hinglish.</strong> Customers and staff switch languages mid-sentence. Clinizy Care's interface runs in English, Hindi and Hinglish, and Bol takes Hinglish dictation, so we test agents on mixed-language input from day one.</li>
+    <li><strong>Hindi and Hinglish.</strong> Customers and staff switch languages mid-sentence. Clinizy Care's interface runs in English, Hindi and Hinglish, and SayRx takes Hinglish dictation, so we test agents on mixed-language input from day one.</li>
     <li><strong>DPDP compliance.</strong> The DPDP Rules 2025 phase in consent, notice and security duties through 2027, so an agent that handles personal data needs consent records and retention rules built in from the first sprint.</li>
 </ul>
 
@@ -201,7 +201,7 @@ const post: BlogPost = {
 <p>Agents replace tasks, not whole roles. They take the repetitive first pass, such as reading, sorting, looking up and drafting, while people handle exceptions, approvals and relationships. In the RegorTalent build, for example, the agents screen and interview but recruiters make every hiring decision. Design the human handoff as carefully as the agent itself.</p>
 
 <h2>How we put this guide together</h2>
-<p>Abhi Pandey, Founder and CTO of Brynex Labs, wrote this guide. It draws on the agents we have built (RegorTalent, ExamPapers and Bol in Clinizy Care), our published prices and timelines, and the sources below, checked on 24 November 2026. The workflow scores are an illustration of our method, not client data. Our editorial rule is that every third-party figure links to its source; we update the guide when adoption data or our prices change, and you can contact us about anything out of date.</p>
+<p>Abhi Pandey, Founder and CTO of Brynex Labs, wrote this guide. It draws on the agents we have built (RegorTalent, ExamPapers and SayRx in Clinizy Care), our published prices and timelines, and the sources below, checked on 24 November 2026. The workflow scores are an illustration of our method, not client data. Our editorial rule is that every third-party figure links to its source; we update the guide when adoption data or our prices change, and you can contact us about anything out of date.</p>
 <h3>Sources</h3>
 <ul>
     <li><a href="https://arxiv.org/html/2512.04123v3">arXiv: Measuring Agents in Production (Pan et al.)</a></li>

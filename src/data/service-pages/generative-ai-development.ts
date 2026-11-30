@@ -218,7 +218,7 @@ const service: ServiceDetail = {
             {
                 title: 'We run AI in our own product',
                 description:
-                    'Clinizy Care, our hospital software, has Bol in early access: Hinglish dictation in, a structured clinical note out, behind a guardrail that rejects non-clinical input.',
+                    'Clinizy Care, our hospital software, has SayRx live as an add-on: Hindi, English or Hinglish dictation in, a prescription draft out, reviewed and edited by the doctor before it is saved.',
             },
             {
                 title: 'Evals before prompts',

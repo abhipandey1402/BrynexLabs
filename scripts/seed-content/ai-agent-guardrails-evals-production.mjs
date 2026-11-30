@@ -153,7 +153,7 @@ export default {
         <p>Governance is catching up globally too. The share of businesses with no responsible-AI policies fell from 24% to 11%, and AI-specific governance roles grew 17% in 2025, per the <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai">AI Index 2026</a>. Reported obstacles included knowledge gaps at 59%, budget at 48% and regulatory uncertainty at 41%, in the <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai">same chapter</a>.</p>
 
         <h2>How we build guardrails at Brynex Labs</h2>
-        <p>We put guardrails at the door, not just at the exit. Bol, the AI clinical notes feature in Clinizy Care (in early access), runs a guardrail agent that checks the doctor's dictation before anything is drafted. It rejects non-clinical input, so off-topic requests stop before the drafting step.</p>
+        <p>We put guardrails at the door, not just at the exit. On the five-product healthcare AI platform we engineered, an input guardrail checks that text is clinical before anything is drafted. It rejects non-clinical input, so off-topic requests never reach the drafting agent.</p>
         <p>On the <a href="/case-studies/healthcare-ai-platform-agent-roadmap">five-product healthcare AI platform</a> we engineered, the documentation product runs an input guardrail, a drafting agent and a code-check agent today. The roadmap adds a shared agent layer so every product's agents follow the same rules. It covers a guardrail at the door, bounded toolsets, provenance and quotes, human review, an audit log, evaluation sets, usage metering and kill switches.</p>
         <p>Building those once, rather than per agent, is meant to make each new agent cheaper to ship and safer to run. Three rules we apply on every build:</p>
         <ul>
@@ -183,7 +183,7 @@ export default {
         <p>Less than vendor decks suggest. You need a way to capture traces, a place to store a golden dataset, a runner that scores it on every change, and a few guardrail checks in the request path. LangSmith or an OpenTelemetry-based stack covers tracing and eval runs. The hard part is a test set that reflects your real tasks.</p>
 
         <h2>How we put this guide together</h2>
-        <p>This guide draws on the guardrails we built into Bol in Clinizy Care and the agent layer we designed for a healthcare AI platform. It also uses our published price list and the sources below. As an editorial rule, we fact check every linked figure against its source page; this round was done on 24 November 2026. It is written by Abhi Pandey, Founder and CTO of Brynex Labs. We update it when OWASP, Indian rules or model prices change. If you spot an error, contact us and we will correct it.</p>
+        <p>This guide draws on the input guardrail and agent layer we built for a healthcare AI platform, and the doctor-review step in SayRx, Clinizy Care's voice-prescription add-on. It also uses our published price list and the sources below. As an editorial rule, we fact check every linked figure against its source page; this round was done on 24 November 2026. It is written by Abhi Pandey, Founder and CTO of Brynex Labs. We update it when OWASP, Indian rules or model prices change. If you spot an error, contact us and we will correct it.</p>
         <h3>Sources</h3>
         <ul>
             <li><a href="https://www.langchain.com/state-of-agent-engineering">LangChain: State of Agent Engineering</a></li>

@@ -331,7 +331,7 @@ const coreServices: ServiceDetail[] = [
         whyUs: {
             heading: 'Why Companies Choose Brynex as Their AI Agent Development Company',
             items: [
-                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 24 automations today. Its Bol AI notes feature (early access) uses a guardrail agent that rejects non-clinical input before anything is drafted.' },
+                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 24 automations today. Its SayRx add-on, live now, turns a doctor’s Hindi, English or Hinglish dictation into a prescription draft that the doctor reviews before anything is saved.' },
                 { title: 'We say no to AI when it is wrong', description: 'For a healthcare AI platform company we engineered five products. Only one runs LLM agents today, because deterministic engines were the better answer for the rest. Its roadmap adds agents in the order easiest to verify.' },
                 { title: 'People stay in the loop', description: 'For RegorTalent we built three agents that screen resumes, match candidates on meaning and run first-round interviews. Every output shows its evidence, and recruiters make every decision.' },
                 { title: 'Prices on the page', description: 'Pilots start at ₹49,999 and production systems at ₹1,49,999, fixed scope and milestone billed. You should not need three sales calls to find out what an agent costs.' },

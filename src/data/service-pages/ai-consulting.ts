@@ -218,7 +218,7 @@ const service: ServiceDetail = {
             {
                 title: 'We run AI in our own product',
                 description:
-                    'Clinizy Care, our hospital software, runs 24 automations today and has Bol, AI clinical notes, in early access. Five more AI features are labelled Roadmap until they ship.',
+                    'Clinizy Care, our hospital software, runs 24 automations today and has SayRx, AI voice prescriptions, live as an add-on. Five more AI features are labelled Roadmap until they ship.',
             },
             {
                 title: 'We will tell you not to',

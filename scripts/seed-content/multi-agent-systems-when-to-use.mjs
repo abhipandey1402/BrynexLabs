@@ -168,7 +168,7 @@ export default {
 <li>Split one seam at a time, keep the interface narrow, and re-measure before adding a third agent.</li>
 <li>Put an eval on every hand-off and a human checkpoint on every irreversible action.</li>
 </ol>
-<p>Our own product follows the same rule. In Clinizy Care, Bol (in early access) pairs the note-drafting agent with a separate guardrail agent that checks the doctor's input before anything is drafted. That is the verification seam in its simplest form.</p>
+<p>Our own product follows the same rule. On the healthcare AI platform we engineered, a separate input-guardrail agent checks that text is clinical before the drafting agent runs, and a code-check agent verifies codes against reference services. That is the verification seam in its simplest form.</p>
 <p>The <a href="/case-studies/regortalent-ai-recruitment-platform">RegorTalent platform</a> we built uses 3 agents, for screening, matching and interviewing. Each has one narrow job, and a recruiter reviews its output. The case study reports 5× faster candidate screening than manual review.</p>
 <p>For Indian businesses, the most common first agent is a single one on WhatsApp, answering and booking from one knowledge source. It rarely needs a team of agents. It needs clean data, approved templates and good retrieval, covered in our <a href="/blog/rag-pipeline-business-knowledge-guide">guide to RAG pipelines for company documents</a>.</p>
 <p>When a client arrives with a proposed multi-agent design, we review it against the decision matrix above and estimate per-task cost at their volume. We say plainly if a single agent would do. Our <a href="/services/ai-agents-automation">AI agents and automation</a> team then builds the simplest version that holds up.</p>
@@ -192,7 +192,7 @@ export default {
 <p>Move when the single agent has been measured and fails along a nameable seam: tool overload, a step that needs independent checking, or slow sequential work that could run in parallel. Fix prompts and tool descriptions first. If the failures persist and cluster around one responsibility, split that one seam and re-measure before adding more.</p>
 
 <h2>How we put this guide together</h2>
-<p>This guide draws on how we scope agents for clients, Bol's guardrail agent in Clinizy Care, the RegorTalent agents, our published price list and the sources below. As an editorial rule, we fact check every linked figure against its source page; this round was done on 24 November 2026. It is written by Abhi Pandey, Founder and CTO of Brynex Labs. We update it when model prices, frameworks or our own prices change. If you spot an error, contact us and we will correct it.</p>
+<p>This guide draws on how we scope agents for clients, the guardrail and code-check agents on that healthcare platform, the RegorTalent agents, our published price list and the sources below. As an editorial rule, we fact check every linked figure against its source page; this round was done on 24 November 2026. It is written by Abhi Pandey, Founder and CTO of Brynex Labs. We update it when model prices, frameworks or our own prices change. If you spot an error, contact us and we will correct it.</p>
 <h3>Sources</h3>
 <ul>
 <li><a href="https://www.claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Anthropic: Building multi-agent systems, when and how to use them</a></li>

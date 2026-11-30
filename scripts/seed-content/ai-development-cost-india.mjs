@@ -116,7 +116,7 @@ export default {
 <li><strong>Confirm ownership:</strong> you should own the code, prompts and evaluation sets. We transfer full code and IP ownership on every engagement.</li>
 </ol>
 <h3>What building Clinizy Care taught us about AI budgets</h3>
-<p>Most of the budget in an AI product goes on the product around the AI. Clinizy Care has eleven modules, 24 live automations and an interface in English, Hindi and Hinglish, built on MongoDB, Express and React. Bol, its AI clinical notes feature, is still in early access, and it is one feature among many.</p>
+<p>Most of the budget in an AI product goes on the product around the AI. Clinizy Care has eleven modules, 24 live automations and an interface in English, Hindi and Hinglish, built on MongoDB, Express and React. SayRx, its AI voice-prescription add-on, is one feature among many.</p>
 <p>The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> describes the order we follow: one patient record, correct GST and a fail-closed tenant guard first, then AI. Agents draft and explain, while figures come from database queries, so a model can never invent a number. Our <a href="/services/ai-native-software-engineering">AI-native software engineering</a> work follows the same pattern for clients: one AI workflow, proved against a test set, on a foundation built to last.</p>
 <p>If you are budgeting an AI product, start with the bands above and your own usage numbers, then ask for a scoped quote. Our <a href="/services/ai-native-software-engineering">custom AI software development team</a> quotes fixed-scope builds in INR, with every starting price published.</p>
 [CTA]
