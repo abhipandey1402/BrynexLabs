@@ -6,41 +6,41 @@ import StartProjectButton from '@/components/StartProjectButton';
 import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 export const metadata: Metadata = {
-    twitter: twitterCard('AI Development Company in India | Brynex Labs', 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.'),
-    title: 'AI Development Company in India | Brynex Labs',
-    description: 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.',
+    twitter: twitterCard('AI development company in India | Brynex Labs', 'AI development company in India building AI agents, LLM apps, RAG systems and custom software for teams in the USA, UK, Australia and India. Fixed-scope pricing.'),
+    title: 'AI development company in India | Brynex Labs',
+    description: 'AI development company in India building AI agents, LLM apps, RAG systems and custom software for teams in the USA, UK, Australia and India. Fixed-scope pricing.',
     alternates: { canonical: '/ai-development-company-in-india' },
     openGraph: {
         ...DEFAULT_OG,
-        title: 'AI Development Company in India | Brynex Labs',
-        description: 'Top AI development company in India — AI agents, LLM applications, RAG systems & custom software for clients in the USA, UK, Australia & India.',
+        title: 'AI development company in India | Brynex Labs',
+        description: 'AI development company in India: AI agents, LLM applications, RAG systems and custom software for clients in the USA, UK, Australia and India.',
         url: '/ai-development-company-in-india',
         type: 'website',
     },
 };
 
 const offerings = [
-    { title: 'AI Agent Development', href: '/services/ai-agents-automation', description: 'Autonomous, tool-using AI agents built on LangChain, LangGraph, and CrewAI that automate support, operations, and data workflows end-to-end.' },
-    { title: 'RAG & LLM Applications', href: '/services/rag-development', description: 'Retrieval-Augmented Generation over your documents, tickets, and databases using Pinecone, Qdrant, and pgvector — accurate, grounded AI on your own data.' },
-    { title: 'Custom Software & SaaS Development', href: '/services/ai-native-software-engineering', description: 'Full-cycle product engineering: multi-tenant SaaS platforms, web & mobile apps, and cloud infrastructure — built AI-first with Next.js, Python, and AWS/GCP.' },
-    { title: 'Generative AI & AI Chatbots', href: '/services/generative-ai-development', description: 'LLM-powered features, copilots and website or WhatsApp chatbots built on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
-    { title: 'MVP Development', href: '/services/mvp-development', description: 'A production-ready MVP in 6–10 weeks from ₹99,999, fixed scope, built by senior engineers and ready for real users.' },
-    { title: 'Healthcare Software Development', href: '/services/healthcare-software-development', description: 'HMS, EMR and clinic software from the team that built and runs Clinizy Care: multi-tenant, DPDP-aware and WhatsApp-ready.' },
+    { title: 'AI agent development', href: '/services/ai-agents-automation', description: 'Tool-using AI agents built on LangChain, LangGraph and CrewAI that automate support, operations and data workflows from start to finish.' },
+    { title: 'RAG & LLM applications', href: '/services/rag-development', description: 'Retrieval-augmented generation over your documents, tickets and databases with Pinecone, Qdrant and pgvector, for accurate answers grounded in your own data.' },
+    { title: 'Custom software & SaaS development', href: '/services/ai-native-software-engineering', description: 'Multi-tenant SaaS platforms, web and mobile apps, and cloud infrastructure, built AI-first with Next.js, Python and AWS/GCP.' },
+    { title: 'Generative AI & AI chatbots', href: '/services/generative-ai-development', description: 'LLM-powered features, copilots and website or WhatsApp chatbots on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
+    { title: 'MVP development', href: '/services/mvp-development', description: 'A production-ready MVP in 6–10 weeks from ₹99,999, fixed scope, built by senior engineers and ready for real users.' },
+    { title: 'Healthcare software development', href: '/services/healthcare-software-development', description: 'HMS, EMR and clinic software from the team that built and runs Clinizy Care: multi-tenant, DPDP-aware and WhatsApp-ready.' },
 ];
 
 const reasons = [
-    { title: '40–60% Lower Cost, Same Quality', description: 'Senior AI engineers in India deliver at 40–60% below comparable US agency rates — with identical tooling, code review standards, and production rigor.' },
-    { title: 'Senior-Led Engineering Collective', description: '5+ senior engineers with 4+ years average experience. No juniors learning on your budget, no bloated management layers between you and your team.' },
-    { title: 'US & Global Timezone Coverage', description: 'Guaranteed overlap with US Eastern and Pacific hours, async-first daily updates, and US-style contracts with NDA and full IP transfer.' },
-    { title: 'Production AI, Not Demos', description: 'Evaluation suites, guardrails, observability, and cost optimization are part of every AI build — so what we ship keeps working after launch.' },
+    { title: 'Clear, fixed prices', description: 'AI agent pilots from ₹49,999 and MVPs from ₹99,999, quoted as a fixed scope and billed by milestone. International teams can hire a dedicated engineer from $3,000 a month.' },
+    { title: 'A senior-led engineering team', description: '5+ senior engineers with 4+ years of average experience. No juniors learning on your budget, and no management layers between you and your team.' },
+    { title: 'US & global time-zone coverage', description: '3–5 hours of daily overlap with US and UK hours, async-first daily updates, and US-style contracts with NDA and full IP transfer.' },
+    { title: 'Production AI, not demos', description: 'Every AI build includes evaluation suites, guardrails, observability and cost optimization, so what we ship keeps working after launch.' },
 ];
 
 const faqs = [
-    { q: 'Why hire an AI development company in India?', a: 'India hosts nearly 60% of global IT outsourcing with a 5.9-million-strong tech workforce. Companies in the USA and Europe typically save 40–60% on engineering costs while accessing senior AI talent experienced with LangChain, RAG, and production LLM systems.' },
-    { q: 'How much does AI development cost in India?', a: 'With Brynex Labs, a focused AI agent pilot starts at ₹49,999, production agent systems at ₹1,49,999, and a production-ready MVP at ₹99,999 — GST extra, milestone-billed in INR. For international clients who prefer a dedicated engineer, staff-augmentation starts near $3,000/month.' },
-    { q: 'Do you work with clients in the USA, UK, and Australia?', a: 'Yes — most of our clients are international. We provide guaranteed timezone overlap, GST-compliant INR invoicing for India and USD invoicing for international clients, US-style contracts with NDA, and full intellectual property transfer on every engagement.' },
-    { q: 'Which AI technologies do you specialize in?', a: 'LangChain, LangGraph, CrewAI, and LlamaIndex for orchestration; OpenAI GPT, Anthropic Claude, and Gemini plus self-hosted open-source models; Pinecone, Qdrant, and pgvector for RAG; LangSmith for evaluation and observability.' },
-    { q: 'How do we start a project with Brynex Labs?', a: 'Book a free consultation. Within 48–72 hours we run a discovery call, map your use case and ROI, and send a fixed-scope proposal — you only commit once the scope and price are clear.' },
+    { q: 'Why hire an AI development company in India?', a: 'An AI development company in India gives you access to a large, experienced engineering talent pool. At Brynex Labs you work directly with senior engineers experienced in LangChain, RAG and production LLM systems, with fixed-scope pricing and full IP ownership.' },
+    { q: 'How much does AI development cost in India?', a: 'At Brynex Labs, a focused AI agent pilot starts at ₹49,999, a production agent system at ₹1,49,999 and a production-ready MVP at ₹99,999. GST is extra, and projects are billed in INR by milestone. International clients who prefer a dedicated engineer can hire one from about $3,000 per month.' },
+    { q: 'Do you work with clients in the USA, UK, and Australia?', a: 'Yes. Most of our clients are international. You get 3–5 hours of daily overlap with US or UK working hours and USD invoicing, while Indian clients get GST-compliant INR invoices. Every engagement includes a US-style contract with an NDA and full transfer of intellectual property.' },
+    { q: 'Which AI technologies do you specialize in?', a: 'We specialize in production LLM systems: agent orchestration, retrieval and evaluation. We orchestrate with LangChain, LangGraph, CrewAI and LlamaIndex. We build on OpenAI GPT, Anthropic Claude and Gemini, plus self-hosted open-source models. RAG runs on Pinecone, Qdrant or pgvector, and LangSmith handles evaluation and observability.' },
+    { q: 'How do we start a project with Brynex Labs?', a: 'Start by booking a free consultation. A senior engineer replies within 2 hours, every day 8 am–11 pm IST. Within 48–72 hours we run a discovery call, map your use case and ROI, and send a fixed-scope proposal. You only commit once the scope and price are clear.' },
 ];
 
 const jsonLd = {
@@ -48,7 +48,7 @@ const jsonLd = {
     "@graph": [
         getWebPageJsonLd({
             name: 'AI Development Company in India',
-            description: 'A top AI development company in India building AI agents, LLM apps, RAG systems & custom software for clients in the USA, UK, Australia & India.',
+            description: 'AI development company in India building AI agents, LLM apps, RAG systems and custom software for teams in the USA, UK, Australia and India. Fixed-scope pricing.',
             path: '/ai-development-company-in-india',
         }),
         {
@@ -94,10 +94,10 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 <div className="mb-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        AI Development Company in <span className="text-accent">India</span>, for Teams Worldwide
+                        AI development company in India that ships to production
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
-                        Brynex Labs builds production-grade AI agents, LLM applications, and custom software from India for startups and enterprises in the USA, UK, Australia, and India — senior engineers, fixed-scope pricing, and full IP ownership.
+                        Brynex Labs builds production AI agents, LLM applications and custom software from India for startups and enterprises in the USA, UK, Australia and India. You get senior engineers, fixed-scope pricing and full IP ownership.
                     </p>
                     <div className="flex flex-wrap gap-4">
                         <StartProjectButton source="AI Dev India Hero" label="Get a free estimate" />
@@ -135,7 +135,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 {/* What we build */}
                 <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
-                        AI &amp; Software Services We <span className="text-accent">Deliver</span>
+                        AI &amp; software services we deliver
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {offerings.map((offering) => (
@@ -150,7 +150,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 {/* Why India / Why Brynex */}
                 <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
-                        Why Global Companies Choose <span className="text-accent">Brynex Labs</span>
+                        Why global companies choose Brynex Labs
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {reasons.map((reason) => (
@@ -165,7 +165,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 {/* FAQs */}
                 <div className="mb-20">
                     <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
-                        Frequently Asked <span className="text-accent">Questions</span>
+                        Frequently asked questions
                     </h2>
                     <div className="grid gap-5 lg:grid-cols-2">
                         {faqs.map((faq) => (
@@ -183,7 +183,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                         Build your AI product with India&apos;s senior engineers
                     </h2>
                     <p className="text-foreground-secondary text-lg max-w-2xl mx-auto mb-8">
-                        Free discovery call, fixed-scope proposal within 72 hours, and a team that ships to production — not just prototypes.
+                        A free discovery call, a fixed-scope proposal within 72 hours, and a team that ships to production, not just prototypes.
                     </p>
                     <div className="flex justify-center">
                         <StartProjectButton source="AI Dev India Footer" label="Start your project" />

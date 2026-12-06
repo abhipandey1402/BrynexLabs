@@ -11,7 +11,7 @@ import { CLINIZY, type Screenshot } from '@/data/products';
 import { absoluteUrl, getBreadcrumbJsonLd, organizationRef, SITE_URL, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/products/clinizy-care';
-const TITLE = 'How We Built Clinizy Care | Hospital Software by Brynex Labs';
+const TITLE = 'How we built Clinizy Care | Hospital software by Brynex Labs';
 const DESCRIPTION =
     'The builder’s story of Clinizy Care: why Indian clinics needed it, how we built an AI-powered, multi-tenant HMS, and what running it taught us.';
 
@@ -56,20 +56,20 @@ const architecture = [
     },
     {
         title: 'India-hosted and access-controlled',
-        body: 'Hosted on AWS Mumbai and encrypted in transit, with seven staff roles, two-factor sign-in and an audit trail of every change, built to be DPDP Act 2023 aligned.',
+        body: 'Hosted on AWS Mumbai and encrypted in transit. Seven staff roles, two-factor sign-in and an audit trail of every change, built to align with the DPDP Act 2023.',
         href: '/blog/dpdp-act-health-tech-builders',
         linkLabel: 'The DPDP Act for health-tech builders',
     },
     {
         title: 'A live queue on every screen',
-        body: 'Server-sent events push the OPD queue to reception, the consulting room and the waiting-room TV at the same moment, and the TV shows patient initials only.',
+        body: 'Server-sent events push the OPD queue to reception, the consulting room and the waiting-room TV at once. The TV shows patient initials only.',
     },
 ];
 
 const lessons = [
     {
         title: 'Fail closed, then prove it',
-        body: 'Our first tenant guard covered reads but not every write path. We extended it to updates, deletes, counts and inserts, then added tests against a real database, because mocked models can’t prove isolation.',
+        body: 'Our first tenant guard covered reads but not every write path. We extended it to updates, deletes, counts and inserts. Then we added tests against a real database, because mocked models can’t prove isolation.',
     },
     {
         title: 'Background jobs are production too',
@@ -77,11 +77,11 @@ const lessons = [
     },
     {
         title: 'Time zones are business logic',
-        body: 'Indian clinics live in IST, which starts at 18:30 UTC. Financial years, day-close and monthly bill numbers are all computed explicitly in IST, so a late-evening bill lands on the right day.',
+        body: 'Indian clinics live in IST, where the day starts at 18:30 UTC. We compute financial years, day-close and monthly bill numbers explicitly in IST, so a late-evening bill lands on the right day.',
     },
     {
         title: 'Hinglish is its own language',
-        body: 'A front desk that thinks in Hinglish isn’t served by transliterated English. We ship it as a separate, written-for-humans locale beside English and Hindi, and a parity test fails the build if any string is missing.',
+        body: 'Transliterated English doesn’t serve a front desk that thinks in Hinglish. We ship Hinglish as its own locale beside English and Hindi. A parity test fails the build if any string is missing.',
     },
     {
         title: 'Never ship fake data',
@@ -89,7 +89,7 @@ const lessons = [
     },
     {
         title: 'AI-native, senior-owned',
-        body: 'We built Clinizy Care the way we build for clients: AI coding agents draft, senior engineers design, review and own every merge, behind thousands of automated tests.',
+        body: 'We built Clinizy Care the way we build for clients. AI coding agents draft; senior engineers design, review and own every merge, behind thousands of automated tests.',
     },
 ];
 
@@ -160,8 +160,8 @@ export default function ClinizyCareProductPage() {
                             </h1>
                             <p className="mt-6 text-lg leading-relaxed text-foreground-secondary md:text-xl">
                                 Clinizy Care is AI-powered hospital management software for India&apos;s clinics, nursing homes
-                                and small hospitals. Brynex Labs designed it, built it and runs it. This is the builder&apos;s
-                                story: the problem, what we built, how it fits together, and what running it has taught us.
+                                and small hospitals. Brynex Labs designed, built and runs it. Here is the builder&apos;s story:
+                                the problem, what we built, how it fits together and what running it taught us.
                             </p>
                             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <a
@@ -210,8 +210,8 @@ export default function ClinizyCareProductPage() {
                         </p>
                         <p>
                             The software that does exist was mostly built for someone else. Large hospital systems are priced
-                            and designed for metro hospitals. Imported tools don&apos;t understand GST, can&apos;t be used in
-                            Hindi, and have never seen a token queue. Small clinics and nursing homes were left choosing between
+                            and designed for metro hospitals. Imported tools don&apos;t understand GST, don&apos;t work in
+                            Hindi, and have never seen a token queue. Small clinics and nursing homes were left to choose between
                             paper and a product that didn&apos;t fit.
                         </p>
                         <p>
@@ -244,10 +244,10 @@ export default function ClinizyCareProductPage() {
                                 takes over: the prescription, the receipt, the lab report and the follow-up reminder reach the
                                 patient on the app they already use. You can see{' '}
                                 <a href={CLINIZY.links.features} className={inlineLink}>every Clinizy Care module and feature</a>{' '}
-                                on clinizy.in, and{' '}
-                                <a href={CLINIZY.links.pricing} className={inlineLink}>plans start at ₹1,499 a month</a>{' '}
-                                (excluding GST): Clinic at ₹1,499, Nursing Home at ₹4,999 and Hospital at ₹9,999 a month,
-                                founding prices for the first 50 customers.
+                                on clinizy.in.{' '}
+                                <a href={CLINIZY.links.pricing} className={inlineLink}>Plans start at ₹1,499 a month</a>{' '}
+                                (excluding GST): Clinic at ₹1,499, Nursing Home at ₹4,999 and Hospital at ₹9,999 a month.
+                                These are founding prices for the first 50 customers.
                             </p>
                         </div>
                         <ul className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2" aria-label="The 11 modules">
@@ -273,10 +273,10 @@ export default function ClinizyCareProductPage() {
                         AI where the minutes are, automation everywhere else
                     </h2>
                     <p className="text-lg leading-relaxed text-foreground-secondary lg:col-span-7">
-                        Documentation is where a doctor&apos;s day disappears, so that&apos;s where we started: SayRx drafts
-                        prescriptions from dictation and is live as an add-on. Saathi, Awaz, Nazar, Buddhi and Setu are next on
-                        the roadmap. Around them, 24 automations already handle the repetitive work, from follow-up recalls to
-                        critical-result alerts.
+                        Documentation is where a doctor&apos;s day disappears, so we started there. SayRx drafts prescriptions
+                        from dictation and is live as an add-on. Saathi, Awaz, Nazar, Buddhi and Setu are next on the roadmap.
+                        Meanwhile, 24 automations already handle the repetitive work, from follow-up recalls to critical-result
+                        alerts.
                     </p>
                 </div>
                 <div className="rounded-3xl border border-border bg-background-card p-5 sm:p-8">
@@ -288,7 +288,7 @@ export default function ClinizyCareProductPage() {
             <SectionWrapper animate={false} ariaLabel="Architecture highlights" className="border-y border-border bg-background-secondary/50">
                 <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-foreground md:text-4xl">Architecture highlights</h2>
                 <p className="mt-4 max-w-3xl text-lg text-foreground-secondary">
-                    The decisions that carry the most weight, and where we&apos;ve written them up in detail.
+                    The decisions that matter most, with links to where we&apos;ve written them up in detail.
                 </p>
                 <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
                     {architecture.map((item) => (
@@ -351,8 +351,8 @@ export default function ClinizyCareProductPage() {
                     <div className="p-8 md:p-12" style={{ backgroundColor: `${green}12` }}>
                         <h2 className="text-3xl font-bold tracking-tight text-foreground">See Clinizy Care for yourself</h2>
                         <p className="mt-4 text-lg text-foreground-secondary">
-                            Every plan starts with a 30-day free trial on clinizy.in, which is the home for the product, its
-                            features and its pricing.
+                            Every plan starts with a 30-day free trial on clinizy.in, the home for the product, its features
+                            and its pricing.
                         </p>
                         <a
                             href={CLINIZY.homeUrl}

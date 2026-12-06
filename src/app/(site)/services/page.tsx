@@ -59,7 +59,7 @@ export default function ServicesIndex() {
             <SectionWrapper animate={false} className="!pt-0">
                 <div className="mb-14 max-w-4xl">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        AI &amp; software development <span className="text-accent">services</span>
+                        AI &amp; software development services
                     </h1>
                     <p className="text-xl text-foreground-secondary max-w-3xl leading-relaxed">
                         Senior engineers in India who build AI agents, generative AI and RAG apps, chatbots, MVPs, SaaS platforms and

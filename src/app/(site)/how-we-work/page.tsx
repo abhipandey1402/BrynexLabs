@@ -6,14 +6,14 @@ import Engagement from '@/components/sections/Engagement';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    twitter: twitterCard('Our Software Development Process | Brynex Labs', 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.'),
-    title: 'Our Software Development Process | Brynex Labs',
-    description: 'Brynex Labs 6-phase agile process — from discovery and architecture to deployment and scaling — for shipping production-grade AI and SaaS products.',
+    twitter: twitterCard('Our software development process | Brynex Labs', 'Our software development process in 6 phases: discovery, architecture, weekly-demo sprints, testing, zero-downtime launch and scaling for AI and SaaS products.'),
+    title: 'Our software development process | Brynex Labs',
+    description: 'Our software development process in 6 phases: discovery, architecture, weekly-demo sprints, testing, zero-downtime launch and scaling for AI and SaaS products.',
     alternates: { canonical: '/how-we-work' },
     openGraph: {
         ...DEFAULT_OG,
-        title: 'Our Software Development Process | Brynex Labs',
-        description: 'Our 6-phase agile software development process — from discovery and architecture to deployment and scaling.',
+        title: 'Our software development process | Brynex Labs',
+        description: 'Our 6-phase agile software development process, from discovery and architecture to deployment and scaling.',
         url: '/how-we-work'
     }
 };
@@ -21,39 +21,39 @@ export const metadata: Metadata = {
 const phases = [
     {
         number: '01',
-        title: 'Discovery & Research',
-        description: 'We start with a deep-dive into your business goals, user needs, and technical constraints. This isn’t just a meeting; it’s a strategic audit of your product roadmap.',
-        items: ['Stakeholder Interviews', 'User Persona Mapping', 'Competitive Analysis', 'Technical Debt Review'],
+        title: 'Discovery & research',
+        description: 'We start with your business goals, user needs and technical constraints. It is a working audit of your product roadmap, not just a kickoff meeting.',
+        items: ['Stakeholder interviews', 'User persona mapping', 'Competitive analysis', 'Technical debt review'],
     },
     {
         number: '02',
-        title: 'Planning & Architecture',
-        description: 'Before a single line of code is written, we map the system. We select the tech stack that serves your long-term goals and define a clear, timeline-driven execution plan.',
-        items: ['System Design Diagrams', 'Database Schema Design', 'API Contract Definitions', 'Resource Allocation'],
+        title: 'Planning & architecture',
+        description: 'We map the system before anyone writes code. We pick the tech stack that serves your long-term goals and set a clear, dated execution plan.',
+        items: ['System design diagrams', 'Database schema design', 'API contract definitions', 'Resource allocation'],
     },
     {
         number: '03',
-        title: 'High-Velocity Development',
-        description: 'Our senior engineers work in agile sprints, delivering functional increments every week. We emphasize code quality, peer reviews, and early integration.',
-        items: ['Weekly Demo Cycles', 'Automated CI/CD Pipelines', 'Clean Code Standards', 'Real-time Progress Tracking'],
+        title: 'Development in weekly sprints',
+        description: 'Senior engineers work in agile sprints and ship working increments every week. We focus on code quality, peer review and early integration.',
+        items: ['Weekly demo cycles', 'Automated CI/CD pipelines', 'Clean code standards', 'Real-time progress tracking'],
     },
     {
         number: '04',
-        title: 'Testing & Security QA',
-        description: 'Software is a liability until it’s proven stable. We perform rigorous automated testing, security audits, and performance profiling to ensure production readiness.',
-        items: ['End-to-End Testing', 'Security Vulnerability Scans', 'Load & Stress Testing', 'UX Edge-Case Validation'],
+        title: 'Testing & security QA',
+        description: 'Software is a liability until it is proven stable. We run automated tests, security audits and performance profiling before anything reaches production.',
+        items: ['End-to-end testing', 'Security vulnerability scans', 'Load & stress testing', 'UX edge-case validation'],
     },
     {
         number: '05',
-        title: 'Deployment & Launch',
-        description: 'Zero-downtime deployments are our standard. We handle the complexities of cloud infrastructure, monitoring setup, and database migrations for a smooth go-live.',
-        items: ['Blue-Green Deployments', 'Monitoring & Alerting', 'Performance Benchmarking', 'Rollback Strategy'],
+        title: 'Deployment & launch',
+        description: 'Zero-downtime deployment is our standard. We handle cloud infrastructure, monitoring setup and database migrations, so go-live is smooth.',
+        items: ['Blue-green deployments', 'Monitoring & alerting', 'Performance benchmarking', 'Rollback strategy'],
     },
     {
         number: '06',
-        title: 'Maintenance & Scaling',
-        description: 'Launch is just the beginning. We provide ongoing support, data-driven optimizations, and the foundational scaling required as your user base grows.',
-        items: ['24/7 Error Monitoring', 'Feature Iteration', 'Cost Optimization', 'Strategic Scaling'],
+        title: 'Maintenance & scaling',
+        description: 'Launch is the start, not the finish. We provide ongoing support, data-driven optimizations and the scaling work your growing user base needs.',
+        items: ['24/7 error monitoring', 'Feature iteration', 'Cost optimization', 'Scaling as you grow'],
     },
 ];
 
@@ -67,13 +67,13 @@ export default function HowWeWorkPage() {
                     <div className="mb-14 text-center md:mb-16">
                         <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                            <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">The Methodology</span>
+                            <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">The methodology</span>
                         </div>
-                        <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-8 tracking-tighter">
-                            Engineering <span className="text-accent italic">Precision.</span>
+                        <h1 className="text-5xl md:text-7xl font-semibold text-foreground mb-8 tracking-[-0.04em]">
+                            A software development process that ships every week.
                         </h1>
                         <p className="text-xl md:text-2xl text-foreground-secondary leading-relaxed max-w-3xl mx-auto">
-                            We&apos;ve refined a 6-phase process that balances rapid iteration with rigorous architectural integrity. 
+                            Six phases, from discovery to scaling. We plan the architecture before the first line of code, then show you working software every week.
                         </p>
                     </div>
 
@@ -137,7 +137,7 @@ export default function HowWeWorkPage() {
                             </svg>
                         </div>
                         <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-8 tracking-tight px-4">
-                            Ready to build something <span className="text-accent underline decoration-accent/20 underline-offset-8">extraordinary?</span>
+                            Ready to scope your project?
                         </h2>
                         <Link 
                             href="/contact"

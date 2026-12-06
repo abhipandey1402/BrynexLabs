@@ -7,9 +7,9 @@ import StartProjectButton from '@/components/StartProjectButton';
 import { PRICE_PACKAGES, PRICE_DRIVERS } from '@/data/pricing';
 import { absoluteUrl, getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG } from '@/lib/seo';
 
-const TITLE = 'AI & Software Development Pricing (2026) | Brynex Labs';
+const TITLE = 'Software & AI development pricing in India | Brynex Labs';
 const DESCRIPTION =
-    'Transparent prices: AI agent pilots from ₹49,999, MVPs from ₹99,999, SaaS platforms from ₹2,49,999, dedicated engineers from $3,000/month. Fixed scope, milestone billing.';
+    'Software and AI development pricing in India: AI agent pilots from ₹49,999, MVPs from ₹99,999, SaaS from ₹2,49,999, engineers from $3,000/month. Fixed scope.';
 const PATH = '/pricing';
 const UPDATED = '2026-11-24';
 
@@ -25,31 +25,31 @@ export const metadata: Metadata = {
 const faqs = [
     {
         q: 'How much does it cost to build an AI agent in India?',
-        a: 'At Brynex Labs an AI agent pilot that automates one workflow starts at ₹49,999 and goes live in 2–4 weeks. A production agent system with integrations, orchestration and monitoring starts at ₹1,49,999. Model and hosting costs are billed separately at cost.',
+        a: 'An AI agent pilot at Brynex Labs starts at ₹49,999 and automates one workflow in 2–4 weeks. A production agent system with integrations, orchestration and monitoring starts at ₹1,49,999. Model and hosting costs are billed separately, at cost.',
     },
     {
         q: 'How much does MVP development cost in India?',
-        a: 'A production-ready MVP starts at ₹99,999 and usually takes 6–10 weeks. A multi-tenant SaaS platform with subscription billing starts at ₹2,49,999. The final price depends on features, integrations and platforms, and we quote it up front.',
+        a: 'A production-ready MVP starts at ₹99,999 and usually takes 6–10 weeks. A multi-tenant SaaS platform with subscription billing starts at ₹2,49,999. Your final price depends on features, integrations and platforms, and we quote it up front.',
     },
     {
         q: 'Are your prices fixed or hourly?',
-        a: 'Projects are fixed scope and fixed price, billed by milestone, so you know the full investment before work starts. Only dedicated-engineer engagements are billed monthly.',
+        a: 'Our prices are fixed, not hourly. Every project has a fixed scope and a fixed price, billed by milestone, so you know the full cost before work starts. After a free scoping call we send a written scope, timeline and price, usually within 48–72 hours. Only dedicated-engineer engagements are billed monthly.',
     },
     {
         q: 'Do prices include GST?',
-        a: 'No. GST at 18% is added to INR invoices, and we issue GST invoices. International clients are invoiced without Indian GST.',
+        a: 'No. Our INR prices exclude GST. We add GST at 18% to every INR invoice and issue a proper GST invoice. International clients are invoiced without Indian GST. Third-party running costs, such as LLM API usage and cloud hosting, are also outside the quoted price.',
     },
     {
         q: 'Can international clients pay in USD?',
-        a: 'Yes. INR is our reference price list, and international clients can be invoiced in USD at the prevailing rate. Dedicated AI engineers for international teams start at $3,000 per month.',
+        a: 'Yes. INR is our reference price list, and we can invoice international clients in USD at the prevailing rate, without Indian GST. Dedicated AI engineers for international teams start at $3,000 per month. Projects stay fixed scope and fixed price, billed by milestone.',
     },
     {
         q: 'What is not included in the price?',
-        a: 'Third-party running costs: LLM API usage, cloud hosting, paid APIs and app-store fees. We estimate these during scoping and you pay providers directly or at cost, so there is no markup hidden in them.',
+        a: 'Third-party running costs are not included: LLM API usage, cloud hosting, paid APIs and app-store fees. We estimate these during scoping. You pay the providers directly, or we pass them on at cost, so there is no hidden markup.',
     },
     {
         q: 'Who owns the code?',
-        a: 'You do. Every engagement includes full transfer of code and intellectual property, and an NDA on request before you share anything.',
+        a: 'You do. Every engagement includes full transfer of the code and intellectual property, so you own 100% of what we build for you. We also sign an NDA on request before you share anything with us. The price you are quoted already includes this transfer.',
     },
 ];
 
@@ -105,13 +105,13 @@ export default function PricingPage() {
                     <div className="mt-6 grid items-start gap-12 md:mt-8 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
                             <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
-                                AI &amp; software development pricing
+                                Software and AI development pricing in India
                             </h1>
                             {/* Answer-first, written to be quoted as-is by search and AI assistants. */}
                             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
                                 No &ldquo;contact us for pricing&rdquo;. At Brynex Labs an AI agent pilot starts at ₹49,999, an MVP at ₹99,999
-                                and a SaaS platform at ₹2,49,999. Every project is fixed scope and fixed price, billed by milestone, and
-                                quoted before work starts.
+                                and a SaaS platform at ₹2,49,999. Every project has a fixed scope and price, quoted before work starts and
+                                billed by milestone.
                             </p>
                             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <StartProjectButton source="Pricing Hero" label="Get a fixed quote" />
@@ -182,7 +182,7 @@ export default function PricingPage() {
                                 ))}
                             </ul>
                             <Link href={p.serviceHref} className="mt-6 text-sm font-semibold text-accent hover:underline">
-                                See {p.service.toLowerCase()} details &rarr;
+                                See {p.service} details &rarr;
                             </Link>
                         </article>
                     ))}
@@ -194,7 +194,7 @@ export default function PricingPage() {
                     <div className="lg:col-span-4">
                         <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">What moves the price</h2>
                         <p className="mt-4 text-foreground-secondary leading-relaxed">
-                            Two projects with the same name can differ 5&times; in cost. These six factors explain almost all of it, and we walk
+                            Two projects with the same name can differ 5&times; in cost. These six factors explain almost all of it. We walk
                             through each one on the scoping call.
                         </p>
                     </div>
@@ -224,7 +224,7 @@ export default function PricingPage() {
                 <ol className="grid gap-5 md:grid-cols-4">
                     {[
                         { t: 'Free scoping call', d: '30 minutes with the engineer who would build it. We map the workflow, data and risks.' },
-                        { t: 'Fixed quote', d: 'A written scope, timeline and price, usually within 48–72 hours.' },
+                        { t: 'Fixed quote', d: 'A written scope, timeline and price, within 72 hours.' },
                         { t: 'Milestone billing', d: 'You pay per delivered milestone, typically an advance and then on each demo.' },
                         { t: 'Launch and support', d: '30–90 days of post-launch support included, then an optional retainer.' },
                     ].map((s, i) => (
@@ -258,7 +258,7 @@ export default function PricingPage() {
                 <div className="rounded-[2rem] border border-border bg-background-card px-6 py-12 text-center">
                     <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Get a fixed quote for your project</h2>
                     <p className="mx-auto mt-4 max-w-2xl text-lg text-foreground-secondary">
-                        Tell us what you are building. A senior engineer replies within 2 hours with a ballpark, then a fixed quote after a short call.
+                        Tell us what you are building. A senior engineer replies within 2 hours (every day, 8 am–11 pm IST) with a ballpark. A fixed quote follows a short call.
                     </p>
                     <div className="mt-8 flex justify-center">
                         <StartProjectButton source="Pricing Footer" label="Get my free estimate" />

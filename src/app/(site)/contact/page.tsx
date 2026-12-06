@@ -61,7 +61,7 @@ export default function ContactPage() {
                     {/* Content Column */}
                     <div>
                         <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-8 tracking-tighter">
-                            Let&apos;s build <span className="text-accent italic">together.</span>
+                            Let&apos;s build together.
                         </h1>
                         <p className="text-xl text-foreground-secondary leading-relaxed mb-12">
                             Whether you&apos;re looking to scale an existing platform or build a new AI-powered product from scratch, our engineering team is ready to help.

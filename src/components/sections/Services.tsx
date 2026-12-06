@@ -42,7 +42,7 @@ export default function Services() {
     return (
         <SectionWrapper id="services" ariaLabel="Our services">
             <SectionHeader
-                title="What we build"
+                title="AI and software development services"
                 intro="Every engagement is scoped by the engineers who build it, priced up front and shipped to production."
                 action={{ label: 'See full pricing', href: '/pricing' }}
             />

@@ -33,7 +33,7 @@ export default function Positioning() {
             </div>
 
             <p className="mt-12 text-sm text-foreground-muted">
-                Our own product is <Link href="/products/clinizy-care" className="font-semibold text-foreground hover:text-accent">Clinizy Care</Link>, hospital software for Indian clinics. More on it below.
+                Our own product is <Link href="/products/clinizy-care" className="font-semibold text-foreground hover:text-accent">Clinizy Care</Link>, hospital software for Indian clinics, which we build and run ourselves.
             </p>
         </SectionWrapper>
     );

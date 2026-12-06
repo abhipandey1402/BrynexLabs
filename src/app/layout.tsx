@@ -1,14 +1,21 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import CustomAnalytics from '@/components/Analytics';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+// Self-hosted, subset variable font (Geist, Latin + ₹ + punctuation). Loading
+// it locally keeps the build deterministic: next/font/google fetched the font at
+// build time and the server and client halves of a Vercel build could end up
+// with different class hashes, leaving the live site in the browser's serif
+// fallback. One family for headings and body keeps the type calm and fast.
+const geist = localFont({
+  src: '../fonts/geist-var-latin.woff2',
+  variable: '--font-sans',
+  weight: '100 900',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
@@ -61,9 +68,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={geist.variable} suppressHydrationWarning>
       <body
-      className={`${inter.className} bg-background text-foreground antialiased selection:bg-accent selection:text-white transition-colors duration-300`}
+      className={`font-sans bg-background text-foreground antialiased selection:bg-accent selection:text-white transition-colors duration-300`}
       suppressHydrationWarning
     >
         {/* Flag JS availability before paint so scroll-reveal only hides content

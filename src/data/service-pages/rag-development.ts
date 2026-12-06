@@ -2,11 +2,11 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'rag-development',
-    title: 'RAG Development Services for Your Company Knowledge',
+    title: 'RAG development that answers from your own documents',
     shortTitle: 'RAG Development',
     badge: 'Retrieval-Augmented Generation',
     description:
-        'RAG development services from an India-based AI studio: chatbots, search and assistants that answer from your own documents, with citations, permission checks and measured accuracy.',
+        'RAG development services from Brynex Labs, an India-based AI studio. We build chatbots, search and assistants that answer from your own documents. Every answer cites its source and respects user permissions, and we measure accuracy on real questions. Pilots start at ₹49,999 and go live in 2–4 weeks.',
     cardDescription:
         'AI that answers from your documents, with citations, access control and an accuracy score you can check.',
     seo: {
@@ -15,40 +15,40 @@ const service: ServiceDetail = {
             'RAG development services for Indian and global teams: AI chatbots and search over your company documents, with citations and evals. Pilots from ₹49,999.',
     },
     hook:
-        'Your answers already exist, buried in PDFs, wikis, tickets and shared drives. We build retrieval-augmented generation (RAG) systems that find the right passage, answer from it, cite it, and say "I don\'t know" when the documents are silent.',
+        'For teams whose answers are buried in PDFs, wikis, tickets and shared drives. Our RAG systems find the right passage, answer from it, cite it, and say "I don\'t know" when the documents are silent.',
     answerSummary:
-        'RAG (retrieval-augmented generation) development means building an AI system that searches your own documents and answers from what it finds, with a citation for each claim. Brynex Labs builds RAG chatbots, enterprise knowledge bases and document assistants for companies in India, the USA and the UK. Pilots over one knowledge source start at ₹49,999 (GST extra) and go live in 2–4 weeks; production systems start at ₹1,49,999 and take 6–10 weeks.',
+        'RAG (retrieval-augmented generation) development means building an AI system that searches your own documents and answers from what it finds, citing each claim. Brynex Labs builds RAG chatbots, enterprise knowledge bases and document assistants for companies in India, the USA and the UK. Pilots over one knowledge source start at ₹49,999 (GST extra) and go live in 2–4 weeks. Production systems start at ₹1,49,999 and take 6–10 weeks.',
     metrics: [
         { value: '₹49,999', label: 'Pilots from' },
         { value: '2–4 wks', label: 'To a live pilot' },
         { value: '100%', label: 'Code & IP ownership' },
         { value: '5+', label: 'Senior engineers' },
     ],
-    problemHeading: 'Why Most RAG Chatbots Give Wrong Answers',
+    problemHeading: 'Why most RAG chatbots give wrong answers',
     problemSummary:
-        'People stop trusting the assistant after a few confident wrong answers, and go back to asking the one colleague who knows.',
+        'After a few confident wrong answers, people stop trusting the assistant. They go back to asking the one colleague who knows.',
     challenges: [
-        'PDF parsing drops tables, headers and page structure, so the right fact never makes it into the index',
-        'Fixed-size chunks cut a policy in half, and the model answers from the half that is missing the exception',
-        'Pure vector search misses exact terms like product codes, clause numbers and names, which keyword search finds easily',
-        'Old and new versions of the same document both get retrieved, and the model blends them into an answer that matches neither',
-        'Everyone can see every document through the chatbot, including HR, finance and client files they should never see',
-        'Nobody measured accuracy before launch, so there is no way to tell whether a change made things better or worse',
+        'PDF parsing drops tables, headers and page structure, so the right fact never reaches the index',
+        'Fixed-size chunks cut a policy in half, and the model answers from the half missing the exception',
+        'Pure vector search misses exact terms (product codes, clause numbers, names) that keyword search finds easily',
+        'Old and new versions of a document both get retrieved, and the model blends them into neither',
+        'Through the chatbot, anyone can read HR, finance and client files they should never see',
+        'Nobody measured accuracy before launch, so no one can tell whether a change helped or hurt',
     ],
     solutions: [
         'Structure-aware ingestion that keeps headings, tables and page numbers, with OCR for scanned files',
-        'Chunking by section and meaning rather than character count, with each chunk tagged by source, date, version and owner',
-        'Hybrid retrieval: keyword (BM25) plus vector search, then a reranker that picks the few passages the model actually needs',
-        'Permission filters applied at retrieval time, so the model never sees a document the user could not open themselves',
-        'Answers that cite the exact source passage, and a refusal when retrieved passages do not support an answer',
-        'An evaluation set of real questions with known answers, scored for retrieval and answer accuracy on every change',
+        'Chunking by section and meaning, not character count, with each chunk tagged by source, date, version and owner',
+        'Hybrid retrieval: keyword (BM25) plus vector search, then a reranker that keeps only the passages the model needs',
+        'Permission filters at retrieval time, so the model never sees a document the user could not open',
+        'Answers that cite the exact source passage, or refuse when the retrieved passages do not support an answer',
+        'An eval set of real questions with known answers, scored for retrieval and answer accuracy on every change',
     ],
     subServices: {
-        heading: 'Our RAG Development Services',
+        heading: 'Our RAG development services',
         subheading: 'From a single document assistant to a company-wide knowledge layer.',
         items: [
             {
-                title: 'RAG Chatbots on Company Documents',
+                title: 'RAG chatbots on company documents',
                 intro: 'Ask in plain language, get a cited answer:',
                 points: [
                     'Internal assistants for policies, SOPs, product docs and contracts',
@@ -57,7 +57,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Enterprise Knowledge Base AI',
+                title: 'Enterprise knowledge base AI',
                 intro: 'One search across scattered sources:',
                 points: [
                     'Connectors for Google Drive, SharePoint, Confluence, Notion, Zendesk and databases',
@@ -66,7 +66,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Document Ingestion & Data Preparation',
+                title: 'Document ingestion and data preparation',
                 intro: 'The unglamorous part that decides accuracy:',
                 points: [
                     'PDF, Word, Excel, HTML, email and scanned-image parsing',
@@ -75,7 +75,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Retrieval Engineering',
+                title: 'Retrieval engineering',
                 intro: 'Finding the right passage, every time:',
                 points: [
                     'Hybrid search, reranking and query rewriting for vague questions',
@@ -84,7 +84,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'RAG Evaluation & Audits',
+                title: 'RAG evaluation and audits',
                 intro: 'Already have a RAG pilot that disappoints?',
                 points: [
                     'Golden question sets written with your subject experts',
@@ -93,7 +93,7 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'Agentic RAG & Structured Data',
+                title: 'Agentic RAG and structured data',
                 intro: 'When documents alone are not enough:',
                 points: [
                     'Agents that decide which source to search and when to ask a follow-up question',
@@ -103,13 +103,13 @@ const service: ServiceDetail = {
             },
         ],
     },
-    processHeading: 'How We Build a RAG System That Stays Accurate',
+    processHeading: 'How we build a RAG system that stays accurate',
     processSummary: 'Most RAG accuracy is won or lost before the model is involved, so that is where we start.',
     process: [
         {
             title: 'Source audit',
             description:
-                'We inventory your documents: formats, volume, duplicates, how often they change and who may see what. This sizes the work and exposes the data problems early.',
+                'We inventory your documents: formats, volume, duplicates, how often they change and who may see what. This sizes the work and exposes data problems early.',
         },
         {
             title: 'Golden question set',
@@ -129,7 +129,7 @@ const service: ServiceDetail = {
         {
             title: 'Answer generation and guardrails',
             description:
-                'Prompts that answer only from retrieved passages, cite them and refuse when unsupported, plus prompt-injection and PII checks on inputs and documents.',
+                'Prompts that answer only from retrieved passages, cite them and refuse when unsupported. Prompt-injection and PII checks run on inputs and documents.',
         },
         {
             title: 'Launch and freshness',
@@ -153,7 +153,7 @@ const service: ServiceDetail = {
         ],
     },
     pricing: {
-        heading: 'RAG Development Pricing',
+        heading: 'RAG development pricing',
         subheading:
             'Fixed scope and milestone billing in INR. GST extra. Embedding, model and hosting usage is billed at cost:',
         tiers: [
@@ -171,7 +171,7 @@ const service: ServiceDetail = {
                     'Guardrails and "I don\'t know" handling',
                     'Live in 2–4 weeks · 30 days support',
                 ],
-                buttonText: 'Start with a Pilot',
+                buttonText: 'Start with a pilot',
             },
             {
                 name: 'Production RAG System',
@@ -188,7 +188,7 @@ const service: ServiceDetail = {
                     'Accuracy, cost and feedback dashboards',
                     'Live in 6–10 weeks · 90 days support',
                 ],
-                buttonText: 'Scope My RAG System',
+                buttonText: 'Scope my RAG system',
             },
             {
                 name: 'Enterprise Knowledge AI',
@@ -203,7 +203,7 @@ const service: ServiceDetail = {
                     'Audit logs and security review',
                     'SLAs and a dedicated senior team',
                 ],
-                buttonText: 'Talk to an Architect',
+                buttonText: 'Talk to an architect',
             },
         ],
         assurances: [
@@ -214,7 +214,7 @@ const service: ServiceDetail = {
         ],
     },
     whyUs: {
-        heading: 'Why Teams Choose Brynex as Their RAG Development Company',
+        heading: 'Why teams choose Brynex as their RAG development company',
         items: [
             {
                 title: 'Retrieval first, prompts second',
@@ -224,7 +224,7 @@ const service: ServiceDetail = {
             {
                 title: 'Vector search we have shipped',
                 description:
-                    'For RegorTalent we built candidate matching on embeddings in a vector store, ranking on meaning rather than keywords, with every ranking explainable.',
+                    'For RegorTalent we built candidate matching on embeddings in a vector store. It ranks on meaning rather than keywords, and every ranking is explainable.',
             },
             {
                 title: 'Provenance as a habit',
@@ -244,7 +244,7 @@ const service: ServiceDetail = {
         ],
     },
     comparison: {
-        heading: 'Brynex vs a Typical RAG Vendor',
+        heading: 'Brynex vs a typical RAG vendor',
         rows: [
             { typical: 'Upload PDFs, split every 1,000 characters', ours: 'Structure-aware parsing and chunking with metadata' },
             { typical: 'Vector search only', ours: 'Hybrid keyword and vector search with reranking' },
@@ -298,12 +298,12 @@ const service: ServiceDetail = {
         {
             question: 'How do you stop a RAG chatbot from hallucinating?',
             answer:
-                'The model is instructed to answer only from retrieved passages and to cite them. If the passages do not support an answer, it says so instead of guessing. We add output checks that compare claims against sources, and low-confidence answers can be routed to a person. The eval set then tells you how often errors still slip through.',
+                'We instruct the model to answer only from retrieved passages and to cite them. If the passages do not support an answer, it says so instead of guessing. We add output checks that compare claims against sources, and low-confidence answers can be routed to a person. The eval set then tells you how often errors still slip through.',
         },
         {
             question: 'Which documents and tools can a RAG system connect to?',
             answer:
-                'PDFs, Word, Excel, PowerPoint, HTML, emails and scanned images, plus sources such as Google Drive, SharePoint, Confluence, Notion, Zendesk, Freshdesk and SQL databases. Each connector is scoped in the pilot. Numbers that live in databases are handled with approved, parameterised queries rather than text retrieval, so figures come straight from the source system.',
+                'A RAG system can read PDFs, Word, Excel, PowerPoint, HTML, emails and scanned images. It can also connect to Google Drive, SharePoint, Confluence, Notion, Zendesk, Freshdesk and SQL databases. Each connector is scoped in the pilot. Numbers that live in databases are handled with approved, parameterised queries rather than text retrieval, so figures come straight from the source system.',
         },
         {
             question: 'Can the chatbot respect who is allowed to see which documents?',
@@ -313,7 +313,7 @@ const service: ServiceDetail = {
         {
             question: 'Is our data safe, and does the system support DPDP Act obligations?',
             answer:
-                'We sign an NDA before seeing documents, can host the vector database and models in your cloud or an Indian region, and keep personal data out of logs. Major API providers do not train on API inputs by default. The design supports DPDP Act obligations: purpose limits, access control, audit logs and deletion that also removes a document\'s chunks from the index.',
+                'Yes. We sign an NDA before seeing documents and keep personal data out of logs. We can host the vector database and models in your cloud or an Indian region. Major API providers do not train on API inputs by default. The design supports DPDP Act obligations: purpose limits, access control, audit logs and deletion that also removes a document\'s chunks from the index.',
         },
         {
             question: 'Which LLM and vector database do you use for RAG?',
@@ -323,12 +323,12 @@ const service: ServiceDetail = {
         {
             question: 'How do you keep answers up to date when documents change?',
             answer:
-                'We set up incremental re-indexing: new or edited documents are parsed and embedded on a schedule or when they change, and deleted ones are removed from the index. Each chunk keeps its version and date, so superseded content is filtered out. The dashboard shows when each source was last synced.',
+                'Incremental re-indexing keeps answers current. New or edited documents are parsed and embedded on a schedule or as they change, and deleted ones are removed from the index. Each chunk keeps its version and date, so superseded content is filtered out. The dashboard shows when each source was last synced.',
         },
         {
             question: 'What does a RAG system cost to run each month?',
             answer:
-                'Run cost has three parts: embedding documents (mostly a one-time cost, plus updates), model calls per question, and hosting the vector database. We estimate all three in rupees during the pilot using your real document volume and expected questions, then reduce them with caching, smaller models for simple questions and tight context windows.',
+                'Run cost has three parts: embedding documents (mostly a one-time cost, plus updates), model calls per question, and hosting the vector database. We estimate all three in rupees during the pilot, using your real document volume and expected questions. Then we reduce them with caching, smaller models for simple questions and tight context windows.',
         },
         {
             question: 'Who owns the RAG system and the index?',
@@ -342,7 +342,7 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Want Answers From Your Own Documents?',
+        title: 'Want answers from your own documents?',
         subtitle:
             'Book a free 30-minute feasibility review. Bring a sample of your documents and five real questions; we will tell you how well RAG will work on them.',
         buttonText: 'Get a free estimate',
