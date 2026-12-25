@@ -14,7 +14,7 @@ export interface StudioFact {
 
 export const STUDIO_FACTS: StudioFact[] = [
     { value: '2023', label: 'Founded', detail: 'Built in India, working globally' },
-    { value: '5+', label: 'Senior engineers', detail: 'The people who scope it ship it' },
+    { value: 'Senior', label: 'Engineers only', detail: 'The people who scope it ship it' },
     { value: '4+ yrs', label: 'Average experience', detail: 'No juniors learning on your budget' },
     { value: '3', label: 'Products shipped', detail: 'RegorTalent, ExamPapers, Clinizy Care' },
     { value: '1', label: 'Live SaaS we own and run', detail: 'Clinizy Care' },

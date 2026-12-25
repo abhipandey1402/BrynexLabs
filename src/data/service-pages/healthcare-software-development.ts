@@ -283,7 +283,7 @@ const service: ServiceDetail = {
             {
                 title: 'Senior engineers only',
                 description:
-                    '5+ senior engineers with 4+ years of average experience. The engineers who scope your HMS are the ones who build it.',
+                    'Senior engineers with 4+ years of average experience. The engineers who scope your HMS are the ones who build it.',
             },
             {
                 title: 'A clinician stays in the loop',

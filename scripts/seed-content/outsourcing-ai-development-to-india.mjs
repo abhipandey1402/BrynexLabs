@@ -160,7 +160,7 @@ export default {
 </table>
 
 <h2>How do we run offshore AI engagements?</h2>
-<p>We are a small Indian studio, founded in 2023, with five-plus senior engineers averaging over four years of experience. We also build and operate our own product, Clinizy Care, a hospital management SaaS for Indian clinics running on AWS in Mumbai (ap-south-1). The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> shows the habits that come from running it in production.</p>
+<p>We are an Indian AI and software company, founded in 2023, and our senior engineers average over four years of experience. We also build and operate our own product, Clinizy Care, a hospital management SaaS for Indian clinics running on AWS in Mumbai (ap-south-1). The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> shows the habits that come from running it in production.</p>
 <ul>
 <li>3 to 5 hours of overlap with US or UK hours, plus a written daily update.</li>
 <li>One senior point of contact who also writes code, with weekly demos of working software.</li>
@@ -169,7 +169,7 @@ export default {
 <li>A senior engineer replies to new enquiries within 2 hours, every day from 8 am to 11 pm IST.</li>
 </ul>
 <p>One habit from Clinizy carries straight over. There, financial years, day-close and bill numbering are computed explicitly in Indian Standard Time, because implicit time zones cause midnight bugs. Cross-border teams fail the same way, so we write a time zone on every deadline and store timestamps in UTC.</p>
-<p>We are honest about fit, too. If you need a 40-person team next month, or a vendor with a SOC 2 report or an ISO 27001 certificate, a larger firm will suit you better. Our page on <a href="/security-and-contracts">contracts, IP and security for overseas clients</a> lists what we sign and what we do not have. If a small senior team fits, see how we work as an <a href="/ai-development-company-in-india">AI development company in India for overseas teams</a>.</p>
+<p>We are honest about fit, too. If you need a 40-person team next month, or a vendor with a SOC 2 report or an ISO 27001 certificate, a larger firm will suit you better. Our page on <a href="/security-and-contracts">contracts, IP and security for overseas clients</a> lists what we sign and what we do not have. If you want senior engineers who own the work, see how we work as an <a href="/ai-development-company-in-india">AI development company in India for overseas teams</a>.</p>
 
 [CTA]
 

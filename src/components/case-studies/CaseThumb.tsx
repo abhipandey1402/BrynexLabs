@@ -25,12 +25,12 @@ export default function CaseThumb({ study, className = '' }: { study: CaseStudy;
     const shift = steps.length > 1 ? (100 - width) / (steps.length - 1) : 0;
 
     return (
-        <div className={`night dark relative flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-xl p-5 sm:p-7 ${className}`} role="img" aria-label={`${study.clientName}: ${steps.join(', ')}. ${CAPTION[study.art]}`}>
+        <div className={`relative flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-xl border border-border bg-background-secondary p-5 sm:p-7 ${className}`} role="img" aria-label={`${study.clientName}: ${steps.join(', ')}. ${CAPTION[study.art]}`}>
             <ul className="flex flex-1 flex-col justify-center gap-3 sm:gap-4" aria-hidden="true">
                 {steps.map((name, i) => (
                     <li key={name} style={{ marginLeft: `${i * shift}%`, width: `${width}%` }}>
                         <span className={`block truncate text-[13px] font-medium text-foreground sm:text-[15px] ${i > steps.length / 2 ? 'text-right' : ''}`}>{name}</span>
-                        <span className={`mt-1.5 block h-2 rounded-[4px] sm:h-2.5 ${/guardrail|quality|valid/i.test(name) ? 'bg-[#3DD6A0]' : 'bg-[#F4631E]'}`} />
+                        <span className={`mt-1.5 block h-2 rounded-[4px] sm:h-2.5 ${/guardrail|quality|valid/i.test(name) ? 'bg-run-guard' : 'bg-run'}`} />
                     </li>
                 ))}
             </ul>

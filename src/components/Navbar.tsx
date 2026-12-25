@@ -15,7 +15,6 @@ import {
     SERVICE_GROUPS, WORK_ITEMS, PRODUCT_ITEMS, RESOURCE_ITEMS, POPULAR_GUIDES, COMPANY_ITEMS, type NavItem,
 } from '@/data/nav';
 import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
-import { hasNightHero } from '@/lib/nightHero';
 import { trackConversion_StartProjectClick, trackEvent } from '@/lib/tracking';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -146,8 +145,6 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
     };
 
     const glass = isScrolled || isMobileOpen;
-    // Over a dark hero the bar borrows the dark palette until the page scrolls.
-    const onNight = !glass && hasNightHero(pathname);
 
     const mobileSections = [
         { key: 'services', label: 'Services', groups: SERVICE_GROUPS, footer: { label: 'All services', href: '/services' } },
@@ -162,7 +159,7 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
 
             <header className="fixed inset-x-0 top-0 z-50">
                 <div
-                    className={`${onNight ? 'dark ' : ''}transition-[background-color,border-color] duration-300 ${
+                    className={`transition-[background-color,border-color] duration-300 ${
                         glass
                             ? 'border-b border-border bg-background'
                             : 'border-b border-transparent bg-transparent'

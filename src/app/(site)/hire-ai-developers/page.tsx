@@ -143,7 +143,7 @@ export default function HireAIDevelopersPage() {
                         Hire AI developers in India who ship to production
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
-                        Hire the senior engineers behind our <Link href="/services/ai-agents-automation" className="text-accent hover:underline">AI agent development</Link> and <Link href="/services/ai-native-software-engineering" className="text-accent hover:underline">custom software development</Link> services, as a dedicated developer or a small team. Start within 72 hours, from $3,000 a month, with full IP ownership and US and UK time-zone overlap.
+                        Hire the senior engineers behind our <Link href="/services/ai-agents-automation" className="text-accent hover:underline">AI agent development</Link> and <Link href="/services/ai-native-software-engineering" className="text-accent hover:underline">custom software development</Link> services, as one dedicated developer or a team. Start within 72 hours, from $3,000 a month, with full IP ownership and US and UK time-zone overlap.
                     </p>
                     <div className="flex flex-wrap gap-4">
                         <StartProjectButton source="Hire AI developers hero" label="Get matched with AI developers" />

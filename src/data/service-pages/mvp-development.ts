@@ -234,7 +234,7 @@ const service: ServiceDetail = {
             {
                 title: 'Senior engineers only',
                 description:
-                    'A team of 5+ senior engineers with 4+ years of average experience. The person who scopes your MVP is the person who writes its code.',
+                    'Senior engineers with 4+ years of average experience. The person who scopes your MVP is the person who writes its code.',
             },
             {
                 title: 'Built to keep, not to throw away',
@@ -244,7 +244,7 @@ const service: ServiceDetail = {
             {
                 title: 'AI-native from day one',
                 description:
-                    'AI-assisted engineering helps a small senior team move fast. We can also tell you where an LLM feature helps your product and where it only adds cost.',
+                    'AI-assisted engineering helps senior engineers move fast. We can also tell you where an LLM feature helps your product and where it only adds cost.',
             },
         ],
     },

@@ -153,8 +153,7 @@ export default function SecurityAndContractsPage() {
                     <h2 className={`${h2} lg:col-span-4`}>What we do not have</h2>
                     <div className={`space-y-5 text-lg lg:col-span-8 ${body}`}>
                         <p>
-                            <strong className="text-foreground">No SOC 2 report and no ISO 27001 certificate.</strong> We are a studio of
-                            5+ senior engineers. If your policy requires either from every vendor, we are not the right fit today.
+                            <strong className="text-foreground">No SOC 2 report and no ISO 27001 certificate.</strong> If your policy requires either from every vendor, we are not the right fit today.
                             Working inside your own accounts limits what we can reach.
                         </p>
                         <p>
@@ -163,10 +162,6 @@ export default function SecurityAndContractsPage() {
                             hosting region. If you need a Business Associate Agreement, raise it on the first call and we discuss it
                             during scoping. More on our{' '}
                             <Link href="/services/healthcare-software-development" className={inline}>healthcare software development</Link> page.
-                        </p>
-                        <p>
-                            <strong className="text-foreground">No large bench.</strong> We usually place one to three engineers with a
-                            client. If you need twenty people next month, a bigger vendor will serve you better.
                         </p>
                     </div>
                 </div>

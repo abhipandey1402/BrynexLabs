@@ -38,6 +38,10 @@ const config: Config = {
           DEFAULT: 'rgba(var(--chart), <alpha-value>)',
           accent: 'rgba(var(--chart-accent), <alpha-value>)',
         },
+        run: {
+          DEFAULT: 'rgba(var(--run), <alpha-value>)',
+          guard: 'rgba(var(--run-guard), <alpha-value>)',
+        },
         border: {
           DEFAULT: 'rgba(var(--border))',
           hover: 'rgba(var(--border-hover))',
@@ -58,6 +62,7 @@ const config: Config = {
       boxShadow: {
         'card': 'var(--shadow-card)',
         'card-hover': 'var(--shadow-card-hover)',
+        'stage': 'var(--shadow-stage)',
         'glow': 'none',
         'glow-strong': 'none',
         'button': 'none',

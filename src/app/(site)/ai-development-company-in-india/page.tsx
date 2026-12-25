@@ -36,7 +36,7 @@ const offerings = [
 
 const reasons = [
     { title: 'Clear, fixed prices', description: 'AI agent pilots from ₹49,999 and MVPs from ₹99,999, quoted as a fixed scope and billed by milestone. International teams can hire a dedicated engineer from $3,000 a month.' },
-    { title: 'A senior-led engineering team', description: '5+ senior engineers with 4+ years of average experience. No juniors learning on your budget, and no management layers between you and your team.' },
+    { title: 'A senior-led engineering team', description: 'Senior engineers with 4+ years of average experience. No juniors learning on your budget, and no management layers between you and your team.' },
     { title: 'US & global time-zone coverage', description: '3–5 hours of daily overlap with US and UK hours, async-first daily updates, and US-style contracts with NDA and full IP transfer.' },
     { title: 'Production AI, not demos', description: 'Every AI build includes evaluation suites, guardrails, observability and cost optimization, so what we ship keeps working after launch.' },
 ];
@@ -116,7 +116,7 @@ export default function AIDevelopmentCompanyIndiaPage() {
                             <dl className="mt-4 divide-y divide-border">
                                 {[
                                     ['Based in', 'India, working with teams worldwide'],
-                                    ['Team', '5+ senior engineers, 4+ years average experience'],
+                                    ['Team', 'Senior engineers, 4+ years average experience'],
                                     ['AI agent pilot', 'from ₹49,999 + GST, live in 2–4 weeks'],
                                     ['MVP', 'from ₹99,999 + GST, live in 6–10 weeks'],
                                     ['International teams', 'USD invoicing, 3–5 hours US/UK overlap'],

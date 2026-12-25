@@ -126,7 +126,7 @@ const SOFTWARE_FAQS: Faq[] = [
     {
         question: 'What does "AI-native" software engineering mean?',
         answer:
-            '"AI-native" means two things. First, our engineers use AI coding tools for boilerplate, tests and reviews, with a senior engineer accountable for every line, which keeps a small team fast. Second, we design your data model and APIs so AI features such as search, summaries or agents can be added cleanly later. We do not add AI where ordinary code does the job better.',
+            '"AI-native" means two things. First, our engineers use AI coding tools for boilerplate, tests and reviews, with a senior engineer accountable for every line, which keeps delivery fast. Second, we design your data model and APIs so AI features such as search, summaries or agents can be added cleanly later. We do not add AI where ordinary code does the job better.',
     },
     {
         question: 'Who owns the source code and IP?',
@@ -271,7 +271,7 @@ const coreServices: ServiceDetail[] = [
             { value: '₹49,999', label: 'Pilots from' },
             { value: '2–4 wks', label: 'To a live pilot' },
             { value: '100%', label: 'Code & IP ownership' },
-            { value: '5+', label: 'Senior engineers' },
+            { value: '4+ yrs', label: 'Average engineer experience' },
         ],
         problemHeading: 'Why most AI agent projects stall',
         problemSummary: 'Result: AI stays a demo on someone\'s laptop, and you keep adding headcount instead of throughput.',
@@ -344,7 +344,7 @@ const coreServices: ServiceDetail[] = [
                 { title: 'We say no to AI when it is wrong', description: 'For a healthcare AI platform company we engineered five products. Only one runs LLM agents today, because deterministic engines suited the rest better. Its roadmap adds agents in the order easiest to verify.' },
                 { title: 'People stay in the loop', description: 'For RegorTalent we built three agents that screen resumes, match candidates on meaning and run first-round interviews. Every output shows its evidence, and recruiters make every decision.' },
                 { title: 'Prices on the page', description: 'Pilots start at ₹49,999 and production systems at ₹1,49,999, with fixed scope and milestone billing. You should not need three sales calls to learn what an agent costs.' },
-                { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. The engineer who scores your use case builds, tests and supports your agent.' },
+                { title: 'Senior engineers only', description: 'Senior engineers with 4+ years of average experience. The engineer who scores your use case builds, tests and supports your agent.' },
             ],
         },
         comparison: {
@@ -568,7 +568,7 @@ const coreServices: ServiceDetail[] = [
             { value: '₹99,999', label: 'MVPs from' },
             { value: '6–10 wks', label: 'Idea to launched MVP' },
             { value: '100%', label: 'Code & IP ownership' },
-            { value: '5+', label: 'Senior engineers' },
+            { value: '4+ yrs', label: 'Average engineer experience' },
         ],
         problemHeading: 'Why custom software projects go sideways',
         problemSummary: 'Result: slow roadmaps, rising maintenance bills and a product that falls behind faster competitors.',
@@ -640,7 +640,7 @@ const coreServices: ServiceDetail[] = [
                 { title: 'We build and run our own SaaS', description: 'Clinizy Care is a multi-tenant hospital SaaS we operate. It has 21 modules on one patient record, GST billing, three interface languages and a fail-closed tenant guard on every database query. We are on call for it.' },
                 { title: 'Whole products', description: 'For RegorTalent we built the web apps, APIs, AI agents, cloud and support system as one team. For ExamPapers we built an AI exam-prep platform designed for exam-eve traffic spikes.' },
                 { title: 'Prices on the page', description: 'MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999. You get a fixed quote within 72 hours of the first call, and any change is priced before it is built.' },
-                { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. No juniors learning on your budget: the person who scopes your project writes its code.' },
+                { title: 'Senior engineers only', description: 'Senior engineers with 4+ years of average experience. No juniors learning on your budget: the person who scopes your project writes its code.' },
                 { title: 'Code you can hand over', description: 'Your repository from the first commit, tests on critical paths, CI/CD, documentation and a mainstream stack. Any good engineer can pick it up, including your own future hires.' },
             ],
         },

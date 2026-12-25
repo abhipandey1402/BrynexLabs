@@ -58,7 +58,7 @@ const post: BlogPost = {
 <p>What is missing is deliberate: no microservices, no Kubernetes, no search cluster, no second database. Each can be added in days when a real requirement appears. Adding late costs far less than removing something after it has spread.</p>
 
 <h2>Which tech stack fits your SaaS scenario?</h2>
-<p>The right stack shifts with what you are building. This table is how we start conversations with founders, and every row assumes a small senior team.</p>
+<p>The right stack shifts with what you are building. This table is how we start conversations with founders, and every row assumes senior engineers.</p>
 <table>
 <thead>
 <tr><th>Scenario</th><th>Frontend</th><th>Backend and data</th><th>Hosting</th><th>Skip for now</th></tr>

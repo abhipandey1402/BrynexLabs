@@ -238,7 +238,7 @@ const service: ServiceDetail = {
             {
                 title: 'Senior engineers only',
                 description:
-                    '5+ senior engineers with 4+ years of average experience. The people who design your architecture are the people who build it.',
+                    'Senior engineers with 4+ years of average experience. The people who design your architecture are the people who build it.',
             },
             {
                 title: 'Everything is yours',

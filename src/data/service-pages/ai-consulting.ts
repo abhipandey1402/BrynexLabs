@@ -23,7 +23,7 @@ const service: ServiceDetail = {
         { value: 'Free', label: '30-min feasibility review' },
         { value: '₹49,999', label: 'Pilots from' },
         { value: '100%', label: 'Roadmap & IP ownership' },
-        { value: '5+', label: 'Senior engineers' },
+        { value: '4+ yrs', label: 'Average engineer experience' },
     ],
     problemHeading: 'Why AI strategy so often goes nowhere',
     problemSummary:
@@ -278,7 +278,7 @@ const service: ServiceDetail = {
             {
                 title: 'Senior engineers only',
                 description:
-                    'A team of 5+ engineers with 4+ years of average experience. The person on your review call builds AI systems.',
+                    'Senior engineers with 4+ years of average experience. The person on your review call builds AI systems.',
             },
         ],
     },
