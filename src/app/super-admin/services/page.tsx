@@ -25,17 +25,17 @@ export default async function AdminServicesPage() {
     const cmsOnly = dbServices.filter((s) => !staticSlugs.has(s.slug));
 
     const stats = [
-        { label: 'Service Pages', value: staticServices.length + cmsOnly.length },
-        { label: 'Customised', value: dbServices.length, accent: dbServices.length > 0 ? 'text-green-500' : undefined },
-        { label: 'Code-Defined', value: staticServices.length, note: overriddenCount > 0 ? `${overriddenCount} customised` : undefined },
+        { label: 'Service pages', value: staticServices.length + cmsOnly.length },
+        { label: 'Edited here', value: dbServices.length },
+        { label: 'Come with the site', value: staticServices.length, note: overriddenCount > 0 ? `${overriddenCount} edited here` : undefined },
     ];
 
     return (
         <AdminShell
-            title="Service Pages"
+            title="Service pages"
             actions={
-                <Link href="/super-admin/services/new" className="inline-block px-5 py-2.5 rounded-xl bg-accent-gradient text-white text-sm font-bold shadow-button hover:brightness-110 transition-all">
-                    + New Page
+                <Link href="/super-admin/services/new" className="inline-flex min-h-[40px] items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors">
+                    New page
                 </Link>
             }
         >
@@ -47,42 +47,42 @@ export default async function AdminServicesPage() {
             )}
             {dbError && <div className="mb-8 rounded-xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm font-semibold text-red-500">{dbError}</div>}
 
-            <div className="grid grid-cols-3 gap-3 mb-8">
+            <div className="grid grid-cols-3 gap-x-6 gap-y-8 sm:gap-x-10 mb-12">
                 {stats.map((stat) => (
-                    <div key={stat.label} className="rounded-xl border border-border bg-background-card px-5 py-4">
-                        <p className={`text-2xl font-black tracking-tight ${stat.accent ?? 'text-foreground'}`}>{stat.value}</p>
-                        <p className="text-xs font-bold uppercase tracking-widest text-foreground-secondary mt-1">
+                    <div key={stat.label} className="border-t border-border pt-4">
+                        <p className={`text-[2rem] font-medium leading-tight tracking-tight text-foreground`}>{stat.value}</p>
+                        <p className="mt-1 text-sm text-foreground-secondary">
                             {stat.label}
-                            {stat.note && <span className="ml-2 normal-case tracking-normal font-semibold text-accent">· {stat.note}</span>}
+                            {stat.note && <span className="text-foreground-muted">, {stat.note}</span>}
                         </p>
                     </div>
                 ))}
             </div>
 
-            <h2 className="text-sm font-black uppercase tracking-widest text-foreground-secondary mb-2">All Service Pages</h2>
-            <p className="text-xs text-foreground-muted mb-4">
-                Edit content, styling, and layout for each page. Saving creates a CMS copy that takes over the live site; <span className="font-bold text-foreground">Reset to code</span> inside the editor restores the original.
+            <h2 className="text-xl font-medium text-foreground mb-1">All service pages</h2>
+            <p className="max-w-2xl text-sm leading-relaxed text-foreground-secondary mb-5">
+                Change the words, colours and layout of each page. Saving makes a copy that replaces the original on the live site; <span className="font-bold text-foreground">Reset to code</span> inside the editor restores the original.
             </p>
-            <div className="space-y-2">
+            <div className="border-b border-border">
                 {staticServices.map((service) => {
                     const customised = dbSlugs.has(service.slug);
                     return (
-                        <div key={service.slug} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-background-card px-5 py-3.5">
+                        <div key={service.slug} className="flex flex-col gap-3 border-t border-border py-4 sm:flex-row sm:items-center sm:justify-between">
                             <div className="min-w-0">
                                 <div className="flex items-center gap-2.5">
-                                    <p className="font-bold truncate text-foreground">{service.shortTitle ?? service.title}</p>
+                                    <p className="font-medium truncate text-foreground">{service.shortTitle ?? service.title}</p>
                                     {customised && (
-                                        <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-accent/10 text-accent border border-accent/30">Customised</span>
+                                        <span className="shrink-0 text-sm font-medium text-accent">Edited here</span>
                                     )}
                                     {service.marketIN && (
-                                        <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-background-secondary text-foreground-muted border border-border">🇮🇳 IN</span>
+                                        <span className="shrink-0 text-sm text-foreground-muted">India</span>
                                     )}
                                 </div>
-                                <p className="text-xs text-foreground-muted mt-0.5">/services/{service.slug}</p>
+                                <p className="text-sm text-foreground-muted mt-0.5">/services/{service.slug}</p>
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
-                                <Link href={`/services/${service.slug}`} target="_blank" className="px-3.5 py-2 rounded-lg text-xs font-bold text-foreground-muted hover:text-accent transition-colors">View ↗</Link>
-                                <Link href={`/super-admin/services/${service.slug}/edit`} className="px-4 py-2 rounded-lg bg-accent-gradient text-white text-xs font-bold shadow-button hover:brightness-110 transition-all">Edit</Link>
+                                <Link href={`/services/${service.slug}`} target="_blank" className="inline-flex min-h-[40px] items-center px-3 text-sm font-medium text-foreground-secondary hover:text-accent transition-colors">View</Link>
+                                <Link href={`/super-admin/services/${service.slug}/edit`} className="inline-flex min-h-[40px] items-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground hover:border-border-hover hover:bg-background-secondary transition-colors">Edit</Link>
                             </div>
                         </div>
                     );
@@ -91,18 +91,18 @@ export default async function AdminServicesPage() {
 
             {cmsOnly.length > 0 && (
                 <div className="mt-12">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-foreground-secondary mb-2">CMS-Only Pages</h2>
-                    <p className="text-xs text-foreground-muted mb-4">Created from the admin and not present in the codebase.</p>
-                    <div className="space-y-2">
+                    <h2 className="text-xl font-medium text-foreground mb-1">Pages made here</h2>
+                    <p className="max-w-2xl text-sm leading-relaxed text-foreground-secondary mb-5">These exist only here, so deleting one removes it for good.</p>
+                    <div className="border-b border-border">
                         {cmsOnly.map((service) => (
-                            <div key={service.slug} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-background-card px-5 py-3.5">
+                            <div key={service.slug} className="flex flex-col gap-3 border-t border-border py-4 sm:flex-row sm:items-center sm:justify-between">
                                 <div className="min-w-0">
-                                    <p className="font-bold truncate text-foreground">{service.shortTitle ?? service.title}</p>
-                                    <p className="text-xs text-foreground-muted mt-0.5">/services/{service.slug}</p>
+                                    <p className="font-medium truncate text-foreground">{service.shortTitle ?? service.title}</p>
+                                    <p className="text-sm text-foreground-muted mt-0.5">/services/{service.slug}</p>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                    <Link href={`/services/${service.slug}`} target="_blank" className="px-3.5 py-2 rounded-lg text-xs font-bold text-foreground-muted hover:text-accent transition-colors">View ↗</Link>
-                                    <Link href={`/super-admin/services/${service.slug}/edit`} className="px-4 py-2 rounded-lg border border-border text-xs font-bold text-foreground hover:border-accent transition-colors">Edit</Link>
+                                    <Link href={`/services/${service.slug}`} target="_blank" className="inline-flex min-h-[40px] items-center px-3 text-sm font-medium text-foreground-secondary hover:text-accent transition-colors">View</Link>
+                                    <Link href={`/super-admin/services/${service.slug}/edit`} className="inline-flex min-h-[40px] items-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground hover:border-border-hover hover:bg-background-secondary transition-colors">Edit</Link>
                                 </div>
                             </div>
                         ))}

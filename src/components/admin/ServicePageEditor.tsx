@@ -300,7 +300,7 @@ export default function ServicePageEditor({ mode, initialService, hasOverride }:
                             role="tab"
                             aria-selected={tab === t}
                             onClick={() => setTab(t)}
-                            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${tab === t ? 'bg-accent text-white shadow-button' : 'text-foreground-secondary hover:text-foreground hover:bg-background-card'}`}
+                            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${tab === t ? 'bg-accent text-white ' : 'text-foreground-secondary hover:text-foreground hover:bg-background-card'}`}
                         >
                             {TAB_LABELS[t]}
                         </button>
@@ -317,7 +317,7 @@ export default function ServicePageEditor({ mode, initialService, hasOverride }:
                             Reset to code
                         </button>
                     )}
-                    <button type="button" onClick={save} disabled={saving} className="px-5 py-2.5 rounded-xl bg-accent-gradient text-white text-sm font-bold shadow-button hover:brightness-110 transition-all disabled:opacity-50">
+                    <button type="button" onClick={save} disabled={saving} className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-bold hover:bg-[#9A3412] transition-all disabled:opacity-50">
                         {saving ? 'Saving…' : mode === 'create' ? 'Create Page' : mode === 'override' ? 'Publish Changes' : 'Save Changes'}
                     </button>
                 </div>

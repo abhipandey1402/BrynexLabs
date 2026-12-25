@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { api } from '@/lib/api';
 import { getAttribution, getEngagement } from '@/lib/attribution';
+import { journeyIds } from '@/lib/journey';
 import { trackEvent, getLastCtaSource } from '@/lib/tracking';
 import { LEAD_NEEDS, LEAD_BUDGETS, LEAD_TIMELINES, needFromPath, whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
 import { countryFromTimezone, isIndianVisitor, replyNoteFor } from '@/lib/visitorLocale';
@@ -107,6 +108,8 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                 ctaSource: getLastCtaSource(),
                 attribution: getAttribution(),
                 engagement: getEngagement(),
+                journey: journeyIds(),
+                prefilled: Boolean(contextNote),
             });
             setLeadId((res.data as { id?: string | null })?.id ?? null);
             trackEvent('generate_lead', { form: 'lead', need: contact.need || 'unspecified', page: window.location.pathname });
@@ -115,6 +118,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
             onSuccess?.();
         } catch (error) {
             console.error('Handled error in component:', error);
+            trackEvent('form_error', { page: window.location.pathname });
             setSubmitError('We could not send your request. Please try again, or message us on WhatsApp.');
         } finally {
             setIsLoading(false);

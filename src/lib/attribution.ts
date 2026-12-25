@@ -14,6 +14,7 @@ export interface Attribution {
     utmTerm?: string;
     utmContent?: string;
     gclid?: string;
+    msclkid?: string;
     referrer?: string;
     landingPage?: string;
 }
@@ -29,7 +30,8 @@ export function captureAttribution(): void {
             utmCampaign: params.get('utm_campaign') ?? undefined,
             utmTerm: params.get('utm_term') ?? undefined,
             utmContent: params.get('utm_content') ?? undefined,
-            gclid: params.get('gclid') ?? undefined,
+            gclid: params.get('gclid') ?? params.get('gbraid') ?? params.get('wbraid') ?? undefined,
+            msclkid: params.get('msclkid') ?? undefined,
             referrer: document.referrer && !document.referrer.includes(window.location.hostname)
                 ? document.referrer
                 : undefined,
@@ -55,6 +57,7 @@ const PAGES_KEY = 'bx-pages';
 
 /** Call on every route change — builds the engagement trail for lead scoring. */
 export function recordPageVisit(pathname: string): void {
+    if (pathname.startsWith('/super-admin')) return;
     try {
         if (!window.sessionStorage.getItem(VISIT_START_KEY)) {
             window.sessionStorage.setItem(VISIT_START_KEY, String(Date.now()));

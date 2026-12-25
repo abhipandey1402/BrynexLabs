@@ -28,7 +28,7 @@ function estimateReadTime(html: string): string {
 }
 
 const FIELD_CLASS = 'w-full rounded-xl border border-border bg-background-card px-4 py-3 text-foreground placeholder:text-foreground-muted placeholder:opacity-50 placeholder:font-normal focus:border-accent focus:outline-none transition-colors';
-const LABEL_CLASS = 'block text-xs font-black uppercase tracking-widest text-foreground-secondary mb-2';
+const LABEL_CLASS = 'block text-sm font-medium text-foreground-secondary mb-2';
 
 export default function PostEditor({ mode, initialPost }: PostEditorProps) {
     const router = useRouter();
@@ -113,7 +113,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                 setError(data.error ?? 'Something went wrong while saving.');
                 return;
             }
-            router.push('/super-admin');
+            router.push('/super-admin/posts');
             router.refresh();
         } catch {
             setError('Network error — the article was not saved.');
@@ -186,7 +186,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                                     onClick={() => setTab(t)}
                                     className={`flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-bold capitalize transition-all duration-200 ${
                                         tab === t
-                                            ? 'bg-accent text-white shadow-button scale-[1.02]'
+                                            ? 'bg-accent text-white  scale-[1.02]'
                                             : 'text-foreground-secondary hover:text-foreground hover:bg-background-card'
                                     }`}
                                 >
@@ -199,7 +199,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                                 </button>
                             ))}
                         </div>
-                        <span className="text-xs font-bold text-foreground-muted uppercase tracking-widest">{readTime}</span>
+                        <span className="text-xs text-foreground-muted">{readTime}</span>
                     </div>
 
                     {tab === 'write' ? (
@@ -213,12 +213,12 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                         <div className="rounded-xl border border-border bg-background p-6 md:p-10">
                             {/* Mirrors the live article header so the preview is faithful */}
                             <div className="text-center mb-12">
-                                <div className="flex items-center justify-center gap-3 mb-6 text-xs font-black uppercase tracking-widest">
+                                <div className="flex items-center justify-center gap-3 mb-6 text-xs font-medium">
                                     <span className="text-accent bg-accent/10 px-4 py-1.5 rounded-full border border-accent/20">{previewPost.category}</span>
                                     <span className="w-1.5 h-1.5 rounded-full bg-border" />
                                     <span className="text-foreground-muted">{previewPost.readTime}</span>
                                 </div>
-                                <h1 className="text-3xl md:text-4xl font-black text-foreground tracking-tight mb-6 leading-[1.15]">{previewPost.title}</h1>
+                                <h1 className="text-3xl md:text-4xl font-medium text-foreground tracking-tight mb-6 leading-[1.15]">{previewPost.title}</h1>
                                 <div className="flex items-center justify-center gap-4 text-foreground-secondary font-semibold text-sm">
                                     <span className="text-foreground">{previewPost.author}</span>
                                     <span className="w-1.5 h-1.5 rounded-full bg-border/80" />
@@ -235,7 +235,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
             <aside className="space-y-6 xl:sticky xl:top-24">
                 {/* Publish */}
                 <div className="rounded-2xl border border-border bg-background-card p-6 space-y-4">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-foreground">Publish</h2>
+                    <h2 className="text-base font-medium text-foreground">Publish</h2>
                     {mode === 'edit' && initialPost?.status && (
                         <p className="text-xs text-foreground-muted">
                             Current status:{' '}
@@ -249,7 +249,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                             type="button"
                             onClick={() => save('published')}
                             disabled={saving}
-                            className="w-full py-3 rounded-xl bg-accent-gradient text-white font-bold shadow-button hover:brightness-110 transition-all disabled:opacity-50"
+                            className="w-full py-3 rounded-xl bg-accent text-white font-bold hover:bg-[#9A3412] transition-all disabled:opacity-50"
                         >
                             {saving ? 'Saving…' : mode === 'edit' ? 'Update & Publish' : mode === 'override' ? 'Publish Override' : 'Publish Article'}
                         </button>
@@ -266,7 +266,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
 
                 {/* Meta */}
                 <div className="rounded-2xl border border-border bg-background-card p-6 space-y-5">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-foreground">Article Settings</h2>
+                    <h2 className="text-base font-medium text-foreground">Article settings</h2>
                     <div>
                         <label htmlFor="post-slug" className={LABEL_CLASS}>URL Slug</label>
                         <div className="flex items-center gap-1 text-sm">
@@ -305,7 +305,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
 
                 {/* SEO */}
                 <div className="rounded-2xl border border-border bg-background-card p-6 space-y-3">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-foreground">SEO</h2>
+                    <h2 className="text-base font-medium text-foreground">SEO</h2>
                     <div>
                         <label htmlFor="post-seo-title" className={LABEL_CLASS}>SEO Title (optional)</label>
                         <input
@@ -337,7 +337,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
 
                 {/* Service mapping */}
                 <div className="rounded-2xl border border-border bg-background-card p-6 space-y-3">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-foreground">Related Services</h2>
+                    <h2 className="text-base font-medium text-foreground">Related services</h2>
                     <p className="text-xs text-foreground-muted">Mapped services render as &ldquo;Related Services&rdquo; cards under the article.</p>
                     <div className="space-y-2">
                         {services.map((service) => {
@@ -354,7 +354,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                                             : 'border-border bg-background text-foreground-secondary hover:border-accent/50'
                                     }`}
                                 >
-                                    <span className={`flex items-center justify-center w-5 h-5 rounded-md border text-[10px] font-black shrink-0 ${checked ? 'bg-accent border-accent text-white' : 'border-border text-transparent'}`}>✓</span>
+                                    <span className={`flex items-center justify-center w-5 h-5 rounded-md border text-xs font-bold shrink-0 ${checked ? 'bg-accent border-accent text-white' : 'border-border text-transparent'}`}>✓</span>
                                     {service.shortTitle ?? service.title}
                                 </button>
                             );
@@ -364,7 +364,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
 
                 {/* Tech tags */}
                 <div className="rounded-2xl border border-border bg-background-card p-6 space-y-3">
-                    <h2 className="text-sm font-black uppercase tracking-widest text-foreground">Tech Stack Tags</h2>
+                    <h2 className="text-base font-medium text-foreground">Tech stack tags</h2>
                     <p className="text-xs text-foreground-muted">Tag the technologies this article covers — shown as chips on the article.</p>
                     {techTags.length > 0 && (
                         <div className="flex flex-wrap gap-2">

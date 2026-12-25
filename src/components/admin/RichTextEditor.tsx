@@ -90,7 +90,7 @@ function Toolbar({ editor }: { editor: Editor }) {
                 <Divider />
 
                 {/* Inline marks */}
-                <ToolbarButton label="Bold (⌘B)" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}><span className="font-black">B</span></ToolbarButton>
+                <ToolbarButton label="Bold (⌘B)" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}><span className="font-bold">B</span></ToolbarButton>
                 <ToolbarButton label="Italic (⌘I)" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}><span className="italic font-serif">I</span></ToolbarButton>
                 <ToolbarButton label="Underline (⌘U)" active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()}><span className="underline">U</span></ToolbarButton>
                 <ToolbarButton label="Strikethrough (⌘⇧S)" active={editor.isActive('strike')} onClick={() => editor.chain().focus().toggleStrike().run()}><span className="line-through">S</span></ToolbarButton>
@@ -140,7 +140,7 @@ function Toolbar({ editor }: { editor: Editor }) {
                 <button
                     type="button"
                     onClick={() => editor.chain().focus().insertContent('<p>[CTA]</p>').run()}
-                    className="h-9 px-3 rounded-lg text-xs font-black uppercase tracking-wider bg-accent/10 text-accent border border-accent/30 hover:bg-accent hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="h-9 px-3 rounded-lg text-xs font-medium bg-accent/10 text-accent border border-accent/30 hover:bg-accent hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     title="Insert a conversion CTA block at the cursor"
                 >
                     + CTA Block
@@ -156,7 +156,7 @@ function Toolbar({ editor }: { editor: Editor }) {
             {/* Contextual table controls */}
             {inTable && (
                 <div role="toolbar" aria-label="Table editing" className="flex flex-wrap items-center gap-1.5 px-2 pb-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-foreground-muted mr-1">Table:</span>
+                    <span className="text-xs font-medium text-foreground-muted mr-1">Table:</span>
                     {[
                         { label: '+ Row', action: () => editor.chain().focus().addRowAfter().run() },
                         { label: '+ Column', action: () => editor.chain().focus().addColumnAfter().run() },
@@ -214,7 +214,7 @@ export default function RichTextEditor({ initialContent, onChange }: RichTextEdi
         editorProps: {
             attributes: {
                 'aria-label': 'Article content',
-                class: 'prose dark:prose-invert max-w-none min-h-[420px] px-5 py-4 focus:outline-none prose-headings:font-black prose-headings:text-foreground prose-p:text-foreground-secondary prose-li:text-foreground-secondary prose-strong:text-foreground prose-blockquote:border-l-accent prose-blockquote:bg-accent/5 prose-blockquote:not-italic prose-a:text-accent prose-img:rounded-xl prose-img:max-w-full',
+                class: 'prose dark:prose-invert max-w-none min-h-[420px] px-5 py-4 focus:outline-none prose-headings:font-medium prose-headings:text-foreground prose-p:text-foreground-secondary prose-li:text-foreground-secondary prose-strong:text-foreground prose-blockquote:border-l-accent prose-blockquote:bg-accent/5 prose-blockquote:not-italic prose-a:text-accent prose-img:rounded-xl prose-img:max-w-full',
             },
         },
     });

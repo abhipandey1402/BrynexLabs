@@ -14,11 +14,11 @@ export default function AdminLoading() {
                     <div className="h-5 w-28 rounded-md bg-background-secondary animate-pulse" />
                 </div>
                 <div className="px-3 py-5 space-y-6">
-                    {[3, 2].map((count, section) => (
+                    {[5, 2].map((count, section) => (
                         <div key={section} className="space-y-2">
                             <div className="h-2.5 w-16 mx-3 rounded bg-background-secondary animate-pulse" />
                             {Array.from({ length: count }).map((_, i) => (
-                                <div key={i} className="h-10 rounded-xl bg-background-secondary/60 animate-pulse" />
+                                <div key={i} className="h-10 rounded-lg bg-background-secondary/60 animate-pulse" />
                             ))}
                         </div>
                     ))}
@@ -34,26 +34,26 @@ export default function AdminLoading() {
             <div className="flex-1 min-w-0 flex flex-col lg:h-screen">
                 <div className="h-14 lg:h-16 flex items-center justify-between border-b border-border px-5 sm:px-8">
                     <div className="h-3.5 w-44 rounded bg-background-secondary animate-pulse" />
-                    <div className="h-9 w-32 rounded-xl bg-background-secondary animate-pulse" />
+                    <div className="h-9 w-32 rounded-lg bg-background-secondary animate-pulse" />
                 </div>
-                <div className="px-5 sm:px-8 py-8 space-y-6">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                        {Array.from({ length: 4 }).map((_, i) => (
-                            <div key={i} className="h-[88px] rounded-xl border border-border bg-background-card animate-pulse" />
-                        ))}
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                        <div className="h-10 w-64 rounded-xl bg-background-secondary animate-pulse" />
-                        <div className="h-10 w-72 max-w-[40%] rounded-xl bg-background-secondary animate-pulse" />
-                    </div>
-                    <div className="space-y-2">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                            <div key={i} className="h-[72px] rounded-xl border border-border bg-background-card animate-pulse" style={{ animationDelay: `${i * 80}ms` }} />
-                        ))}
-                    </div>
-
-                    {/* Rotating gyan while the data loads */}
+                <div className="space-y-10 px-5 py-8 sm:px-8">
                     <LoadingGyan />
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 xl:grid-cols-4">
+                        {Array.from({ length: 4 }).map((_, i) => (
+                            <div key={i} className="space-y-3 border-t border-border pt-4">
+                                <div className="h-3.5 w-24 animate-pulse rounded bg-background-secondary" />
+                                <div className="h-8 w-20 animate-pulse rounded bg-background-secondary" />
+                            </div>
+                        ))}
+                    </div>
+                    <div className="border-b border-border">
+                        {Array.from({ length: 6 }).map((_, i) => (
+                            <div key={i} className="flex justify-between gap-8 border-t border-border py-5">
+                                <div className="h-4 w-52 animate-pulse rounded bg-background-secondary" />
+                                <div className="h-4 w-20 animate-pulse rounded bg-background-secondary" />
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>

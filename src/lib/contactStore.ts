@@ -1,6 +1,14 @@
 import 'server-only';
 import { ObjectId, type WithId } from 'mongodb';
 import { getDb, isDbConfigured } from './mongodb';
+import { classify, type Channel } from './leads/channels';
+import { dayLabel } from './leads/format';
+import { scoreLead, type ScoreReason } from './leads/score';
+import {
+    CONTACT_TYPES, LOST_REASONS, STAGE_LABELS, money, stageOf,
+    type Activity, type ActivityType, type Currency, type LeadRecord, type LostReason, type Touch,
+} from './leads/types';
+import { claimVisits, deleteVisitsOf, visitsOf } from './visitStore';
 
 const COLLECTION = 'contact_submissions';
 
@@ -62,6 +70,23 @@ export interface ContactSubmissionInput {
     companyDomain?: string;
     /** 0–100 automated fit/engagement score. */
     leadScore?: number;
+    /** The project text was written by one of our tools, so it says nothing about effort. */
+    prefilled?: boolean;
+    /** The visit the form was sent from, and the browser it came from (src/lib/journey.ts). */
+    visitId?: string;
+    visitorId?: string;
+    /** 'manual' when added by hand in the admin. Absent on form leads. */
+    origin?: 'manual';
+    /** Hand-added leads: how they got in touch, as told. */
+    reachedBy?: string;
+    channel?: Channel;
+    source?: string;
+    firstTouch?: Touch;
+    lastTouch?: Touch;
+    visitCount?: number;
+    /** Test or spam: kept, but left out of every number. */
+    excluded?: boolean;
+    company?: string;
 }
 
 export interface ContactSubmission extends ContactSubmissionInput {
@@ -75,8 +100,16 @@ export interface ContactSubmission extends ContactSubmissionInput {
     updatedAt: string;
     /** Starred / high-priority flag. */
     priority?: boolean;
-    /** Estimated deal value in USD. */
+    /** Estimated deal value, in `valueCurrency` (USD on leads from before it was stored). */
     value?: number;
+    valueCurrency?: Currency;
+    /** First time anyone got back to them. */
+    firstContactedAt?: string;
+    /** When the lead entered its current stage. */
+    stageAt?: string;
+    lostReason?: LostReason;
+    activities?: Activity[];
+    repeatOf?: string;
     /** ISO date (yyyy-mm-dd) the next follow-up is due. */
     followUpAt?: string;
     notes?: LeadNote[];
@@ -96,6 +129,8 @@ async function collection() {
             col.createIndex({ status: 1, createdAt: -1 }),
             col.createIndex({ emailStatus: 1 }),
             col.createIndex({ email: 1 }),
+            col.createIndex({ visitorId: 1 }, { sparse: true }),
+            col.createIndex({ visitId: 1 }, { sparse: true }),
         ]).catch(() => { indexesEnsured = false; });
     }
     return col;
@@ -106,19 +141,116 @@ function toSubmission(doc: WithId<SubmissionDoc>): ContactSubmission {
     return { id: _id.toHexString(), ...rest };
 }
 
+const REPEAT_DAYS = 30;
+const digits = (phone?: string) => (phone ?? '').replace(/\D/g, '').slice(-10);
+
+/** An earlier lead by the same person: same email, or the same phone when both left one. */
+async function findRepeat(email: string, phone?: string): Promise<string | undefined> {
+    const col = await collection();
+    const since = new Date(Date.now() - REPEAT_DAYS * 86_400_000).toISOString();
+    const recent = await col
+        .find({ createdAt: { $gte: since }, excluded: { $ne: true } }, { projection: { email: 1, phone: 1, repeatOf: 1 } })
+        .sort({ createdAt: 1 })
+        .toArray();
+    const tail = digits(phone);
+    const match = recent.find((l) =>
+        (email && l.email?.toLowerCase() === email.toLowerCase()) || (tail.length === 10 && digits(l.phone) === tail));
+    return match ? match.repeatOf ?? match._id.toHexString() : undefined;
+}
+
+/** First and last touch, from the visits themselves when we have them. */
+async function touches(input: ContactSubmissionInput, now: string): Promise<Partial<SubmissionDoc>> {
+    const visits = await visitsOf(input).catch(() => []);
+    const direct = classify(input);
+    const fromForm: Touch = { ...direct, campaign: input.utmCampaign, landing: input.landingPage, at: now };
+    const asTouch = (v: (typeof visits)[number]): Touch =>
+        ({ channel: v.channel, source: v.source, campaign: v.campaign, landing: v.pages[0]?.p, at: v.startedAt });
+    // A visit typed in directly says nothing about where someone found us, so it
+    // never hides an earlier or later visit that does.
+    const named = visits.filter((v) => v.channel !== 'direct');
+    const first = named[0] ?? visits[0];
+    const last = named[named.length - 1] ?? visits[visits.length - 1];
+    const firstTouch = first ? asTouch(first) : fromForm;
+    const lastTouch = last ? asTouch(last) : fromForm;
+    return {
+        firstTouch, lastTouch, channel: firstTouch.channel, source: firstTouch.source,
+        visitCount: visits.length || undefined,
+    };
+}
+
+const activity = (type: ActivityType, text: string, at = new Date().toISOString()): Activity =>
+    ({ id: new ObjectId().toHexString(), type, at, text });
+
+/** Remove undefined values: the driver would store them as null. */
+const compact = <T extends object>(doc: T): T =>
+    Object.fromEntries(Object.entries(doc).filter(([, v]) => v !== undefined)) as T;
+
+/** What we were told, unless the linked visits show where the person really found us. */
+async function manualTouches(input: ContactSubmissionInput, now: string) {
+    const told: Touch = { channel: input.channel!, source: input.source!, at: now };
+    const seen = input.visitId ? await touches(input, now) : undefined;
+    return seen?.firstTouch && seen.firstTouch.channel !== 'direct'
+        ? { ...seen, reachedBy: told.source }
+        : { ...seen, firstTouch: told, lastTouch: told, channel: told.channel, source: told.source, reachedBy: told.source };
+}
+
 export async function saveSubmission(input: ContactSubmissionInput): Promise<ContactSubmission> {
     const col = await collection();
     const now = new Date().toISOString();
-    const doc: SubmissionDoc = {
+    const [repeatOf, source] = await Promise.all([
+        findRepeat(input.email, input.phone).catch(() => undefined),
+        input.origin === 'manual' ? manualTouches(input, now) : touches(input, now),
+    ]);
+    const doc: SubmissionDoc = compact({
         ...input,
+        ...source,
+        repeatOf,
+        valueCurrency: (input.country && input.country !== 'IN' ? 'USD' : 'INR') as Currency,
         status: 'new',
-        emailStatus: 'pending',
+        stageAt: now,
+        // Nothing to email for a lead we typed in ourselves.
+        emailStatus: input.origin === 'manual' ? 'sent' : 'pending',
         emailAttempts: 0,
         createdAt: now,
         updatedAt: now,
-    };
-    const result = await col.insertOne(doc as SubmissionDoc & { _id?: ObjectId });
-    return { id: result.insertedId.toHexString(), ...doc };
+    } as SubmissionDoc);
+    const scored = scoreOf({ id: '', ...doc });
+    doc.leadScore = input.origin === 'manual' && !input.visitId ? undefined : scored.score;
+    const result = await col.insertOne(compact(doc) as SubmissionDoc & { _id?: ObjectId });
+    const id = result.insertedId.toHexString();
+    await claimVisits(id, input).catch((err) => console.error('[leads] Could not link visits:', err));
+    return { id, ...doc };
+}
+
+/** The score and why, worked out from what is stored. */
+export function scoreOf(l: ContactSubmission): { score: number; reasons: ScoreReason[] } {
+    return scoreLead({
+        emailType: l.emailType ?? 'personal',
+        hasPhone: Boolean(l.phone),
+        projectDetailsLength: l.prefilled ? 0 : (l.projectDetails ?? '').length,
+        pageCount: l.pageCount ?? 0,
+        sessionSeconds: l.sessionSeconds ?? 0,
+        sourcePath: l.sourcePath,
+        landingPage: l.landingPage,
+        pagesVisited: l.pagesVisited,
+        returned: (l.visitCount ?? 1) > 1,
+        country: l.country,
+        budget: l.budget,
+        timeline: l.timeline,
+    });
+}
+
+/** The slim form of a lead that lists and reports use. */
+export function toRecord(l: ContactSubmission): LeadRecord {
+    const found = l.channel ? { channel: l.channel, source: l.source ?? '' } : classify(l);
+    return compact({
+        id: l.id, name: l.name, email: l.email, phone: l.phone, status: l.status, createdAt: l.createdAt,
+        country: l.country, ...found, first: l.firstTouch, last: l.lastTouch, origin: l.origin ?? 'site' as const,
+        excluded: l.excluded, repeatOf: l.repeatOf, value: l.value, currency: l.valueCurrency ?? 'USD' as const,
+        firstContactedAt: l.firstContactedAt, stageAt: l.stageAt, followUpAt: l.followUpAt, leadScore: l.leadScore,
+        lostReason: l.lostReason ? LOST_REASONS[l.lostReason] : undefined, emailStatus: l.emailStatus, need: l.need,
+        companyDomain: l.company ?? l.companyDomain, priority: l.priority,
+    });
 }
 
 export async function recordEmailResult(
@@ -174,16 +306,21 @@ export async function addQualification(id: string, q: LeadQualification): Promis
     return doc ? toSubmission(doc) : null;
 }
 
-export async function setLeadScore(id: string, leadScore: number): Promise<void> {
-    if (!ObjectId.isValid(id)) return;
+/** Work the score out again after the lead gained details. */
+export async function rescore(lead: ContactSubmission): Promise<number> {
+    const { score } = scoreOf(lead);
     const col = await collection();
-    await col.updateOne({ _id: new ObjectId(id) }, { $set: { leadScore } });
+    await col.updateOne({ _id: new ObjectId(lead.id) }, { $set: { leadScore: score } });
+    return score;
 }
+
+/** The admin loads every lead at once; far above what a studio collects in a year. */
+export const LEAD_LIMIT = 5000;
 
 export async function getSubmissions(options?: { limit?: number }): Promise<ContactSubmission[]> {
     if (!isDbConfigured()) return [];
     const col = await collection();
-    const docs = await col.find({}).sort({ createdAt: -1 }).limit(options?.limit ?? 500).toArray();
+    const docs = await col.find({}).sort({ createdAt: -1 }).limit(options?.limit ?? LEAD_LIMIT).toArray();
     return docs.map(toSubmission);
 }
 
@@ -194,21 +331,14 @@ export async function getSubmissionById(id: string): Promise<ContactSubmission |
     return doc ? toSubmission(doc) : null;
 }
 
-export async function updateSubmissionStatus(id: string, status: LeadStatus): Promise<boolean> {
-    if (!ObjectId.isValid(id)) return false;
-    const col = await collection();
-    const result = await col.updateOne(
-        { _id: new ObjectId(id) },
-        { $set: { status, updatedAt: new Date().toISOString() } },
-    );
-    return result.matchedCount === 1;
-}
-
 export interface LeadUpdate {
     status?: LeadStatus;
+    lostReason?: LostReason;
     priority?: boolean;
+    excluded?: boolean;
     /** null clears the deal value. */
     value?: number | null;
+    valueCurrency?: Currency;
     /** null clears the follow-up date. */
     followUpAt?: string | null;
 }
@@ -216,26 +346,73 @@ export interface LeadUpdate {
 export async function updateSubmission(id: string, update: LeadUpdate): Promise<boolean> {
     if (!ObjectId.isValid(id)) return false;
     const col = await collection();
+    const _id = new ObjectId(id);
+    const before = await col.findOne({ _id });
+    if (!before) return false;
 
-    const $set: Record<string, unknown> = { updatedAt: new Date().toISOString() };
+    const now = new Date().toISOString();
+    const $set: Record<string, unknown> = { updatedAt: now };
     const $unset: Record<string, ''> = {};
+    const log: Activity[] = [];
 
-    if (update.status !== undefined) $set.status = update.status;
+    if (update.status !== undefined && update.status !== before.status) {
+        $set.status = update.status;
+        $set.stageAt = now;
+        const reason = update.status === 'lost' ? update.lostReason : undefined;
+        if (reason) $set.lostReason = reason;
+        else if (before.lostReason) $unset.lostReason = '';
+        // Moving someone past New means we have spoken to them; losing them does not.
+        if (!before.firstContactedAt && !['new', 'lost'].includes(update.status)) $set.firstContactedAt = now;
+        log.push(activity('stage',
+            `${STAGE_LABELS[stageOf(before.status)]} to ${STAGE_LABELS[stageOf(update.status)]}${reason ? `: ${LOST_REASONS[reason].toLowerCase()}` : ''}`, now));
+    }
     if (update.priority !== undefined) $set.priority = update.priority;
+    if (update.excluded !== undefined) $set.excluded = update.excluded;
+    if (update.valueCurrency !== undefined) $set.valueCurrency = update.valueCurrency;
     if (update.value !== undefined) {
-        if (update.value === null) $unset.value = '';
-        else $set.value = update.value;
+        if (update.value === null) {
+            $unset.value = '';
+            if (before.value !== undefined) log.push(activity('value', 'Removed the deal value', now));
+        } else {
+            $set.value = update.value;
+            const currency = update.valueCurrency ?? before.valueCurrency ?? 'USD';
+            if (update.value !== before.value || currency !== (before.valueCurrency ?? 'USD')) {
+                log.push(activity('value', `Set to ${money(update.value, currency)}`, now));
+            }
+        }
     }
     if (update.followUpAt !== undefined) {
         if (update.followUpAt === null) $unset.followUpAt = '';
         else $set.followUpAt = update.followUpAt;
+        if ((update.followUpAt ?? undefined) !== before.followUpAt) {
+            log.push(activity('followup', update.followUpAt ? `Set for ${dayLabel(update.followUpAt)}` : 'Cleared', now));
+        }
     }
 
-    const result = await col.updateOne(
-        { _id: new ObjectId(id) },
-        { $set, ...(Object.keys($unset).length > 0 ? { $unset } : {}) },
+    await col.updateOne({ _id }, {
+        $set,
+        ...(Object.keys($unset).length > 0 ? { $unset } : {}),
+        ...(log.length > 0 ? { $push: { activities: { $each: log } } } : {}),
+    });
+    return true;
+}
+
+/** Record a call, message or meeting. The first one stops the reply clock. */
+export async function addActivity(id: string, type: ActivityType, text: string): Promise<Activity | null> {
+    if (!ObjectId.isValid(id)) return null;
+    const col = await collection();
+    const _id = new ObjectId(id);
+    const entry = activity(type, text);
+    const reached = CONTACT_TYPES.includes(type);
+    const lead = await col.findOneAndUpdate(
+        { _id },
+        { $push: { activities: entry }, $set: { updatedAt: entry.at } },
+        { returnDocument: 'before' },
     );
-    return result.matchedCount === 1;
+    if (!lead) return null;
+    if (reached && !lead.firstContactedAt) await col.updateOne({ _id }, { $set: { firstContactedAt: entry.at } });
+    if (reached && lead.status === 'new') await updateSubmission(id, { status: 'contacted' });
+    return entry;
 }
 
 export async function addNote(id: string, text: string): Promise<LeadNote | null> {
@@ -273,15 +450,38 @@ export async function deleteSubmission(id: string): Promise<boolean> {
     if (!ObjectId.isValid(id)) return false;
     const col = await collection();
     const result = await col.deleteOne({ _id: new ObjectId(id) });
-    return result.deletedCount === 1;
+    if (result.deletedCount !== 1) return false;
+    await deleteVisitsOf(id);
+    return true;
 }
 
 export async function countNewLeads(): Promise<number> {
     if (!isDbConfigured()) return 0;
     try {
         const col = await collection();
-        return await col.countDocuments({ status: 'new' });
+        return await col.countDocuments({ status: 'new', excluded: { $ne: true } });
     } catch {
         return 0;
     }
+}
+
+/** The newest lead, for the "new lead" notice. */
+export async function latestLead(): Promise<{ id: string; name: string; source?: string; createdAt: string } | null> {
+    const col = await collection();
+    const doc = await col.findOne(
+        { excluded: { $ne: true } },
+        { sort: { createdAt: -1 }, projection: { name: 1, source: 1, createdAt: 1 } },
+    );
+    return doc ? { id: doc._id.toHexString(), name: doc.name, source: doc.source, createdAt: doc.createdAt } : null;
+}
+
+/** Other leads by the same person. */
+export async function samePerson(lead: ContactSubmission): Promise<ContactSubmission[]> {
+    const col = await collection();
+    const root = lead.repeatOf ?? lead.id;
+    const docs = await col.find({
+        _id: { $ne: new ObjectId(lead.id) },
+        $or: [{ repeatOf: root }, { _id: new ObjectId(root) }, ...(lead.email ? [{ email: lead.email }] : [])],
+    }).sort({ createdAt: -1 }).limit(20).toArray();
+    return docs.map(toSubmission);
 }

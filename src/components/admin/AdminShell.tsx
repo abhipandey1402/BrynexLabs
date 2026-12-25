@@ -1,5 +1,6 @@
 import AdminSidebar from './AdminSidebar';
 import { countNewLeads } from '@/lib/contactStore';
+import { PulseProvider } from './control/Pulse';
 
 interface AdminShellProps {
     /** Current section name, shown in the header breadcrumb. */
@@ -20,36 +21,22 @@ export default async function AdminShell({ title, actions, children }: AdminShel
     const newLeads = await countNewLeads();
 
     return (
-        <div className="min-h-screen lg:flex lg:h-screen lg:overflow-hidden">
-            <AdminSidebar newLeads={newLeads} adminEmail={adminEmail} />
-            <div className="flex-1 min-w-0 flex flex-col lg:h-screen">
-                {/* Pinned header — h-16 on desktop so its bottom border lines up
-                    with the sidebar's brand row in one continuous line. The
-                    sidebar already names the section, so this stays slim:
-                    breadcrumb left, page actions right. */}
-                <header className="sticky top-14 lg:static z-30 bg-background border-b border-border">
-                    <div className="relative h-14 lg:h-16 px-5 sm:px-8 flex items-center justify-between gap-4">
-                        <h1 className="flex items-center gap-2 min-w-0">
-                            <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-accent shadow-[0_0_8px_rgba(194,65,12,0.6)]" aria-hidden />
-                            <span className="text-[10px] font-black uppercase tracking-[0.25em] leading-none truncate">
-                                <span className="text-foreground-muted">Super Admin</span>
-                                <span className="text-border mx-1.5">/</span>
-                                <span className="text-accent">{title}</span>
-                            </span>
-                        </h1>
-                        {actions && <div className="shrink-0">{actions}</div>}
-                        {/* Accent hairline */}
-                        <div className="absolute bottom-0 left-0 h-px w-32 bg-accent-gradient" aria-hidden />
-                    </div>
-                </header>
-
-                {/* Scrollable content pane */}
-                <main className="flex-1 lg:overflow-y-auto">
-                    <div className="px-5 sm:px-8 py-8">
-                        {children}
-                    </div>
-                </main>
+        <PulseProvider>
+            <div className="min-h-screen lg:flex lg:h-screen lg:overflow-hidden">
+                <AdminSidebar newLeads={newLeads} adminEmail={adminEmail} />
+                <div className="flex min-w-0 flex-1 flex-col lg:h-screen">
+                    {/* Same height as the sidebar's brand row, so the two lines meet. */}
+                    <header className="sticky top-14 z-30 border-b border-border bg-background lg:static">
+                        <div className="flex min-h-[56px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-16">
+                            <h1 className="min-w-0 truncate text-lg font-medium tracking-tight text-foreground">{title}</h1>
+                            {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+                        </div>
+                    </header>
+                    <main className="flex-1 lg:overflow-y-auto">
+                        <div className="max-w-[1400px] px-5 py-8 sm:px-8">{children}</div>
+                    </main>
+                </div>
             </div>
-        </div>
+        </PulseProvider>
     );
 }

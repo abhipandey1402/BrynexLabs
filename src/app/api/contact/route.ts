@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { emailService } from '@/lib/email';
 import { contactEmailTemplate } from '@/lib/templates/contact-email';
 import { saveSubmission, recordEmailResult } from '@/lib/contactStore';
-import { deriveCountry, emailMeta, computeLeadScore } from '@/lib/leadEnrichment';
+import { deriveCountry, emailMeta } from '@/lib/leadEnrichment';
+import { scoreLead } from '@/lib/leads/score';
 import { isDbConfigured } from '@/lib/mongodb';
 import { LEAD_NEEDS, LEAD_BUDGETS, LEAD_TIMELINES } from '@/data/site';
 
@@ -67,6 +68,12 @@ export async function POST(request: Request) {
     const landingPage = cap(attribution.landingPage, 200);
     const gclid = cap(attribution.gclid, 200);
 
+    // Which visit this came from (src/lib/journey.ts). Bad ids are dropped, never an error.
+    const journey = (body.journey ?? {}) as Record<string, unknown>;
+    const visitRef = (value: unknown) => (typeof value === 'string' && /^[0-9a-f]{32}$/.test(value) ? value : undefined);
+    const visitId = visitRef(journey.visitId);
+    const visitorId = visitRef(journey.visitorId);
+
     // Geo: Vercel edge headers, with phone/timezone fallbacks for country.
     const headerCountry = cap(request.headers.get('x-vercel-ip-country'), 8);
     const country = deriveCountry(headerCountry, phone, timezone);
@@ -89,15 +96,16 @@ export async function POST(request: Request) {
 
     // Automated enrichment + scoring.
     const { emailType, companyDomain } = emailMeta(email);
-    const leadScore = computeLeadScore({
+    let foundUs: string | undefined;
+    let { score: leadScore } = scoreLead({
         emailType,
         hasPhone: Boolean(phone),
-        projectDetailsLength: projectDetails.length,
+        projectDetailsLength: body.prefilled === true ? 0 : projectDetails.length,
         pageCount,
         sessionSeconds,
         sourcePath: sourcePath || undefined,
         landingPage: landingPage || undefined,
-        hasUtm: Boolean(utmSource || gclid),
+        pagesVisited,
         country,
         budget: budget.value,
         timeline: timeline.value,
@@ -147,9 +155,15 @@ export async function POST(request: Request) {
                 sessionSeconds: sessionSeconds || undefined,
                 emailType,
                 companyDomain,
-                leadScore,
+                prefilled: body.prefilled === true || undefined,
+                visitId,
+                visitorId,
+                // Sent from a browser the team marked as its own.
+                excluded: journey.internal === true || undefined,
             });
             submissionId = submission.id;
+            leadScore = submission.leadScore ?? leadScore;
+            foundUs = submission.source;
         } catch (err) {
             console.error('[contact] Failed to persist submission:', err);
         }
@@ -172,6 +186,7 @@ export async function POST(request: Request) {
         ctaSource,
         country,
         leadScore,
+        foundUs,
         kind: 'new',
     });
 
