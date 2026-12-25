@@ -75,7 +75,7 @@ export default {
 <p>The phases overlap less than founders hope. A pilot cannot start until real users finish the core job, and hardening goes faster once paying accounts show which paths carry real traffic.</p>
 
 <h2>How long does it take to build a SaaS MVP?</h2>
-<p>Six to 10 weeks for a focused scope with a small senior team, which is the timeline we quote for <a href="/services/mvp-development">MVP development</a> on our Launch MVP package. Team size matters less than scope discipline. Every feature you add is one you later have to secure, monitor and support.</p>
+<p>Six to 10 weeks for a focused scope with senior engineers, which is the timeline we quote for <a href="/services/mvp-development">MVP development</a> on our Launch MVP package. Team size matters less than scope discipline. Every feature you add is one you later have to secure, monitor and support.</p>
 <p>Estimates rarely slip because of the code. They slip because of unclear decision ownership, scope that grows mid-build, and third-party systems whose real behaviour you discover only when you wire them up. Payment gateways, identity providers, <a href="/services/whatsapp-chatbot-development">WhatsApp Business API integration</a> and accounting exports are the usual reason a two-week task becomes five. Name each one in the scope and budget for it.</p>
 
 <h2>What does each half of the roadmap cost?</h2>

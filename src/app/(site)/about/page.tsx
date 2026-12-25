@@ -149,7 +149,7 @@ export default function AboutPage() {
                         <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground-secondary">
                             <p>
                                 Too many software projects are sold by senior people and built by junior ones. We started Brynex Labs to
-                                do the opposite: a small team of senior engineers who scope, build and support the work themselves.
+                                do the opposite: senior engineers scope the work, build it and support it themselves.
                             </p>
                             <p>
                                 Then we built a product of our own. Running <Link href="/products/clinizy-care" className="font-semibold text-foreground hover:text-accent">Clinizy Care</Link>{' '}

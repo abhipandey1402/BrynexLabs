@@ -184,13 +184,13 @@ export default {
 <li><strong>Production work:</strong> we build and run Clinizy Care, hospital management software for Indian clinics with 21 modules and 28 live automations, sold publicly at clinizy.in. The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> labels every AI feature as live or roadmap. Client builds include RegorTalent, ExamPapers and an anonymised five-product healthcare AI platform.</li>
 <li><strong>Evaluation:</strong> every AI agent pilot includes an evaluation suite and guardrails.</li>
 <li><strong>Ownership and cost:</strong> full code and IP ownership, with code in your repository from day one. Our India prices are published (pilots from ₹49,999, production agent systems from ₹1,49,999, GST extra), international projects are quoted in USD after a scoping call, and running costs are billed at cost.</li>
-<li><strong>Seniority:</strong> 5+ senior engineers with 4+ years' average experience; the people who scope the work build it.</li>
+<li><strong>Seniority:</strong> senior engineers with 4+ years' average experience; the people who scope the work build it.</li>
 <li><strong>Data protection:</strong> Clinizy Care is hosted on AWS in Mumbai (ap-south-1), with a fail-closed tenant guard proved by tests against a real database.</li>
 </ul>
 <h3>Where we are a weaker fit</h3>
 <ul>
 <li><strong>No third-party reviews yet.</strong> We have no Clutch, G2 or GoodFirms profile, so you will rely on case studies, a pilot and conversations with us.</li>
-<li><strong>Small team.</strong> A team of five-plus senior engineers cannot staff a 30-person programme or a round-the-clock support rota. Larger firms fit those better.</li>
+<li><strong>Not a staffing agency.</strong> We take on focused projects and dedicated engineers. We do not staff 30-person programmes or round-the-clock support rotas.</li>
 <li><strong>No security certifications.</strong> We do not hold SOC 2 or ISO 27001. If your procurement requires them, we are not the right vendor today.</li>
 <li><strong>Young company.</strong> Founded in 2023, we have a shorter track record than established firms.</li>
 <li><strong>Not a research lab.</strong> We build on foundation models, which is what our <a href="/services/generative-ai-development">generative AI development</a> work means. If you need to pre-train your own model, choose a specialist.</li>

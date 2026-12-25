@@ -39,6 +39,16 @@
   --chart-accent: 194, 65, 12;
   --shadow-card: none;
   --shadow-card-hover: 0 18px 40px -24px rgba(12, 17, 27, 0.28);
+
+  /* Agent run: work in progress, and a guardrail. */
+  --run: 244, 99, 30;
+  --run-guard: 22, 150, 108;
+  --shadow-stage: 0 40px 80px -48px rgba(40, 58, 96, 0.38), 0 2px 6px -2px rgba(40, 58, 96, 0.07);
+
+  /* Light heroes (.dawn). */
+  --dawn-sky: 236, 242, 252;
+  --dawn-cool: 176, 205, 255, 0.36;
+  --dawn-warm: 255, 190, 140, 0.4;
 }
 
 .dark {
@@ -72,6 +82,13 @@
   --chart-accent: 194, 65, 12;
   --shadow-card: none;
   --shadow-card-hover: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+
+  --run: 251, 122, 54;
+  --run-guard: 38, 166, 122;
+  --shadow-stage: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+  --dawn-sky: 17, 26, 44;
+  --dawn-cool: 70, 110, 190, 0.16;
+  --dawn-warm: 244, 99, 30, 0.12;
 }
 
 * {
@@ -119,36 +136,121 @@ p, li, dd, figcaption {
 
 /* ===== Night sections =====
    `night` (with `dark`) turns any block into the dark stage, in either theme:
-   the tokens inside it resolve to the dark palette. */
+   the tokens inside it resolve to the dark palette. Closing panels only; heroes
+   use `dawn`. */
 .night {
   background-color: rgb(var(--background));
   color: rgb(var(--foreground));
 }
 
-/* ===== Agent run (components/hero/AgentRun.tsx) =====
-   A job plays on a time axis: a playhead sweeps across in real time and each
-   step's bar grows as it passes. CSS only, so it runs without JS; reduced
-   motion shows the finished run. Labels are always readable, only dimmer
-   before their step starts. */
-@keyframes runHead { from { transform: translateX(0); } to { transform: translateX(100%); } }
-@keyframes runBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes runLabel { from { opacity: 0.42; } to { opacity: 1; } }
-@keyframes runHide { to { opacity: 0; } }
-@keyframes runShow { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-.run { --lead: 0.5s; }
-.js .run:not(.run-play) * { animation-play-state: paused; }
-.run-head {
-  animation: runHead var(--total) linear var(--lead) both, runHide 0.6s ease calc(var(--lead) + var(--total)) forwards;
+/* ===== Dawn heroes =====
+   The light hero: cool sky at the top, warm light low behind the stage, fading
+   into the page. In the dark theme the same light sits on the dark surface. */
+.dawn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
-.run-glow { background: radial-gradient(closest-side, rgba(255, 122, 48, 0.34), rgba(255, 122, 48, 0.1) 55%, transparent); }
-.run-bar { transform-origin: left center; animation: runBar var(--d) linear calc(var(--lead) + var(--s)) both; }
-.run-label { animation: runLabel 0.35s ease calc(var(--lead) + var(--s)) both; }
-.run-result { animation: runShow 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--lead) + var(--total)) both; }
+.dawn::before,
+.dawn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.dawn::before {
+  background: linear-gradient(to bottom, rgb(var(--dawn-sky)), rgb(var(--background)) 88%);
+}
+.dawn::after {
+  /* Wider than the hero, so its edge never drifts into view. */
+  inset: 0 -8%;
+  background:
+    radial-gradient(46% 38% at 74% 66%, rgba(var(--dawn-warm)), transparent 100%),
+    radial-gradient(44% 40% at 22% 58%, rgba(var(--dawn-cool)), transparent 100%);
+  animation: dawnDrift 16s ease-in-out infinite alternate;
+}
+@keyframes dawnDrift {
+  from { transform: translate3d(-3%, 0, 0); }
+  to { transform: translate3d(4%, -2%, 0); }
+}
+
+/* ===== Agent run (components/hero/AgentRun.tsx) =====
+   Request in, steps on a time axis, result out. A beam crosses the axis in real
+   time and each step's bar fills as it passes. All motion is CSS, so without JS
+   it plays once; reduced motion shows the finished run and never rotates. */
+@keyframes runGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes runCross { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes runIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes runOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes runLabel { from { opacity: 0.5; } to { opacity: 1; } }
+@keyframes runWord { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: none; } }
+@keyframes runNow { 0% { opacity: 0; transform: scale(0.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes runTick { from { opacity: 0; transform: scale(0.3); } 60% { opacity: 1; transform: scale(1.18); } to { opacity: 1; transform: none; } }
+@keyframes runArrive { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes runWait { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+.run { --ink: var(--run); }
+.run-guard { --ink: var(--run-guard); }
+.js .run:not(.run-play) * { animation-play-state: paused; }
+
+.run-timer { animation: runGrow var(--cycle) linear both; }
+.run-word { animation: runWord 0.45s ease-out var(--w) both; }
+.run-label { animation: runLabel 0.3s ease var(--s) both; }
+.run-bar {
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(var(--ink), 0.55), rgb(var(--ink)));
+  animation: runGrow var(--d) linear var(--s) both;
+}
+.run-dot { box-shadow: inset 0 0 0 1.5px rgba(var(--foreground), 0.18); }
+.run-now { background: rgba(var(--ink), 0.4); animation: runNow 0.9s ease-out var(--s) both; }
+.run-tick { color: #fff; background: rgb(var(--ink)); animation: runTick 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) var(--e) both; }
+.run-head {
+  animation: runIn 0.3s ease var(--lead) both, runCross var(--total) linear var(--lead) both, runOut 0.5s ease var(--done) forwards;
+}
+.run-trail { background: linear-gradient(90deg, transparent, rgba(var(--run), 0.13)); }
+.run-beam { background: rgb(var(--run)); box-shadow: 0 0 18px 3px rgba(var(--run), 0.4); }
+.run-wait { animation: runWait 1.6s ease-in-out infinite, runOut 0.3s ease var(--done) forwards; }
+.run-arrive {
+  background: radial-gradient(80% 90% at 0% 50%, rgba(var(--run-guard), 0.16), transparent);
+  animation: runArrive 1.8s ease-out var(--done) both;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .run-bar, .run-label, .run-result { animation: none; opacity: 1; transform: none; }
-  .run-head { display: none; }
+  .dawn::after, .run-timer, .run-word, .run-label, .run-bar, .run-tick { animation: none; }
+  .run-head, .run-now, .run-wait, .run-arrive { display: none; }
+}
+
+/* ===== Service circle (components/hero/ServiceCircle.tsx) =====
+   A light travels the ring from the open stop to the next; its animation is the
+   timer. `run-held` stops only the light, so a chosen stop still opens. */
+@keyframes orbitTravel { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+@keyframes orbitTurn { to { transform: rotate(360deg); } }
+@keyframes orbitRipple { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.22); } }
+@keyframes orbitRay { from { opacity: 0; transform: translateX(-50%) scaleY(0); } to { opacity: 1; transform: translateX(-50%) scaleY(1); } }
+@keyframes runRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.run-rise { animation: runRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--w, 0.1s) both; }
+.orbit-light { animation: orbitTravel var(--dwell) linear both; }
+.js .run-held .orbit-light { animation-play-state: paused; }
+.orbit-tail {
+  background: conic-gradient(from 0deg, transparent 0 62%, rgba(var(--run), 0.12) 72%, rgb(var(--run)) 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+.orbit-spark { background: rgb(var(--run)); box-shadow: 0 0 20px 6px rgba(var(--run), 0.45); }
+.orbit-ticks { stroke: rgba(var(--foreground), 0.32); animation: orbitTurn 180s linear infinite; }
+.orbit-ray {
+  transform-origin: top;
+  background: linear-gradient(to bottom, rgb(var(--run)), rgba(var(--run), 0.15));
+  animation: orbitRay 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.orbit-ripple { border: 1.5px solid rgba(var(--run), 0.6); animation: orbitRipple 1.3s ease-out 0.3s both; }
+.orbit-pulse { background: rgba(var(--run), 0.35); animation: runNow 1.1s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .run-rise, .orbit-ticks, .orbit-ray { animation: none; }
+  .orbit-light, .orbit-ripple, .orbit-pulse { display: none; }
 }
 
 /* ===== Skip to Content ===== */

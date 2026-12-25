@@ -21,7 +21,7 @@ export interface VisitEvent {
 
 export const VISIT_EVENTS = [
     'cta_click', 'whatsapp_click', 'email_click', 'phone_click', 'form_start', 'form_error',
-    'generate_lead', 'lead_qualified', 'estimator_start', 'estimator_complete', 'agent_demo',
+    'generate_lead', 'lead_qualified', 'estimator_start', 'estimator_complete', 'agent_demo', 'service_circle',
 ] as const;
 export type VisitEventType = (typeof VISIT_EVENTS)[number];
 /** Ways of reaching us that are not the form. */
@@ -41,6 +41,7 @@ export const EVENT_LABELS: Record<VisitEventType, string> = {
     estimator_start: 'Started the cost estimator',
     estimator_complete: 'Finished the cost estimator',
     agent_demo: 'Played with the agent demo',
+    service_circle: 'Explored what we do',
 };
 
 export interface Touch {

@@ -30,7 +30,7 @@ const service: ServiceDetail = {
         { value: '₹49,999', label: 'Pilots from' },
         { value: '2–4 wks', label: 'To a live pilot' },
         { value: '100%', label: 'Code & IP ownership' },
-        { value: '5+', label: 'Senior engineers' },
+        { value: '4+ yrs', label: 'Average engineer experience' },
     ],
     problemHeading: 'Why adding AI to existing software goes wrong',
     problemSummary:
@@ -353,7 +353,7 @@ const service: ServiceDetail = {
             {
                 title: 'Senior engineers only',
                 description:
-                    'A team of 5+ engineers with 4+ years of average experience. The engineer who reads your API documentation is the one who builds the integration.',
+                    'Senior engineers with 4+ years of average experience. The engineer who reads your API documentation is the one who builds the integration.',
             },
         ],
     },

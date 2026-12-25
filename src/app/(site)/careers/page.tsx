@@ -9,7 +9,7 @@ import { DEFAULT_OG, twitterCard, getBreadcrumbJsonLd, getWebPageJsonLd } from '
 
 const TITLE = 'Careers at Brynex Labs | Senior AI & Product Engineers';
 const DESCRIPTION =
-    'Join a small senior team in India building AI agents, SaaS products and our own live product, Clinizy Care. Remote-first, real production work.';
+    'Join senior engineers in India building AI agents, SaaS products and our own live product, Clinizy Care. Remote-first, real production work.';
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -31,7 +31,7 @@ const LIFE = [
     'Remote-first team based in India',
     'Client projects and our own live SaaS, Clinizy Care',
     'Modern stack: TypeScript, Next.js, Node, Python, LLM tooling',
-    'Small team: your work ships and you own it',
+    'Real ownership: your work ships and you own it',
 ];
 
 const LOOK_FOR = [
@@ -64,7 +64,7 @@ export default function CareersPage() {
                     <div className="mt-6 grid items-start md:mt-8 gap-12 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
                             <h1 className="text-4xl font-medium leading-[1.05] text-foreground md:text-5xl lg:text-[3.6rem]">
-                                Build real products with a small senior team.
+                                Build real products with senior engineers.
                             </h1>
                             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
                                 We build AI agents, SaaS platforms and MVPs for clients, and we run our own product, Clinizy Care. If you

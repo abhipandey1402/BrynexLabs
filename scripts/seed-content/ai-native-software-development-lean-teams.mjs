@@ -137,7 +137,7 @@ export default {
 <p>Expect the first month to feel slower. Writing conventions and backfilling tests is real work, and it is what makes the later speed safe.</p>
 
 <h2>How we build AI-native at Brynex: lessons from Clinizy Care</h2>
-<p>We build our own product this way. <a href="/case-studies/clinizy-care">Clinizy Care</a>, our hospital management software for Indian clinics, has 21 modules, 28 live automations and a three-language interface, built by a small senior team. Coding agents draft; senior engineers design, review and own every change, behind thousands of automated tests, with weekly releases.</p>
+<p>We build our own product this way. <a href="/case-studies/clinizy-care">Clinizy Care</a>, our hospital management software for Indian clinics, has 21 modules, 28 live automations and a three-language interface, built by our senior engineers. Coding agents draft; senior engineers design, review and own every change, behind thousands of automated tests, with weekly releases.</p>
 <p>Five lessons from running it in production:</p>
 <ul>
 <li><strong>Encode conventions as tests.</strong> A translation-parity test fails the build if any screen lacks a string in English, Hindi or Hinglish. An agent cannot forget a locale if the build will not let it.</li>
@@ -150,7 +150,7 @@ export default {
 
 <h2>Why build an AI-native pod from India?</h2>
 <p>India has the developer base to staff senior pods. India had 21.9 million developers on GitHub in 2025, up from 4.5 million in 2020. More than 5.2 million joined in 2025 (about 14% of new developers worldwide), and nearly 80% of new developers used Copilot in their first week, per <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/">GitHub's Octoverse 2025 report</a>. Octoverse projects 57.5 million Indian developers by 2030.</p>
-<p>Headcount is not the constraint; seniority is. A pod works only if its engineers can judge AI output, so ask any partner for named engineers and their years of experience. Ours are 5+ senior engineers averaging 4+ years. International teams can <a href="/hire-ai-developers">hire a dedicated AI engineer</a> from $3,000 a month, with 3 to 5 hours of overlap with US or UK hours. Salary and rate benchmarks are in our guide to the <a href="/blog/hire-ai-developers-india-cost">cost to hire AI developers in India</a>.</p>
+<p>Headcount is not the constraint; seniority is. A pod works only if its engineers can judge AI output, so ask any partner for named engineers and their years of experience. Our senior engineers average 4+ years. International teams can <a href="/hire-ai-developers">hire a dedicated AI engineer</a> from $3,000 a month, with 3 to 5 hours of overlap with US or UK hours. Salary and rate benchmarks are in our guide to the <a href="/blog/hire-ai-developers-india-cost">cost to hire AI developers in India</a>.</p>
 <p>Time-zone overlap and written communication matter more than in a traditional team, because review happens asynchronously. Ask how the pod documents decisions.</p>
 <p>AI-native development amplifies whatever discipline a team already has. With review gates, tests and stability metrics, a lean pod ships more and stays reliable; without them, it ships debt faster. If you want a team that builds this way from day one, talk to our <a href="/services/ai-native-software-engineering">custom software development</a> team.</p>
 

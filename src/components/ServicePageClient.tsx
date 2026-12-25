@@ -52,10 +52,10 @@ function Statements({ items }: { items: string[] }) {
 
 /** Services whose hero plays the job their agents do. */
 const HERO_JOBS: Record<string, JobId[]> = {
-    'ai-agents-automation': ['invoice', 'refund', 'policy'],
-    'rag-development': ['policy'],
-    'whatsapp-chatbot-development': ['refund'],
-    'ai-chatbot-development': ['refund', 'policy'],
+    'ai-agents-automation': ['invoice', 'enquiry', 'booking', 'report'],
+    'rag-development': ['question'],
+    'whatsapp-chatbot-development': ['booking'],
+    'ai-chatbot-development': ['booking', 'question'],
 };
 
 interface ServicePageClientProps {
@@ -373,8 +373,8 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
         <div style={themeStyle}>
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
-            {/* ===== Hero ===== dark stage; the header matches it (lib/nightHero). */}
-            <section className="night dark px-5 pb-14 pt-24 sm:px-6 md:px-8 md:pb-20 md:pt-28">
+            {/* ===== Hero ===== */}
+            <section className="dawn px-5 pb-14 pt-24 sm:px-6 md:px-8 md:pb-20 md:pt-28">
                 <div className="mx-auto max-w-container">
                     <Breadcrumbs
                         className=""
@@ -396,7 +396,7 @@ export default function ServicePageClient({ service, market = 'GLOBAL' }: Servic
                             </Button>
                             <Link
                                 href={service.pricing ? '#pricing' : '/pricing'}
-                                className="inline-flex items-center justify-center rounded-button border border-border-hover px-8 py-4 text-lg font-medium text-foreground transition-colors hover:border-foreground"
+                                className="inline-flex items-center justify-center rounded-button border border-border-hover bg-background-card px-8 py-4 text-lg font-medium text-foreground transition-colors hover:border-foreground"
                             >
                                 See pricing
                             </Link>

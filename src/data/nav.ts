@@ -81,7 +81,7 @@ export const COMPANY_ITEMS: NavItem[] = [
     { label: 'About us', href: '/about', desc: 'Who we are and how we build', icon: 'Info' },
     { label: 'AI development company in India', href: '/ai-development-company-in-india', desc: 'For Indian and offshore buyers', icon: 'Globe2' },
     { label: 'Security and contracts', href: '/security-and-contracts', desc: 'NDA, IP, data and USD billing', icon: 'ShieldCheck' },
-    { label: 'Careers', href: '/careers', desc: 'Join a small senior team', icon: 'Briefcase' },
+    { label: 'Careers', href: '/careers', desc: 'Join a senior engineering team', icon: 'Briefcase' },
     { label: 'Contact', href: '/contact', desc: 'Talk to an engineer', icon: 'Mail' },
 ];
 

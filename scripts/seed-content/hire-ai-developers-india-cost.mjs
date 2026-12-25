@@ -128,7 +128,7 @@ export default {
 </ul>
 
 <h2>How we staff AI engineering at Brynex Labs</h2>
-<p>We are a small senior team of five-plus engineers with more than four years' average experience, and the people who scope a project ship it. Coding agents draft; senior engineers design, review and own every change behind automated tests. That is how we build and run Clinizy Care, our hospital management software for Indian clinics, with thousands of automated tests as a safety net.</p>
+<p>Our senior engineers have more than four years' average experience, and the people who scope a project ship it. Coding agents draft; senior engineers design, review and own every change behind automated tests. That is how we build and run Clinizy Care, our hospital management software for Indian clinics, with thousands of automated tests as a safety net.</p>
 <p>For RegorTalent, an early-stage hiring startup, we joined as a full-stack product partner: one team owned the front end, backend, three AI agents and the cloud. The <a href="/case-studies/regortalent-ai-recruitment-platform">RegorTalent case study</a> reports 5× faster candidate screening, with recruiters reviewing every agent output and making every decision. International clients get the same engineers as a dedicated AI developer who starts within 72 hours of signing. A senior engineer replies to new enquiries within 2 hours, every day from 8 am to 11 pm IST.</p>
 
 [CTA]
