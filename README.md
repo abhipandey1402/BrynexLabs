@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Tests and the sandbox
+
+```bash
+npm test          # rules behind the lead numbers
+npm run sandbox   # the whole site on port 3117 with a throwaway database and invented leads
+```
+
+Use the sandbox for anything that touches forms or the admin: `.env.local` can point at the live database. See [the lead control centre](docs/features/lead-control-centre.md).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -4,16 +4,16 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { addDays, istDay } from '@/lib/leads/clock';
 import { dayLabel } from '@/lib/leads/format';
-import { ACTIVITY_LABELS, CONTACT_TYPES, STAGES, STAGE_LABELS, stageOf, type ActivityType, type Currency, type LostReason, type Stage } from '@/lib/leads/types';
+import { ACTIVITY_LABELS, CONTACT_TYPES, STAGES, STAGE_LABELS, stageOf, type ActivityType, type Currency, type LeadStatus, type LostReason, type Stage } from '@/lib/leads/types';
 import Dialog from './Dialog';
 import LostDialog from './LostDialog';
 import { useBase } from './Pulse';
 import { useSave } from './useSave';
-import { field, primary, secondary } from './ui';
+import { chooser, field, primary, secondary } from './ui';
 
 const ErrorLine = ({ text }: { text: string | null }) => (text ? <p role="alert" className="mt-3 text-sm font-medium text-red-700 dark:text-red-300">{text}</p> : null);
 
-export function StagePicker({ id, name, status }: { id: string; name: string; status: string }) {
+export function StagePicker({ id, name, status }: { id: string; name: string; status: LeadStatus }) {
     const { save, sending, busy, error } = useSave();
     const [losing, setLosing] = useState(false);
     const now = stageOf(status);
@@ -88,7 +88,7 @@ export function DealBox({ id, value, currency, followUpAt, now }: { id: string; 
             <form onSubmit={saveValue}>
                 <label htmlFor="deal-value" className="mb-1.5 block text-sm font-medium text-foreground-secondary">Deal value</label>
                 <div className="flex gap-2">
-                    <select aria-label="Currency" value={unit} onChange={(e) => setUnit(e.target.value as Currency)} className={`${field} !w-20`}><option value="INR">₹</option><option value="USD">$</option></select>
+                    <select aria-label="Currency" value={unit} onChange={(e) => setUnit(e.target.value as Currency)} className={`${chooser} !w-20`}><option value="INR">₹</option><option value="USD">$</option></select>
                     <input id="deal-value" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Not set" className={field} />
                     {changed && <button type="submit" disabled={busy} className={primary}>{sending === 'value' ? 'Saving…' : 'Save'}</button>}
                 </div>
@@ -115,6 +115,25 @@ export function ResendEmail({ id }: { id: string }) {
                 <p className="text-sm font-medium text-red-700 dark:text-red-300">The email telling you about this lead was not delivered.</p>
                 <button type="button" disabled={busy} onClick={() => save('email', `/api/admin/leads/${id}/retry-email`, 'POST')} className={secondary}>{busy ? 'Sending…' : 'Send it again'}</button>
             </div>
+            <ErrorLine text={error} />
+        </div>
+    );
+}
+
+export function DeleteNote({ id, note }: { id: string; note: string }) {
+    const { save, busy, error } = useSave();
+    const [asking, setAsking] = useState(false);
+    const remove = () => save('note', `/api/admin/leads/${id}/activity?note=${encodeURIComponent(note)}`, 'DELETE');
+    return (
+        <div className="mt-1 text-sm">
+            {asking ? (
+                <span className="flex flex-wrap items-center gap-x-4">
+                    <button type="button" disabled={busy} onClick={remove} className="min-h-[32px] font-medium text-red-700 dark:text-red-300">{busy ? 'Deleting…' : 'Delete this note'}</button>
+                    <button type="button" disabled={busy} onClick={() => setAsking(false)} className="min-h-[32px] text-foreground-secondary hover:text-foreground">Keep it</button>
+                </span>
+            ) : (
+                <button type="button" onClick={() => setAsking(true)} className="min-h-[32px] text-foreground-muted hover:text-foreground">Delete</button>
+            )}
             <ErrorLine text={error} />
         </div>
     );

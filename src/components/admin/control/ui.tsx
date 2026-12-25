@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { STAGE_LABELS, stageOf } from '@/lib/leads/types';
+import { STAGE_LABELS, stageOf, type LeadStatus } from '@/lib/leads/types';
 import { heatOf } from '@/lib/leads/score';
 
 /** Shared, server-safe pieces of the control centre. Open sections, no boxes. */
 
 export const button = 'inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors disabled:opacity-60';
-export const primary = `${button} bg-accent text-white hover:bg-[#9A3412]`;
+export const primary = `${button} bg-accent text-white hover:bg-accent-dark`;
 export const secondary = `${button} border border-border text-foreground hover:border-border-hover hover:bg-background-secondary`;
 export const field = 'min-h-[40px] w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground placeholder:text-foreground-muted focus:border-accent focus:outline-none';
+/** A dropdown: same box as a field, with our own arrow so it keeps its distance from the edge. */
+export const chooser = `${field} appearance-none truncate bg-chevron bg-[length:16px] bg-[position:right_10px_center] bg-no-repeat pr-9`;
 export const link = 'font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent';
 
 export function Section({ title, note, action, children, className = '' }: {
@@ -51,12 +53,22 @@ export function Problem({ children }: { children: ReactNode }) {
     return <p role="alert" className="mb-8 rounded-lg border border-red-500/40 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300">{children}</p>;
 }
 
-export function StageTag({ status }: { status: string }) {
+/** What is wrong or missing in a report, above everything else. */
+export function Problems({ report }: { report: { problem: string | null; cut: boolean } }) {
+    return (
+        <>
+            {report.problem && <Problem>{report.problem}</Problem>}
+            {report.cut && <Problem>There are more visits than one report can hold, so the oldest are left out. Choose a shorter period for exact numbers.</Problem>}
+        </>
+    );
+}
+
+export function StageTag({ status }: { status: LeadStatus }) {
     const stage = stageOf(status);
     const tone = stage === 'won' ? 'text-green-700 dark:text-green-400' : stage === 'lost' ? 'text-foreground-muted' : 'text-foreground';
     return (
         <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium ${tone}`}>
-            <span aria-hidden className={`h-2 w-2 rounded-full ${stage === 'won' ? 'bg-green-600' : stage === 'lost' ? 'bg-foreground-muted/50' : stage === 'new' ? 'bg-accent' : 'bg-[#33405A] dark:bg-[#8FA3C8]'}`} />
+            <span aria-hidden className={`h-2 w-2 rounded-full ${stage === 'won' ? 'bg-green-600' : stage === 'lost' ? 'bg-foreground-muted/50' : stage === 'new' ? 'bg-accent' : 'bg-chart'}`} />
             {STAGE_LABELS[stage]}
         </span>
     );
@@ -80,7 +92,7 @@ export function BarRow({ name, count, max, detail, href }: { name: ReactNode; co
                 <span className="min-w-0 truncate font-medium text-foreground">{name}</span>
                 <span className="shrink-0 tabular-nums text-foreground-secondary">{detail ?? count}</span>
             </span>
-            <span aria-hidden className="mt-2 block h-1.5 rounded-r-[4px] bg-[#33405A] dark:bg-[#8FA3C8]" style={{ width: `${max > 0 ? Math.max(count > 0 ? 1 : 0, (count / max) * 100) : 0}%` }} />
+            <span aria-hidden className="mt-2 block h-1.5 rounded-r-[4px] bg-chart" style={{ width: `${max > 0 ? Math.max(count > 0 ? 1 : 0, (count / max) * 100) : 0}%` }} />
         </>
     );
     return (

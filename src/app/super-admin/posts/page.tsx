@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import AdminShell from '@/components/admin/AdminShell';
+import { primary } from '@/components/admin/control/ui';
 import AdminPostList from '@/components/admin/AdminPostList';
 import { getDbPosts } from '@/lib/blogStore';
 import { isDbConfigured } from '@/lib/mongodb';
@@ -39,7 +40,7 @@ export default async function AdminDashboard() {
             actions={
                 <Link
                     href="/super-admin/posts/new"
-                    className="inline-flex min-h-[40px] items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors"
+                    className={primary}
                 >
                     New article
                 </Link>

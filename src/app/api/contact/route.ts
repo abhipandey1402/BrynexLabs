@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { emailService } from '@/lib/email';
 import { contactEmailTemplate } from '@/lib/templates/contact-email';
 import { saveSubmission, recordEmailResult } from '@/lib/contactStore';
+import { deadline } from '@/lib/deadline';
 import { deriveCountry, emailMeta } from '@/lib/leadEnrichment';
 import { scoreLead } from '@/lib/leads/score';
 import { isDbConfigured } from '@/lib/mongodb';
@@ -67,6 +68,7 @@ export async function POST(request: Request) {
     const referrer = cap(attribution.referrer, 300);
     const landingPage = cap(attribution.landingPage, 200);
     const gclid = cap(attribution.gclid, 200);
+    const msclkid = cap(attribution.msclkid, 200);
 
     // Which visit this came from (src/lib/journey.ts). Bad ids are dropped, never an error.
     const journey = (body.journey ?? {}) as Record<string, unknown>;
@@ -123,7 +125,8 @@ export async function POST(request: Request) {
     let submissionId: string | null = null;
     if (isDbConfigured()) {
         try {
-            const submission = await saveSubmission({
+            // A database that hangs must not hold back the email below.
+            const submission = await deadline(8_000, saveSubmission({
                 name,
                 email,
                 phone: phone || undefined,
@@ -135,6 +138,7 @@ export async function POST(request: Request) {
                 timeline: timeline.value,
                 ctaSource: ctaSource || undefined,
                 gclid: gclid || undefined,
+                msclkid: msclkid || undefined,
                 projectDetails: projectDetails || undefined,
                 sourcePath: sourcePath || undefined,
                 userAgent: request.headers.get('user-agent')?.slice(0, 300) ?? undefined,
@@ -160,7 +164,7 @@ export async function POST(request: Request) {
                 visitorId,
                 // Sent from a browser the team marked as its own.
                 excluded: journey.internal === true || undefined,
-            });
+            }));
             submissionId = submission.id;
             leadScore = submission.leadScore ?? leadScore;
             foundUs = submission.source;

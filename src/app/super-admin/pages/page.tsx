@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import AdminShell from '@/components/admin/AdminShell';
 import RangeBar from '@/components/admin/control/RangeBar';
-import { BarRow, Empty, Problem, Section, link } from '@/components/admin/control/ui';
+import { BarRow, Empty, Problems, Section, link } from '@/components/admin/control/ui';
 import { adminBase } from '@/lib/adminBase';
 import { loadReport, type Params } from '@/lib/leadReport';
 import { seconds } from '@/lib/leads/clock';
@@ -26,8 +26,7 @@ export default async function PagesPage({ searchParams }: { searchParams: Params
 
     return (
         <AdminShell title="Funnel and pages">
-            {r.problem && <Problem>{r.problem}</Problem>}
-            {r.cut && <Problem>There are more visits than one report can hold, so the oldest are left out. Choose a shorter period for exact numbers.</Problem>}
+            <Problems report={r} />
             <RangeBar days={r.days} market={r.market} />
             {people === 0 ? <Empty title="No visits in this period">Visits are recorded from the day this version goes live.</Empty> : (
                 <div className="space-y-16">
@@ -39,7 +38,7 @@ export default async function PagesPage({ searchParams }: { searchParams: Params
                                     <li key={s.label} className="grid gap-x-8 gap-y-2 md:grid-cols-[15rem_minmax(0,1fr)_11rem] md:items-center">
                                         <span><span className="block font-medium text-foreground">{s.label}</span><span className="block text-sm text-foreground-muted">{s.hint}</span></span>
                                         <span aria-hidden className="block h-9 rounded-md bg-background-secondary">
-                                            <span className={`block h-full rounded-md ${i === steps.length - 1 ? 'bg-accent dark:bg-[#FB923C]' : 'bg-[#33405A] dark:bg-[#8FA3C8]'}`} style={{ width: `${s.count ? Math.max(0.5, (s.count / people) * 100) : 0}%` }} />
+                                            <span className={`block h-full rounded-md ${i === steps.length - 1 ? 'bg-chart-accent' : 'bg-chart'}`} style={{ width: `${s.count ? Math.max(0.5, (s.count / people) * 100) : 0}%` }} />
                                         </span>
                                         <span className="md:text-right"><strong className="text-lg font-medium tabular-nums text-foreground">{number(s.count)}</strong>{kept !== null && <span className="ml-2 text-sm text-foreground-secondary md:ml-0 md:block">{kept}% of the step before</span>}</span>
                                     </li>

@@ -2,7 +2,8 @@ import AdminShell from '@/components/admin/AdminShell';
 import AddLead from '@/components/admin/control/AddLead';
 import LeadsDesk from '@/components/admin/control/LeadsDesk';
 import { Problem } from '@/components/admin/control/ui';
-import { LEAD_LIMIT, getSubmissions, toRecord } from '@/lib/contactStore';
+import { LEAD_LIMIT } from '@/lib/contactStore';
+import { loadLeads } from '@/lib/leadReport';
 import { isDbConfigured } from '@/lib/mongodb';
 import type { LeadRecord } from '@/lib/leads/types';
 
@@ -13,7 +14,7 @@ export default async function AdminLeadsPage() {
     let problem = isDbConfigured() ? null : 'No database is connected. Add MONGODB_URI to see leads.';
     if (!problem) {
         try {
-            leads = (await getSubmissions()).map(toRecord);
+            leads = await loadLeads();
         } catch (err) {
             console.error('[admin] Could not load leads:', err);
             problem = 'The database did not answer. Reload in a minute; if it keeps happening, check MONGODB_URI.';

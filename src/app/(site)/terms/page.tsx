@@ -38,7 +38,7 @@ export default function TermsPage() {
                     <div className="prose prose-lg max-w-none dark:prose-invert">
                         <section className="mb-12">
                             <p className="text-foreground-secondary leading-relaxed mb-6">
-                                Please read these Terms of Service (&quot;Terms,&quot; &quot;Terms of Service&quot;) carefully before using the [brynex.in](https://brynex.in) website (the &quot;Service&quot;) operated by Brynex Labs (&quot;us,&quot; &quot;we,&quot; or &quot;our&quot;).
+                                Please read these Terms of Service (&quot;Terms,&quot; &quot;Terms of Service&quot;) carefully before using the brynex.in website (the &quot;Service&quot;) operated by Brynex Labs (&quot;us,&quot; &quot;we,&quot; or &quot;our&quot;).
                             </p>
                             <p className="text-foreground-secondary leading-relaxed">
                                 Your access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users, and others who access or use the Service. By accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.

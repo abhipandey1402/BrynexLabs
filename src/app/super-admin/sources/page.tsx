@@ -3,13 +3,13 @@ import AdminShell from '@/components/admin/AdminShell';
 import LinkMaker from '@/components/admin/control/LinkMaker';
 import RangeBar from '@/components/admin/control/RangeBar';
 import SpendForm from '@/components/admin/control/SpendForm';
-import { Empty, Problem, Section, Tabs, link } from '@/components/admin/control/ui';
+import { Empty, Problems, Section, Tabs, link } from '@/components/admin/control/ui';
 import { adminBase } from '@/lib/adminBase';
-import { loadReport, one, type Params } from '@/lib/leadReport';
+import { loadReport, param, type Params } from '@/lib/leadReport';
 import { CHANNEL_LABELS, type Channel } from '@/lib/leads/channels';
 import { number, pageName } from '@/lib/leads/format';
-import { bySource, landingOf, spendInRange, tally, type Credit } from '@/lib/leads/report';
-import { inrShort, money } from '@/lib/leads/types';
+import { bySource, isCounted, landingOf, spendInRange, tally, type Credit } from '@/lib/leads/report';
+import { INR_PER_USD, inrShort, money } from '@/lib/leads/types';
 import { getSpend } from '@/lib/spendStore';
 
 export const dynamic = 'force-dynamic';
@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic';
 export default async function SourcesPage({ searchParams }: { searchParams: Params }) {
     const base = adminBase();
     const r = await loadReport(searchParams);
-    const credit: Credit = one(searchParams, 'credit') === 'last' ? 'last' : 'first';
-    const channel = one(searchParams, 'channel') as Channel | '';
+    const credit: Credit = param(searchParams, 'credit') === 'last' ? 'last' : 'first';
+    const channel = param(searchParams, 'channel') as Channel | '';
     const spend = spendInRange(r.problem ? [] : await getSpend(r.from.slice(0, 7), r.to.slice(0, 7)), r.from, r.to);
     // Spend is not split by country, so it only makes sense next to every lead.
     const showSpend = spend.size > 0 && r.market === 'all';
@@ -29,6 +29,11 @@ export default async function SourcesPage({ searchParams }: { searchParams: Para
     const detail = channel ? bySource(r.visits, r.leads, credit, true).filter((s) => s.channel === channel) : [];
     const visits = channel ? r.visits.filter((v) => v.channel === channel) : r.visits;
     const landings = tally(visits, landingOf).slice(0, 8);
+    const campaignLeads = new Map<string, number>();
+    for (const l of r.leads.filter(isCounted)) {
+        const name = (credit === 'last' ? l.last : l.first)?.campaign;
+        if (name) campaignLeads.set(name, (campaignLeads.get(name) ?? 0) + 1);
+    }
     const campaigns = tally(visits, (v) => v.campaign).slice(0, 8);
     const most = Math.max(1, ...rows.map((s) => s.visitors));
     const href = (changes: Record<string, string>) => {
@@ -55,7 +60,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Para
                             <tr key={s.key} className="border-t border-border text-foreground">
                                 <td className="py-3.5 pr-6">
                                     <span className="font-medium">{nameOf(s)}</span>
-                                    <span aria-hidden className="mt-2 block h-1.5 rounded-r-[4px] bg-[#33405A] dark:bg-[#8FA3C8]" style={{ width: `${s.visitors ? Math.max(1, (s.visitors / most) * 100) : 0}%` }} />
+                                    <span aria-hidden className="mt-2 block h-1.5 rounded-r-[4px] bg-chart" style={{ width: `${s.visitors ? Math.max(1, (s.visitors / most) * 100) : 0}%` }} />
                                 </td>
                                 <td className={cells}>{number(s.visitors)}</td>
                                 <td className={`${cells} text-foreground-secondary`}>{s.visitors ? number(s.engaged) : ''}</td>
@@ -71,18 +76,17 @@ export default async function SourcesPage({ searchParams }: { searchParams: Para
             </table>
         </div>
     );
-    const list = (items: { name: string; count: number }[], name: (s: string) => string) => (
+    const list = (items: { name: string; count: number }[], name: (s: string) => string, leads?: Map<string, number>) => (
         <ul className="border-b border-border text-sm">
             {items.map((i) => (
-                <li key={i.name} className="flex justify-between gap-6 border-t border-border py-2.5"><span className="min-w-0 truncate text-foreground" title={i.name}>{name(i.name)}</span><span className="shrink-0 tabular-nums text-foreground-secondary">{number(i.count)} {i.count === 1 ? 'visit' : 'visits'}</span></li>
+                <li key={i.name} className="flex justify-between gap-6 border-t border-border py-2.5"><span className="min-w-0 truncate text-foreground" title={i.name}>{name(i.name)}</span><span className="shrink-0 tabular-nums text-foreground-secondary">{number(i.count)} {i.count === 1 ? 'visit' : 'visits'}{leads && <>, <strong className="font-semibold text-foreground">{leads.get(i.name) ?? 0} {leads.get(i.name) === 1 ? 'lead' : 'leads'}</strong></>}</span></li>
             ))}
         </ul>
     );
 
     return (
         <AdminShell title="Sources">
-            {r.problem && <Problem>{r.problem}</Problem>}
-            {r.cut && <Problem>There are more visits than one report can hold, so the oldest are left out. Choose a shorter period for exact numbers.</Problem>}
+            <Problems report={r} />
             <RangeBar days={r.days} market={r.market} />
             <div className="space-y-16">
                 <Section title="Which sources bring leads" note="People often find us in one place and write after coming back from another. Choose which of the two gets the credit.">
@@ -92,7 +96,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Para
                     ]} />
                     {rows.length === 0 ? <div className="mt-6"><Empty title="Nothing in this period">Visits are recorded from the day this version goes live.</Empty></div>
                         : table(rows, (s) => <Link href={href({ channel: channel === s.channel ? '' : s.channel })} scroll={false} aria-current={channel === s.channel ? 'true' : undefined} className={channel === s.channel ? 'text-accent' : 'hover:text-accent'}>{CHANNEL_LABELS[s.channel]}</Link>, 'Leads by source', showSpend)}
-                    <p className="mt-4 text-sm text-foreground-muted">Won counts leads that arrived in this period, whenever they were won. Dollar deals count at ₹90.{spend.size > 0 && r.market !== 'all' && ' Spend is shown when the market is Everywhere.'}</p>
+                    <p className="mt-4 text-sm text-foreground-muted">Won counts leads that arrived in this period, whenever they were won. Dollar deals count at ₹{INR_PER_USD}.{spend.size > 0 && r.market !== 'all' && ' Spend is shown when the market is Everywhere.'}</p>
                 </Section>
 
                 {channel && detail.length > 0 && (
@@ -103,7 +107,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Para
 
                 <div className="grid grid-cols-1 gap-14 lg:grid-cols-2">
                     <Section title={channel ? `Where ${CHANNEL_LABELS[channel] ?? channel} visitors land` : 'Where visits begin'}>{landings.length ? list(landings, pageName) : <Empty title="No visits in this period" />}</Section>
-                    <Section title="Campaigns">{campaigns.length ? list(campaigns, (s) => s) : <Empty title="No tagged links used">Make one below, and its visits and leads show up here by name.</Empty>}</Section>
+                    <Section title="Campaigns">{campaigns.length ? list(campaigns, (s) => s, campaignLeads) : <Empty title="No tagged links used">Make one below, and its visits and leads show up here by name.</Empty>}</Section>
                 </div>
 
                 <Section title="Make a link you can trace" note="Use one for every post, ad and profile. Without it, clicks from apps and PDFs show up as “Direct or unknown”."><LinkMaker /></Section>

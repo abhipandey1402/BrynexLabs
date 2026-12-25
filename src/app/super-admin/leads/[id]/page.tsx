@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AdminShell from '@/components/admin/AdminShell';
-import { DealBox, LeadMenu, LogBox, ResendEmail, StagePicker } from '@/components/admin/control/LeadControls';
+import { DealBox, DeleteNote, LeadMenu, LogBox, ResendEmail, StagePicker } from '@/components/admin/control/LeadControls';
 import VisitTrack from '@/components/admin/control/VisitTrack';
 import { emailLink, whatsappLink } from '@/components/admin/control/contact';
 import { Heat, Section, link, primary, secondary } from '@/components/admin/control/ui';
@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 
 type Item =
     | { kind: 'visit'; at: string; visit: Visit }
-    | { kind: 'entry'; at: string; title: string; text?: string; strong?: boolean };
+    | { kind: 'entry'; at: string; title: string; text?: string; strong?: boolean; note?: string };
 
 const labelOf = (list: { value: string; label: string }[], value?: string) => list.find((o) => o.value === value)?.label;
 
@@ -50,7 +50,7 @@ export default async function LeadPage({ params }: { params: { id: string } }) {
     const items: Item[] = [
         ...visits.map((visit): Item => ({ kind: 'visit', at: visit.startedAt, visit })),
         ...(lead.activities ?? []).map((a): Item => ({ kind: 'entry', at: a.at, title: ACTIVITY_LABELS[a.type], text: a.text })),
-        ...(lead.notes ?? []).map((n): Item => ({ kind: 'entry', at: n.createdAt, title: 'Note', text: n.text })),
+        ...(lead.notes ?? []).map((n): Item => ({ kind: 'entry', at: n.createdAt, title: 'Note', text: n.text, note: n.id })),
         ...(lead.qualifiedAt ? [{ kind: 'entry', at: lead.qualifiedAt, title: 'Added budget and timing', text: [labelOf(LEAD_BUDGETS, lead.budget), labelOf(LEAD_TIMELINES, lead.timeline)].filter(Boolean).join(', ') } as Item] : []),
         { kind: 'entry', at: lead.createdAt, strong: true, title: lead.origin === 'manual' ? 'Added by hand' : 'Became a lead', text: lead.origin === 'manual' ? (lead.reachedBy && `Got in touch through ${lead.reachedBy}`) : `Sent the form on ${pageName(lead.sourcePath ?? '/contact')}` },
     ];
@@ -120,6 +120,7 @@ export default async function LeadPage({ params }: { params: { id: string } }) {
                                         <div className="min-w-0">
                                             <p className={`font-medium ${item.strong ? 'text-accent' : 'text-foreground'}`}>{item.title}</p>
                                             {item.text && <p className="mt-0.5 whitespace-pre-line break-words text-sm leading-relaxed text-foreground-secondary">{item.text}</p>}
+                                            {item.note && <DeleteNote id={lead.id} note={item.note} />}
                                         </div>
                                     ) : (
                                         <div className="min-w-0">

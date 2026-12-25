@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import AdminShell from '@/components/admin/AdminShell';
+import { primary } from '@/components/admin/control/ui';
 import { getDbServices } from '@/lib/servicePageStore';
 import { isDbConfigured } from '@/lib/mongodb';
 import { services as staticServices } from '@/data/services';
@@ -34,7 +35,7 @@ export default async function AdminServicesPage() {
         <AdminShell
             title="Service pages"
             actions={
-                <Link href="/super-admin/services/new" className="inline-flex min-h-[40px] items-center rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-[#9A3412] transition-colors">
+                <Link href="/super-admin/services/new" className={primary}>
                     New page
                 </Link>
             }

@@ -6,15 +6,17 @@ import { dayLabel } from './leads/format';
 import { scoreLead, type ScoreReason } from './leads/score';
 import {
     CONTACT_TYPES, LOST_REASONS, STAGE_LABELS, money, stageOf,
-    type Activity, type ActivityType, type Currency, type LeadRecord, type LostReason, type Touch,
+    type Activity, type ActivityType, type Currency, type LeadRecord, type LeadStatus, type LostReason, type Touch,
 } from './leads/types';
+import type { CleanUpdate } from './leads/validate';
+import { deadline } from './deadline';
 import { claimVisits, deleteVisitsOf, visitsOf } from './visitStore';
 
 const COLLECTION = 'contact_submissions';
 
 // Pipeline: new → contacted → qualified → proposal → won/lost.
 // 'closed' is the legacy terminal status from before the pipeline existed.
-export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost' | 'closed';
+export type { LeadStatus };
 export type EmailStatus = 'sent' | 'failed' | 'pending';
 
 export interface LeadNote {
@@ -41,6 +43,7 @@ export interface ContactSubmissionInput {
     ctaSource?: string;
     /** Google Ads click id, when present on the landing URL. */
     gclid?: string;
+    msclkid?: string;
     /** ISO time the visitor completed the optional step 2. */
     qualifiedAt?: string;
     projectDetails?: string;
@@ -145,6 +148,9 @@ const REPEAT_DAYS = 30;
 const digits = (phone?: string) => (phone ?? '').replace(/\D/g, '').slice(-10);
 
 /** An earlier lead by the same person: same email, or the same phone when both left one. */
+/** Extras must never hold up saving a lead: too slow or broken means going on without. */
+const LOOKUP_MS = 2_500;
+
 async function findRepeat(email: string, phone?: string): Promise<string | undefined> {
     const col = await collection();
     const since = new Date(Date.now() - REPEAT_DAYS * 86_400_000).toISOString();
@@ -160,7 +166,7 @@ async function findRepeat(email: string, phone?: string): Promise<string | undef
 
 /** First and last touch, from the visits themselves when we have them. */
 async function touches(input: ContactSubmissionInput, now: string): Promise<Partial<SubmissionDoc>> {
-    const visits = await visitsOf(input).catch(() => []);
+    const visits = await deadline(LOOKUP_MS, visitsOf(input)).catch(() => []);
     const direct = classify(input);
     const fromForm: Touch = { ...direct, campaign: input.utmCampaign, landing: input.landingPage, at: now };
     const asTouch = (v: (typeof visits)[number]): Touch =>
@@ -170,8 +176,10 @@ async function touches(input: ContactSubmissionInput, now: string): Promise<Part
     const named = visits.filter((v) => v.channel !== 'direct');
     const first = named[0] ?? visits[0];
     const last = named[named.length - 1] ?? visits[visits.length - 1];
-    const firstTouch = first ? asTouch(first) : fromForm;
-    const lastTouch = last ? asTouch(last) : fromForm;
+    // The same goes for the form's own record of the session, when it knows better.
+    const known = named.length === 0 && direct.channel !== 'direct';
+    const firstTouch = first && !known ? asTouch(first) : fromForm;
+    const lastTouch = last && !known ? asTouch(last) : fromForm;
     return {
         firstTouch, lastTouch, channel: firstTouch.channel, source: firstTouch.source,
         visitCount: visits.length || undefined,
@@ -198,7 +206,7 @@ export async function saveSubmission(input: ContactSubmissionInput): Promise<Con
     const col = await collection();
     const now = new Date().toISOString();
     const [repeatOf, source] = await Promise.all([
-        findRepeat(input.email, input.phone).catch(() => undefined),
+        deadline(LOOKUP_MS, findRepeat(input.email, input.phone)).catch(() => undefined),
         input.origin === 'manual' ? manualTouches(input, now) : touches(input, now),
     ]);
     const doc: SubmissionDoc = compact({
@@ -218,7 +226,7 @@ export async function saveSubmission(input: ContactSubmissionInput): Promise<Con
     doc.leadScore = input.origin === 'manual' && !input.visitId ? undefined : scored.score;
     const result = await col.insertOne(compact(doc) as SubmissionDoc & { _id?: ObjectId });
     const id = result.insertedId.toHexString();
-    await claimVisits(id, input).catch((err) => console.error('[leads] Could not link visits:', err));
+    await deadline(LOOKUP_MS, claimVisits(id, input)).catch((err) => console.error('[leads] Could not link visits:', err));
     return { id, ...doc };
 }
 
@@ -331,19 +339,7 @@ export async function getSubmissionById(id: string): Promise<ContactSubmission |
     return doc ? toSubmission(doc) : null;
 }
 
-export interface LeadUpdate {
-    status?: LeadStatus;
-    lostReason?: LostReason;
-    priority?: boolean;
-    excluded?: boolean;
-    /** null clears the deal value. */
-    value?: number | null;
-    valueCurrency?: Currency;
-    /** null clears the follow-up date. */
-    followUpAt?: string | null;
-}
-
-export async function updateSubmission(id: string, update: LeadUpdate): Promise<boolean> {
+export async function updateSubmission(id: string, update: CleanUpdate): Promise<boolean> {
     if (!ObjectId.isValid(id)) return false;
     const col = await collection();
     const _id = new ObjectId(id);
@@ -437,22 +433,24 @@ export async function deleteNote(id: string, noteId: string): Promise<boolean> {
     if (!ObjectId.isValid(id)) return false;
     const col = await collection();
     const result = await col.updateOne(
-        { _id: new ObjectId(id) },
-        {
-            $pull: { notes: { id: noteId } },
-            $set: { updatedAt: new Date().toISOString() },
-        },
+        { _id: new ObjectId(id), 'notes.id': noteId },
+        { $pull: { notes: { id: noteId } }, $set: { updatedAt: new Date().toISOString() } },
     );
-    return result.matchedCount === 1;
+    return result.modifiedCount === 1;
 }
 
 export async function deleteSubmission(id: string): Promise<boolean> {
     if (!ObjectId.isValid(id)) return false;
     const col = await collection();
-    const result = await col.deleteOne({ _id: new ObjectId(id) });
-    if (result.deletedCount !== 1) return false;
-    await deleteVisitsOf(id);
-    return true;
+    const _id = new ObjectId(id);
+    const lead = await col.findOne({ _id }, { projection: { visitorId: 1 } });
+    if (!lead) return false;
+    const shared = lead.visitorId
+        ? await col.findOne({ visitorId: lead.visitorId, _id: { $ne: _id } }, { projection: { _id: 1 } })
+        : null;
+    // Visits first: if that fails the lead is still here to try again.
+    await deleteVisitsOf(id, shared ? undefined : lead.visitorId);
+    return (await col.deleteOne({ _id })).deletedCount === 1;
 }
 
 export async function countNewLeads(): Promise<number> {

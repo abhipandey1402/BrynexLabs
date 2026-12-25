@@ -7,7 +7,7 @@ import { LEAD_NEEDS } from '@/data/site';
 import Dialog from './Dialog';
 import { useBase } from './Pulse';
 import { useSave } from './useSave';
-import { field, primary, secondary } from './ui';
+import { chooser, field, primary, secondary } from './ui';
 
 const label = 'mb-1.5 block text-sm font-medium text-foreground-secondary';
 
@@ -47,7 +47,7 @@ export default function AddLead() {
                         </div>
                         <div>
                             <label htmlFor="al-channel" className={label}>How they reached you</label>
-                            <select id="al-channel" name="channel" defaultValue="whatsapp" className={field}>
+                            <select id="al-channel" name="channel" defaultValue="whatsapp" className={chooser}>
                                 {MANUAL_CHANNELS.map((c) => <option key={c} value={c}>{CHANNEL_LABELS[c]}</option>)}
                             </select>
                         </div>
@@ -57,7 +57,7 @@ export default function AddLead() {
                         </div>
                         <div>
                             <label htmlFor="al-need" className={label}>What they need</label>
-                            <select id="al-need" name="need" defaultValue="not-sure" className={field}>
+                            <select id="al-need" name="need" defaultValue="not-sure" className={chooser}>
                                 {LEAD_NEEDS.map((n) => <option key={n.value} value={n.value}>{n.label}</option>)}
                             </select>
                         </div>

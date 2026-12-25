@@ -1,5 +1,6 @@
 import TopGlow from '@/components/TopGlow';
 import SectionWrapper from '@/components/SectionWrapper';
+import { VISIT_DAYS } from '@/lib/leads/types';
 import { DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 import { Metadata } from 'next';
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
                         <section className="mb-12">
                             <h2 className="text-2xl font-medium text-foreground mb-4">1. Introduction</h2>
                             <p className="text-foreground-secondary leading-relaxed mb-6">
-                                Brynex Labs (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website ([brynex.in](https://brynex.in)) and through our consultative engineering services.
+                                Brynex Labs (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website (brynex.in) and through our consultative engineering services.
                             </p>
                             <p className="text-foreground-secondary leading-relaxed">
                                 We respect your privacy and are committed to protecting it through our compliance with this policy. This policy describes the types of information we may collect from you or that you may provide when you visit our website and our practices for collecting, using, maintaining, protecting, and disclosing that information.
@@ -63,7 +64,7 @@ export default function PrivacyPage() {
                                 <li>We keep our own record of visits to learn which pages help people and which sources bring them. We do not sell it or use it to advertise to you.</li>
                                 <li>A random number stored in your browser lets us recognise a later visit. In Europe we do not store that number on your device, so each visit stands alone.</li>
                                 <li>If you send us the contact form, or message us on WhatsApp with the reference code the website adds, we connect your visits to your enquiry so we can answer with the right background.</li>
-                                <li>Visits that are never connected to an enquiry are deleted after 180 days. Connected visits are deleted together with the enquiry.</li>
+                                <li>Visits that are never connected to an enquiry are deleted after {VISIT_DAYS} days. Connected visits are deleted together with the enquiry.</li>
                                 <li>If your browser sends a Global Privacy Control or Do Not Track signal, we do not record your visit.</li>
                             </ul>
                         </section>

@@ -2,10 +2,10 @@ import 'server-only';
 import { getDb, isDbConfigured } from './mongodb';
 import { classify } from './leads/channels';
 import type { PageHit, Visit, VisitEvent } from './leads/types';
+import { VISIT_DAYS } from './leads/types';
 
 const COLLECTION = 'visits';
 /** Visits that never became a lead are deleted after this long (stated in /privacy). */
-export const VISIT_DAYS = 180;
 /** More visits than this in one report are cut to the newest, and the page says so. */
 export const VISIT_LIMIT = 20_000;
 
@@ -126,32 +126,33 @@ export async function recordVisit(beacon: VisitBeacon, context: VisitContext): P
     }
 }
 
+export interface VisitIds { visitId?: string; visitorId?: string }
+
+const matching = (ids: VisitIds) => [
+    ...(ids.visitId ? [{ _id: ids.visitId }] : []),
+    ...(ids.visitorId ? [{ vid: ids.visitorId }] : []),
+];
+
 /** Every visit by the browser that sent a lead, oldest first. */
-export async function visitsOf(ids: { visitId?: string; visitorId?: string }): Promise<Visit[]> {
-    const $or = [
-        ...(ids.visitId ? [{ _id: ids.visitId }] : []),
-        ...(ids.visitorId ? [{ vid: ids.visitorId }] : []),
-    ];
+export async function visitsOf(ids: VisitIds): Promise<Visit[]> {
+    const $or = matching(ids);
     if ($or.length === 0 || !isDbConfigured()) return [];
     const col = await collection();
     return (await col.find({ $or }).sort({ startedAt: 1 }).limit(100).toArray()).map(toVisit);
 }
 
-/** Tie visits to a lead and keep them for as long as the lead is kept. */
-export async function claimVisits(leadId: string, ids: { visitId?: string; visitorId?: string }): Promise<void> {
-    const $or = [
-        ...(ids.visitId ? [{ _id: ids.visitId }] : []),
-        ...(ids.visitorId ? [{ vid: ids.visitorId }] : []),
-    ];
+/** Tie visits to a lead and keep them for as long as the lead is kept. An earlier lead keeps its own. */
+export async function claimVisits(leadId: string, ids: VisitIds): Promise<void> {
+    const $or = matching(ids);
     if ($or.length === 0) return;
     const col = await collection();
-    await col.updateMany({ $or }, { $set: { leadId }, $unset: { expireAt: '' } });
+    await col.updateMany({ $or, leadId: { $exists: false } }, { $set: { leadId }, $unset: { expireAt: '' } });
 }
 
-/** Deleting a lead deletes the browsing history that identified them. */
-export async function deleteVisitsOf(leadId: string): Promise<void> {
+/** Deleting a lead deletes the browsing history that identified them; pass the browser too unless another lead still uses it. */
+export async function deleteVisitsOf(leadId: string, visitorId?: string): Promise<void> {
     const col = await collection();
-    await col.deleteMany({ leadId });
+    await col.deleteMany({ $or: [{ leadId }, ...(visitorId ? [{ vid: visitorId }] : [])] });
 }
 
 /** The visit behind a "Ref: 7F3A2C" code in a WhatsApp message. */
@@ -172,13 +173,6 @@ export async function getVisits(from: Date, to: Date): Promise<{ visits: Visit[]
         .limit(VISIT_LIMIT + 1)
         .toArray();
     return { visits: docs.slice(0, VISIT_LIMIT).map(toVisit), cut: docs.length > VISIT_LIMIT };
-}
-
-export async function getVisit(id: string): Promise<Visit | null> {
-    if (!/^[0-9a-f]{32}$/.test(id)) return null;
-    const col = await collection();
-    const doc = await col.findOne({ _id: id });
-    return doc ? toVisit(doc) : null;
 }
 
 /** Visits with activity in the last few minutes. */

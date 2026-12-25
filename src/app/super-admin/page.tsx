@@ -5,20 +5,20 @@ import DayChart from '@/components/admin/control/DayChart';
 import DeskList from '@/components/admin/control/DeskList';
 import { LiveList } from '@/components/admin/control/Pulse';
 import RangeBar from '@/components/admin/control/RangeBar';
-import { BarRow, Empty, Figure, Heat, Problem, Section, StageTag, link } from '@/components/admin/control/ui';
+import { BarRow, Empty, Figure, Heat, Problems, Section, StageTag, link } from '@/components/admin/control/ui';
 import { adminBase } from '@/lib/adminBase';
 import { loadReport, type Params } from '@/lib/leadReport';
 import { CHANNEL_LABELS } from '@/lib/leads/channels';
 import { REPLY_PROMISE_MINUTES, deskTime } from '@/lib/leads/clock';
 import { ago, number, place } from '@/lib/leads/format';
-import { MIN_SAMPLE, bySource, change, counts, daily, desk, insights, pct, summarise } from '@/lib/leads/report';
-import { STAGES, STAGE_LABELS, inrShort, isOpen, stageOf, toInr } from '@/lib/leads/types';
+import { MIN_SAMPLE, bySource, change, daily, desk, insights, isDeal, pct, summarise } from '@/lib/leads/report';
+import { INR_PER_USD, STAGES, STAGE_LABELS, inrShort, isOpen, stageOf, toInr } from '@/lib/leads/types';
 
 export const dynamic = 'force-dynamic';
 
 function versus(now: number, before: number, days: number): string {
     const delta = change(now, before);
-    const period = days === 365 ? 'the year before' : `the ${days} days before`;
+    const period = `the ${days} days before`;
     if (delta === null) return before === 0 ? `None in ${period}` : `${number(before)} in ${period}`;
     if (Math.round(delta) === 0) return `Same as ${period}`;
     return `${delta > 0 ? 'Up' : 'Down'} ${Math.abs(Math.round(delta))}% on ${period}`;
@@ -29,18 +29,18 @@ export default async function OverviewPage({ searchParams }: { searchParams: Par
     const r = await loadReport(searchParams);
     const now = summarise(r.visits, r.leads);
     const then = summarise(r.before, r.leadsBefore);
-    const waiting = desk(r.allLeads, r.now);
+    const waiting = desk(r.everyLead, r.now);
     const days = daily(r.visits, r.leads, r.from, r.to);
     const sources = bySource(r.visits, r.leads, 'first', false).filter((s) => s.leads > 0 || s.visitors > 0).slice(0, 6);
     const topVisitors = Math.max(1, ...sources.map((s) => s.visitors));
     const rate = pct(now.converted, now.visitors);
     const notes = insights(r.visits, r.leads);
-    const pipeline = r.allLeads.filter(counts);
+    const pipeline = r.allLeads.filter(isDeal);
     const query = `days=${r.days}&market=${r.market}`;
 
     return (
         <AdminShell title="Overview" actions={<AddLead />}>
-            {r.problem && <Problem>{r.problem}</Problem>}
+            <Problems report={r} />
             <div className="space-y-14">
                 <Section
                     title={waiting.length === 0 ? 'Nothing is waiting for you' : `${waiting.length} ${waiting.length === 1 ? 'thing needs' : 'things need'} you`}
@@ -111,8 +111,8 @@ export default async function OverviewPage({ searchParams }: { searchParams: Par
 
                 <Section
                     title="Pipeline"
-                    note={`Every lead so far, not only this period. Open deals add up to ${inrShort(pipeline.filter((l) => isOpen(l.status)).reduce((n, l) => n + toInr(l.value ?? 0, l.currency), 0))}, counting a dollar as ₹90.`}
-                    action={<Link href={`${base}/leads?layout=board`} className={`${link} text-sm`}>Open the board</Link>}
+                    note={`Every lead so far, not only this period. Open deals add up to ${inrShort(pipeline.filter((l) => isOpen(l.status)).reduce((n, l) => n + toInr(l.value ?? 0, l.currency), 0))}, counting a dollar as ₹${INR_PER_USD}.`}
+                    action={<Link href={`${base}/leads?layout=board&market=${r.market}`} className={`${link} text-sm`}>Open the board</Link>}
                 >
                     <ul className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 xl:grid-cols-6">
                         {STAGES.map((stage) => {
@@ -120,7 +120,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Par
                             const worth = list.reduce((n, l) => n + toInr(l.value ?? 0, l.currency), 0);
                             return (
                                 <li key={stage} className="border-t border-border pt-3">
-                                    <Link href={`${base}/leads?stage=${stage}`} className="block hover:[&_.name]:text-accent">
+                                    <Link href={`${base}/leads?stage=${stage}&market=${r.market}`} className="block hover:[&_.name]:text-accent">
                                         <span className="name block text-sm text-foreground-secondary">{STAGE_LABELS[stage]}</span>
                                         <span className="mt-0.5 block text-2xl font-medium tabular-nums text-foreground">{list.length}</span>
                                         <span className="block text-sm text-foreground-muted">{worth > 0 ? inrShort(worth) : 'No value set'}</span>

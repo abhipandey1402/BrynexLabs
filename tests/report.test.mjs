@@ -124,3 +124,32 @@ test('spend counts the days inside the range, and this month as spent so far', (
 test('the same person writing twice is one lead', () => {
     assert.equal(report.summarise([], [lead({ id: 'a' }), lead({ id: 'b', repeatOf: 'a' })]).leads, 1);
 });
+
+test('someone who wrote twice is counted once, even after the first enquiry is gone', () => {
+    const a = lead({ id: 'a', createdAt: at(0) });
+    const b = lead({ id: 'b', createdAt: at(1), repeatOf: 'a' });
+    const c = lead({ id: 'c', createdAt: at(2), repeatOf: 'a' });
+    const count = (list) => report.settleRepeats(list).filter(report.isCounted).map((l) => l.id);
+    assert.deepEqual(count([a, b, c]), ['a']);
+    assert.deepEqual(count([b, c]), ['b'], 'the first was deleted');
+    assert.deepEqual(count([{ ...a, excluded: true }, b, c]), ['b'], 'the first was marked as spam');
+    assert.deepEqual(count([a, { ...b, excluded: true }, { ...c, repeatOf: 'b' }]), ['a'], 'a chain leads to the first');
+    assert.equal(report.settleRepeats([b, c]).find((l) => l.id === 'c').repeatOf, 'b');
+});
+
+test('a second project from the same person is a second deal but not a second lead', () => {
+    const s = report.summarise([], [
+        lead({ id: 'a' }),
+        lead({ id: 'b', repeatOf: 'a', status: 'won', value: 50000 }),
+    ]);
+    assert.equal(s.leads, 1);
+    assert.equal(s.won, 1);
+    assert.equal(s.wonInr, 50000);
+});
+
+test('an unknown country is neither India nor abroad', () => {
+    assert.equal(report.inMarket('all', undefined), true);
+    assert.equal(report.inMarket('in', undefined), false);
+    assert.equal(report.inMarket('abroad', undefined), false);
+    assert.equal(report.inMarket('abroad', 'US'), true);
+});

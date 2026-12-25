@@ -317,7 +317,7 @@ export default function ServicePageEditor({ mode, initialService, hasOverride }:
                             Reset to code
                         </button>
                     )}
-                    <button type="button" onClick={save} disabled={saving} className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-bold hover:bg-[#9A3412] transition-all disabled:opacity-50">
+                    <button type="button" onClick={save} disabled={saving} className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-bold hover:bg-accent-dark transition-all disabled:opacity-50">
                         {saving ? 'Saving…' : mode === 'create' ? 'Create Page' : mode === 'override' ? 'Publish Changes' : 'Save Changes'}
                     </button>
                 </div>

@@ -1,9 +1,9 @@
 import { seconds } from '@/lib/leads/clock';
 import { pageName, timeOf } from '@/lib/leads/format';
 import { engagedSeconds } from '@/lib/leads/report';
-import { EVENT_LABELS, type Visit, type VisitEvent } from '@/lib/leads/types';
+import { DIRECT_CONTACT, EVENT_LABELS, type Visit, type VisitEvent } from '@/lib/leads/types';
 
-const KEY_EVENTS = new Set(['generate_lead', 'lead_qualified', 'whatsapp_click', 'email_click', 'phone_click']);
+const KEY_EVENTS = new Set<VisitEvent['t']>(['generate_lead', 'lead_qualified', ...DIRECT_CONTACT]);
 
 function eventText(e: VisitEvent): string {
     const detail = e.m && e.m !== 'unspecified' ? e.m.replace(/[-_]/g, ' ') : '';
@@ -36,7 +36,7 @@ export default function VisitTrack({ visit }: { visit: Visit }) {
                     <span className="truncate font-medium text-foreground" title={page.p}>{pageName(page.p)}</span>
                     <span aria-hidden className="relative order-3 my-auto block h-2 rounded bg-background-tertiary/60 sm:order-none">
                         <span
-                            className="absolute inset-y-0 min-w-[4px] rounded bg-[#33405A] dark:bg-[#8FA3C8]"
+                            className="absolute inset-y-0 min-w-[4px] rounded bg-chart"
                             style={{ left: `min(${left}%, calc(100% - 4px))`, width: `${width}%` }}
                         />
                     </span>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { adminBody, fail, str } from '@/lib/adminApi';
-import { addActivity, addNote } from '@/lib/contactStore';
+import { adminBody, fail, guard, str } from '@/lib/adminApi';
+import { addActivity, addNote, deleteNote } from '@/lib/contactStore';
 import { CONTACT_TYPES, type ActivityType } from '@/lib/leads/types';
 
 export const runtime = 'nodejs';
@@ -18,4 +18,13 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     return (await addActivity(params.id, body.type as ActivityType, text ?? ''))
         ? NextResponse.json({ ok: true })
         : fail('That lead no longer exists.', 404);
+}
+
+/** Removes a note written by mistake. Calls and stage changes stay on the record. */
+export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+    const denied = await guard(request);
+    if (denied) return denied;
+    return (await deleteNote(params.id, request.nextUrl.searchParams.get('note') ?? ''))
+        ? NextResponse.json({ ok: true })
+        : fail('That note is already gone.', 404);
 }

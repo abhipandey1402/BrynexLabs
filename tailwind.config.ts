@@ -34,6 +34,10 @@ const config: Config = {
           lighter: 'var(--accent-lighter)',
           dark: 'var(--accent-dark)',
         },
+        chart: {
+          DEFAULT: 'rgba(var(--chart), <alpha-value>)',
+          accent: 'rgba(var(--chart-accent), <alpha-value>)',
+        },
         border: {
           DEFAULT: 'rgba(var(--border))',
           hover: 'rgba(var(--border-hover))',
@@ -59,6 +63,8 @@ const config: Config = {
         'button': 'none',
       },
       backgroundImage: {
+        // The arrow on dropdowns, in a grey that reads on both themes.
+        chevron: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808898' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")`,
         // One solid brand colour. The names stay so existing call sites keep working.
         'accent-gradient': 'linear-gradient(var(--accent), var(--accent))',
         'accent-gradient-subtle': 'linear-gradient(135deg, rgba(194, 65, 12, 0.15) 0%, rgba(245, 158, 11, 0.08) 100%)',

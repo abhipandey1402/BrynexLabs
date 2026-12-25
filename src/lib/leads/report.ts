@@ -8,12 +8,13 @@
  *   the rate come from tracked visits, so hand-added leads cannot inflate it.
  * - Lead counts come from the leads list and include hand-added ones.
  * - Excluded leads (tests, spam) are dropped before anything is counted, and
- *   someone who writes twice within a month is one lead.
+ *   someone who writes twice within a month is one lead. Stages and deal values
+ *   are counted per enquiry.
  * - Days are Indian calendar days.
  */
 import { CHANNEL_LABELS, type Channel } from './channels';
 import { addDays, deskMinutes, istDay, replyDueAt, REPLY_PROMISE_MINUTES } from './clock';
-import { isOpen, stageOf, toInr, type LeadRecord, type Visit } from './types';
+import { DIRECT_CONTACT, isOpen, stageOf, toInr, type LeadRecord, type Visit } from './types';
 
 /** Below this many visitors a percentage says more about luck than the page. */
 export const MIN_SAMPLE = 30;
@@ -25,7 +26,40 @@ export const isEngaged = (v: Visit) => v.pages.length > 1 || engagedSeconds(v) >
 export const has = (v: Visit, ...types: string[]) => v.events.some((e) => types.includes(e.t));
 export const landingOf = (v: Visit) => v.pages[0]?.p ?? '/';
 
-export const counts = (l: LeadRecord) => !l.excluded && !l.repeatOf;
+/** Unknown countries belong to neither India nor abroad, only to "everywhere". */
+export const inMarket = (market: string, country?: string) =>
+    market === 'in' ? country === 'IN' : market === 'abroad' ? Boolean(country) && country !== 'IN' : true;
+
+export const isCounted = (l: LeadRecord) => !l.excluded && !l.repeatOf;
+
+/** Stages and money belong to enquiries: a second project from the same person is a second deal. */
+export const isDeal = (l: LeadRecord) => !l.excluded;
+
+/**
+ * Settles who is the repeat. The stored mark says "wrote before"; if that first
+ * enquiry was since deleted or marked as spam, the next one takes its place, so
+ * a person is counted once and never zero times.
+ */
+export function settleRepeats(leads: LeadRecord[]): LeadRecord[] {
+    const byId = new Map(leads.map((l) => [l.id, l]));
+    const rootOf = (l: LeadRecord) => {
+        let id = l.id;
+        for (let next = l.repeatOf, i = 0; next && i < 20; i += 1) { id = next; next = byId.get(next)?.repeatOf; }
+        return id;
+    };
+    const counted = new Map<string, LeadRecord>();
+    for (const l of leads) {
+        if (l.excluded) continue;
+        const root = rootOf(l);
+        const known = counted.get(root);
+        if (!known || l.createdAt < known.createdAt) counted.set(root, l);
+    }
+    return leads.map((l) => {
+        const first = counted.get(rootOf(l));
+        const repeatOf = !first || first.id === l.id ? undefined : first.id;
+        return repeatOf === l.repeatOf ? l : { ...l, repeatOf };
+    });
+}
 const unique = (visits: Visit[]) => new Set(visits.map(visitorKey)).size;
 
 export function median(values: number[]): number | null {
@@ -62,8 +96,9 @@ export interface Summary {
 const QUALIFIED = new Set(['qualified', 'proposal', 'won']);
 
 export function summarise(visits: Visit[], leads: LeadRecord[]): Summary {
-    const counted = leads.filter(counts);
-    const won = counted.filter((l) => l.status === 'won');
+    const counted = leads.filter(isCounted);
+    const deals = leads.filter(isDeal);
+    const won = deals.filter((l) => l.status === 'won');
     const replies = counted
         .filter((l) => l.firstContactedAt && l.origin === 'site')
         .map((l) => deskMinutes(l.createdAt, l.firstContactedAt!));
@@ -74,10 +109,10 @@ export function summarise(visits: Visit[], leads: LeadRecord[]): Summary {
         engaged: unique(visits.filter(isEngaged)),
         converted: unique(visits.filter((v) => has(v, 'generate_lead'))),
         leads: counted.length,
-        qualified: counted.filter((l) => QUALIFIED.has(l.status)).length,
+        qualified: deals.filter((l) => QUALIFIED.has(l.status)).length,
         won: won.length,
         wonInr: inr(won),
-        openInr: inr(counted.filter((l) => isOpen(l.status))),
+        openInr: inr(deals.filter((l) => isOpen(l.status))),
         replyMinutes: median(replies),
         replied: replies.length,
         repliedInTime: replies.filter((m) => m <= REPLY_PROMISE_MINUTES).length,
@@ -94,7 +129,7 @@ export function daily(visits: Visit[], leads: LeadRecord[], from: string, to: st
         return count;
     };
     const visited = perDay(visits.map((v) => v.startedAt));
-    const wrote = perDay(leads.filter(counts).map((l) => l.createdAt));
+    const wrote = perDay(leads.filter(isCounted).map((l) => l.createdAt));
     const out: DayPoint[] = [];
     for (let day = from; day <= to; day = addDays(day, 1)) {
         out.push({ day, visits: visited.get(day) ?? 0, leads: wrote.get(day) ?? 0 });
@@ -140,10 +175,10 @@ export function bySource(visits: Visit[], leads: LeadRecord[], credit: Credit, d
         if (isEngaged(v)) r.keen.add(visitorKey(v));
     }
     for (const l of leads) {
-        if (!counts(l)) continue;
+        if (!isDeal(l)) continue;
         const c = creditOf(l, credit);
         const r = row(c.channel, c.source);
-        r.leads += 1;
+        if (isCounted(l)) r.leads += 1;
         if (QUALIFIED.has(l.status)) r.qualified += 1;
         if (l.status === 'won') { r.won += 1; r.wonInr += toInr(l.value ?? 0, l.currency); }
     }
@@ -181,7 +216,7 @@ export function byPage(visits: Visit[]): PageRow[] {
         }
         time.forEach((s, path) => row(path).secs.push(s));
         row(v.pages[0].p).entries += 1;
-        if (!has(v, 'generate_lead', 'whatsapp_click', 'email_click', 'phone_click')) row(v.pages[v.pages.length - 1].p).exits += 1;
+        if (!has(v, 'generate_lead', ...DIRECT_CONTACT)) row(v.pages[v.pages.length - 1].p).exits += 1;
     }
     return Array.from(rows.entries())
         .map(([path, r]) => ({
@@ -215,7 +250,7 @@ export function funnel(visits: Visit[]): FunnelStep[] {
 export function wroteElsewhere(visits: Visit[]): number {
     const sent = new Set(visits.filter((v) => has(v, 'generate_lead')).map(visitorKey));
     return new Set(
-        visits.filter((v) => has(v, 'whatsapp_click', 'email_click', 'phone_click')).map(visitorKey).filter((k) => !sent.has(k)),
+        visits.filter((v) => has(v, ...DIRECT_CONTACT)).map(visitorKey).filter((k) => !sent.has(k)),
     ).size;
 }
 
@@ -289,7 +324,7 @@ export function insights(visits: Visit[], leads: LeadRecord[]): Insight[] {
     if (leak && leak.left >= 0.6) {
         out.push({ text: `${Math.round(leak.left * 100)}% of people who land on ${leak.p.path} leave within 30 seconds.`, href: '/pages' });
     }
-    const counted = leads.filter(counts);
+    const counted = leads.filter(isCounted);
     const lost = tally(counted.filter((l) => stageOf(l.status) === 'lost'), (l) => l.lostReason);
     const lostTotal = lost.reduce((n, l) => n + l.count, 0);
     if (lostTotal >= 5 && lost[0].count / lostTotal >= 0.4) {

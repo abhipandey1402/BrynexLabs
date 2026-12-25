@@ -249,7 +249,7 @@ export default function PostEditor({ mode, initialPost }: PostEditorProps) {
                             type="button"
                             onClick={() => save('published')}
                             disabled={saving}
-                            className="w-full py-3 rounded-xl bg-accent text-white font-bold hover:bg-[#9A3412] transition-all disabled:opacity-50"
+                            className="w-full py-3 rounded-xl bg-accent text-white font-bold hover:bg-accent-dark transition-all disabled:opacity-50"
                         >
                             {saving ? 'Saving…' : mode === 'edit' ? 'Update & Publish' : mode === 'override' ? 'Publish Override' : 'Publish Article'}
                         </button>

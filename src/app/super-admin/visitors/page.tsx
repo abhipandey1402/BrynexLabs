@@ -2,14 +2,14 @@ import Link from 'next/link';
 import AdminShell from '@/components/admin/AdminShell';
 import RangeBar from '@/components/admin/control/RangeBar';
 import VisitTrack from '@/components/admin/control/VisitTrack';
-import { Empty, Problem, Tabs, link } from '@/components/admin/control/ui';
+import { Empty, Problems, Tabs, link } from '@/components/admin/control/ui';
 import { adminBase } from '@/lib/adminBase';
-import { loadReport, one, type Params } from '@/lib/leadReport';
+import { loadReport, param, type Params } from '@/lib/leadReport';
 import { CHANNEL_LABELS, type Channel } from '@/lib/leads/channels';
 import { seconds } from '@/lib/leads/clock';
 import { ago, dateOf, number, pageName, place, timeOf } from '@/lib/leads/format';
 import { engagedSeconds, has, isEngaged, landingOf } from '@/lib/leads/report';
-import type { Visit } from '@/lib/leads/types';
+import { DIRECT_CONTACT, VISIT_DAYS, type Visit } from '@/lib/leads/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +21,7 @@ const VIEWS: { key: string; label: string; test: (v: Visit, now: string) => bool
     { key: 'live', label: 'On the site now', test: (v, now) => Date.parse(now) - Date.parse(v.lastAt) < LIVE_MS, empty: 'Nobody has been active in the last 5 minutes.' },
     { key: 'leads', label: 'Leads', test: (v) => Boolean(v.leadId), empty: 'No visit in this period belongs to a lead.' },
     { key: 'dropped', label: 'Started the form, did not send', test: (v) => has(v, 'form_start') && !has(v, 'generate_lead'), empty: 'Everyone who started the form sent it.' },
-    { key: 'other', label: 'Used WhatsApp or email', test: (v) => has(v, 'whatsapp_click', 'email_click', 'phone_click'), empty: 'Nobody used WhatsApp, email or phone in this period.' },
+    { key: 'other', label: 'Used WhatsApp or email', test: (v) => has(v, ...DIRECT_CONTACT), empty: 'Nobody used WhatsApp, email or phone in this period.' },
     { key: 'returning', label: 'Came back', test: (v) => v.returning, empty: 'No repeat visits in this period.' },
     { key: 'all', label: 'All visits', test: () => true, empty: 'No visits in this period. They are recorded from the day this version goes live.' },
 ];
@@ -38,9 +38,9 @@ function result(v: Visit): string | null {
 export default async function VisitorsPage({ searchParams }: { searchParams: Params }) {
     const base = adminBase();
     const r = await loadReport(searchParams);
-    const view = VIEWS.find((v) => v.key === one(searchParams, 'show')) ?? VIEWS[0];
-    const channel = one(searchParams, 'channel') as Channel | '';
-    const count = Math.min(1000, Math.max(STEP, Number(one(searchParams, 'n')) || STEP));
+    const view = VIEWS.find((v) => v.key === param(searchParams, 'show')) ?? VIEWS[0];
+    const channel = param(searchParams, 'channel') as Channel | '';
+    const count = Math.min(1000, Math.max(STEP, Number(param(searchParams, 'n')) || STEP));
     const pool = r.visits.filter((v) => !channel || v.channel === channel);
     const list = pool.filter((v) => view.test(v, r.now));
     const href = (changes: Record<string, string>) => {
@@ -51,8 +51,7 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Par
 
     return (
         <AdminShell title="Visitors">
-            {r.problem && <Problem>{r.problem}</Problem>}
-            {r.cut && <Problem>There are more visits than one report can hold, so the oldest are left out. Choose a shorter period for exact numbers.</Problem>}
+            <Problems report={r} />
             <RangeBar days={r.days} market={r.market} />
             <Tabs label="Kinds of visit" items={VIEWS.map((v) => ({ label: v.label, href: href({ show: v.key }), active: v.key === view.key, count: pool.filter((x) => v.test(x, r.now)).length }))} />
             {channel && (
@@ -99,7 +98,7 @@ export default async function VisitorsPage({ searchParams }: { searchParams: Par
                     Open <a href={`${process.env.NODE_ENV === 'production' ? 'https://brynex.in' : ''}/?bx=off`} target="_blank" rel="noopener" className={link}>the website with this link</a> once in every browser your team uses. Test forms sent from there are marked as tests. Use <code className="text-foreground">?bx=on</code> to undo it.
                 </p>
                 <h2 className="mb-1 mt-5 font-medium text-foreground">Who is not counted</h2>
-                <p>Robots, and people whose browser asks not to be tracked. In Europe nothing is stored on the device, so repeat visits from there look new. Visits that never became a lead are deleted after 180 days.</p>
+                <p>Robots, and people whose browser asks not to be tracked. In Europe nothing is stored on the device, so repeat visits from there look new. Visits that never became a lead are deleted after {VISIT_DAYS} days.</p>
             </div>
         </AdminShell>
     );

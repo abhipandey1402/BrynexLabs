@@ -50,5 +50,6 @@ export function scoreLead(i: ScoreInput): { score: number; reasons: ScoreReason[
     return { score: Math.min(100, reasons.reduce((n, r) => n + r.points, 0)), reasons };
 }
 
+export const HOT = 70;
 export const heatOf = (score?: number): 'Hot' | 'Warm' | 'Cool' | null =>
-    score === undefined ? null : score >= 70 ? 'Hot' : score >= 40 ? 'Warm' : 'Cool';
+    score === undefined ? null : score >= HOT ? 'Hot' : score >= 40 ? 'Warm' : 'Cool';

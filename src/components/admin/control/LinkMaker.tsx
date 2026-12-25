@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CHANNEL_LABELS, classify } from '@/lib/leads/channels';
-import { field, primary } from './ui';
+import { chooser, field, primary } from './ui';
 
 const PLACES: { name: string; source: string; medium: string }[] = [
     { name: 'LinkedIn post', source: 'linkedin', medium: 'social' },
@@ -40,7 +40,7 @@ export default function LinkMaker() {
         <div>
             <div className="grid gap-3 sm:grid-cols-3">
                 <label className="text-sm text-foreground-secondary">Where you will post it
-                    <select value={place.name} onChange={(e) => setPlace(PLACES.find((p) => p.name === e.target.value)!)} className={`${field} mt-1.5`}>{PLACES.map((p) => <option key={p.name}>{p.name}</option>)}</select>
+                    <select value={place.name} onChange={(e) => setPlace(PLACES.find((p) => p.name === e.target.value)!)} className={`${chooser} mt-1.5`}>{PLACES.map((p) => <option key={p.name}>{p.name}</option>)}</select>
                 </label>
                 <label className="text-sm text-foreground-secondary">Page<input value={path} onChange={(e) => setPath(e.target.value)} className={`${field} mt-1.5`} /></label>
                 <label className="text-sm text-foreground-secondary">Name it (optional)<input value={campaign} onChange={(e) => setCampaign(e.target.value)} placeholder="January launch" className={`${field} mt-1.5`} /></label>

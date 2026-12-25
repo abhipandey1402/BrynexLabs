@@ -15,6 +15,7 @@
  */
 import type { TouchInput } from './leads/channels';
 import { VISIT_EVENTS, type VisitEventType } from './leads/types';
+import { mayStore, optedOut, outsideReferrer } from './visitPrivacy';
 
 const KEY = 'bx-journey';
 const OFF = 'bx-off';
@@ -47,14 +48,10 @@ let dirtyPages = new Map<number, Page>();
 let pendingEvents: Event[] = [];
 let lastInput = 0;
 let timer: number | undefined;
+let timerDue = 0;
 let started = false;
 
 const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
-
-function optedOut(): boolean {
-    const n = navigator as Navigator & { globalPrivacyControl?: boolean };
-    return n.globalPrivacyControl === true || n.doNotTrack === '1' || n.webdriver === true;
-}
 
 /** This browser belongs to the team (set once with ?bx=off). */
 export function isInternalBrowser(): boolean {
@@ -63,11 +60,6 @@ export function isInternalBrowser(): boolean {
     } catch {
         return false;
     }
-}
-
-function mayStore(): boolean {
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
-    return !/^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta))/.test(zone);
 }
 
 function load(): State | null {
@@ -80,32 +72,38 @@ function load(): State | null {
     }
 }
 
-function save(): void {
+function save(isNewVisit = false): void {
     if (!state || !mayStore()) return;
     try {
+        // Another tab has started a newer visit: that one is the shared one now.
+        if (!isNewVisit && load()?.s !== state.s) return;
         window.localStorage.setItem(KEY, JSON.stringify(state));
     } catch {
         // Storage blocked: the visit stays in memory.
     }
 }
 
+/**
+ * Tabs share one visit. Before taking the next number or saving, pick up what
+ * another tab has used since, so two pages or clicks never get the same one.
+ */
+function syncTabs(): void {
+    if (!state) return;
+    const other = load();
+    if (!other || other.s !== state.s) return;
+    state.pages = Math.max(state.pages, other.pages);
+    state.events = Math.max(state.events, other.events);
+}
+
 /** How this page load was reached. Only known tags are read from the address. */
 function readOrigin(): Origin {
     const q = new URLSearchParams(window.location.search);
     const get = (k: string) => q.get(k)?.slice(0, 160) || undefined;
-    let referrer: string | undefined;
-    try {
-        const url = document.referrer ? new URL(document.referrer) : null;
-        // Origin and path only: other sites' query strings are none of our business.
-        if (url && url.hostname !== window.location.hostname) referrer = `${url.protocol}//${url.host}${url.pathname}`.slice(0, 300);
-    } catch {
-        // Unusable referrer.
-    }
     return {
         utmSource: get('utm_source'), utmMedium: get('utm_medium'), utmCampaign: get('utm_campaign'),
         utmTerm: get('utm_term'), utmContent: get('utm_content'),
         gclid: get('gclid') ?? get('gbraid') ?? get('wbraid'), msclkid: get('msclkid'),
-        referrer,
+        referrer: outsideReferrer(),
     };
 }
 
@@ -121,7 +119,7 @@ function ensureState(firstPageOfLoad: boolean): State {
     state = fresh
         ? { v: mayStore() ? known?.v ?? randomId() : undefined, s: randomId(), t: now, pages: 0, events: 0, from }
         : { ...known, t: now };
-    save();
+    save(true);
     return state;
 }
 
@@ -145,8 +143,13 @@ function send(): void {
     }
 }
 
+/** Send within this time. A page or click never waits for a slower reading-time update. */
 function sendSoon(ms: number): void {
-    if (timer === undefined) timer = window.setTimeout(send, ms);
+    const due = Date.now() + ms;
+    if (timer !== undefined && timerDue <= due) return;
+    window.clearTimeout(timer);
+    timerDue = due;
+    timer = window.setTimeout(send, ms);
 }
 
 function scrollDepth(): number {
@@ -188,7 +191,7 @@ function start(): void {
         page.s += TICK_MS / 1000;
         page.d = Math.max(page.d, scrollDepth());
         dirtyPages.set(page.i, page);
-        if (state) { state.t = Date.now(); save(); }
+        if (state) { syncTabs(); state.t = Date.now(); save(); }
         sendSoon(30_000);
     }, TICK_MS);
     document.addEventListener('visibilitychange', () => {
@@ -234,6 +237,8 @@ export function recordPage(path: string): void {
         if (!page) readSwitch();
         if (optedOut() || isInternalBrowser()) return;
         if (page) { page.d = Math.max(page.d, scrollDepth()); dirtyPages.set(page.i, page); }
+        // A new visit starts after a long pause; what is waiting still belongs to the old one.
+        if (state && (load()?.s !== state.s || Date.now() - state.t > IDLE_MS)) send();
         const current = ensureState(!started);
         start();
         lastInput = Date.now();
@@ -260,6 +265,7 @@ export function recordEvent(type: string, detail?: string): void {
             last.m = last.m ?? m;
             return;
         }
+        syncTabs();
         if (state.events >= MAX) return;
         pendingEvents.push({ i: state.events, t: type as VisitEventType, p: page.p, at: Date.now(), m });
         state.events += 1;
@@ -274,6 +280,10 @@ export function recordEvent(type: string, detail?: string): void {
 /** Sent with the lead form so the lead and its visits can be joined. */
 export function journeyIds(): { visitId?: string; visitorId?: string; internal?: boolean } {
     if (isInternalBrowser()) return { internal: true };
-    if (state) send();
+    try {
+        if (state) send();
+    } catch {
+        // The form matters more than the visit.
+    }
     return state ? { visitId: state.s, visitorId: state.v } : {};
 }

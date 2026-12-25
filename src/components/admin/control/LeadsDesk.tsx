@@ -4,21 +4,24 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CHANNEL_LABELS, type Channel } from '@/lib/leads/channels';
-import { istDay } from '@/lib/leads/clock';
+import { addDays, istDay } from '@/lib/leads/clock';
 import { ago, dayLabel, place } from '@/lib/leads/format';
 import { STAGES, STAGE_LABELS, inrShort, isOpen, money, stageOf, toInr, type LeadRecord, type LostReason, type Stage } from '@/lib/leads/types';
+import { HOT } from '@/lib/leads/score';
+import { inMarket } from '@/lib/leads/report';
 import { LEAD_NEEDS } from '@/data/site';
 import { leadsCsv } from './csv';
 import LostDialog from './LostDialog';
 import { useBase } from './Pulse';
 import { useSave } from './useSave';
-import { Empty, Heat, StageTag, field, secondary } from './ui';
+import { Empty, Heat, StageTag, chooser, field, secondary } from './ui';
 
 type View = 'open' | 'reply' | 'followup' | 'hot' | 'won' | 'lost' | 'all' | 'excluded';
 type Sort = 'newest' | 'score' | 'value' | 'followup';
 
 const need = (value?: string) => LEAD_NEEDS.find((n) => n.value === value)?.label;
-const select = `${field} !w-auto font-medium`;
+/** Two filters to a row on a phone, all in one row on a desk. */
+const filter = `${chooser} font-medium sm:!w-auto max-sm:!w-[calc(50%-4px)]`;
 
 export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: string }) {
     const base = useBase();
@@ -30,10 +33,11 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
     const [over, setOver] = useState<Stage | null>(null);
     const today = istDay(now);
 
-    const stage = params.get('stage') ?? '';
+    const stage = STAGES.find((x) => x === params.get('stage')) ?? '';
     const view = (params.get('view') ?? (stage ? 'all' : 'open')) as View;
     const channel = params.get('channel') ?? '';
     const market = params.get('market') ?? 'all';
+    const days = Number(params.get('days')) || 0;
     const sort = (params.get('sort') ?? 'newest') as Sort;
     const board = params.get('layout') === 'board';
     const query = params.get('q') ?? '';
@@ -64,7 +68,7 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
         open: (l) => !l.excluded && isOpen(l.status),
         reply: (l) => !l.excluded && l.status === 'new' && !l.firstContactedAt,
         followup: (l) => !l.excluded && isOpen(l.status) && Boolean(l.followUpAt),
-        hot: (l) => !l.excluded && isOpen(l.status) && (l.leadScore ?? 0) >= 70,
+        hot: (l) => !l.excluded && isOpen(l.status) && (l.leadScore ?? 0) >= HOT,
         won: (l) => !l.excluded && l.status === 'won',
         lost: (l) => !l.excluded && stageOf(l.status) === 'lost',
         all: (l) => !l.excluded,
@@ -72,16 +76,17 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
     }), []);
 
     const narrowed = useMemo(() => {
+        const since = days ? addDays(today, 1 - days) : '';
         const words = query.toLowerCase().split(/\s+/).filter(Boolean);
         return leads.filter((l) => {
             if (channel && l.channel !== channel) return false;
-            if (market === 'in' && l.country !== 'IN') return false;
-            if (market === 'abroad' && (!l.country || l.country === 'IN')) return false;
+            if (!inMarket(market, l.country)) return false;
+            if (since && istDay(l.createdAt) < since) return false;
             if (words.length === 0) return true;
             const text = [l.name, l.email, l.phone, l.companyDomain, l.source, CHANNEL_LABELS[l.channel], need(l.need), place(undefined, l.country)].join(' ').toLowerCase();
             return words.every((w) => text.includes(w));
         });
-    }, [leads, query, channel, market]);
+    }, [leads, query, channel, market, days, today]);
 
     const shown = useMemo(() => {
         const list = board ? narrowed.filter(inView.all) : narrowed.filter(inView[view] ?? inView.open).filter((l) => !stage || stageOf(l.status) === stage);
@@ -116,14 +121,14 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
         ['won', 'Won'], ['lost', 'Lost'], ['all', 'Everything'], ['excluded', 'Tests and spam'],
     ];
     const channels = Array.from(new Set(leads.map((l) => l.channel))).sort((a, b) => CHANNEL_LABELS[a].localeCompare(CHANNEL_LABELS[b]));
-    const filtered = Boolean(query || channel || stage || market !== 'all');
-    const moveSelect = (ids: string[], label: string, value = '') => (
+    const filtered = Boolean(query || channel || stage || days || market !== 'all');
+    const moveSelect = (ids: string[], label: string, value = '', width = '!w-auto') => (
         <select
             aria-label={label}
             value={value}
             disabled={busy}
             onChange={(e) => e.target.value && move(ids, e.target.value as Stage)}
-            className="min-h-[36px] rounded-lg border border-border bg-background px-2 text-sm font-medium text-foreground focus:border-accent focus:outline-none"
+            className={`${chooser} font-medium ${width}`}
         >
             {!value && <option value="">Move to…</option>}
             {STAGES.map((s) => <option key={s} value={s}>{STAGE_LABELS[s]}</option>)}
@@ -132,32 +137,39 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
 
     return (
         <div>
-            <div className="mb-6 flex flex-wrap items-center gap-3">
+            <div className="mb-6 flex flex-wrap items-center gap-2">
                 <input
                     ref={search}
                     type="search"
                     value={query}
                     onChange={(e) => set({ q: e.target.value })}
-                    placeholder="Search name, company, source (press /)"
+                    placeholder="Search leads (press /)"
                     aria-label="Search leads"
-                    className={`${field} sm:!w-80`}
+                    className={`${field} sm:!w-48`}
                 />
-                <select aria-label="Source" value={channel} onChange={(e) => set({ channel: e.target.value })} className={select}>
+                <select aria-label="Source" value={channel} onChange={(e) => set({ channel: e.target.value })} className={filter}>
                     <option value="">Every source</option>
                     {channels.map((c: Channel) => <option key={c} value={c}>{CHANNEL_LABELS[c]}</option>)}
                 </select>
-                <select aria-label="Market" value={market} onChange={(e) => set({ market: e.target.value === 'all' ? '' : e.target.value })} className={select}>
+                <select aria-label="Market" value={market} onChange={(e) => set({ market: e.target.value === 'all' ? '' : e.target.value })} className={filter}>
                     <option value="all">Everywhere</option>
                     <option value="in">India</option>
                     <option value="abroad">Abroad</option>
                 </select>
-                <select aria-label="Sort by" value={sort} onChange={(e) => set({ sort: e.target.value })} className={select}>
+                <select aria-label="Received" value={days || ''} onChange={(e) => set({ days: e.target.value })} className={filter}>
+                    <option value="">Any time</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+                <select aria-label="Sort by" value={sort} onChange={(e) => set({ sort: e.target.value })} className={filter}>
                     <option value="newest">Newest first</option>
                     <option value="score">Highest score</option>
                     <option value="value">Highest value</option>
                     <option value="followup">Next follow-up</option>
                 </select>
-                <div role="group" aria-label="Layout" className="flex rounded-lg border border-border p-0.5 sm:ml-auto">
+                <div className="flex items-center gap-2 max-sm:w-full max-sm:justify-between sm:ml-auto">
+                <div role="group" aria-label="Layout" className="flex rounded-lg border border-border p-0.5">
                     {[['', 'List'], ['board', 'Board']].map(([value, name]) => (
                         <button key={name} type="button" aria-pressed={board === (value === 'board')} onClick={() => set({ layout: value })}
                             className={`min-h-[36px] rounded-md px-3 text-sm font-medium transition-colors ${board === (value === 'board') ? 'bg-foreground text-background' : 'text-foreground-secondary hover:text-foreground'}`}>
@@ -165,7 +177,8 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
                         </button>
                     ))}
                 </div>
-                <button type="button" disabled={shown.length === 0} onClick={() => download(shown)} className={secondary}>Export {shown.length}</button>
+                <button type="button" disabled={shown.length === 0} onClick={() => download(shown)} className={`${secondary} whitespace-nowrap`}>Export {shown.length}</button>
+                </div>
             </div>
 
             {!board && (
@@ -233,7 +246,7 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
                                                     {l.value ? <span className="font-medium text-foreground">{money(l.value, l.currency)}</span> : <Heat score={l.leadScore} />}
                                                     <span>{ago(l.createdAt, now)}</span>
                                                 </p>
-                                                <div className="mt-2.5 [&_select]:w-full">{moveSelect([l.id], `Move ${l.name}`, s)}</div>
+                                                <div className="mt-2.5">{moveSelect([l.id], `Move ${l.name}`, s, '!w-full !pl-2.5 !pr-7 !text-[13px]')}</div>
                                             </li>
                                         ))}
                                     </ul>
@@ -246,14 +259,14 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
             ) : shown.length === 0 ? (
                 <Empty title={leads.length === 0 ? 'No leads yet' : filtered ? 'No lead matches these filters' : 'Nothing here right now'}>
                     {leads.length === 0 ? 'They appear here the moment someone sends the form. You can also add people who called or wrote on WhatsApp.'
-                        : filtered ? <button type="button" onClick={() => set({ q: '', channel: '', stage: '', market: '' })} className="font-medium text-foreground underline underline-offset-4">Clear the filters</button> : null}
+                        : filtered ? <button type="button" onClick={() => set({ q: '', channel: '', stage: '', market: '', days: '' })} className="font-medium text-foreground underline underline-offset-4">Clear the filters</button> : null}
                 </Empty>
             ) : (
                 <table className={`w-full table-fixed text-left text-sm ${busy ? 'opacity-70' : ''}`}>
                     <thead className="text-foreground-muted">
                         <tr className="[&>th]:py-3 [&>th]:font-normal">
                             <th className="w-10">
-                                <input type="checkbox" aria-label="Select all shown" className="h-4 w-4 accent-[#C2410C]"
+                                <input type="checkbox" aria-label="Select all shown" className="h-4 w-4 accent-accent"
                                     checked={shown.length > 0 && picked.size === Math.min(200, shown.length)}
                                     onChange={(e) => setPicked(new Set(e.target.checked ? shown.slice(0, 200).map((l) => l.id) : []))} />
                             </th>
@@ -272,7 +285,7 @@ export default function LeadsDesk({ leads, now }: { leads: LeadRecord[]; now: st
                             return (
                                 <tr key={l.id} className="border-t border-border align-top hover:bg-background-secondary/60 [&>td]:py-3.5">
                                     <td>
-                                        <input type="checkbox" aria-label={`Select ${l.name}`} className="mt-0.5 h-4 w-4 accent-[#C2410C]" checked={picked.has(l.id)}
+                                        <input type="checkbox" aria-label={`Select ${l.name}`} className="mt-0.5 h-4 w-4 accent-accent" checked={picked.has(l.id)}
                                             onChange={() => setPicked((old) => { const next = new Set(old); if (!next.delete(l.id)) next.add(l.id); return next; })} />
                                     </td>
                                     <td className="pr-4">

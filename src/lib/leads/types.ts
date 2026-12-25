@@ -24,6 +24,10 @@ export const VISIT_EVENTS = [
     'generate_lead', 'lead_qualified', 'estimator_start', 'estimator_complete', 'agent_demo',
 ] as const;
 export type VisitEventType = (typeof VISIT_EVENTS)[number];
+/** Ways of reaching us that are not the form. */
+export const DIRECT_CONTACT: VisitEventType[] = ['whatsapp_click', 'email_click', 'phone_click'];
+/** Visits that never become a lead are deleted after this many days. The privacy page promises it. */
+export const VISIT_DAYS = 180;
 
 export const EVENT_LABELS: Record<VisitEventType, string> = {
     cta_click: 'Clicked',
@@ -78,9 +82,10 @@ export const STAGES: Stage[] = ['new', 'contacted', 'qualified', 'proposal', 'wo
 export const STAGE_LABELS: Record<Stage, string> = {
     new: 'New', contacted: 'Contacted', qualified: 'Qualified', proposal: 'Proposal sent', won: 'Won', lost: 'Lost',
 };
+export type LeadStatus = Stage | 'closed';
 /** 'closed' is the end state from before the pipeline existed. */
-export const stageOf = (status: string): Stage => (status === 'closed' ? 'lost' : (status as Stage));
-export const isOpen = (status: string) => !['won', 'lost', 'closed'].includes(status);
+export const stageOf = (status: LeadStatus): Stage => (status === 'closed' ? 'lost' : status);
+export const isOpen = (status: LeadStatus) => !['won', 'lost', 'closed'].includes(status);
 
 export const LOST_REASONS = {
     budget: 'Budget too low',
@@ -95,7 +100,7 @@ export type LostReason = keyof typeof LOST_REASONS;
 
 export const ACTIVITY_LABELS = {
     call: 'Call', whatsapp: 'WhatsApp', email: 'Email', meeting: 'Meeting', note: 'Note',
-    stage: 'Stage', value: 'Deal value', followup: 'Follow-up', created: 'Created',
+    stage: 'Stage', value: 'Deal value', followup: 'Follow-up',
 } as const;
 export type ActivityType = keyof typeof ACTIVITY_LABELS;
 /** Activities that mean we got back to the person. */
@@ -133,7 +138,7 @@ export interface LeadRecord {
     name: string;
     email: string;
     phone?: string;
-    status: string;
+    status: LeadStatus;
     createdAt: string;
     country?: string;
     channel: Channel;

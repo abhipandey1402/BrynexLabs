@@ -34,11 +34,16 @@
   --scrollbar-thumb: 0, 0, 0, 0.15;
   --scrollbar-thumb-hover: 0, 0, 0, 0.25;
 
+  /* Single-series chart marks: slate for visits, orange for leads. */
+  --chart: 51, 64, 90;
+  --chart-accent: 194, 65, 12;
   --shadow-card: none;
   --shadow-card-hover: 0 18px 40px -24px rgba(12, 17, 27, 0.28);
 }
 
 .dark {
+  --chart: 143, 163, 200;
+  --chart-accent: 251, 146, 60;
   --background: 10, 15, 25;
   --background-secondary: 15, 21, 33;
   --background-tertiary: 25, 33, 48;
@@ -62,6 +67,9 @@
   --scrollbar-thumb: 255, 255, 255, 0.1;
   --scrollbar-thumb-hover: 255, 255, 255, 0.2;
 
+  /* Single-series chart marks: slate for visits, orange for leads. */
+  --chart: 51, 64, 90;
+  --chart-accent: 194, 65, 12;
   --shadow-card: none;
   --shadow-card-hover: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
 }

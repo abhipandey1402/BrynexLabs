@@ -54,10 +54,10 @@ export function PulseProvider({ children }: { children: ReactNode }) {
             {children}
             <div aria-live="polite" className="fixed bottom-5 right-5 z-[60] max-w-[calc(100vw-2.5rem)]">
                 {fresh && (
-                    <div className="flex items-center gap-5 rounded-xl bg-[#0A0F19] px-5 py-4 text-sm text-white ring-1 ring-white/15">
-                        <p><span className="block font-semibold">New lead: {fresh.name}</span>{fresh.source && <span className="text-white/75">Found us through {fresh.source}</span>}</p>
-                        <Link href={`${base}/leads/${fresh.id}`} onClick={() => setFresh(null)} className="font-semibold text-[#FB923C] underline underline-offset-4">Open</Link>
-                        <button type="button" onClick={() => setFresh(null)} className="min-h-[32px] text-white/75 hover:text-white">Dismiss</button>
+                    <div className="flex items-center gap-5 rounded-xl bg-foreground px-5 py-4 text-sm text-background">
+                        <p><span className="block font-semibold">New lead: {fresh.name}</span>{fresh.source && <span className="opacity-75">Found us through {fresh.source}</span>}</p>
+                        <Link href={`${base}/leads/${fresh.id}`} onClick={() => setFresh(null)} className="font-semibold underline underline-offset-4">Open</Link>
+                        <button type="button" onClick={() => setFresh(null)} className="min-h-[32px] opacity-75 hover:opacity-100">Dismiss</button>
                     </div>
                 )}
             </div>
