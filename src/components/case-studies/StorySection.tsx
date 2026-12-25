@@ -32,7 +32,7 @@ export default function StorySection({ section }: { section: CaseStudySection })
     const boldParagraphLeads = /decisions/i.test(section.heading);
     return (
         <section id={slugify(section.heading)} className="scroll-mt-28">
-            <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground md:text-3xl">{section.heading}</h2>
+            <h2 className="text-balance text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">{section.heading}</h2>
             <div className="mt-5 max-w-3xl space-y-5">
                 {section.paragraphs.map((para, i) => (
                     <p key={i} className="text-lg leading-relaxed text-foreground-secondary">

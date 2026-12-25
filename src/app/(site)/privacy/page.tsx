@@ -21,11 +21,11 @@ export default function PrivacyPage() {
     return (
         <div className="relative isolate pt-24 md:pt-28 pb-24">
             <TopGlow />
-            <SectionWrapper animate={false} className="!pt-0">
+            <SectionWrapper className="!pt-0">
                 <div className="max-w-4xl mx-auto">
                     {/* Header */}
                     <div className="mb-10 border-b border-border pb-8">
-                        <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
+                        <h1 className="text-4xl md:text-5xl font-medium text-foreground mb-6">
                             Privacy Policy
                         </h1>
                         <div className="flex flex-wrap items-center gap-4 text-sm text-foreground-muted">
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
 
                     <div className="prose prose-lg max-w-none dark:prose-invert">
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">1. Introduction</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">1. Introduction</h2>
                             <p className="text-foreground-secondary leading-relaxed mb-6">
                                 Brynex Labs (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website ([brynex.in](https://brynex.in)) and through our consultative engineering services.
                             </p>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
                         </section>
 
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">2. Information We Collect</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">2. Information We Collect</h2>
                             <p className="text-foreground-secondary mb-4">We collect several types of information from and about users of our Website, including:</p>
                             <ul className="list-disc pl-6 space-y-3 text-foreground-secondary mb-6">
                                 <li><strong>Personal Identification Information:</strong> Name, email address, phone number, company name, and job title provided through contact forms.</li>
@@ -58,30 +58,30 @@ export default function PrivacyPage() {
                         </section>
 
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">3. How We Use Your Information</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">3. How We Use Your Information</h2>
                             <p className="text-foreground-secondary mb-4">We use the information we collect for various purposes, including:</p>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                                 <div className="p-6 bg-background-secondary border border-border rounded-2xl">
-                                    <h4 className="font-bold text-foreground mb-2">Service Delivery</h4>
+                                    <h3 className="font-bold text-foreground mb-2">Service Delivery</h3>
                                     <p className="text-sm text-foreground-secondary">Providing our engineering services, managing projects, and fulfilling contractual obligations.</p>
                                 </div>
                                 <div className="p-6 bg-background-secondary border border-border rounded-2xl">
-                                    <h4 className="font-bold text-foreground mb-2">Communication</h4>
+                                    <h3 className="font-bold text-foreground mb-2">Communication</h3>
                                     <p className="text-sm text-foreground-secondary">Responding to inquiries, sending service updates, and providing technical support.</p>
                                 </div>
                                 <div className="p-6 bg-background-secondary border border-border rounded-2xl">
-                                    <h4 className="font-bold text-foreground mb-2">Internal Analytics</h4>
+                                    <h3 className="font-bold text-foreground mb-2">Internal Analytics</h3>
                                     <p className="text-sm text-foreground-secondary">Improving our website performance, analyzing user trends, and optimizing our service offerings.</p>
                                 </div>
                                 <div className="p-6 bg-background-secondary border border-border rounded-2xl">
-                                    <h4 className="font-bold text-foreground mb-2">Security</h4>
+                                    <h3 className="font-bold text-foreground mb-2">Security</h3>
                                     <p className="text-sm text-foreground-secondary">Protecting against unauthorized access and maintaining the integrity of our digital infrastructure.</p>
                                 </div>
                             </div>
                         </section>
 
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">4. Data Sharing and Disclosure</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">4. Data Sharing and Disclosure</h2>
                             <p className="text-foreground-secondary leading-relaxed mb-6">
                                 We do not sell or rent your personal information to third parties. We may disclose personal information that we collect:
                             </p>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
                         </section>
 
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">5. Data Security</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">5. Data Security</h2>
                             <p className="text-foreground-secondary leading-relaxed mb-6">
                                 We have implemented measures designed to secure your personal information from accidental loss and from unauthorized access, use, alteration, and disclosure. All information you provide to us is stored on our secure servers behind firewalls.
                             </p>
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
                         </section>
 
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">6. Your Rights</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">6. Your Rights</h2>
                             <p className="text-foreground-secondary mb-6">Depending on your location, you may have the following rights regarding your personal information:</p>
                             <div className="space-y-4">
                                 {[
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
                         </section>
 
                         <section className="mb-12">
-                            <h2 className="text-2xl font-bold text-foreground mb-4">7. Contact Information</h2>
+                            <h2 className="text-2xl font-medium text-foreground mb-4">7. Contact Information</h2>
                             <p className="text-foreground-secondary leading-relaxed mb-6">
                                 To ask questions or comment about this privacy policy and our privacy practices, contact us at:
                             </p>

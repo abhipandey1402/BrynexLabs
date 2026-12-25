@@ -1,23 +1,24 @@
 import type { ServiceDetail } from '../services';
+import { sectionsWithCustom } from './section-order';
 
 const service: ServiceDetail = {
     slug: 'ai-consulting',
-    title: 'AI consulting that ends in a pilot, not a slide deck',
+    title: 'AI consulting services that end in a working pilot',
     shortTitle: 'AI Consulting',
     badge: 'AI Strategy & Readiness',
     description:
-        'AI consulting from an India-based studio that also builds what it recommends. We start with a free 30-minute AI feasibility review, then offer an AI readiness assessment and an implementation roadmap. The top use case is proved with a fixed-price pilot from ₹49,999.',
+        'AI consulting from an India-based studio that also builds what it recommends. We start with a free 30-minute AI feasibility review, then offer an AI readiness assessment and an implementation roadmap. The top use case is then proved with a fixed-price AI proof of concept from ₹49,999.',
     cardDescription:
         'A free 30-minute AI feasibility review, a readiness assessment and a roadmap from engineers who build what they recommend.',
     seo: {
-        title: 'AI Consulting Services India & AI Strategy | Brynex Labs',
+        title: 'AI Consulting Services in India | AI PoC from ₹49,999',
         metaDescription:
-            'AI consulting services in India for teams worldwide: a free 30-minute AI feasibility review, readiness assessment and roadmap, then a pilot from ₹49,999.',
+            'AI consulting services in India: a free 30-minute feasibility review, AI readiness assessment and roadmap, then an AI proof of concept from ₹49,999.',
     },
     hook:
         'For founders and leadership teams who need a straight answer on AI. A free 30-minute review shows which ideas are worth building, and a fixed-price pilot proves the best one.',
     answerSummary:
-        'Brynex Labs offers AI consulting services in India for companies in India, the USA and the UK. Engineers who build production AI systems deliver AI strategy, readiness assessments, AI agent feasibility checks and implementation roadmaps. It starts with a free 30-minute feasibility review. Paid work begins with a fixed-scope pilot from ₹49,999 (GST extra), live in 2–4 weeks. Full roadmaps and builds are quoted after scoping.',
+        'Brynex Labs offers AI consulting services in India for companies in India, the USA and the UK. Engineers who build production AI systems deliver AI strategy, readiness assessments, AI agent feasibility checks and implementation roadmaps. It starts with a free 30-minute feasibility review. Paid work begins with a fixed-scope pilot, our AI proof of concept, from ₹49,999 (GST extra), live in 2–4 weeks. Full roadmaps and builds are quoted after scoping.',
     metrics: [
         { value: 'Free', label: '30-min feasibility review' },
         { value: '₹49,999', label: 'Pilots from' },
@@ -38,9 +39,9 @@ const service: ServiceDetail = {
     solutions: [
         'A free 30-minute review that tests one or two ideas on data, risk and cost, with a straight answer',
         'A scorecard that ranks every idea on value, feasibility, risk and how easy outputs are to check',
-        'A readiness assessment of data, systems, team and compliance, listing the gaps per use case',
         'An AI agent feasibility check: is the task bounded, are the tools there, what does an error cost?',
         'A sequenced roadmap that starts where outputs are easiest to verify, with a definition of done per stage',
+        'A readiness assessment of data, systems, team and compliance, listing the gaps per use case',
         'A vendor-neutral plan you own outright and can build with us, in-house or with anyone else',
     ],
     subServices: {
@@ -69,7 +70,7 @@ const service: ServiceDetail = {
                 title: 'AI strategy & use-case prioritisation',
                 intro: 'From a long list to the right first project:',
                 points: [
-                    'Workshops with the teams who do the work, not only leadership',
+                    'Workshops with the teams who do the work, as well as leadership',
                     'Each idea scored on value, feasibility, risk and verifiability',
                     'A shortlist with the reasoning written down, so the choice survives scrutiny',
                 ],
@@ -102,6 +103,50 @@ const service: ServiceDetail = {
                 ],
             },
         ],
+    },
+    customSections: [
+        {
+            id: 'custom-ai-proof-of-concept',
+            layout: 'cards',
+            heading: 'AI proof of concept: one use case, proved in 2–4 weeks',
+            subheading:
+                'Our AI PoC is the fixed-scope pilot priced on this page, from ₹49,999 plus GST. It runs on your real data and ends in a go or no-go.',
+            items: [
+                {
+                    title: 'What goes in',
+                    description:
+                        'One use case from the scorecard, a sample of your real data under NDA, and a named person on your side who can say what a correct output looks like.',
+                },
+                {
+                    title: 'The pass mark comes first',
+                    description:
+                        'Before any build we agree the bar in writing: accuracy on an evaluation set, cost per task and response time. A proof of concept with no pass mark cannot fail, so it proves nothing.',
+                },
+                {
+                    title: 'What we build',
+                    description:
+                        'A working version of that one use case, with guardrails and an evaluation set, running on your data. It is written as production code, so a PoC that passes becomes the first release.',
+                },
+                {
+                    title: 'What you get at the end',
+                    description:
+                        'A results report: scores against the bar, measured running cost, the failure cases we found, and a plain recommendation to build, fix something first, or stop.',
+                },
+                {
+                    title: 'What it leaves out',
+                    description:
+                        'Several use cases at once, deep integrations and a company-wide rollout. Those follow a pass, as a production build from ₹1,49,999.',
+                },
+                {
+                    title: 'If the answer is no',
+                    description:
+                        'You keep the code, the evaluation set and the report. A no-go after a few weeks costs far less than learning the same thing at the end of a full build.',
+                },
+            ],
+        },
+    ],
+    theme: {
+        sections: sectionsWithCustom([{ id: 'custom-ai-proof-of-concept', after: 'process', background: 'default' }]),
     },
     processHeading: 'How an AI consulting engagement works',
     processSummary: 'Short, concrete steps. Stop after any of them and keep everything we have produced.',
@@ -150,7 +195,7 @@ const service: ServiceDetail = {
     pricing: {
         heading: 'AI consulting pricing',
         subheading:
-            'Start free, then pay for what proves itself. INR pricing, GST extra, milestone billing:',
+            'Start free, then pay for what proves itself. These are our India prices, GST extra; outside India you get one fixed quote in USD:',
         tiers: [
             {
                 name: 'Feasibility Review',
@@ -218,7 +263,7 @@ const service: ServiceDetail = {
             {
                 title: 'We run AI in our own product',
                 description:
-                    'Clinizy Care, our hospital software, runs 24 automations today. Its SayRx AI voice prescriptions are live as an add-on. Five more AI features stay labelled Roadmap until they ship.',
+                    'Clinizy Care, our hospital software, runs 28 automations today. Its SayRx AI voice prescriptions are live as an add-on. Five more AI features stay labelled Roadmap until they ship.',
             },
             {
                 title: 'We will tell you not to',
@@ -228,7 +273,7 @@ const service: ServiceDetail = {
             {
                 title: 'Review time counts as cost',
                 description:
-                    'An AI step that saves ten minutes but needs eight to check has saved little. Our scorecards measure the whole loop, not just the model.',
+                    'An AI step that saves ten minutes but needs eight to check has saved little. Our scorecards measure the whole loop, checking included.',
             },
             {
                 title: 'Senior engineers only',
@@ -274,6 +319,11 @@ const service: ServiceDetail = {
             question: 'What happens in the free 30-minute AI feasibility review?',
             answer:
                 'You describe one or two ideas, the data behind them and who would use the result. We ask about volume, the cost of an error and who checks the output. You leave with a plain verdict: build now, fix something first, or do not use AI here. You also get a rough cost range and a suggested next step, with no obligation.',
+        },
+        {
+            question: 'What is an AI proof of concept, and what does yours cost?',
+            answer:
+                'An AI proof of concept (PoC) is a small build that tests whether one AI use case works on your real data before you fund the full system. Ours is a fixed-scope pilot from ₹49,999 plus GST, live in 2–4 weeks. The pass mark is agreed before the build, and you get a results report with a go or no-go. Production systems start at ₹1,49,999.',
         },
         {
             question: 'What is an AI readiness assessment?',
@@ -343,6 +393,7 @@ const service: ServiceDetail = {
         { label: 'AI agent readiness checklist', href: '/blog/ai-agent-readiness-checklist', description: 'Check whether a workflow is ready for an AI agent before you spend.' },
         { label: 'AI agent development', href: '/services/ai-agents-automation', description: 'Where roadmap use cases get built as production agents.' },
         { label: 'Generative AI development', href: '/services/generative-ai-development', description: 'LLM features such as extraction, drafting and copilots.' },
+        { label: 'AI integration services', href: '/services/ai-integration-services', description: 'Often the first project: one AI feature in software you already run.' },
         { label: 'How much do AI agents cost?', href: '/blog/how-much-do-ai-agents-cost-2026', description: 'Build and running costs, explained with real numbers.' },
         { label: 'When to use multi-agent systems', href: '/blog/multi-agent-systems-when-to-use', description: 'Why one well-scoped agent usually beats several.' },
         { label: 'Pricing', href: '/pricing', description: 'Every published price in one place, and what changes a quote.' },

@@ -16,17 +16,16 @@ export default function ArchitectureStack({ layers }: { layers: ArchitectureLaye
                             l.planned
                                 ? 'border-dashed border-accent/50 bg-background-card/50'
                                 : l.highlight
-                                  ? 'border-accent/40 bg-accent/5 shadow-card'
+                                  ? 'border-accent/40 bg-accent/5'
                                   : 'border-border bg-background-card'
                         }`}
                     >
-                        {l.highlight && <div className="pointer-events-none absolute -left-10 -top-10 h-32 w-32 rounded-full bg-accent/15 blur-2xl motion-safe:animate-sheen" aria-hidden="true" />}
                         <div className="relative flex items-start gap-3.5">
-                            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${l.highlight && !l.planned ? 'bg-accent-gradient text-white' : 'bg-accent/10 text-accent'}`}>
+                            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${l.highlight && !l.planned ? 'bg-accent text-white' : 'bg-accent/10 text-accent'}`}>
                                 <CaseIcon name={l.icon} className="h-5 w-5" />
                             </span>
                             <div>
-                                <h3 className="flex items-center gap-2 text-base font-bold tracking-tight text-foreground">
+                                <h3 className="flex items-center gap-2 text-base font-medium tracking-tight text-foreground">
                                     {l.layer}
                                     {l.planned && <span className="rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-semibold text-accent">Next</span>}
                                 </h3>

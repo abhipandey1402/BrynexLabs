@@ -7,12 +7,13 @@ import { getPostBySlug } from '@/lib/blogService';
 // appends a content-hash to the URL for nested dynamic segments, which a
 // hardcoded absolute URL can never match; that mismatch is what 404'd every
 // nested og:image. Dynamic so it also covers CMS/DB posts created after build.
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 const SIZE = { width: 1200, height: 630 };
 
 export async function GET(_req: Request, { params }: { params: { slug: string } }) {
     const post = await getPostBySlug(params.slug);
+    if (!post) return new Response('Not found', { status: 404 });
     const title = post?.title ?? 'Engineering Insights';
     const category = post?.category ?? 'Blog';
     const readTime = post?.readTime ?? '';
@@ -94,6 +95,8 @@ export async function GET(_req: Request, { params }: { params: { slug: string } 
                 />
             </div>
         ),
-        SIZE,
+        // Lowercase on purpose: next/og sets `cache-control`, and a second casing would be joined to it.
+        // An hour in clients, a day at the edge, so a retitled page gets a new image.
+        { ...SIZE, headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' } },
     );
 }

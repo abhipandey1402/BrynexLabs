@@ -55,5 +55,5 @@
 <text x="48.0" y="628.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Assumptions: SaaS at $25 per user per month (Salesforce Starter Suite list price) at ₹90/$, plus ₹3 lakh setup.</text>
 <text x="48.0" y="652.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Build: illustrative ₹12 lakh quote, maintenance a fifth of the build a year, hosting ₹25,000 a month.</text>
 <text x="48.0" y="676.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">A build also goes live months later than a subscription, which this chart does not price.</text>
-<text x="48.0" y="702.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Sources: Salesforce Sales Cloud pricing, checked 24 Nov 2026; Brynex Labs planning assumptions.</text>
+<text x="48.0" y="702.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Sources: Salesforce pricing page, checked 25 Dec 2026; Brynex Labs planning assumptions.</text>
 </svg>

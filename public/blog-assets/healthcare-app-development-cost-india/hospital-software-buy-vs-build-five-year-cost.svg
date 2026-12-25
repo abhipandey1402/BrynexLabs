@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="hc-t hc-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<title id="hc-t">Buy or build hospital software in India: five-year cost comparison</title>
+<desc id="hc-d">Bar chart of five-year hospital software costs in India in rupees, before GST. Buy: Clinizy Care Clinic plan: ₹89,940. Buy: Clinizy Care Nursing Home plan: ₹2,99,940. Buy: Clinizy Care Hospital plan: ₹5,99,940. Build: Brynex SaaS platform, starting price: ₹2,49,999. One vendor’s 80-bed example: SaaS: ₹18,00,000. One vendor’s 80-bed example: custom: ₹31,60,000. Clinizy figures are today’s published monthly prices times 60 and can change. The Brynex figure is a starting price for the build only.</desc>
+<rect x="1" y="1" width="1198" height="718" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<text x="48.0" y="62.0" font-size="28" fill="#171717" font-weight="700" text-anchor="start">Buy or build hospital software: what five years costs</text>
+<text x="48.0" y="96.0" font-size="20" fill="#525252" font-weight="400" text-anchor="start">INR before GST. Subscription rows use today’s published monthly prices × 60 months.</text>
+<line x1="500.0" y1="130" x2="500.0" y2="610" stroke="#E5E5E5" stroke-width="2"/>
+<text x="500.0" y="640.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹0</text>
+<line x1="651.4" y1="130" x2="651.4" y2="610" stroke="#E5E5E5" stroke-width="2"/>
+<text x="651.4" y="640.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹10L</text>
+<line x1="802.9" y1="130" x2="802.9" y2="610" stroke="#E5E5E5" stroke-width="2"/>
+<text x="802.9" y="640.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹20L</text>
+<line x1="954.3" y1="130" x2="954.3" y2="610" stroke="#E5E5E5" stroke-width="2"/>
+<text x="954.3" y="640.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹30L</text>
+<line x1="500" y1="610" x2="1030" y2="610" stroke="#A3A3A3" stroke-width="2"/>
+<text x="48.0" y="168.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Buy: Clinizy Care Clinic plan</text>
+<text x="48.0" y="192.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">₹1,499 a month × 60</text>
+<rect x="500" y="148" width="13.6" height="38" rx="4" fill="#0F766E"/>
+<text x="523.6" y="174.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹89,940</text>
+<text x="48.0" y="245.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Buy: Clinizy Care Nursing Home plan</text>
+<text x="48.0" y="269.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">₹4,999 a month × 60</text>
+<rect x="500" y="225" width="45.4" height="38" rx="4" fill="#0F766E"/>
+<text x="555.4" y="251.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹2,99,940</text>
+<text x="48.0" y="322.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Buy: Clinizy Care Hospital plan</text>
+<text x="48.0" y="346.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">₹9,999 a month × 60, up to 50 beds</text>
+<rect x="500" y="302" width="90.8" height="38" rx="4" fill="#0F766E"/>
+<text x="600.8" y="328.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹5,99,940</text>
+<text x="48.0" y="399.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Build: Brynex SaaS platform, starting price</text>
+<text x="48.0" y="423.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Build only, before hosting and upkeep</text>
+<rect x="500" y="379" width="37.9" height="38" rx="4" fill="#C2410C"/>
+<text x="547.9" y="405.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹2,49,999</text>
+<text x="48.0" y="476.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">One vendor’s 80-bed example: SaaS</text>
+<text x="48.0" y="500.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Five-year total, vendor planning figure</text>
+<rect x="500" y="456" width="272.6" height="38" rx="4" fill="#A3A3A3"/>
+<text x="782.6" y="482.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹18,00,000</text>
+<text x="48.0" y="553.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">One vendor’s 80-bed example: custom</text>
+<text x="48.0" y="577.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Five-year total, vendor planning figure</text>
+<rect x="500" y="533" width="478.5" height="38" rx="4" fill="#A3A3A3"/>
+<text x="988.5" y="559.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹31,60,000</text>
+<text x="48.0" y="676.0" font-size="15" fill="#525252" font-weight="400" text-anchor="start">Source: clinizy.in/pricing and Brynex Labs price list, checked 25 December 2026; 80-bed example from Codingclave’s</text>
+<text x="48.0" y="696.0" font-size="15" fill="#525252" font-weight="400" text-anchor="start">hospital software cost guide, updated 4 October 2026 (vendor figures, not a market survey).</text>
+</svg>

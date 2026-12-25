@@ -91,7 +91,7 @@ function founderPersonNode() {
 export function getOrganizationJsonLd() {
     return {
         '@context': 'https://schema.org',
-        '@type': ['Organization', 'ProfessionalService'],
+        '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
         alternateName: 'Brynex Labs AI and Software Development',
@@ -102,8 +102,7 @@ export function getOrganizationJsonLd() {
         telephone: SITE_PHONE_E164,
         foundingDate: SITE_FOUNDING_YEAR,
         description:
-            'Brynex Labs is an AI & SaaS product studio from India. It builds and operates its own software — Clinizy Care, hospital management software for Indian clinics and nursing homes — and builds AI agents, generative AI applications, custom software and SaaS platforms for clients in India, the USA, the UK and Australia.',
-        slogan: 'We build our own products. Then we build yours.',
+            'Brynex Labs is an AI and software development company in India. Its senior engineers build AI agents, generative AI and RAG applications, AI chatbots, MVPs, SaaS platforms and custom software for companies in India, the USA, the UK and Australia, and run their own product, Clinizy Care, hospital management software for Indian clinics.',
         founder: founderPersonNode(),
         subOrganization: clinizyOrganizationNode(),
         brand: clinizyOrganizationNode(),
@@ -134,7 +133,6 @@ export function getOrganizationJsonLd() {
             'RAG pipelines',
             'custom software development',
             'SaaS product engineering',
-            'cloud infrastructure',
             'healthcare software',
             'hospital management software',
             'DPDP Act compliance',

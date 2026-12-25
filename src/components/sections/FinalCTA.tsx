@@ -11,41 +11,39 @@ export default function FinalCTA() {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
-        <SectionWrapper id="contact" ariaLabel="Get a free estimate">
+        <SectionWrapper id="contact" ariaLabel="Get a free estimate" className="night dark">
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-border bg-background-card px-6 py-14 sm:px-12 md:py-20">
-                <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[560px] bg-accent-glow opacity-70" aria-hidden="true" />
-                <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
-                    <div className="lg:col-span-7">
-                        <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-5xl md:leading-[1.05]">
-                            Tell us what you&apos;re building.
-                        </h2>
-                        <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground-secondary">
-                            A senior engineer replies within 2 hours with next steps and, where we can, a ballpark price. Free, with no obligation.
-                        </p>
-                    </div>
-                    <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
-                        <Button
-                            onClick={() => {
-                                trackConversion_StartProjectClick('Final CTA');
-                                setIsModalOpen(true);
-                            }}
-                            variant="primary"
-                            size="lg"
-                        >
-                            Get a free estimate
-                        </Button>
-                        <a
-                            href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')}
-                            target="_blank"
-                            rel="noopener"
-                            onClick={() => trackEvent('whatsapp_click', { location: 'final_cta' })}
-                            className="text-sm font-medium text-foreground-secondary underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-accent"
-                        >
-                            Or WhatsApp {SITE_PHONE_DISPLAY}
-                        </a>
-                    </div>
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-8">
+                    <h2 className="text-[2.4rem] font-medium leading-[1.03] !tracking-[-0.045em] text-foreground md:text-7xl">
+                        Tell us what you&apos;re building.
+                    </h2>
+                    <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-secondary md:text-xl md:leading-relaxed">
+                        A senior engineer will reply within 2 hours, any day from 8 am to 11 pm IST, with next steps and a
+                        rough price where we can give one. It costs nothing to ask.
+                    </p>
+                </div>
+                <div className="flex flex-col items-start gap-5 lg:col-span-4 lg:items-end">
+                    <Button
+                        onClick={() => {
+                            trackConversion_StartProjectClick('Final CTA');
+                            setIsModalOpen(true);
+                        }}
+                        variant="primary"
+                        size="lg"
+                    >
+                        Get a free estimate
+                    </Button>
+                    <a
+                        href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={() => trackEvent('whatsapp_click', { location: 'final_cta' })}
+                        className="font-medium text-foreground-secondary underline decoration-border underline-offset-[6px] hover:text-foreground hover:decoration-foreground"
+                    >
+                        Or WhatsApp {SITE_PHONE_DISPLAY}
+                    </a>
                 </div>
             </div>
         </SectionWrapper>

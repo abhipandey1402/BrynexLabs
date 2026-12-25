@@ -75,12 +75,12 @@ export default async function ServicePage({ params }: PageProps) {
             return {
                 "@type": "Offer",
                 "name": tier.name,
-                "price": price,
-                "priceCurrency": "INR",
+                // Published prices are "from" prices, so say so instead of claiming an exact price.
+                "priceSpecification": { "@type": "UnitPriceSpecification", "price": price, "minPrice": price, "priceCurrency": "INR", ...(tier.period?.includes('month') ? { "unitText": "MONTH", "billingDuration": "P1M" } : {}) },
                 "url": `https://brynex.in/services/${service.slug}`,
             };
         })
-        .filter((offer): offer is { "@type": "Offer"; name: string; price: string; priceCurrency: string; url: string } => Boolean(offer));
+        .filter((offer): offer is NonNullable<typeof offer> => Boolean(offer));
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -88,8 +88,8 @@ export default async function ServicePage({ params }: PageProps) {
             {
                 "@type": "Service",
                 "@id": `https://brynex.in/services/${service.slug}#service`,
-                "name": service.title,
-                "serviceType": service.title,
+                "name": service.shortTitle ?? service.title,
+                "serviceType": service.shortTitle ?? service.title,
                 "description": service.marketIN?.seo?.metaDescription ?? service.description,
                 "provider": {
                     "@type": "Organization",
@@ -104,7 +104,7 @@ export default async function ServicePage({ params }: PageProps) {
             getBreadcrumbJsonLd([
                 { name: 'Home', href: '/' },
                 { name: 'Services', href: '/services' },
-                { name: service.title, href: `/services/${service.slug}` },
+                { name: service.shortTitle ?? service.title, href: `/services/${service.slug}` },
             ]),
             ...(faqs.length > 0 ? [{
                 "@type": "FAQPage",

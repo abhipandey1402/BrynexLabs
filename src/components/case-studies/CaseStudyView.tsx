@@ -5,7 +5,6 @@ import PageHeroBackdrop from '../PageHeroBackdrop';
 import StartProjectButton from '../StartProjectButton';
 import { BrowserFrame } from '../DeviceFrame';
 import CaseArt, { SCENE_LABEL } from './CaseArt';
-import CaseIcon from './CaseIcon';
 import CaseThumb from './CaseThumb';
 import AgentCards from './AgentCards';
 import ProductUseCases from './ProductUseCases';
@@ -16,12 +15,6 @@ import BlueprintDeepDive, { blueprintSections } from './blueprint/BlueprintDeepD
 import StorySection, { slugify } from './StorySection';
 import type { CaseStudy } from '@/data/case-studies';
 import { services } from '@/data/services';
-
-const KIND_LABEL: Record<CaseStudy['kind'], string> = {
-    client: 'Client build',
-    'in-house': 'Our own product',
-    platform: 'Platform roadmap',
-};
 
 const PARTNER_POINTS = [
     { icon: 'bot' as const, title: 'Agents built for production', body: 'Evals, guardrails and observability ship with every agent, so it keeps working after launch.' },
@@ -83,20 +76,14 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             <ReadingProgress targetId="story" />
 
             {/* Hero */}
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
+            <SectionWrapper className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10">
                     <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies' }, { label: study.clientName }]} />
                     <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
                         <div className="lg:col-span-7">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                                    {study.kicker}
-                                </span>
-                                <span className="rounded-full border border-border px-3 py-1 text-xs font-semibold text-foreground-secondary">{KIND_LABEL[study.kind]}</span>
-                            </div>
-                            <h1 className="mt-6 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">{study.title}</h1>
+                            <p className="text-foreground-secondary">{study.kicker.replace(/\s*·\s*/g, ", ")}</p>
+                            <h1 className="mt-6 text-balance text-3xl font-medium leading-[1.1] text-foreground sm:text-4xl lg:text-5xl">{study.title}</h1>
                             <p className="mt-6 text-lg leading-relaxed text-foreground-secondary md:text-xl">{study.summary}</p>
                             <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-muted">
                                 {published && <span>Published {published}</span>}
@@ -107,14 +94,14 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
                                 <StartProjectButton source={`Case study hero: ${study.slug}`} />
                                 <a
                                     href={study.agents ? '#agents' : study.products ? '#products' : '#results'}
-                                    className="px-2 py-3 text-lg font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-accent"
+                                    className="py-3 text-lg font-semibold text-foreground underline sm:px-2 decoration-border underline-offset-4 transition-colors hover:decoration-accent"
                                 >
                                     {study.agents ? 'Meet the AI agents' : study.products ? 'See the five use cases' : 'See the results'}
                                 </a>
                             </div>
                         </div>
 
-                        <section aria-label="Project snapshot" className="rounded-2xl border border-border bg-background-card/90 p-6 shadow-card backdrop-blur lg:col-span-5">
+                        <section aria-label="Project snapshot" className="lg:col-span-5 border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
                             <p className="text-sm font-semibold text-foreground-muted">Snapshot</p>
                             <dl className="mt-3 divide-y divide-border">
                                 {study.snapshot.map((row) => (
@@ -136,13 +123,13 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
             {/* Key takeaways */}
             {study.takeaways && (
-                <SectionWrapper animate={false} ariaLabel="Key takeaways" className="!py-6">
+                <SectionWrapper ariaLabel="Key takeaways" className="!py-6">
                     <h2 className="sr-only">Key takeaways</h2>
-                    <dl className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
+                    <dl className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
                         {study.takeaways.map((t) => (
-                            <div key={t.label} className="bg-background-card p-6">
-                                <dt className="text-sm font-bold text-accent">{t.label}</dt>
-                                <dd className="mt-2 text-[15px] leading-relaxed text-foreground-secondary">{t.text}</dd>
+                            <div key={t.label} className="border-t border-border pt-5">
+                                <dt className="font-medium text-foreground">{t.label}</dt>
+                                <dd className="mt-2 leading-relaxed text-foreground-secondary">{t.text}</dd>
                             </div>
                         ))}
                     </dl>
@@ -150,7 +137,7 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             )}
 
             {/* Results */}
-            <SectionWrapper animate={false} id="results" ariaLabel="Results" className="scroll-mt-24 !py-10 md:!py-14">
+            <SectionWrapper id="results" ariaLabel="Results" className="scroll-mt-24 !py-10 md:!py-14">
                 <h2 className="sr-only">Results</h2>
                 <ul className={`grid grid-cols-2 gap-x-6 gap-y-10 ${study.results.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
                     {study.results.map((r) => (
@@ -165,9 +152,9 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
             {/* AI agents */}
             {study.agents && (
-                <SectionWrapper animate={false} id="agents" ariaLabel="AI agents" className="scroll-mt-24 border-y border-border bg-background-secondary/50">
+                <SectionWrapper id="agents" ariaLabel="AI agents" className="scroll-mt-24 bg-background-secondary">
                     <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-start">
-                        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:col-span-5">{study.agentsHeading ?? 'The AI agents'}</h2>
+                        <h2 className="text-balance text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem] lg:col-span-5">{study.agentsHeading ?? 'The AI agents'}</h2>
                         {study.agentsIntro && <p className="text-lg leading-relaxed text-foreground-secondary lg:col-span-7">{study.agentsIntro}</p>}
                     </div>
                     <AgentCards agents={study.agents} />
@@ -176,10 +163,10 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
             {/* Real product screen (demo data) */}
             {study.heroShot && (
-                <SectionWrapper animate={false} ariaLabel="The product" className="!pb-4">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">The product, in production</h2>
+                <SectionWrapper ariaLabel="The product" className="!pb-4">
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">The product, in production</h2>
                     <p className="mt-3 max-w-2xl text-lg text-foreground-secondary">A real screen from Clinizy Care, shown with demo data.</p>
-                    <div className="mt-8 rounded-3xl border border-border bg-background-secondary/60 p-3 sm:p-6">
+                    <div className="mt-8 rounded-2xl bg-background-secondary p-3 sm:p-6">
                         <BrowserFrame shot={study.heroShot} address={study.heroShot.address} sizes="(min-width: 1024px) 64rem, 100vw" />
                     </div>
                 </SectionWrapper>
@@ -187,16 +174,16 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
             {/* Multi-product use cases */}
             {study.products && (
-                <SectionWrapper animate={false} id="products" ariaLabel="Products and use cases" className="scroll-mt-24 border-y border-border bg-background-secondary/50">
+                <SectionWrapper id="products" ariaLabel="Products and use cases" className="scroll-mt-24 bg-background-secondary">
                     <ProductUseCases products={study.products} heading={study.productsHeading} intro={study.productsIntro} />
                 </SectionWrapper>
             )}
 
             {/* How it fits together */}
             {study.architecture && (
-                <SectionWrapper animate={false} id="architecture" ariaLabel="Architecture" className="scroll-mt-24">
+                <SectionWrapper id="architecture" ariaLabel="Architecture" className="scroll-mt-24">
                     <div className="mb-10 grid gap-5 lg:grid-cols-12 lg:items-start">
-                        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:col-span-5">{study.architectureHeading ?? 'How it fits together'}</h2>
+                        <h2 className="text-balance text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem] lg:col-span-5">{study.architectureHeading ?? 'How it fits together'}</h2>
                         {study.architectureIntro && <p className="text-lg leading-relaxed text-foreground-secondary lg:col-span-7">{study.architectureIntro}</p>}
                     </div>
                     <ArchitectureStack layers={study.architecture} />
@@ -204,7 +191,7 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             )}
 
             {/* Story, with an "on this page" rail */}
-            <SectionWrapper animate={false} id="story" ariaLabel="The story">
+            <SectionWrapper id="story" ariaLabel="The story">
                 <div className="grid gap-12 lg:grid-cols-12">
                     <div className="hidden lg:col-span-3 lg:block">
                         <CaseTocRail items={toc} />
@@ -220,14 +207,14 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
                             {/* Engagement */}
                             <section id="engagement" className="scroll-mt-28">
-                                <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground md:text-3xl">{study.engagementHeading ?? 'How we worked'}</h2>
+                                <h2 className="text-balance text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">{study.engagementHeading ?? 'How we worked'}</h2>
                                 <ol className="mt-8 space-y-0">
                                     {study.engagement.map((step, i) => (
                                         <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
                                             {i < study.engagement.length - 1 && <span className="absolute left-[1.15rem] top-10 h-[calc(100%-1.75rem)] w-px bg-border" aria-hidden="true" />}
-                                            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-background-card text-sm font-bold text-accent">{i + 1}</span>
+                                            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-background-card font-medium text-foreground">{i + 1}</span>
                                             <div className="pt-1.5">
-                                                <h3 className="text-lg font-bold tracking-tight text-foreground">{step.title}</h3>
+                                                <h3 className="text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">{step.title}</h3>
                                                 <p className="mt-1.5 max-w-2xl leading-relaxed text-foreground-secondary">{step.body}</p>
                                             </div>
                                         </li>
@@ -237,7 +224,7 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
                             {/* Tech stack */}
                             <section id="stack" className="scroll-mt-28">
-                                <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground md:text-3xl">{study.stackHeading ?? 'Technology'}</h2>
+                                <h2 className="text-balance text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">{study.stackHeading ?? 'Technology'}</h2>
                                 <ul className="mt-6 flex flex-wrap gap-2.5">
                                     {study.techStack.map((tech) => (
                                         <li key={tech.name} className="rounded-full border border-border bg-background-secondary px-4 py-2 text-sm font-medium text-foreground-secondary">
@@ -250,15 +237,12 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
                             {/* Lessons */}
                             {study.lessons && !bp && (
                                 <section id="lessons" className="scroll-mt-28">
-                                    <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground md:text-3xl">Lessons you can reuse</h2>
-                                    <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+                                    <h2 className="text-balance text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">Lessons you can reuse</h2>
+                                    <ul className="mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2">
                                         {study.lessons.map((l) => (
-                                            <li key={l.title} className="rounded-2xl border border-border bg-background-card p-6 shadow-card">
-                                                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                                                    <CaseIcon name="idea" className="h-[18px] w-[18px]" />
-                                                </span>
-                                                <h3 className="mt-4 text-base font-bold tracking-tight text-foreground">{l.title}</h3>
-                                                <p className="mt-2 text-[15px] leading-relaxed text-foreground-secondary">{l.body}</p>
+                                            <li key={l.title} className="border-t border-border pt-5">
+                                                <h3 className="text-xl font-medium tracking-[-0.02em] text-foreground">{l.title}</h3>
+                                                <p className="mt-2 leading-relaxed text-foreground-secondary">{l.body}</p>
                                             </li>
                                         ))}
                                     </ul>
@@ -267,10 +251,9 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
                             {/* Testimonial — only when a real, attributed quote exists */}
                             {study.testimonial && (
-                                <figure className="relative rounded-2xl border border-border bg-background-card p-8 shadow-card">
-                                    <span className="absolute left-0 top-8 h-12 w-1 rounded-r bg-accent" aria-hidden="true" />
-                                    <blockquote className="text-xl leading-relaxed text-foreground">&ldquo;{study.testimonial.quote}&rdquo;</blockquote>
-                                    <figcaption className="mt-5 text-sm">
+                                <figure>
+                                    <blockquote className="text-2xl font-medium leading-[1.35] tracking-[-0.02em] text-foreground">&ldquo;{study.testimonial.quote}&rdquo;</blockquote>
+                                    <figcaption className="mt-5">
                                         <span className="font-bold text-foreground">{study.testimonial.author}</span>
                                         <span className="text-foreground-muted">, {study.testimonial.role}</span>
                                     </figcaption>
@@ -280,7 +263,7 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
                             {/* FAQ */}
                             {study.faqs && !bp && (
                                 <section id="faq" className="scroll-mt-28">
-                                    <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground md:text-3xl">Questions</h2>
+                                    <h2 className="text-balance text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">Questions</h2>
                                     <div className="mt-8">
                                         <CaseFaq faqs={study.faqs} />
                                     </div>
@@ -294,25 +277,22 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             {/* Looking ahead: the roadmap diagrams, then lessons and questions */}
             {bp && <BlueprintDeepDive data={bp} />}
             {bp && study.lessons && (
-                <SectionWrapper animate={false} id="lessons" ariaLabel="Lessons you can reuse" className="scroll-mt-24">
-                    <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">Lessons you can reuse</h2>
-                    <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <SectionWrapper id="lessons" ariaLabel="Lessons you can reuse" className="scroll-mt-24">
+                    <h2 className="text-balance text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Lessons you can reuse</h2>
+                    <ul className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                         {study.lessons.map((l) => (
-                            <li key={l.title} className="rounded-2xl border border-border bg-background-card p-6 shadow-card">
-                                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                                    <CaseIcon name="idea" className="h-[18px] w-[18px]" />
-                                </span>
-                                <h3 className="mt-4 text-base font-bold tracking-tight text-foreground">{l.title}</h3>
-                                <p className="mt-2 text-[15px] leading-relaxed text-foreground-secondary">{l.body}</p>
+                            <li key={l.title} className="border-t border-border pt-5">
+                                <h3 className="text-xl font-medium tracking-[-0.02em] text-foreground">{l.title}</h3>
+                                <p className="mt-2 leading-relaxed text-foreground-secondary">{l.body}</p>
                             </li>
                         ))}
                     </ul>
                 </SectionWrapper>
             )}
             {bp && study.faqs && (
-                <SectionWrapper animate={false} id="faq" ariaLabel="Questions" className="scroll-mt-24 border-t border-border">
+                <SectionWrapper id="faq" ariaLabel="Questions" className="scroll-mt-24 border-t border-border">
                     <div className="mx-auto max-w-3xl">
-                        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">Questions</h2>
+                        <h2 className="text-balance text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Questions</h2>
                         <div className="mt-8">
                             <CaseFaq faqs={study.faqs} />
                         </div>
@@ -321,10 +301,10 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             )}
 
             {/* Technology partner band */}
-            <SectionWrapper animate={false} ariaLabel="Why Brynex Labs" className="border-y border-border bg-background-secondary/50">
+            <SectionWrapper ariaLabel="Why Brynex Labs" className="bg-background-secondary">
                 <div className="grid gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-4">
-                        <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-4xl">Your AI technology partner</h2>
+                        <h2 className="text-balance text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Your AI technology partner</h2>
                         <p className="mt-4 text-lg leading-relaxed text-foreground-secondary">
                             Building with AI agents? Bring us the problem. We design, build and run it with you, and we can show you what we already run ourselves.
                         </p>
@@ -340,13 +320,10 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
                             </ul>
                         )}
                     </div>
-                    <ul className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:col-span-8">
+                    <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
                         {PARTNER_POINTS.map((p) => (
-                            <li key={p.title} className="bg-background-card p-7">
-                                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                                    <CaseIcon name={p.icon} className="h-5 w-5" />
-                                </span>
-                                <h3 className="mt-4 text-lg font-bold tracking-tight text-foreground">{p.title}</h3>
+                            <li key={p.title} className="border-t border-border pt-5">
+                                <h3 className="text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">{p.title}</h3>
                                 <p className="mt-2 leading-relaxed text-foreground-secondary">{p.body}</p>
                             </li>
                         ))}
@@ -356,18 +333,18 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
 
             {/* Related */}
             {related.length > 0 && (
-                <SectionWrapper animate={false} ariaLabel="More case studies">
-                    <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">More case studies</h2>
+                <SectionWrapper ariaLabel="More case studies">
+                    <h2 className="text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">More case studies</h2>
                     <div className="mt-8 grid gap-6 md:grid-cols-3">
                         {related.map((r) => (
                             <Link
                                 key={r.slug}
                                 href={`/case-studies/${r.slug}`}
-                                className="group overflow-hidden rounded-2xl border border-border bg-background-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card-hover"
+                                className="group"
                             >
                                 <CaseThumb study={r} />
-                                <div className="p-5">
-                                    <p className="text-xs font-semibold text-accent">{r.clientName}</p>
+                                <div className="pt-5">
+                                    <p className="text-foreground-secondary">{r.clientName}</p>
                                     <h3 className="mt-2 text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent">{r.title}</h3>
                                 </div>
                             </Link>
@@ -377,15 +354,18 @@ export default function CaseStudyView({ study, related }: { study: CaseStudy; re
             )}
 
             {/* Final CTA */}
-            <SectionWrapper animate={false} ariaLabel="Start a project">
-                <div className="rounded-[2rem] border border-border bg-background-card px-7 py-14 text-center shadow-card md:px-16">
-                    <h2 className="text-balance text-3xl font-bold tracking-tight text-foreground md:text-5xl">Have an AI product to build?</h2>
-                    <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground-secondary">
-                        Tell us what you&apos;re building. You&apos;ll talk to the engineers who ship AI agents for a living, and get a fixed-scope proposal before you commit.
+            <SectionWrapper ariaLabel="Start a project">
+                <div className="night dark rounded-2xl px-6 py-14 sm:px-12 md:py-20">
+                    <h2 className="text-balance text-[2rem] leading-[1.1] font-medium text-foreground md:text-5xl">Have an AI product to build?</h2>
+                    <p className="mt-5 max-w-2xl text-lg text-foreground-secondary">
+                        Tell us what you&apos;re building. You&apos;ll talk to the engineers who would build it, and get a fixed price before you commit.
                     </p>
-                    <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <div className="mt-9 flex flex-col items-start sm:items-center gap-4 sm:flex-row">
                         <StartProjectButton source={`Case study footer: ${study.slug}`} />
-                        <Link href="/case-studies" className="px-2 py-3 text-lg font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-accent">
+                        <Link href="/pricing" className="py-3 text-lg font-semibold text-foreground underline sm:px-2 decoration-border underline-offset-4 transition-colors hover:decoration-accent">
+                            See pricing
+                        </Link>
+                        <Link href="/case-studies" className="py-3 text-lg font-semibold text-foreground underline sm:px-2 decoration-border underline-offset-4 transition-colors hover:decoration-accent">
                             All case studies
                         </Link>
                     </div>

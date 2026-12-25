@@ -1,11 +1,11 @@
-import BlogCTA from './BlogCTA';
+import BlogCTA, { type BlogCtaContext } from './BlogCTA';
 
 /**
  * Renders raw article HTML with the blog's typography system.
  * '[CTA]' markers in the content are replaced with the interactive conversion block.
  * Used by both the public article page and the super-admin live preview.
  */
-export default function ArticleProse({ content }: { content: string }) {
+export default function ArticleProse({ content, cta }: { content: string; cta?: BlogCtaContext }) {
     const contentBlocks = content.split('[CTA]');
 
     return (
@@ -76,7 +76,7 @@ export default function ArticleProse({ content }: { content: string }) {
             {contentBlocks.map((block, index) => (
                 <div key={index}>
                     <div dangerouslySetInnerHTML={{ __html: block }} />
-                    {index < contentBlocks.length - 1 && <BlogCTA />}
+                    {index < contentBlocks.length - 1 && <BlogCTA position={index} context={cta} />}
                 </div>
             ))}
         </div>

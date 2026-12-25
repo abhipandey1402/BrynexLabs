@@ -82,8 +82,8 @@ export const DENSITY_SECTION_CLASS: Record<ServiceDensity, string> = {
 /** Surface tint behind a section. */
 export const SECTION_BG_CLASS: Record<SectionBackground, string> = {
     default: '',
-    secondary: 'bg-background-secondary/30',
-    muted: 'bg-background-secondary/10',
+    secondary: 'bg-background-secondary',
+    muted: '',
     accent: 'bg-accent/[0.04]',
 };
 

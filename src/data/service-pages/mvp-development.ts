@@ -2,7 +2,7 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'mvp-development',
-    title: 'MVP development in India: a real product in 6–10 weeks',
+    title: 'MVP development company in India: a real product in 6–10 weeks',
     shortTitle: 'MVP Development',
     badge: 'MVP Development Services',
     description:
@@ -12,7 +12,7 @@ const service: ServiceDetail = {
     seo: {
         title: 'MVP Development Company in India | MVPs from ₹99,999',
         metaDescription:
-            'MVP development company in India for startups in India, the US and UK. Launch MVPs from ₹99,999, live in 6–10 weeks, with 100% code and IP ownership.',
+            'MVP development company in India for startups and product teams. Launch MVPs from ₹99,999, live in 6–10 weeks, with 100% code and IP ownership.',
     },
     hook:
         'For founders who want real users on a real product in about eight weeks. We cut scope to the one journey that proves demand, build on a stack that scales, and hand you every line of code.',
@@ -35,11 +35,11 @@ const service: ServiceDetail = {
     ],
     solutions: [
         "A one-week discovery that finds the journey proving demand and parks the rest on a written 'later' list",
+        'Production basics in every build: tests on critical paths, error tracking, backups, secrets kept out of code',
         'A fixed price and signed scope up front, so changes are trade-off conversations, not surprise invoices',
         'A boring, proven stack (Next.js, TypeScript, PostgreSQL) that any good engineer can pick up and scale',
-        'Weekly demos on a live staging URL from week 3: working software, not status reports',
-        'Production basics in every build: tests on critical paths, error tracking, backups, secrets kept out of code',
         'Product analytics wired in before launch, so week one of real usage shows what to build next',
+        'Weekly demos on a live staging URL from week 3: working software, not status reports',
     ],
     subServices: {
         heading: 'MVP development services: what we build',
@@ -161,7 +161,7 @@ const service: ServiceDetail = {
     pricing: {
         heading: 'MVP development cost in India',
         subheading:
-            'Fixed-scope, milestone-billed pricing. You see the full number before we start. Prices exclude 18% GST; hosting and AI model usage are billed at cost.',
+            'Fixed-scope, milestone-billed pricing. You see the full number before we start. These are our India prices, plus 18% GST. Outside India you get one fixed quote in USD. Hosting and AI model usage are billed at cost.',
         tiers: [
             {
                 name: 'Launch MVP',
@@ -290,7 +290,7 @@ const service: ServiceDetail = {
         {
             question: 'Can you build an MVP in 8 weeks?',
             answer:
-                'Yes, for most web MVPs. Our Launch MVPs run 6–10 weeks, and a focused product with one core journey usually lands around week 8. That is one week of discovery, one of design, five of build sprints and one of hardening and launch. Payments, AI features or a mobile app push it toward 10 weeks. The realistic date is in your quote, not a surprise later.',
+                'Yes, for most web MVPs. Our Launch MVPs run 6–10 weeks, and a focused product with one core journey usually lands around week 8. That is one week of discovery, one of design, five of build sprints and one of hardening and launch. Payments, AI features or a mobile app push it toward 10 weeks. You get the realistic date in your quote.',
         },
         {
             question: 'What is included in the ₹99,999 Launch MVP?',
@@ -320,7 +320,7 @@ const service: ServiceDetail = {
         {
             question: 'What are your payment terms?',
             answer:
-                'We bill by milestone, not by the hour. A first milestone payment books the team. The rest is tied to delivered work, such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice (18% extra) and can pay by bank transfer or UPI. The exact milestone split is written into your proposal.',
+                'We bill by milestone. A first milestone payment books the team. The rest is tied to delivered work, such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice (18% extra) and can pay by bank transfer or UPI. The exact milestone split is written into your proposal.',
         },
         {
             question: 'Do you build MVPs for startups in the US and UK?',
@@ -351,7 +351,7 @@ const service: ServiceDetail = {
     customCta: {
         title: 'Ready to build your MVP?',
         subtitle:
-            'Tell us your idea in a few lines. A senior engineer will reply with honest feedback and a fixed-scope quote within 72 hours.',
+            'Tell us your idea in a few lines. A senior engineer will reply with their view and a fixed-scope quote within 72 hours.',
         buttonText: 'Get a free MVP estimate',
         bullets: [
             'A production-ready MVP live in 6–10 weeks',
@@ -366,7 +366,7 @@ const service: ServiceDetail = {
         { label: 'From MVP to production: a SaaS roadmap', href: '/blog/mvp-to-production-saas-roadmap', description: 'The five readiness gates between a launch and a product that runs unattended.' },
         { label: 'Choosing a SaaS tech stack', href: '/blog/choose-right-tech-stack-saas', description: 'Why we default to a Next.js and PostgreSQL monolith.' },
         { label: 'ExamPapers case study', href: '/case-studies/exampapers-ai-exam-prep-platform', description: 'An AI exam-prep platform we built end to end.' },
-        { label: 'AI-native software engineering', href: '/services/ai-native-software-engineering', description: 'Full-cycle custom software, web and mobile apps, and cloud.' },
+        { label: 'Custom software development', href: '/services/ai-native-software-engineering', description: 'Internal tools, portals, ERP and CRM, and web and mobile apps.' },
     ],
 };
 

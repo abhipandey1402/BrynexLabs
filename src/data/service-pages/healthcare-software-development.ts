@@ -1,50 +1,81 @@
 import type { ServiceDetail } from '../services';
+import { sectionsWithCustom } from './section-order';
 
 const service: ServiceDetail = {
     slug: 'healthcare-software-development',
-    title: 'Healthcare software development by the makers of Clinizy Care',
+    title: 'Healthcare software development company that runs its own HMS',
     shortTitle: 'Healthcare Software Development',
-    badge: 'HMS, EMR & Clinic Software Development',
+    badge: 'Healthcare Apps, EMR & HMS Development',
     description:
-        'Healthcare software development at Brynex Labs means custom hospital management (HMS), EMR, clinic and telemedicine software. We build for Indian hospital groups, clinic chains and health-tech startups, and we built and run Clinizy Care. Custom builds start at ₹99,999, India-hosted and DPDP-aligned by default.',
+        'Brynex Labs is a healthcare software and app development company in India. We build healthcare apps, telemedicine apps, EMR software and custom hospital management software for hospital groups, clinic chains and health-tech startups, and we built and run Clinizy Care. Custom builds start at ₹99,999, India-hosted and DPDP-aligned by default.',
     cardDescription:
-        'Custom HMS, EMR and telemedicine software from the team that runs Clinizy Care. DPDP-aligned, India-hosted, from ₹99,999.',
+        'Healthcare apps, telemedicine, EMR and custom HMS from the team that runs Clinizy Care. DPDP-aligned, India-hosted, from ₹99,999.',
     seo: {
-        title: 'Healthcare Software Development Company India | HMS & EMR',
+        title: 'Healthcare Software Development Company | We Run Our Own HMS',
         metaDescription:
-            'Healthcare software development company in India: custom HMS, EMR and telemedicine for India, US & UK, from the team behind Clinizy Care. From ₹99,999.',
+            'Healthcare software development company in India for healthcare apps, telemedicine, EMR and custom HMS, from the team that builds and runs Clinizy Care.',
     },
     hook:
-        "We don't just build healthcare software, we run it: our own HMS, Clinizy Care, handles OPD queues, GST billing, prescriptions, pharmacy, IPD and lab for Indian clinics. Hospital groups and health-tech companies get custom systems on the same foundations.",
+        'We build healthcare software and we run it. Our own HMS, Clinizy Care, handles OPD queues, GST billing, prescriptions, pharmacy, IPD and lab for Indian clinics. Hospital groups and health-tech companies get custom apps, EMR and telemedicine systems designed on the same lessons.',
     answerSummary:
-        'Brynex Labs is a healthcare software development company in India. We build custom hospital management (HMS), EMR, clinic and telemedicine software for hospital groups, clinic chains and health-tech startups in India, the US and the UK. A focused MVP starts at ₹99,999 (6–10 weeks); a multi-module platform starts at ₹2,49,999 (3–5 months), plus GST. Clinics needing ready-made software can use our Clinizy Care, from ₹1,499 a month plus GST.',
+        'Brynex Labs is a healthcare software development company in India. We do healthcare app development, telemedicine app development, EMR software development and custom hospital management software for hospital groups, clinic chains and health-tech startups in India, the US and the UK. A focused MVP, such as a booking or follow-up app, starts at ₹99,999 (6–10 weeks). A multi-module platform starts at ₹2,49,999 (3–5 months), plus GST. Clinics that need ready-made software can use our Clinizy Care, from ₹1,499 a month plus GST.',
     metrics: [
-        { value: '11', label: 'Modules in our own HMS' },
+        { value: '21', label: 'Modules in our own HMS' },
         { value: '₹99,999', label: 'Custom builds from' },
         { value: '100%', label: 'Code & IP ownership' },
     ],
-    problemHeading: 'Why healthcare software projects stall in India',
+    problemHeading: 'Why healthcare software projects stall',
     problemSummary:
         "Result: software the front desk works around, numbers the owner can't trust, and a compliance story nobody can explain to an auditor.",
     challenges: [
         "Off-the-shelf HMS that doesn't fit how your OPD, pharmacy or branches actually run",
-        'Vendors who talk HIPAA but have never handled GST on a pharmacy bill or a Hindi-speaking front desk',
+        'Vendors who have never handled a clinical audit trail, GST on a pharmacy bill or a Hindi-speaking front desk',
         'Patient data spread across spreadsheets, paper registers and WhatsApp chats, with no audit trail',
         "The DPDP Act's core obligations commence in May 2027; most hospital systems lack consent or deletion workflows",
         "ABDM and NABH come up constantly, with few straight answers on what software can and can't do",
     ],
     solutions: [
-        'Custom HMS, EMR and clinic software on one patient record across reception, doctor, pharmacy, lab and IPD',
+        'Healthcare apps, EMR and custom HMS on one patient record across reception, doctor, pharmacy, lab and IPD',
         'Indian billing done right: GST by place of supply, exempt consultations, MRP-inclusive pharmacy and financial-year invoice numbers',
-        'DPDP-aligned handling: AWS Mumbai hosting, role-based access, two-factor sign-in, audit trails, export and deletion',
         'WhatsApp Business API for reminders, reports and recalls, with approved English and Hindi templates, opt-outs and quiet hours',
-        'English, Hindi and Hinglish interfaces, with a test that fails the build if a translation is missing',
+        'DPDP-aligned handling: AWS Mumbai hosting, role-based access, two-factor sign-in, audit trails, export and deletion',
         'Data models built for ABDM integration readiness, plus timestamped audit, medication and lab records that ease NABH documentation',
+        'English, Hindi and Hinglish interfaces, with a test that fails the build if a translation is missing',
     ],
     subServices: {
         heading: 'Healthcare software development services',
         subheading: 'Built for Indian care settings first, with the controls international clients expect.',
         items: [
+            {
+                title: 'Healthcare app development',
+                intro: 'Patient, doctor and staff apps on web and mobile:',
+                points: [
+                    'iOS and Android apps in React Native or Flutter, sharing one backend with the web app',
+                    'Online booking, OTP sign-in, reports and prescriptions for patients',
+                    'Doctor and staff apps for rounds, queues and approvals',
+                    'Hindi and English interfaces, and screens that work on low-cost phones',
+                ],
+            },
+            {
+                title: 'Telemedicine app development',
+                intro: "Remote care within India's rules:",
+                points: [
+                    'Video consults with booking and online payment',
+                    'Patient identification and consent records, per the Telemedicine Practice Guidelines (2020)',
+                    'E-prescriptions and follow-ups delivered on WhatsApp',
+                    'A fallback to an audio call when the patient\'s connection cannot hold video',
+                ],
+            },
+            {
+                title: 'EMR software development (EMR / EHR)',
+                intro: 'Clinical records doctors will actually use:',
+                points: [
+                    'Structured visit notes, vitals, history and allergies',
+                    'Templates per specialty, and e-prescriptions with ICD-10 diagnosis codes',
+                    'AI-drafted notes that a doctor reviews before signing',
+                    'Records shaped around HL7 FHIR resources for ABDM readiness',
+                ],
+            },
             {
                 title: 'Custom hospital management software development',
                 intro: 'For hospitals and nursing homes:',
@@ -60,39 +91,9 @@ const service: ServiceDetail = {
                 intro: 'For clinic chains and specialty practices:',
                 points: [
                     'Multi-branch setup with a branch switcher and central reports',
-                    'E-prescriptions with ICD-10 diagnosis codes',
                     'GST billing, dues tracking and daily cash reports',
                     'Follow-up recalls and refill reminders that run on their own',
-                ],
-            },
-            {
-                title: 'EMR / EHR development',
-                intro: 'Clinical records doctors will actually use:',
-                points: [
-                    'Structured visit notes, vitals, history and allergies',
-                    'Templates per specialty',
-                    'AI-drafted notes that a doctor reviews before signing',
-                    'Records shaped around HL7 FHIR resources for ABDM readiness',
-                ],
-            },
-            {
-                title: 'Telemedicine app development',
-                intro: "Remote care within India's rules:",
-                points: [
-                    'Video consults with booking and online payment',
-                    'Patient identification and consent records, per the Telemedicine Practice Guidelines (2020)',
-                    'E-prescriptions and follow-ups delivered on WhatsApp',
-                    'Web and React Native apps from one backend',
-                ],
-            },
-            {
-                title: 'Patient apps and portals',
-                intro: 'Where patients already are:',
-                points: [
-                    "Online booking from the clinic's own link",
-                    'OTP sign-in to view reports and prescriptions',
                     'WhatsApp reminders, queue updates and report delivery',
-                    'Hindi and English interfaces',
                 ],
             },
             {
@@ -106,6 +107,50 @@ const service: ServiceDetail = {
                 ],
             },
         ],
+    },
+    customSections: [
+        {
+            id: 'custom-hms-from-clinizy',
+            layout: 'cards',
+            heading: 'Custom hospital management software, based on how we built Clinizy Care',
+            subheading:
+                'Clinizy Care is our own HMS, live with 21 modules on one patient record. These are the decisions from that build that we bring to a custom one. Your system is written for you, and you own the code.',
+            items: [
+                {
+                    title: 'One patient record first',
+                    description:
+                        'Reception, doctor, pharmacy, lab and IPD all read and write the same record. We build that record, the roles and the audit trail before any module, because retrofitting them later means rewriting every screen.',
+                },
+                {
+                    title: 'A queue that updates itself',
+                    description:
+                        'In Clinizy Care the OPD queue is pushed to reception, the consulting room and the waiting-room TV at the same moment. The TV shows patient initials only. Walk-ins and appointments share one queue.',
+                },
+                {
+                    title: 'Billing that survives an audit',
+                    description:
+                        'Amounts are held in paise as whole numbers. CGST and SGST or IGST follow the place of supply, consultations can be exempt, pharmacy MRP is tax-inclusive, and a finalised bill cannot be edited.',
+                },
+                {
+                    title: 'Pharmacy, IPD and lab on the same data',
+                    description:
+                        'Stock is tracked by batch and expiry. Beds are shown on a live map. Lab results are flagged against reference ranges. Pharmacy dispenses against the prescription, and the bill picks up each line without anyone typing it twice.',
+                },
+                {
+                    title: 'Messages through a queue',
+                    description:
+                        'WhatsApp messages, emails, PDFs and reports leave through queues with retries, so a slow provider never slows the front desk. Quiet hours, opt-outs and daily caps are enforced by the platform.',
+                },
+                {
+                    title: 'Isolation, roles and three languages',
+                    description:
+                        'Every clinic\'s data is scoped by a guard on every database query that returns nothing when no clinic is set. Access is role-based with two-factor sign-in. The interface ships in English, Hindi and Hinglish.',
+                },
+            ],
+        },
+    ],
+    theme: {
+        sections: sectionsWithCustom([{ id: 'custom-hms-from-clinizy', after: 'subServices', background: 'default' }]),
     },
     processHeading: 'How we build healthcare software',
     processSummary:
@@ -124,7 +169,7 @@ const service: ServiceDetail = {
         {
             title: 'Weeks 3–4: Prototype the busiest screens',
             description:
-                'The OPD queue, the prescription and the bill come first. We test them with the staff who use them at 11 am on a Monday, not just with management.',
+                'The OPD queue, the prescription and the bill come first. We test them with the staff who use them at 11 am on a Monday.',
         },
         {
             title: 'Build sprints with weekly demos',
@@ -145,7 +190,7 @@ const service: ServiceDetail = {
     targetAudience: {
         for: [
             "Hospital groups and clinic chains whose workflows off-the-shelf HMS can't fit",
-            'Health-tech startups building an EMR, telemedicine or patient app',
+            'Health-tech startups building a healthcare app, an EMR or a telemedicine product',
             'Diagnostic labs and pharmacy chains that need custom integrations',
             'US and UK healthcare companies that want a senior India team with HIPAA-style controls',
             'Hospitals preparing for DPDP Act obligations and NABH documentation',
@@ -160,7 +205,7 @@ const service: ServiceDetail = {
     pricing: {
         heading: 'Healthcare software development cost in India',
         subheading:
-            'Fixed-scope, milestone-billed pricing for custom builds. Prices exclude 18% GST. Need ready-made clinic software instead? Clinizy Care starts at ₹1,499/month + GST.',
+            'Fixed-scope, milestone-billed pricing for custom builds. These are our India prices, plus 18% GST. Outside India you get one fixed quote in USD. Need ready-made clinic software instead? Clinizy Care starts at ₹1,499/month + GST.',
         tiers: [
             {
                 name: 'Launch MVP',
@@ -223,7 +268,7 @@ const service: ServiceDetail = {
             {
                 title: 'We built and run an HMS',
                 description:
-                    "Clinizy Care has 11 modules on one patient record and 24 built-in automations. We operate it in production, so we've already met the edge cases your project will hit.",
+                    "Clinizy Care has 21 modules on one patient record and 28 built-in automations. We operate it in production, so we've already met the edge cases your project will hit.",
             },
             {
                 title: 'Indian healthcare, not translated US templates',
@@ -250,7 +295,7 @@ const service: ServiceDetail = {
     comparison: {
         heading: 'How we compare with typical healthcare software vendors',
         rows: [
-            { typical: 'HIPAA slides, no plan for Indian law', ours: 'DPDP Act, NABH documentation and ABDM readiness mapped to features' },
+            { typical: 'One compliance slide for every country', ours: 'DPDP and NABH documentation in India, HIPAA-style controls for US clients, mapped to features' },
             { typical: '"ABDM compliant" with no certificate behind it', ours: 'ABDM described as readiness until certification is complete' },
             { typical: 'Generic billing that gets GST wrong', ours: 'GST by place of supply, exempt consults, MRP-inclusive pharmacy' },
             { typical: 'English-only screens', ours: 'English, Hindi and Hinglish, tested for missing strings' },
@@ -270,6 +315,7 @@ const service: ServiceDetail = {
         { name: 'AWS (Mumbai)', icon: 'AWS' },
         { name: 'Amazon SQS', icon: 'SQS' },
         { name: 'React Native', icon: 'RN' },
+        { name: 'Flutter', icon: 'Fl' },
         { name: 'WhatsApp Cloud API', icon: 'WA' },
         { name: 'HL7 FHIR', icon: 'FHIR' },
         { name: 'Jest', icon: 'Jest' },
@@ -283,7 +329,17 @@ const service: ServiceDetail = {
         {
             question: 'How much does healthcare software development cost in India?',
             answer:
-                'A focused healthcare MVP, such as a telemedicine app or a clinic workflow, starts at ₹99,999. A multi-module HMS or multi-clinic platform starts at ₹2,49,999, and hospital-group or integration-heavy projects are quoted on scope. All prices exclude 18% GST. Integrations, the number of modules, data migration and compliance work decide the final figure, which you get as a fixed quote within 72 hours.',
+                'A focused healthcare MVP, such as a booking or follow-up web app, starts at ₹99,999. A multi-module HMS or multi-clinic platform starts at ₹2,49,999, and hospital-group or integration-heavy projects are quoted on scope. All prices exclude 18% GST. Integrations, the number of modules, data migration and compliance work decide the final figure, which you get as a fixed quote within 72 hours.',
+        },
+        {
+            question: 'Do you build healthcare mobile apps for iOS and Android?',
+            answer:
+                'Yes. We build patient, doctor and staff apps in React Native, or Flutter where it suits the project, sharing one backend with the web app. That covers OTP sign-in, booking, payments, push notifications and app store submission. One honest note: our own product, Clinizy Care, runs in the browser and has no native app, because clinic staff work at a desk.',
+        },
+        {
+            question: 'How much does a healthcare or telemedicine app cost to build?',
+            answer:
+                'A focused patient web app with one core workflow, such as booking or follow-up, starts at ₹99,999 plus GST and takes 6–10 weeks. A telemedicine app is quoted on scope, because video consults, payments, a doctor app, lab or pharmacy integrations and data migration each add work. Our healthcare app development cost guide, linked at the end of this page, breaks the figure down by feature.',
         },
         {
             question: 'Should we build custom software or use Clinizy Care?',
@@ -328,7 +384,7 @@ const service: ServiceDetail = {
         {
             question: 'Which tech stack do you use for healthcare software?',
             answer:
-                'We typically use Next.js and TypeScript on the front end, Node.js APIs, and MongoDB or PostgreSQL depending on how structured the clinical data is, all on AWS. Slow work such as WhatsApp messages, PDFs and reports runs through SQS queues. Mobile apps use React Native. Where interoperability matters, we shape records around HL7 FHIR resources. Every choice is documented.',
+                'We typically use Next.js and TypeScript on the front end, Node.js APIs, and MongoDB or PostgreSQL depending on how structured the clinical data is, all on AWS. Slow work such as WhatsApp messages, PDFs and reports runs through SQS queues. Mobile apps use React Native, or Flutter where it suits the project. Where interoperability matters, we shape records around HL7 FHIR resources. Every choice is documented.',
         },
         {
             question: 'Who owns the code and the patient data?',
@@ -349,7 +405,7 @@ const service: ServiceDetail = {
     customCta: {
         title: 'Planning custom healthcare software?',
         subtitle:
-            'Tell us about your hospital, clinic group or product. An engineer who works on Clinizy Care will reply with an honest build-or-buy view and a fixed quote within 72 hours.',
+            'Tell us about your hospital, clinic group or product. An engineer who works on Clinizy Care will tell you whether to build or buy, with a fixed quote within 72 hours.',
         buttonText: 'Get a free estimate',
         bullets: [
             'Built by the team that runs a live HMS',
@@ -359,13 +415,14 @@ const service: ServiceDetail = {
     },
     relatedLinks: [
         { label: 'Estimate your project cost', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, with every assumption shown.' },
-        { label: 'Healthcare software engineering', href: '/industries/healthcare', description: 'Our healthcare capabilities, proven in Clinizy Care.' },
+        { label: 'Healthcare app development cost in India', href: '/blog/healthcare-app-development-cost-india', description: 'What a healthcare app or HMS costs to build, from our own Clinizy Care build.' },
+        { label: 'AI in healthcare', href: '/industries/healthcare', description: 'The healthcare AI we have shipped, with live and roadmap labelled.' },
         { label: 'Clinizy Care', href: '/products/clinizy-care', description: 'Ready-made hospital management software, from ₹1,499/month + GST.' },
         { label: 'Clinizy Care case study', href: '/case-studies/clinizy-care', description: 'How we built and run a multi-tenant hospital SaaS.' },
         { label: 'Healthcare AI platform case study', href: '/case-studies/healthcare-ai-platform-agent-roadmap', description: 'Five healthcare products, the AI inside them, and the roadmap ahead.' },
         { label: 'The DPDP Act for health-tech builders', href: '/blog/dpdp-act-health-tech-builders', description: 'Each obligation mapped to an engineering control.' },
         { label: 'GST billing engine lessons', href: '/blog/gst-billing-engine-lessons-clinics', description: 'What we learned building GST billing for clinics.' },
-        { label: 'WhatsApp Business API at clinic scale', href: '/blog/whatsapp-business-api-clinic-scale', description: 'Templates, queues, quotas and webhooks.' },
+        { label: 'WhatsApp chatbot development', href: '/services/whatsapp-chatbot-development', description: 'Patient messaging and AI chatbots on your own WhatsApp number.' },
     ],
 };
 

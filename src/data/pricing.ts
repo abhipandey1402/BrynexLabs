@@ -53,7 +53,7 @@ export const PRICE_PACKAGES: PricePackage[] = [
     {
         id: 'mvp',
         name: 'Launch MVP',
-        service: 'MVP & SaaS development',
+        service: 'MVP development',
         serviceHref: '/services/mvp-development',
         price: '₹99,999',
         amount: 99999,
@@ -67,8 +67,8 @@ export const PRICE_PACKAGES: PricePackage[] = [
     {
         id: 'saas-platform',
         name: 'SaaS Platform',
-        service: 'Custom software & SaaS',
-        serviceHref: '/services/ai-native-software-engineering',
+        service: 'SaaS development',
+        serviceHref: '/services/saas-development',
         price: '₹2,49,999',
         amount: 249999,
         currency: 'INR',

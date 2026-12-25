@@ -1,3 +1,5 @@
+import FaqList from '@/components/FaqList';
+import { HIRE_FAQS } from '@/data/page-faqs';
 import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import { DEFAULT_OG, twitterCard } from '@/lib/seo';
@@ -5,9 +7,9 @@ import Link from 'next/link';
 import SectionWrapper from '@/components/SectionWrapper';
 import StartProjectButton from '@/components/StartProjectButton';
 
-const TITLE = 'Hire AI developers in India | Senior engineers from $25/hr';
+const TITLE = 'Hire AI Developers in India | Senior, from $3,000/month';
 const DESCRIPTION =
-    'Hire senior AI developers from India for US, UK and global teams: LangChain, RAG and LLM engineers from $25/hr, start in 72 hours, 2-week replacement guarantee.';
+    'Hire senior AI developers in India for US, UK and global teams: LangChain, RAG and LLM engineers from $3,000/month. Start in 72 hours, 2-week replacement.';
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -40,7 +42,7 @@ const skills = [
 ];
 
 const hiringSteps = [
-    { when: 'Day 1', title: 'Brief call', description: 'A 30-minute call with a senior engineer, not a recruiter. We cover your product, stack, the AI problem, your time zone and how you work. NDA first if you want one.' },
+    { when: 'Day 1', title: 'Brief call', description: 'A 30-minute call with a senior engineer. We cover your product, stack, the AI problem, your time zone and how you work. NDA first if you want one.' },
     { when: 'Days 2–3', title: 'Matched profiles', description: 'Within 48 hours you get one or two matched engineers, with the projects, stacks and AI systems they have actually worked on. No CV padding, no bench of strangers.' },
     { when: 'Days 3–5', title: 'You interview', description: 'A technical conversation, a walk through your codebase, or a short pairing session. You pick the engineer. The person you interview is the person who writes your code.' },
     { when: 'Week 1', title: 'Contract, access and first commit', description: 'We sign the NDA and IP assignment. Access comes through your own GitHub, Slack and ticketing tools, and the local environment gets set up. Most engineers push a first small fix this week.' },
@@ -73,27 +75,17 @@ const comparisonRows = [
     { label: 'IP and NDA', dedicated: 'NDA and full IP assignment in the contract', fixed: 'NDA and full IP assignment in the contract', freelancer: 'Varies; check the contract carefully', inhouse: 'Covered by employment terms' },
 ];
 
-const faqs = [
-    { q: 'How quickly can we onboard an AI developer?', a: 'Typically within 48–72 hours of signing. We share matched profiles first, you interview them, and the engineer you choose starts straight away. Most push a first small commit in week one and ship a first feature in week two.' },
-    { q: 'How much does it cost to hire AI developers from India?', a: 'For international teams, a senior AI developer through Brynex Labs costs $25–$45 per hour, or from $3,000 per month for a dedicated engineer. The rate depends on seniority, hours and the AI depth your work needs. Indian companies usually hire us on INR fixed-scope projects instead, starting at ₹49,999 plus GST.' },
-    { q: 'Do your AI developers overlap with US and UK working hours?', a: 'Yes. Every engagement includes 3–5 hours of daily overlap with US Eastern or UK working hours, plus written async updates and a single senior point of contact. For US Pacific teams, the live window is shorter and agreed up front, usually early morning Pacific time.' },
-    { q: 'Who owns the code and IP?', a: 'You do, 100%. Every engagement includes an NDA and full intellectual property assignment in the contract, and code goes into your own repositories from day one. There is no licence fee and nothing for you to buy back at the end.' },
-    { q: 'What if the developer is not a good fit?', a: 'Our 2-week replacement guarantee covers it. If an engineer is not working out in the first two weeks, we replace them at no cost, or you can exit the engagement. We check the fit with you at the end of week two, so any problem surfaces early.' },
-    { q: 'Can we interview the developer before hiring?', a: 'Yes, always. You get matched profiles within 48 hours and interview the engineer yourself: a technical conversation, a walk through your codebase or a short pairing session. Nobody joins your team without your approval, and the engineer you approve is the one who does the work.' },
-    { q: 'Should we hire a dedicated developer or start a fixed-scope project?', a: 'Hire a dedicated developer when you have an ongoing roadmap and want to set priorities every week. Choose a fixed-scope project when the deliverable is clear, such as one agent, a RAG system or a specific feature, and you want a fixed price. Many clients start with a fixed-scope pilot and move to a dedicated engineer afterwards.' },
-    { q: 'How do you keep our code and data secure?', a: 'We sign your NDA and data processing terms before access. Engineers work through accounts you control, with least-privilege permissions, and access is revoked the day an engagement ends. Code and data stay in your repositories and cloud. Your data is never used to train public models, and we can work with self-hosted models where privacy demands it.' },
-    { q: 'Will the developer work inside our existing team and tools?', a: 'Yes. A dedicated engineer joins your Slack or Teams, your GitHub or GitLab, your Jira or Linear, and your standups during the overlap window. They follow your code review and release process. Behind them, a senior Brynex point of contact handles quality, continuity and anything that needs escalating.' },
-    { q: 'How many AI developers can we hire?', a: 'Usually one to three engineers per client. Brynex Labs is a studio of 5+ senior engineers, and we would rather say that plainly than promise a team of twenty we cannot staff. If you need a large team quickly, a bigger vendor is a better fit. If you want a few senior people who ship, we are.' },
-];
+const faqs = HIRE_FAQS;
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
         {
             "@type": "Service",
+            "@id": "https://brynex.in/hire-ai-developers#service",
             "name": "Hire AI Developers",
-            "serviceType": "Dedicated-engineer engagement for Agentic AI & Intelligent Automation and AI-Native Software Engineering",
-            "description": "Hire the senior AI engineers behind Brynex Labs' agentic AI and AI-native software engineering services, skilled in LangChain, LangGraph, RAG and LLM integration. Serving the USA, UK, Australia and India.",
+            "serviceType": "Dedicated AI developer hiring",
+            "description": "Hire the senior AI engineers behind Brynex Labs' AI agent and custom software projects, skilled in LangChain, LangGraph, RAG and LLM integration. Serving the USA, UK, Australia and India.",
             "provider": {
                 "@type": "Organization",
                 "@id": "https://brynex.in/#organization",
@@ -133,7 +125,7 @@ const jsonLd = {
     ]
 };
 
-const h2 = 'text-3xl md:text-4xl font-bold text-foreground tracking-tight';
+const h2 = 'text-[2rem] font-medium leading-[1.1] text-foreground md:text-[2.75rem]';
 
 export default function HireAIDevelopersPage() {
     return (
@@ -143,47 +135,40 @@ export default function HireAIDevelopersPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper animate={false} className="!pt-0">
+            <SectionWrapper className="!pt-0">
                 {/* Hero: pitch on the left, the quotable quick answer on the right */}
                 <div className="mb-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-accent/40 bg-accent/10 text-accent text-sm font-bold">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-                            <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        2-week replacement guarantee
-                    </div>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-foreground mb-6">
                         Hire AI developers in India who ship to production
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
-                        Hire the senior engineers behind our <Link href="/services/ai-agents-automation" className="text-accent hover:underline">Agentic AI &amp; Intelligent Automation</Link> and <Link href="/services/ai-native-software-engineering" className="text-accent hover:underline">AI-Native Software Engineering</Link> services, as a dedicated developer or a small team. Start within 72 hours, from $3,000 a month, with full IP ownership and US and UK time-zone overlap.
+                        Hire the senior engineers behind our <Link href="/services/ai-agents-automation" className="text-accent hover:underline">AI agent development</Link> and <Link href="/services/ai-native-software-engineering" className="text-accent hover:underline">custom software development</Link> services, as a dedicated developer or a small team. Start within 72 hours, from $3,000 a month, with full IP ownership and US and UK time-zone overlap.
                     </p>
                     <div className="flex flex-wrap gap-4">
                         <StartProjectButton source="Hire AI developers hero" label="Get matched with AI developers" />
-                        <Link href="/services/ai-agents-automation" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
+                        <Link href="/services/ai-agents-automation" className="inline-flex items-center px-8 py-4 rounded-button border border-border text-foreground font-bold hover:border-accent transition-colors">
                             Explore AI agent development
                         </Link>
                     </div>
                 
                     </div>
                     <section aria-labelledby="hire-quick-answer" className="lg:col-span-5">
-                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
-                            <h2 id="hire-quick-answer" className="text-sm font-semibold text-accent">Quick answer</h2>
+                        <div className="border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
+                            <h2 id="hire-quick-answer" className="text-sm font-medium text-accent">Quick answer</h2>
                             <p className="mt-3 leading-relaxed text-foreground">
-                                Brynex Labs is an India-based AI and SaaS product studio where you can hire senior AI developers for LangChain, LangGraph, RAG and LLM work. For international teams, a dedicated engineer costs from $3,000 a month ($25–$45 an hour) and can start within 72 hours, with 3–5 hours of daily overlap with US Eastern or UK hours. Indian companies can hire us on fixed-scope projects from ₹49,999 plus GST. Every engagement includes an NDA, full IP assignment and a 2-week replacement guarantee.
+                                Brynex Labs is an AI and software development company in India where you can hire senior AI developers for LangChain, LangGraph, RAG and LLM work. For international teams, a full-time dedicated engineer costs from $3,000 a month and can start within 72 hours, with 3–5 hours of daily overlap with US Eastern or UK hours. Indian companies can hire us on fixed-scope projects from ₹49,999 plus GST. Every engagement includes an NDA, full IP assignment and a 2-week replacement guarantee.
                             </p>
                         </div>
                     </section>
                 </div>
 
                 {/* Trust badges */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10 mb-16">
                     {trustBadges.map((badge) => (
-                        <div key={badge.title} className="p-5 bg-background-card border border-border rounded-xl">
+                        <div key={badge.title} className="border-t border-border pt-5">
                             <div className="font-bold text-foreground mb-1">{badge.title}</div>
-                            <p className="text-foreground-secondary text-sm leading-relaxed">{badge.detail}</p>
+                            <p className="text-foreground-secondary leading-relaxed">{badge.detail}</p>
                         </div>
                     ))}
                 </div>
@@ -193,11 +178,11 @@ export default function HireAIDevelopersPage() {
                     <h2 className={`${h2} mb-10`}>
                         What our AI developers do best
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
                         {skills.map((skill) => (
-                            <div key={skill.title} className="p-6 bg-background-secondary border border-border rounded-xl hover:border-accent/40 transition-colors">
-                                <h3 className="font-bold text-lg text-foreground mb-3">{skill.title}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{skill.description}</p>
+                            <div key={skill.title} className="border-t border-border pt-5">
+                                <h3 className="font-medium text-xl tracking-[-0.02em] text-foreground mb-3">{skill.title}</h3>
+                                <p className="text-foreground-secondary leading-relaxed">{skill.description}</p>
                             </div>
                         ))}
                     </div>
@@ -211,14 +196,14 @@ export default function HireAIDevelopersPage() {
                     <p className="text-foreground-secondary text-lg leading-relaxed max-w-3xl mb-10">
                         Most teams go from first call to an engineer committing code in about a week. Here is what happens, step by step.
                     </p>
-                    <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
                         {hiringSteps.map((step, i) => (
-                            <li key={step.title} className="p-6 bg-background-card border border-border rounded-xl">
-                                <div className="text-accent text-sm font-bold uppercase tracking-[0.15em] mb-2">
+                            <li key={step.title} className="border-t border-border pt-5">
+                                <div className="text-accent text-sm font-bold mb-2">
                                     {i + 1}. {step.when}
                                 </div>
-                                <h3 className="font-bold text-lg text-foreground mb-2">{step.title}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{step.description}</p>
+                                <h3 className="font-medium text-xl tracking-[-0.02em] text-foreground mb-2">{step.title}</h3>
+                                <p className="text-foreground-secondary leading-relaxed">{step.description}</p>
                             </li>
                         ))}
                     </ol>
@@ -232,11 +217,11 @@ export default function HireAIDevelopersPage() {
                     <p className="text-foreground-secondary text-lg leading-relaxed max-w-3xl mb-10">
                         Senior means knowing when not to use a tool. Our engineers pick from a standard kit and explain each choice in writing. They default to the simplest option that meets your accuracy, privacy and cost targets.
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
                         {toolkit.map((group) => (
-                            <div key={group.area} className="p-6 bg-background-secondary border border-border rounded-xl">
-                                <h3 className="font-bold text-lg text-foreground mb-2">{group.area}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{group.items}</p>
+                            <div key={group.area} className="border-t border-border pt-5">
+                                <h3 className="font-medium text-xl tracking-[-0.02em] text-foreground mb-2">{group.area}</h3>
+                                <p className="text-foreground-secondary leading-relaxed">{group.items}</p>
                             </div>
                         ))}
                     </div>
@@ -247,11 +232,11 @@ export default function HireAIDevelopersPage() {
                     <h2 className={`${h2} mb-10`}>
                         Three ways to work with us
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
                         {engagementModels.map((model) => (
-                            <div key={model.title} className="p-8 bg-background-card border border-border rounded-2xl flex flex-col">
-                                <h3 className="font-bold text-xl text-foreground mb-3">{model.title}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed mb-6 flex-1">{model.description}</p>
+                            <div key={model.title} className="flex flex-col border-t border-border pt-5">
+                                <h3 className="font-medium text-xl text-foreground mb-3">{model.title}</h3>
+                                <p className="text-foreground-secondary leading-relaxed mb-6 flex-1">{model.description}</p>
                                 <span className="text-accent font-bold">{model.detail}</span>
                             </div>
                         ))}
@@ -299,18 +284,23 @@ export default function HireAIDevelopersPage() {
                         How much does it cost to hire an AI developer from India?
                     </h2>
                     <p className="text-foreground-secondary leading-relaxed mb-6">
-                        For international teams, a senior Brynex AI developer costs <strong className="text-foreground">$25–$45 per hour</strong>, or <strong className="text-foreground">from $3,000 per month</strong> for a dedicated engineer working only on your product. We quote in USD because this engagement is built for US, UK and other international teams.
+                        For international teams, a senior Brynex AI developer costs <strong className="text-foreground">from $3,000 per month</strong> full-time, working only on your product. Part-time or short work is <strong className="text-foreground">$25–$45 per hour</strong>, so the monthly plan costs less per hour. We quote in USD because this engagement is built for US, UK and other international teams.
+                    </p>
+                    <p className="text-foreground-secondary leading-relaxed mb-6">
+                        Comparing options? See the full{' '}
+                        <Link href="/blog/hire-ai-developers-india-cost" className="text-accent underline underline-offset-4">cost to hire AI developers in India</Link>, with salaries by city, and our guide to{' '}
+                        <Link href="/blog/outsourcing-ai-development-to-india" className="text-accent underline underline-offset-4">outsourcing AI development to India</Link>.
                     </p>
                     </div>
                     <div className="lg:col-span-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div className="p-6 bg-background-card border border-accent/40 rounded-xl">
-                            <div className="text-xs font-bold uppercase tracking-[0.15em] text-accent mb-2">For international teams</div>
-                            <div className="text-2xl font-bold text-foreground mb-1">$25–$45/hr</div>
-                            <p className="text-foreground-secondary text-sm">Dedicated engineer from $3,000/month. The rate depends on seniority, hours and the AI depth your work needs.</p>
+                            <div className="text-xs font-bold text-accent mb-2">For international teams</div>
+                            <div className="text-2xl font-bold text-foreground mb-1">From $3,000/month</div>
+                            <p className="text-foreground-secondary text-sm">One full-time engineer. Part-time or short work is $25–$45 an hour. The rate depends on seniority and the AI depth your work needs.</p>
                         </div>
-                        <div className="p-6 bg-background-card border border-border rounded-xl">
-                            <div className="text-xs font-bold uppercase tracking-[0.15em] text-foreground-secondary mb-2">For Indian companies</div>
+                        <div className="border-t border-border pt-5">
+                            <div className="text-xs font-bold text-foreground-secondary mb-2">For Indian companies</div>
                             <div className="text-2xl font-bold text-foreground mb-1">From ₹49,999</div>
                             <p className="text-foreground-secondary text-sm">INR fixed-scope projects, milestone billed, GST extra. See every price on our <Link href="/pricing" className="text-accent hover:underline">pricing page</Link>.</p>
                         </div>
@@ -352,6 +342,7 @@ export default function HireAIDevelopersPage() {
                         <li><strong className="text-foreground">Your accounts, your controls.</strong> Engineers work through accounts you own, with least-privilege access and secrets kept in your vault. Access is revoked the day an engagement ends.</li>
                         <li><strong className="text-foreground">Data stays where you put it.</strong> Your data stays in your cloud, is never used to train public models, and can be processed by self-hosted models when privacy requires it. We sign data processing terms where you need them.</li>
                     </ul>
+                    <p className="mt-6"><Link href="/security-and-contracts" className="font-semibold text-accent hover:underline">Read our full contracts and security page</Link></p>
                 </div>
                 </div>
 
@@ -360,12 +351,12 @@ export default function HireAIDevelopersPage() {
                     <h2 className={`${h2} mb-6`}>
                         Why companies in the USA &amp; Europe hire through Brynex Labs
                     </h2>
-                    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 text-foreground-secondary leading-relaxed [&>li]:rounded-2xl [&>li]:border [&>li]:border-border [&>li]:bg-background-card [&>li]:p-6">
+                    <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 text-foreground-secondary leading-relaxed [&>li]:border-t [&>li]:border-border [&>li]:pt-5">
                         <li><strong className="text-foreground">Senior engineers only:</strong> 4+ years of average experience; the people you interview are the people who write your code.</li>
-                        <li><strong className="text-foreground">Production AI experience:</strong> our developers have shipped real agents, RAG systems and LLM features, not just demos. See our <Link href="/case-studies" className="text-accent hover:underline">case studies</Link>.</li>
+                        <li><strong className="text-foreground">Production AI experience:</strong> our developers have shipped real agents, RAG systems and LLM features. See our <Link href="/case-studies" className="text-accent hover:underline">case studies</Link>.</li>
                         <li><strong className="text-foreground">We run our own product:</strong> we build and operate <Link href="/products/clinizy-care" className="text-accent hover:underline">Clinizy Care</Link>, a multi-tenant SaaS, so our engineers know what production means after launch day.</li>
-                        <li><strong className="text-foreground">Clear, published rates:</strong> $25–$45 an hour or from $3,000 a month, with India-based delivery and the contracts and communication international teams expect.</li>
-                        <li><strong className="text-foreground">Zero middlemen:</strong> direct access to your engineers with a senior point of contact, following our <Link href="/how-we-work" className="text-accent hover:underline">transparent delivery process</Link>.</li>
+                        <li><strong className="text-foreground">Clear, published rates:</strong> from $3,000 a month full-time, or $25–$45 an hour for part-time work, with India-based delivery and the contracts and communication international teams expect.</li>
+                        <li><strong className="text-foreground">No middlemen:</strong> direct access to your engineers with a senior point of contact, following our <Link href="/how-we-work" className="text-accent hover:underline">transparent delivery process</Link>.</li>
                     </ul>
                 </div>
 
@@ -374,25 +365,18 @@ export default function HireAIDevelopersPage() {
                     <h2 className={`${h2} mb-10`}>
                         Hiring AI developers: FAQs
                     </h2>
-                    <div className="grid gap-5 lg:grid-cols-2">
-                        {faqs.map((faq) => (
-                            <div key={faq.q} className="p-6 bg-background-secondary border border-border rounded-xl">
-                                <h3 className="font-bold text-lg text-foreground mb-2">{faq.q}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{faq.a}</p>
-                            </div>
-                        ))}
-                    </div>
+                    <FaqList faqs={faqs} />
                 </div>
 
                 {/* Final CTA */}
-                <div className="text-center py-12 px-6 bg-background-card border border-border rounded-[2rem]">
+                <div className="night dark rounded-2xl px-6 py-14 sm:px-12 md:py-20">
                     <h2 className={`${h2} mb-4`}>
                         Ready to hire your AI developer?
                     </h2>
-                    <p className="text-foreground-secondary text-lg max-w-2xl mx-auto mb-8">
+                    <p className="text-foreground-secondary text-lg max-w-2xl mb-8">
                         Tell us what you&apos;re building. We&apos;ll share matched senior profiles within 48 hours, with no commitment. Every hire is covered by our 2-week replacement guarantee.
                     </p>
-                    <div className="flex justify-center">
+                    <div className="flex ">
                         <StartProjectButton source="Hire AI developers footer" label="Book a free consultation" />
                     </div>
                 </div>

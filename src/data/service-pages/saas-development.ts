@@ -2,7 +2,7 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'saas-development',
-    title: 'SaaS development in India, by a team that runs its own SaaS',
+    title: 'SaaS development company in India that runs its own SaaS',
     shortTitle: 'SaaS Development',
     badge: 'SaaS Application Development Services',
     description:
@@ -10,9 +10,9 @@ const service: ServiceDetail = {
     cardDescription:
         'Multi-tenant B2B SaaS with Razorpay or Stripe billing and GST invoices, from the team that runs Clinizy Care. From ₹2,49,999.',
     seo: {
-        title: 'SaaS Development Company India | Makers of Clinizy Care',
+        title: 'SaaS Development Company in India | Makers of Clinizy Care',
         metaDescription:
-            'SaaS development company in India building multi-tenant B2B SaaS for India, US & UK. MVPs from ₹99,999, platforms from ₹2,49,999. We run our own SaaS.',
+            'SaaS development company in India building multi-tenant B2B SaaS. MVPs from ₹99,999, platforms from ₹2,49,999, fixed scope. We run our own SaaS, Clinizy Care.',
     },
     hook:
         'Plenty of agencies have built a SaaS; few have to keep one running. We run Clinizy Care, a multi-tenant SaaS for Indian clinics, and bring that playbook to your B2B product.',
@@ -36,9 +36,9 @@ const service: ServiceDetail = {
     solutions: [
         'Tenancy that fits your pricing: shared tables with a fail-closed guard, per-tenant schemas or dedicated enterprise databases',
         'Razorpay billing for Indian customers, Stripe for international: GST-correct invoices, trials, upgrades, failed-payment retries',
-        'Self-serve onboarding: sign-up, workspace creation, invites and roles without an engineer in the loop',
         "Background queues for heavy work (imports, PDFs, WhatsApp, email), so one tenant's job never blocks another tenant's screen",
         'Audit logs, role-based access and SSO-ready auth, so you can answer enterprise security reviews',
+        'Self-serve onboarding: sign-up, workspace creation, invites and roles without an engineer in the loop',
         'AI features designed in from the start, with per-tenant usage limits and cost tracking',
     ],
     subServices: {
@@ -160,7 +160,7 @@ const service: ServiceDetail = {
     pricing: {
         heading: 'SaaS development cost in India',
         subheading:
-            'Fixed-scope, milestone-billed pricing. You know the full investment before we write code. Prices exclude 18% GST; hosting and third-party fees are billed at cost.',
+            'Fixed-scope, milestone-billed pricing. You know the full investment before we write code. These are our India prices, plus 18% GST. Outside India you get one fixed quote in USD. Hosting and third-party fees are billed at cost.',
         tiers: [
             {
                 name: 'Launch MVP',
@@ -223,7 +223,7 @@ const service: ServiceDetail = {
             {
                 title: 'We run a multi-tenant SaaS in production',
                 description:
-                    "In Clinizy Care, 70 of 98 data models are tenant-scoped by default. A 23-case integration suite on a real database proves one clinic can't read another clinic's data.",
+                    "In Clinizy Care, 138 of 171 data models were tenant-scoped by default in November 2026. A 20-case integration suite on a real database proves one clinic can't read another clinic's data.",
             },
             {
                 title: 'Indian billing, done properly',
@@ -301,7 +301,7 @@ const service: ServiceDetail = {
         {
             question: "How do you keep one customer's data away from another's?",
             answer:
-                "By making isolation the default in code and proving it with tests. In Clinizy Care, a data-layer plugin adds the tenant filter to every read, write, count and aggregation, and fails closed when no tenant is set. A 23-case integration suite runs against a real database to prove one tenant can't touch another's data. Client builds get the same pattern.",
+                "By making isolation the default in code and proving it with tests. In Clinizy Care, a data-layer plugin adds the tenant filter to every read, write, count and aggregation, and fails closed when no tenant is set. A 20-case integration suite runs against a real database to prove one tenant can't touch another's data. Client builds get the same pattern.",
         },
         {
             question: 'Which tech stack do you use for SaaS development?',

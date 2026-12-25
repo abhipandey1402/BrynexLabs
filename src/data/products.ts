@@ -48,8 +48,8 @@ export const CLINIZY = {
     /** Card copy (brief-approved). Price matches clinizy.in/pricing: from ₹1,499/mo, excl. GST (Clinic ₹1,499, Nursing Home ₹4,999, Hospital ₹9,999 founding prices). */
     summary:
         "Hospital software for Bharat's clinics: OPD queue, GST billing, e-prescriptions, pharmacy, IPD, lab and WhatsApp, in English & Hindi. Plans from ₹1,499/month + GST.",
-    /** Proof chips. 11 modules + 24 automations: clinizy.in/features, /automations. Languages: clinizy.in/about. */
-    proofChips: ['11 modules', '24 automations', 'English, Hindi & Hinglish'],
+    /** Proof chips. 21 modules + 28 automations: clinizy.in/features, /automations (checked 25 Dec 2026; 17 automations on the Clinic plan, 28 on the others). Languages: clinizy.in/about. */
+    proofChips: ['21 modules', '28 automations', 'English, Hindi & Hinglish'],
     /** Brand colour — used only inside Clinizy's own card/sections. clinizy.in theme-color. */
     brandGreen: '#1A6B3C',
     /** Official brand-kit logos: dark text for light surfaces, white text for dark surfaces. */
@@ -84,19 +84,29 @@ export const CLINIZY = {
         about: `${CLINIZY_ORIGIN}/about`,
         changelog: `${CLINIZY_ORIGIN}/changelog`,
     },
-    /** The 11 modules, in clinizy.in's own order (/features ItemList). */
+    /** The 21 modules, in clinizy.in's own order (/features ItemList). */
     modules: [
-        'OPD Queue Management',
+        'OPD Management',
         'GST Billing',
         'Pharmacy & Inventory',
+        'Medicine Labels',
         'IPD & Bed Management',
         'Digital Prescriptions',
         'Lab & Diagnostics',
         'Appointment Scheduling',
         'Patient Records',
         'Reports & Analytics',
+        'Clinic Accounting & GST Returns',
         'SayRx Voice Prescriptions',
         'WhatsApp for Clinics',
+        'Multi-Branch Management',
+        'Insurance & TPA Claims',
+        'Digital Consent Forms',
+        'Emergency Department & MLC',
+        'Operation Theatre Management',
+        'NABH Quality Management',
+        'Radiology & Imaging',
+        'Staff Attendance & Payroll',
     ],
     /**
      * SayRx — AI voice prescriptions, a separate per-doctor add-on to Clinizy Care.
@@ -245,7 +255,7 @@ export const AI_FEATURES: AIFeature[] = [
     },
 ];
 
-/** Live today: a few of the 24 Autopilot automations, shown beside the AI roadmap. */
+/** Live today: a few of the 28 Autopilot automations, shown beside the AI roadmap. */
 export const AUTOPILOT_LIVE = ['Follow-up recalls', 'Refill reminders', 'Critical-result alerts', 'Near-expiry alerts'];
 
 /** "Shipped for ourselves first" — each service we sell, mapped to where it runs in Clinizy Care. */
@@ -261,12 +271,12 @@ export const SHIPPED_FOR_OURSELVES: ShippedProof[] = [
         service: 'SaaS engineering',
         serviceHref: '/services/ai-native-software-engineering',
         proof: 'A multi-tenant HMS',
-        detail: 'Eleven modules on one patient record, with every clinic’s data scoped by a fail-closed tenant guard on every query.',
+        detail: 'Twenty-one modules on one patient record, with every clinic’s data scoped by a fail-closed tenant guard on every query.',
     },
     {
         service: 'Automation',
         serviceHref: '/services/ai-agents-automation',
-        proof: '24 built-in automations',
+        proof: '28 built-in automations',
         detail: 'Recalls, WhatsApp reminders, dues follow-ups and clinical-safety alerts that run on their own, around the clock.',
     },
     {

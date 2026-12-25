@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
     title: 'AI, SaaS & Software Engineering Blog | Brynex Labs',
     description: 'Practical guides on AI agent development, SaaS architecture, cloud engineering and software costs, written by the senior engineers at Brynex Labs.',
-    alternates: { canonical: '/blog' },
+    alternates: { canonical: '/blog', types: { 'application/rss+xml': '/feed.xml' } },
     openGraph: {
         ...DEFAULT_OG,
         title: 'AI, SaaS & Software Engineering Blog | Brynex Labs',
@@ -31,6 +31,10 @@ export const metadata: Metadata = {
 
 export default async function BlogIndex() {
     const allPosts = await getAllPosts();
+
+    // Only the card fields cross to the browser: passing whole posts shipped every
+    // article body (~900 KB) with this page.
+    const cards = allPosts.map(({ slug, title, excerpt, category, readTime, date }) => ({ slug, title, excerpt, category, readTime, date }));
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -70,18 +74,18 @@ export default async function BlogIndex() {
     return (
         <div className="relative isolate">
         <TopGlow />
-        <SectionWrapper animate={false} className="!pt-24 md:!pt-28 pb-24">
+        <SectionWrapper className="!pt-24 md:!pt-28 pb-24">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-            <div className="text-center mb-16">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight mb-6 mt-6">
+            <div className="mb-10 max-w-3xl">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-foreground mb-6 mt-6">
                     AI &amp; software engineering guides
                 </h1>
-                <p className="text-lg md:text-xl text-foreground-secondary max-w-2xl mx-auto">
-                    Practical, sourced guides on AI agents, RAG, SaaS architecture, MVPs and what it all costs, written by the engineers who build it.
+                <p className="text-lg md:text-xl text-foreground-secondary max-w-2xl">
+                    What AI agents, RAG, SaaS and MVPs involve and what they cost, written by the people who build them, with sources.
                 </p>
             </div>
 
-            <BlogIndexClient posts={allPosts} />
+            <BlogIndexClient posts={cards} />
         </SectionWrapper>
         </div>
     );

@@ -26,6 +26,7 @@ const AI_CRAWLERS = [
   'meta-externalagent', // Meta AI
   'CCBot', // Common Crawl (feeds many LLMs)
   'MistralAI-User', // Le Chat live browsing
+  'meta-externalfetcher', // Meta AI live browsing
 ];
 
 export default function robots(): MetadataRoute.Robots {

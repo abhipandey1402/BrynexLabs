@@ -1,3 +1,5 @@
+import FaqList from '@/components/FaqList';
+import { PRICING_FAQS } from '@/data/page-faqs';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import SectionWrapper from '@/components/SectionWrapper';
@@ -11,7 +13,7 @@ const TITLE = 'Software & AI development pricing in India | Brynex Labs';
 const DESCRIPTION =
     'Software and AI development pricing in India: AI agent pilots from ₹49,999, MVPs from ₹99,999, SaaS from ₹2,49,999, engineers from $3,000/month. Fixed scope.';
 const PATH = '/pricing';
-const UPDATED = '2026-11-24';
+const UPDATED = '2026-12-25';
 
 export const metadata: Metadata = {
     title: TITLE,
@@ -22,36 +24,7 @@ export const metadata: Metadata = {
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const faqs = [
-    {
-        q: 'How much does it cost to build an AI agent in India?',
-        a: 'An AI agent pilot at Brynex Labs starts at ₹49,999 and automates one workflow in 2–4 weeks. A production agent system with integrations, orchestration and monitoring starts at ₹1,49,999. Model and hosting costs are billed separately, at cost.',
-    },
-    {
-        q: 'How much does MVP development cost in India?',
-        a: 'A production-ready MVP starts at ₹99,999 and usually takes 6–10 weeks. A multi-tenant SaaS platform with subscription billing starts at ₹2,49,999. Your final price depends on features, integrations and platforms, and we quote it up front.',
-    },
-    {
-        q: 'Are your prices fixed or hourly?',
-        a: 'Our prices are fixed, not hourly. Every project has a fixed scope and a fixed price, billed by milestone, so you know the full cost before work starts. After a free scoping call we send a written scope, timeline and price, usually within 48–72 hours. Only dedicated-engineer engagements are billed monthly.',
-    },
-    {
-        q: 'Do prices include GST?',
-        a: 'No. Our INR prices exclude GST. We add GST at 18% to every INR invoice and issue a proper GST invoice. International clients are invoiced without Indian GST. Third-party running costs, such as LLM API usage and cloud hosting, are also outside the quoted price.',
-    },
-    {
-        q: 'Can international clients pay in USD?',
-        a: 'Yes. INR is our reference price list, and we can invoice international clients in USD at the prevailing rate, without Indian GST. Dedicated AI engineers for international teams start at $3,000 per month. Projects stay fixed scope and fixed price, billed by milestone.',
-    },
-    {
-        q: 'What is not included in the price?',
-        a: 'Third-party running costs are not included: LLM API usage, cloud hosting, paid APIs and app-store fees. We estimate these during scoping. You pay the providers directly, or we pass them on at cost, so there is no hidden markup.',
-    },
-    {
-        q: 'Who owns the code?',
-        a: 'You do. Every engagement includes full transfer of the code and intellectual property, so you own 100% of what we build for you. We also sign an NDA on request before you share anything with us. The price you are quoted already includes this transfer.',
-    },
-];
+const faqs = PRICING_FAQS;
 
 const jsonLd = {
     '@context': 'https://schema.org',
@@ -104,7 +77,7 @@ export default function PricingPage() {
 
                     <div className="mt-6 grid items-start gap-12 md:mt-8 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
-                            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                            <h1 className="text-4xl font-medium leading-[1.05] text-foreground md:text-5xl lg:text-[3.6rem]">
                                 Software and AI development pricing in India
                             </h1>
                             {/* Answer-first, written to be quoted as-is by search and AI assistants. */}
@@ -135,8 +108,8 @@ export default function PricingPage() {
                         </div>
 
                         <section aria-labelledby="price-glance" className="lg:col-span-5">
-                            <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
-                                <h2 id="price-glance" className="text-sm font-semibold text-accent">Price list at a glance</h2>
+                            <div className="border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
+                                <h2 id="price-glance" className="text-sm font-medium text-accent">Price list for India, at a glance</h2>
                                 <dl className="mt-4 divide-y divide-border">
                                     {PRICE_PACKAGES.map((p) => (
                                         <div key={p.id} className="flex items-baseline justify-between gap-4 py-3">
@@ -160,13 +133,13 @@ export default function PricingPage() {
             </section>
 
             <SectionWrapper ariaLabel="Packages">
-                <h2 className="mb-8 text-3xl font-bold tracking-tight text-foreground md:text-4xl">Packages and starting prices</h2>
-                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <h2 className="mb-8 text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Packages and starting prices</h2>
+                <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                     {PRICE_PACKAGES.map((p) => (
-                        <article key={p.id} className="flex flex-col rounded-2xl border border-border bg-background-card p-7">
-                            <p className="text-xs font-bold uppercase tracking-widest text-foreground-muted">{p.service}</p>
-                            <h3 className="mt-2 text-xl font-bold text-foreground">{p.name}</h3>
-                            <p className="mt-4 text-3xl font-black tracking-tight text-foreground">
+                        <article key={p.id} className="flex flex-col border-t border-border pt-5">
+                            <p className="text-xs font-bold text-foreground-muted">{p.service}</p>
+                            <h3 className="mt-2 text-xl font-medium text-foreground">{p.name}</h3>
+                            <p className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
                                 {p.from && <span className="mr-1 text-sm font-semibold text-foreground-muted">from</span>}
                                 {p.price}
                                 <span className="ml-1 text-sm font-semibold text-foreground-muted">/{p.unit}</span>
@@ -182,17 +155,47 @@ export default function PricingPage() {
                                 ))}
                             </ul>
                             <Link href={p.serviceHref} className="mt-6 text-sm font-semibold text-accent hover:underline">
-                                See {p.service} details &rarr;
+                                See {p.service} details
                             </Link>
                         </article>
                     ))}
                 </div>
             </SectionWrapper>
 
+            <SectionWrapper ariaLabel="Clients outside India">
+                <div className="grid gap-8 rounded-2xl bg-background-secondary p-7 sm:p-10 lg:grid-cols-12 lg:gap-14">
+                    <div className="lg:col-span-5">
+                        <h2 className="text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">Outside India? You get a quote in USD</h2>
+                        <p className="mt-4 leading-relaxed text-foreground-secondary">
+                            The list above is in rupees, for clients in India. International projects are scoped and priced one by one.
+                        </p>
+                        <div className="mt-6">
+                            <StartProjectButton source="Pricing International" label="Get a USD quote" size="md" />
+                        </div>
+                    </div>
+                    <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-7">
+                        {[
+                            { t: 'Projects', d: 'One fixed price in USD, in writing, within 72 hours of a free scoping call.' },
+                            { t: 'Dedicated engineer', d: 'From $3,000 a month, full-time on your product.' },
+                            { t: 'Tax', d: 'No Indian GST on invoices to clients outside India.' },
+                            { t: 'Hours', d: '3–5 hours of live overlap with US Eastern or UK working hours.' },
+                        ].map((i) => (
+                            <div key={i.t}>
+                                <dt className="font-semibold text-foreground">{i.t}</dt>
+                                <dd className="mt-1 leading-relaxed text-foreground-secondary">{i.d}</dd>
+                            </div>
+                        ))}
+                        <div className="sm:col-span-2">
+                            <Link href="/security-and-contracts" className="font-semibold text-accent hover:underline">Contracts, IP and security for overseas clients</Link>
+                        </div>
+                    </dl>
+                </div>
+            </SectionWrapper>
+
             <SectionWrapper ariaLabel="What drives the price">
                 <div className="grid gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-4">
-                        <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">What moves the price</h2>
+                        <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">What moves the price</h2>
                         <p className="mt-4 text-foreground-secondary leading-relaxed">
                             Two projects with the same name can differ 5&times; in cost. These six factors explain almost all of it. We walk
                             through each one on the scoping call.
@@ -220,7 +223,7 @@ export default function PricingPage() {
             </SectionWrapper>
 
             <SectionWrapper ariaLabel="How billing works">
-                <h2 className="mb-8 text-3xl font-bold tracking-tight text-foreground md:text-4xl">How billing works</h2>
+                <h2 className="mb-8 text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">How billing works</h2>
                 <ol className="grid gap-5 md:grid-cols-4">
                     {[
                         { t: 'Free scoping call', d: '30 minutes with the engineer who would build it. We map the workflow, data and risks.' },
@@ -228,10 +231,10 @@ export default function PricingPage() {
                         { t: 'Milestone billing', d: 'You pay per delivered milestone, typically an advance and then on each demo.' },
                         { t: 'Launch and support', d: '30–90 days of post-launch support included, then an optional retainer.' },
                     ].map((s, i) => (
-                        <li key={s.t} className="rounded-2xl border border-border bg-background-card p-6">
+                        <li key={s.t} className="border-t border-border pt-5">
                             <span className="text-sm font-bold text-accent">Step {i + 1}</span>
-                            <h3 className="mt-2 text-lg font-bold text-foreground">{s.t}</h3>
-                            <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">{s.d}</p>
+                            <h3 className="mt-2 text-xl tracking-[-0.02em] font-medium text-foreground">{s.t}</h3>
+                            <p className="mt-2 leading-relaxed text-foreground-secondary">{s.d}</p>
                         </li>
                     ))}
                 </ol>
@@ -243,24 +246,17 @@ export default function PricingPage() {
             </SectionWrapper>
 
             <SectionWrapper ariaLabel="Pricing FAQs">
-                <h2 className="mb-8 text-3xl font-bold tracking-tight text-foreground md:text-4xl">Pricing FAQs</h2>
-                <div className="grid gap-4 md:grid-cols-2">
-                    {faqs.map((f) => (
-                        <div key={f.q} className="rounded-xl border border-border bg-background-secondary p-6">
-                            <h3 className="text-lg font-bold text-foreground">{f.q}</h3>
-                            <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">{f.a}</p>
-                        </div>
-                    ))}
-                </div>
+                <h2 className="mb-8 text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Pricing FAQs</h2>
+                <FaqList faqs={faqs} />
             </SectionWrapper>
 
             <SectionWrapper ariaLabel="Get a quote">
-                <div className="rounded-[2rem] border border-border bg-background-card px-6 py-12 text-center">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Get a fixed quote for your project</h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-lg text-foreground-secondary">
-                        Tell us what you are building. A senior engineer replies within 2 hours (every day, 8 am–11 pm IST) with a ballpark. A fixed quote follows a short call.
+                <div className="night dark rounded-2xl px-6 py-14 sm:px-12 md:py-20">
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Get a fixed quote for your project</h2>
+                    <p className="mt-4 max-w-2xl text-lg text-foreground-secondary">
+                        Tell us what you are building. A senior engineer replies within 2 hours (every day, 8 am–11 pm IST) with a rough price. A fixed quote follows a short call.
                     </p>
-                    <div className="mt-8 flex justify-center">
+                    <div className="mt-8 flex ">
                         <StartProjectButton source="Pricing Footer" label="Get my free estimate" />
                     </div>
                 </div>

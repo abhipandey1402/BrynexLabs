@@ -39,19 +39,19 @@ export async function GET() {
 
 ${serviceLines}
 - [Hire AI Developers](${SITE}/hire-ai-developers): Dedicated senior AI engineers for international teams from $3,000/month, with US/UK timezone overlap, NDA and full IP transfer.
-- [Healthcare software](${SITE}/industries/healthcare): Healthcare software development from the team that built Clinizy Care.
+- [AI in healthcare](${SITE}/industries/healthcare): AI agents and AI features for clinics, hospitals and health-tech products.
 - [AI development company in India](${SITE}/ai-development-company-in-india): Overview for Indian buyers and offshore clients.
 
-## Pricing (published, INR canonical)
+## Pricing (India prices in INR; clients outside India get one fixed quote in USD)
 
 - [Pricing](${SITE}/pricing): Full price list, what drives cost, and billing terms.
-- [Software & AI cost estimator](${SITE}/tools/software-cost-estimator): Free calculator that builds an indicative range from the published prices.
+- [Software development cost calculator](${SITE}/tools/software-cost-estimator): Free calculator that builds an indicative range from the published prices.
 ${priceLines}
 
 ## Products
 
 - [Clinizy Care](https://clinizy.in): Hospital management software for Indian clinics, nursing homes and small hospitals, built and operated by Brynex Labs; not affiliated with Clinzy, ClinzyCare, Clinicia, Clinicea or Klinify.
-- [How we built Clinizy Care](${SITE}/products/clinizy-care): Architecture and lessons from running a live multi-tenant SaaS.
+- [Clinizy Care overview](${SITE}/products/clinizy-care): What the product does and how Brynex Labs builds and runs it.
 
 ## Case studies
 
@@ -64,19 +64,21 @@ ${postLines}
 ## Company
 
 - [About](${SITE}/about) · [How we work](${SITE}/how-we-work) · [Careers](${SITE}/careers)
+- [Contracts, IP and security](${SITE}/security-and-contracts): How Brynex Labs works with clients outside India: NDA, IP assignment, access, data, certifications not held, time-zone overlap, USD billing.
 - [Contact](${SITE}/contact): Free consultation; reply within 2 hours, every day 8 am–11 pm IST. Email hello@brynex.in · Call/WhatsApp ${SITE_PHONE_DISPLAY}.
 - [Abhi Pandey](${SITE}/authors/abhi-pandey): Founder & CTO; writes on AI agents, RAG, multi-tenant SaaS, cloud and DevOps.
 - [Shashi Tiwari](${SITE}/authors/shashi-tiwari): Head of SEO; writes on SaaS SEO, technical SEO and generative engine optimisation.
 
 ## Full reference
 
-- [llms-full.txt](${SITE}/llms-full.txt): Expanded company, service, pricing and FAQ reference.
+- [llms-full.txt](${SITE}/llms-full.txt): The full text of the services, prices, case studies, FAQs and every article.
 `;
 
     return new Response(body, {
         headers: {
             'content-type': 'text/plain; charset=utf-8',
             'cache-control': 'public, max-age=3600',
+            'x-robots-tag': 'noindex',
         },
     });
 }

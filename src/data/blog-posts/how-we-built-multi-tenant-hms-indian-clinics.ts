@@ -15,7 +15,7 @@ const post: BlogPost = {
     relatedServices: ['saas-development', 'healthcare-software-development'],
     techTags: ['Multi-tenancy', 'MongoDB', 'Mongoose', 'Node.js', 'AsyncLocalStorage', 'AWS', 'DPDP Act'],
     publishedAt: '2026-09-30T09:30:00.000Z',
-    updatedAt: '2026-11-24T06:30:00.000Z',
+    updatedAt: '2026-12-25T06:30:00.000Z',
     status: 'published',
     content: `<p>Clinizy Care, the multi-tenant hospital management system we build and run for Indian clinics, keeps every clinic in one shared MongoDB database. Every tenant-owned document carries a <code>tenantId</code>. A Mongoose plugin adds the tenant filter to every read, write, count and aggregation, and with no tenant in context it fails closed. Here is why we chose that model, how the guard works, how we test it and what broke.</p>
 
@@ -28,16 +28,10 @@ const post: BlogPost = {
 <li><strong>Plan for what shared costs you:</strong> single-clinic restore, noisy neighbours and a shared blast radius. Decide your answer before a clinic asks.</li>
 </ul>
 
-<h2>Key terms</h2>
-<p><strong>A tenant</strong> is one customer organisation in a shared software system, here a clinic. Its data must stay invisible to every other customer, even though all of them run on the same application and database.</p>
-<p><strong>Fail closed</strong> means a safety check that blocks the operation when it lacks the information it needs, such as which tenant a request belongs to, instead of letting it run unfiltered.</p>
-<p><strong>A noisy neighbour</strong> is a tenant whose heavy usage, such as a large import or report, eats shared database or server capacity and slows the system for other tenants.</p>
-<p><strong>The oplog</strong> is MongoDB's operations log, a record of every write on a replica set that secondary nodes use to stay in sync. On a shared cluster it contains every tenant's changes.</p>
-
 <h2>What is a multi-tenant hospital management system?</h2>
-<p>Every clinic is a tenant. It runs on the same application and infrastructure as every other clinic, but it must only ever see its own patients, visits, bills and prescriptions. That boundary has a lot of surface to hold.</p>
-<p><a href="https://clinizy.in/features">The 11 modules of Clinizy Care</a> all read and write one shared patient record. They cover the OPD queue, GST billing, pharmacy, IPD and beds, prescriptions, lab, appointments, patient records, reports, SayRx voice prescriptions, and WhatsApp. Reception, the doctor, the pharmacy, the lab and the ward work on the same data, inside the same tenant line.</p>
-<p>The customers shaped the architecture as much as the data did. Clinizy Care serves solo doctors, polyclinics, nursing homes and hospitals up to about 50 beds. It runs in the browser with nothing to install, in English, Hindi and Hinglish. Many small tenants, a low price and zero installation decided the tenancy model.</p>
+<p><strong>A multi-tenant hospital management system</strong> is one application and one set of infrastructure that serves many clinics at once. Every clinic is a tenant. It runs beside every other clinic, but it must only ever see its own patients, visits, bills and prescriptions. That boundary has a lot of surface to hold.</p>
+<p><a href="https://clinizy.in/features">The 21 modules of Clinizy Care</a> all read and write one shared patient record. They cover the OPD queue, GST billing, pharmacy, IPD and beds, prescriptions, lab, appointments, patient records, reports, SayRx voice prescriptions, and WhatsApp. Reception, the doctor, the pharmacy, the lab and the ward work on the same data, inside the same tenant line.</p>
+<p>The customers shaped the architecture as much as the data did. Clinizy Care serves solo doctors, polyclinics, nursing homes and hospitals up to about 50 beds. It runs in the browser with nothing to install, in English, Hindi and Hinglish. Many small tenants, a low price and zero installation decided the tenancy model. If you are choosing software for a clinic and not building it, start with our <a href="/blog/clinic-management-software-india">clinic management software buyer's guide</a>.</p>
 <figure><img src="/blog-assets/how-we-built-multi-tenant-hms-indian-clinics/multi-tenant-hms-architecture.svg" alt="Architecture of a multi-tenant hospital management system: tenant context per request, a Mongoose tenant guard and one shared MongoDB" width="1200" height="740"><figcaption>How a request in Clinizy Care stays inside one clinic: auth, tenant context, modules, the fail-closed tenant guard, shared MongoDB and the side-effect queues. Source: Clinizy Care codebase, November 2026.</figcaption></figure>
 
 <h2>Database per tenant vs shared database: which did we choose and why?</h2>
@@ -113,7 +107,7 @@ const injectTenantFilter = (query) =&gt; {
 <h2>How does a shared-database HMS fit India's DPDP rules?</h2>
 <p>In most clinic software, the clinic is the Data Fiduciary for patient data and the software vendor is its Data Processor. <a href="https://clinizy.in/privacy">Clinizy Care's privacy policy</a> sets out that split. The fiduciary stays responsible for processing done on its behalf, so the vendor's job is to ship the controls and make evidence easy to produce. Our <a href="/blog/dpdp-act-health-tech-builders">DPDP Act guide for healthcare builders</a> maps each duty to a control.</p>
 <p>Three of those controls come straight from the tenancy design. All data sits on AWS in the Mumbai region (ap-south-1). The tenant guard makes "whose data was affected?" a query, not a forensic project. And the append-only audit trail records every create, update and delete through a field allowlist, so patient health data stays out of the log itself. The same rule applies to observability: tag logs and metrics with the tenant, never with patient fields.</p>
-<p>For wider context, India's public health stack is growing fast. A <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc202676912801.pdf">PIB backgrounder on the Ayushman Bharat Digital Mission</a> reports over 104 crore health records linked to over 93 crore ABHA accounts (as of 18 June 2026). Clinizy Care is not ABDM-integrated: ABHA linking is built but not yet certified, so nothing in the tenant model depends on it today.</p>
+<p>For wider context, India's public health stack is growing fast. A <a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc202676912801.pdf">PIB backgrounder on the Ayushman Bharat Digital Mission</a> dated 6 July 2026 reports over 104 crore health records linked to over 93 crore ABHA accounts. Clinizy Care is not ABDM-integrated: ABHA linking is built but not yet certified, so nothing in the tenant model depends on it today.</p>
 
 <h2>What broke along the way?</h2>
 <h3>The first guard only covered reads</h3>
@@ -123,11 +117,11 @@ const injectTenantFilter = (query) =&gt; {
 <h3>One crashed job is every clinic's outage</h3>
 <p>Since Node.js 15, an unhandled promise rejection crashes the process by default. One inside a scheduled job could take down the API. In a single-tenant app, that is one customer's bad afternoon; in a multi-tenant system, it is every clinic at once. Every scheduled job now runs inside a guard, with a MongoDB-based lock so only one instance runs it.</p>
 <h3>Midnight in Mumbai isn't midnight in UTC</h3>
-<p>Our day and financial-year buckets first used UTC. India is UTC+5:30, so a bill raised at 1 a.m. IST on 1 April was still 31 March in UTC and landed in the previous financial year. Business dates are now computed explicitly in IST, one of several rules in our GST billing engine.</p>
+<p>Our day and financial-year buckets first used UTC. India is UTC+5:30, so a bill raised at 1 a.m. IST on 1 April was still 31 March in UTC and landed in the previous financial year. Business dates are now computed explicitly in IST, one of several rules in <a href="/blog/gst-billing-engine-lessons-clinics">our GST billing engine</a>.</p>
 
 <h2>The honest takeaway</h2>
 <p>Shared-collection multi-tenancy moves isolation out of infrastructure and into code, so the code has to be treated like infrastructure. For us that meant a scoped-by-default schema factory and a guard that covers every operation and fails closed. It also meant tenant-first indexes enforced by a test, and integration tests against a real database. The failures were ordinary, and each left a rule we now design around.</p>
-<p>The team that built Clinizy Care designs the same tenant model for clients through <a href="/services/healthcare-software-development">healthcare software development</a> and <a href="/services/saas-development">SaaS development</a>. The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> shows the wider product, and fixed-scope SaaS builds start from our <a href="/pricing">published price list</a>. If you are weighing a tenancy design now, <a href="/services/healthcare-software-development">our healthcare engineers</a> can review it.</p>
+<p>The team that built Clinizy Care designs the same tenant model for clients on <a href="/services/saas-development">SaaS development</a> projects. The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> shows the wider product, and what a build like it costs is in our guide to <a href="/blog/healthcare-app-development-cost-india">healthcare app development cost in India</a>. Fixed-scope builds in India start from our <a href="/pricing">published price list</a>, and international projects are quoted in USD after a scoping call. If you are weighing a tenancy design now, our <a href="/services/healthcare-software-development">healthcare software development</a> team can review it.</p>
 
 [CTA]
 
@@ -143,11 +137,10 @@ const injectTenantFilter = (query) =&gt; {
 <h3>Can one large tenant be moved to its own database later?</h3>
 <p>Yes, if every tenant-owned document carries a clean tenant key from day one. Moving a tenant then means copying its documents by <code>tenantId</code> into dedicated infrastructure and pointing that tenant's connections there, while the code stays the same. This hybrid route suits a hospital group whose contract or volume justifies physical separation. Retrofitting a tenant key later is far harder.</p>
 <h3>Is Clinizy Care integrated with ABDM?</h3>
-<p>No. ABHA linking in Clinizy Care is built, but ABDM certification is pending, so it is not live for clinics. ABDM is important context for Indian health software, with over 93 crore ABHA accounts reported by the government. The tenant architecture described here does not depend on it, and we will only describe ABDM support as live once certification is complete.</p>
+<p>No. ABHA linking in Clinizy Care is built, but ABDM certification is pending, so it is not live for clinics. ABDM is important context for Indian health software, with over 93 crore ABHA accounts reported by the government in July 2026. The tenant architecture described here does not depend on it, and we will only describe ABDM support as live once certification is complete.</p>
 
-<h2>How we put this guide together</h2>
-<p>This write-up comes from the Clinizy Care codebase as it stood in November 2026: the schema factory, the tenant plugin, the isolation tests and the incidents described above. Architecture patterns and limits come from the AWS, MongoDB, Microsoft, Node.js and Mongoose documents linked in each section, checked on 24 November 2026. Abhi Pandey, who leads engineering for Clinizy Care, wrote it. Editorial note: counts such as the 171 data models are a snapshot and will drift as the product grows. We update the post when the architecture changes; if you spot an error, contact us and we will correct it.</p>
-<h3>Sources</h3>
+<h2>Sources</h2>
+<p>This write-up comes from the Clinizy Care codebase as it stood in November 2026: the schema factory, the tenant plugin, the isolation tests and the incidents described above. Counts such as the 171 data models are a snapshot and will drift as the product grows. Architecture patterns and limits come from the AWS, MongoDB, Microsoft, Node.js and Mongoose documents linked in each section, checked again on 25 December 2026.</p>
 <ul>
 <li><a href="https://builder.aws.com/content/39R5wiQL0HWOdSmRrLppJ1Sb9kC/multi-tenant-saas-database-design-patterns-on-aws">AWS Builder Center: Multi-tenant SaaS database design patterns on AWS</a></li>
 <li><a href="https://www.mongodb.com/docs/atlas/build-multi-tenant-arch/">MongoDB: Build a multi-tenant architecture</a></li>

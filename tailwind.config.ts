@@ -45,25 +45,26 @@ const config: Config = {
         sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
       },
       maxWidth: {
-        container: '1600px',
+        container: '1320px',
       },
       borderRadius: {
         'card': '16px',
-        'button': '12px',
+        'button': '10px',
       },
       boxShadow: {
         'card': 'var(--shadow-card)',
         'card-hover': 'var(--shadow-card-hover)',
-        'glow': '0 0 40px rgba(194, 65, 12, 0.1)',
-        'glow-strong': '0 0 60px rgba(194, 65, 12, 0.2)',
-        'button': '0 0 20px rgba(194, 65, 12, 0.3)',
+        'glow': 'none',
+        'glow-strong': 'none',
+        'button': 'none',
       },
       backgroundImage: {
-        'accent-gradient': 'linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 50%, var(--accent-lighter) 100%)',
+        // One solid brand colour. The names stay so existing call sites keep working.
+        'accent-gradient': 'linear-gradient(var(--accent), var(--accent))',
         'accent-gradient-subtle': 'linear-gradient(135deg, rgba(194, 65, 12, 0.15) 0%, rgba(245, 158, 11, 0.08) 100%)',
-        'accent-glow': 'radial-gradient(ellipse at center, rgba(194, 65, 12, 0.15) 0%, rgba(234, 88, 12, 0.08) 40%, transparent 70%)',
-        'accent-glow-strong': 'radial-gradient(ellipse at center, rgba(194, 65, 12, 0.25) 0%, rgba(234, 88, 12, 0.12) 40%, transparent 70%)',
-        'hero-glow': 'radial-gradient(600px circle at 50% 30%, rgba(194, 65, 12, 0.12) 0%, rgba(234, 88, 12, 0.06) 40%, transparent 70%)',
+        'accent-glow': 'none',
+        'accent-glow-strong': 'none',
+        'hero-glow': 'none',
         'nav-gradient': 'linear-gradient(180deg, rgba(194, 65, 12, 0.08) 0%, transparent 100%)',
       },
       animation: {

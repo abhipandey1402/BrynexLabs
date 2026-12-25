@@ -85,7 +85,8 @@ export function computeLeadScore(input: ScoreInput): number {
     if (input.hasUtm) score += 5;
     if (input.country && TARGET_MARKETS.has(input.country)) score += 5;
     // Stated intent from the optional qualification step.
-    if (input.budget === '20l-plus' || input.budget === '5-20l') score += 15;
+    // '20l-plus' is the old top band, still on leads saved before the bands were split.
+    if (['5-20l', '20-50l', '50l-plus', '20l-plus'].includes(input.budget ?? '')) score += 15;
     else if (input.budget === '1-5l') score += 8;
     if (input.timeline === 'asap' || input.timeline === '1-3m') score += 10;
     return Math.min(100, score);

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const author = getAuthorBySlug(params.slug);
     if (!author) return { title: 'Author Not Found | Brynex Labs' };
 
-    const title = `${author.name} — ${author.jobTitle} | ${SITE_NAME}`;
+    const title = `${author.name}, ${author.jobTitle} | ${SITE_NAME}`;
     // Bios run long; keep the SERP description within ~155 chars on a word boundary.
     const description = author.bio.length > 155 ? `${author.bio.slice(0, 152).replace(/\s+\S*$/, '')}…` : author.bio;
     return {
@@ -54,7 +54,7 @@ export default async function AuthorPage({ params }: PageProps) {
                 '@type': 'ProfilePage',
                 '@id': `${absoluteUrl(`/authors/${author.slug}`)}#profilepage`,
                 url: absoluteUrl(`/authors/${author.slug}`),
-                name: `${author.name} — ${author.jobTitle}`,
+                name: `${author.name}, ${author.jobTitle}`,
                 mainEntity: getPersonJsonLd(author),
                 isPartOf: { '@id': 'https://brynex.in/#website' },
             },
@@ -73,7 +73,7 @@ export default async function AuthorPage({ params }: PageProps) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper animate={false} className="!pt-0">
+            <SectionWrapper className="!pt-0">
                 <Breadcrumbs
                     className="mb-6 md:mb-8"
                     items={[
@@ -86,11 +86,11 @@ export default async function AuthorPage({ params }: PageProps) {
                 <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="flex flex-col items-start lg:col-span-7">
                         <div className="flex items-center gap-5">
-                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent-gradient text-xl font-black text-white md:h-20 md:w-20 md:text-2xl" aria-hidden="true">
+                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent-gradient text-xl font-semibold text-white md:h-20 md:w-20 md:text-2xl" aria-hidden="true">
                                 {author.name.split(' ').map((n) => n[0]).join('')}
                             </div>
                             <div>
-                                <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                                <h1 className="text-4xl md:text-5xl font-medium text-foreground">
                                     {author.name}
                                 </h1>
                                 <p className="mt-1 text-lg font-semibold text-accent">{author.jobTitle}</p>
@@ -118,7 +118,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         )}
                     </div>
                     <section aria-label={`About ${author.name}`} className="lg:col-span-5">
-                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                        <div className="border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
                             <dl className="divide-y divide-border">
                                 <div className="flex items-baseline justify-between gap-4 py-3">
                                     <dt className="text-foreground-secondary">Role</dt>
@@ -146,7 +146,7 @@ export default async function AuthorPage({ params }: PageProps) {
 
                 {posts.length > 0 && (
                     <div className="mt-20">
-                        <h2 className="mb-10 text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                        <h2 className="mb-10 text-2xl md:text-[2rem] leading-[1.1] font-medium text-foreground">
                             Articles by {author.name}
                         </h2>
                         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

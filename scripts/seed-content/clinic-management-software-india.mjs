@@ -1,7 +1,7 @@
 export default {
     slug: 'clinic-management-software-india',
     title: "Clinic Management Software in India: A 2026 Buyer's Guide (Features, Pricing, Compliance)",
-    seoTitle: "Clinic Management Software India: 2026 Buyer's Guide",
+    seoTitle: "Clinic Management Software in India: 2026 Buyer's Guide",
     excerpt: 'Good clinic management software in India runs your OPD queue, prescriptions, pharmacy and GST billing on one patient record, works in your staff\'s languages and keeps data in India. This buyer\'s guide gives the criteria, a feature matrix by practice size, honest pricing ranges and 15 demo questions.',
     author: 'Abhi Pandey',
     category: 'SaaS',
@@ -11,7 +11,7 @@ export default {
     relatedServices: ['healthcare-software-development', 'saas-development'],
     techTags: ['Clinic management software', 'Hospital management system', 'GST billing', 'WhatsApp Business API', 'DPDP Act', 'ABDM'],
     content: `
-<p>Good clinic management software in India runs your OPD queue, prescriptions, pharmacy and GST billing on one patient record. It works in the languages your staff use and keeps patient data in India. For most clinics, a cloud subscription beats a custom build. One disclosure first: Brynex Labs makes Clinizy Care, a product in this market, so this guide gives criteria you can apply to any vendor, including us.</p>
+<p>Good clinic management software in India runs your OPD queue, prescriptions, pharmacy and GST billing on one patient record. It works in the languages your staff use and keeps patient data in India. For most clinics, a cloud subscription beats a custom build. One disclosure first: Brynex Labs makes <a href="/products/clinizy-care">Clinizy Care</a>, a product in this market, so this guide gives criteria you can apply to any vendor, including us.</p>
 
 <h2>Key takeaways</h2>
 <ul>
@@ -22,14 +22,14 @@ export default {
 <li><strong>Price the whole bill:</strong> WhatsApp messages, extra branches, AI add-ons, migration and GST on the subscription.</li>
 </ul>
 
-<h2>Key terms</h2>
+<h2>Terms you will hear in a demo</h2>
 <p><strong>OPD and IPD</strong> are the outpatient department, for patients seen and sent home the same day, and the inpatient department, for patients admitted to a bed. IPD software adds bed, ward and discharge management.</p>
 <p><strong>ABDM (Ayushman Bharat Digital Mission)</strong> is the Government of India's national digital health programme, run by the National Health Authority. It links patients, providers and health records through shared registries and consent-based record exchange.</p>
 <p><strong>An ABHA number</strong> is the Ayushman Bharat Health Account ID that a patient can create under ABDM and use to link health records held by different clinics, labs and hospitals.</p>
 <p><strong>A bill of supply</strong> is the GST document a registered supplier issues for exempt supplies, such as clinic consultations, instead of a tax invoice. It shows no tax; a mixed bill can use an invoice-cum-bill of supply.</p>
 
 <h2>What size of practice needs what: clinic vs hospital software?</h2>
-<p>Start with your practice size, because most products are built for one end of the market and stretched to the other. India has 13,88,185 registered allopathic doctors and 7,51,768 registered AYUSH practitioners, according to the Union Health Minister's Rajya Sabha reply <a href="https://www.tribuneindia.com/news/india/one-doctor-for-every-811-people-nadda-tells-rs">reported by The Tribune</a>. Many of them work in small practices, where speed at the front desk matters more than a long feature list.</p>
+<p>Start with your practice size, because most products are built for one end of the market and stretched to the other. India has 13,88,185 registered allopathic doctors and 7,51,768 registered AYUSH practitioners, according to the Union Health Minister's Rajya Sabha reply <a href="https://www.tribuneindia.com/news/india/one-doctor-for-every-811-people-nadda-tells-rs">reported by The Tribune</a> on 3 December 2025. Many of them work in small practices, where speed at the front desk matters more than a long feature list.</p>
 <table>
 <thead>
 <tr><th>Practice</th><th>Must have</th><th>Can usually skip</th><th>Watch for</th></tr>
@@ -77,17 +77,17 @@ export default {
 <p>Automatically, with consent, and with the costs visible. Reminders before each appointment, report-ready alerts and follow-up recalls are where clinic software saves the most front-desk time. Three things to check:</p>
 <ol>
 <li><strong>Opt-in and opt-out.</strong> The software should record each patient's consent for care messages separately from promotions, and honour opt-outs on every send.</li>
-<li><strong>Who pays Meta.</strong> Since 1 October 2026, Meta charges for utility messages even inside the 24-hour service window, per its <a href="https://developers.facebook.com/docs/whatsapp/pricing/">WhatsApp pricing documentation</a>. India's utility rate is about ₹0.115 per message before tax, according to <a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1">Free Press Journal's report on Meta's rate card</a>. Ask how many messages your plan includes and what extra ones cost.</li>
-<li><strong>INR billing.</strong> India WhatsApp accounts must move to INR billing by 31 December 2026, or Meta stops delivering their messages, per the same <a href="https://developers.facebook.com/docs/whatsapp/pricing/">Meta pricing page</a>. Ask your vendor whether they have moved.</li>
+<li><strong>Who pays Meta.</strong> Since 1 October 2026, Meta charges for utility messages even inside the 24-hour service window, per its <a href="https://developers.facebook.com/docs/whatsapp/pricing/">WhatsApp pricing documentation</a>. India's utility rate is ₹0.115 per message before GST on Meta's INR rate card, which we downloaded from that page on 25 December 2026. Ask how many messages your plan includes and what extra ones cost.</li>
+<li><strong>INR billing.</strong> The same page gave India accounts until 31 December 2026 to move to INR billing. From 1 January 2027 Meta stops delivering messages from accounts that have not moved. Ask your vendor to confirm in writing that theirs has.</li>
 </ol>
-<p>Lab reports should go as a secure link, never as results in the message text. Template rules, costs and consent are covered in our <a href="/blog/whatsapp-business-api-clinic-scale">WhatsApp Business API guide for clinics</a>.</p>
+<p>Lab reports should go as a secure link, never as results in the message text. Template rules, costs and consent are covered in our <a href="/blog/whatsapp-business-api-clinic-scale">WhatsApp Business API guide for clinics</a>, and per-message rates in our guide to <a href="/blog/whatsapp-business-api-pricing-india">WhatsApp Business API pricing in India</a>.</p>
 
 <h2>What compliance matters in 2026: ABDM, DPDP and data location?</h2>
 <h3>ABDM and ABHA</h3>
-<p>India's digital health network is large and growing. Over 93 crore ABHA accounts have been created and over 104 crore health records linked, according to government figures <a href="https://newsonair.gov.in/over-104-crore-health-records-linked-to-over-93-crore-abha-accounts-says-govt/">reported by All India Radio</a>. ABDM integration is not yet legally mandatory for private hospitals, notes <a href="https://codingclave.com/blog/best-hospital-management-software-india-2026">Codingclave's 2026 guide</a>, a vendor page, but scheme work makes it worth tracking.</p>
+<p>India's digital health network is large and growing. Over 93 crore ABHA accounts have been created and over 104 crore health records linked, according to government figures <a href="https://newsonair.gov.in/over-104-crore-health-records-linked-to-over-93-crore-abha-accounts-says-govt/">reported by All India Radio</a> on 6 July 2026. ABDM integration is not yet legally mandatory for private hospitals, notes <a href="https://codingclave.com/blog/best-hospital-management-software-india-2026">Codingclave's 2026 guide</a>, a vendor page, but scheme work makes it worth tracking.</p>
 <p>The question to ask is precise: "Is your ABDM integration certified and live for clinics today?" Some vendors describe sandbox work as "ABDM-ready". For the record, ABHA linking in Clinizy Care is built, but ABDM certification is pending, so it is not live.</p>
 <h3>DPDP Rules and data location</h3>
-<p>The DPDP Rules were notified on 14 November 2025, with most obligations applying 18 months later, per <a href="https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/">SCC Online's summary</a>. Rule 8 requires deletion once the purpose is served unless another law requires retention, and medical-record rules often do. Your clinic is the Data Fiduciary and stays responsible, so pick software that makes compliance possible:</p>
+<p>The DPDP Rules were notified in November 2025, with most obligations applying 18 months later, per <a href="https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/">SCC Online's summary</a>. Rule 8 requires deletion once the purpose is served unless another law requires retention, and medical-record rules often do. Your clinic is the Data Fiduciary and stays responsible, so pick software that makes compliance possible:</p>
 <ul>
 <li>Data hosted in India, with the cloud region named in writing.</li>
 <li>Role-based access, two-factor sign-in and an audit trail of who changed what.</li>
@@ -97,7 +97,7 @@ export default {
 
 <h2>Can AI help with prescriptions and notes?</h2>
 <p>Yes, as a drafting assistant, never as the doctor. The useful pattern today is voice-to-draft: the doctor speaks the consultation, the software drafts a structured note or prescription, and the doctor reviews and signs every line. Be wary of any product that claims to diagnose on its own.</p>
-<p>In a demo, test it in the language you actually consult in, including Hinglish. Ask whether the doctor must approve before anything is saved, where the audio goes, whether it is stored, and what happens with non-clinical chatter. In Clinizy Care, SayRx is a live per-doctor add-on: a doctor dictates in Hindi, English or Hinglish, and SayRx drafts the prescription for the doctor to review and edit before it is saved.</p>
+<p>In a demo, test it in the language you actually consult in, including Hinglish. Ask whether the doctor must approve before anything is saved, where the audio goes, whether it is stored, and what happens with non-clinical chatter. In Clinizy Care, SayRx is a live, paid add-on charged per doctor. The doctor dictates in Hindi, English or Hinglish. SayRx drafts the prescription, and the doctor reviews and edits it before it is saved.</p>
 
 <h2>How much does hospital management software cost in India?</h2>
 <p>Cloud subscriptions typically run from about ₹1,000 to ₹5,000 a month, according to <a href="https://codingclave.com/blog/best-hospital-management-software-india-2026">one vendor's 2026 guide</a>, which also puts custom builds at ₹2-10 lakh and enterprise systems above ₹15 lakh. That publisher sells software in this market, so treat the range as indicative, not a survey. What matters more is what the monthly price includes:</p>
@@ -114,8 +114,8 @@ export default {
 <tr><td>Tax</td><td>Is the quoted price before or after GST?</td></tr>
 </tbody>
 </table>
-<p>For a worked reference, here is our own product. <a href="https://clinizy.in/pricing">Clinizy Care's pricing page</a> lists the Clinic plan from ₹1,499/month (list price ₹1,999) plus 18% GST, with 1,000 WhatsApp messages a month and top-ups. Nursing Home and Hospital tiers cost more and add doctors, logins and beds, and every plan starts with a 30-day free trial without a card. The <a href="/products/clinizy-care">Clinizy Care product page</a> summarises the modules.</p>
-<p>A custom build makes sense only for groups with unusual workflows or integration needs. If that is you, our <a href="/tools/software-cost-estimator">software cost estimator</a> gives a first budget for a custom clinical platform before you talk to any vendor.</p>
+<p>For a worked reference, here is our own product. <a href="https://clinizy.in/pricing">Clinizy Care's pricing page</a> lists the Clinic plan from ₹1,499/month (list price ₹1,999) plus 18% GST, with 1,000 WhatsApp messages a month and top-ups. Nursing Home and Hospital tiers cost more and add doctors, logins and beds, and every plan starts with a 30-day free trial without a card.</p>
+<p>A custom build makes sense only for groups with unusual workflows or integration needs. If that is you, our guide to <a href="/blog/healthcare-app-development-cost-india">healthcare app development cost in India</a> shows what goes into the budget. Our <a href="/tools/software-cost-estimator">software cost estimator</a> gives a first number before you talk to any vendor. It is the work our <a href="/services/healthcare-software-development">healthcare software development</a> team does for clients.</p>
 
 <h2>How do you compare clinic software vendors?</h2>
 <p>Score each shortlisted product against the same criteria. We have filled in the last column for our own product so you can see what honest answers look like, gaps included.</p>
@@ -124,15 +124,15 @@ export default {
 <tr><th>Criterion</th><th>What good looks like</th><th>Clinizy Care (made by Brynex Labs)</th></tr>
 </thead>
 <tbody>
-<tr><td>One patient record</td><td>Queue, prescriptions, lab, pharmacy and billing share it</td><td>Yes, across 11 modules</td></tr>
+<tr><td>One patient record</td><td>Queue, prescriptions, lab, pharmacy and billing share it</td><td>Yes, across 21 modules</td></tr>
 <tr><td>GST billing</td><td>Exempt consults, rates on master, GSTR-1 and Tally export</td><td>Yes, including CGST/SGST/IGST and UPI QR</td></tr>
 <tr><td>Pharmacy</td><td>Batch, expiry, FEFO, Schedule H1 register</td><td>Yes</td></tr>
 <tr><td>Languages</td><td>The languages your staff and patients use</td><td>English, Hindi and Hinglish</td></tr>
 <tr><td>WhatsApp</td><td>Automated reminders with opt-out handling</td><td>Live, with reminders 24 hours and 2 hours before visits</td></tr>
-<tr><td>Automation</td><td>Recalls, refill reminders, stock alerts</td><td>24 automations live</td></tr>
+<tr><td>Automation</td><td>Recalls, refill reminders, stock alerts</td><td>28 automations live, 17 of them on the Clinic plan</td></tr>
 <tr><td>ABDM / ABHA</td><td>Certified and live</td><td>Not live: built, certification pending</td></tr>
 <tr><td>Data location</td><td>India, named region</td><td>AWS Mumbai, encrypted in transit, role-based access, audit log</td></tr>
-<tr><td>AI</td><td>Drafts only; doctor approves</td><td>SayRx voice prescriptions, a live add-on; doctor approves</td></tr>
+<tr><td>AI</td><td>Drafts only; doctor approves</td><td>SayRx voice prescriptions, a paid add-on per doctor; doctor approves</td></tr>
 <tr><td>Devices</td><td>Works on the hardware you have</td><td>Browser-based on desktop and phone; no native apps</td></tr>
 </tbody>
 </table>
@@ -173,9 +173,8 @@ export default {
 <h3>Can I move my data from my current clinic software?</h3>
 <p>Usually, if your current vendor lets you export it. Ask for patients, visits, prescriptions, stock and bills in spreadsheet or CSV format. Then ask the new vendor who maps and imports it, how long it takes and what it costs. Before signing anything, confirm you can export your data again later without asking support.</p>
 
-<h2>How we put this guide together</h2>
-<p>This guide draws on what we built and run in Clinizy Care across 11 modules. It also draws on the public sources linked above, all checked on 24 November 2026. Abhi Pandey, who leads engineering for Clinizy Care, wrote it. Editorial note: we do not score other vendors, because we cannot verify every cell from their public pages. We update this guide when prices, laws or platform rules change; if you spot an error, contact us and we will correct it.</p>
-<h3>Sources</h3>
+<h2>Sources</h2>
+<p>This guide draws on what we built and run in Clinizy Care across 21 modules. We do not score other vendors, because we cannot verify every cell from their public pages. Sources were checked again on 25 December 2026.</p>
 <ul>
 <li><a href="https://www.tribuneindia.com/news/india/one-doctor-for-every-811-people-nadda-tells-rs">The Tribune: One doctor for every 811 people, Nadda tells Rajya Sabha</a></li>
 <li><a href="https://newsonair.gov.in/over-104-crore-health-records-linked-to-over-93-crore-abha-accounts-says-govt/">All India Radio (NewsOnAir): Over 104 crore health records linked to over 93 crore ABHA accounts</a></li>
@@ -183,7 +182,6 @@ export default {
 <li><a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202594628401.pdf">PIB: GST Reforms 2025 backgrounder</a></li>
 <li><a href="https://busy.in/gst-rates/hospital-bill/">BUSY: GST rates on hospital bills</a></li>
 <li><a href="https://developers.facebook.com/docs/whatsapp/pricing/">Meta for Developers: Pricing on the WhatsApp Business Platform</a></li>
-<li><a href="https://www.freepressjournal.in/tech/how-much-does-india-have-to-pay-for-whatsapp-messages-from-october-1">Free Press Journal: WhatsApp message prices in India from October 1</a></li>
 <li><a href="https://codingclave.com/blog/best-hospital-management-software-india-2026">Codingclave: Best hospital management software in India 2026</a></li>
 <li><a href="https://clinizy.in/pricing">Clinizy Care: Pricing</a></li>
 </ul>

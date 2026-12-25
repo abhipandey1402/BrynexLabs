@@ -171,10 +171,10 @@ export default {
 <p>Aim for Google's "good" thresholds: Largest Contentful Paint within 2.5 seconds, Interaction to Next Paint under 200 milliseconds and Cumulative Layout Shift under 0.1, as set out in Google's <a href="https://developers.google.com/search/docs/appearance/core-web-vitals">Core Web Vitals guide</a>. On SaaS sites the usual culprits are third-party scripts: chat widgets, tag managers, heatmaps and A/B testing tools. Audit those before you rewrite anything.</p>
 <h3>Structured data</h3>
 <p>Use structured data that matches visible content (Organization, SoftwareApplication or Product, Article, BreadcrumbList) to make your entity clear. Do not add FAQ schema hoping for rich results: Google's <a href="https://developers.google.com/search/docs/appearance/structured-data/faqpage">FAQPage documentation</a> says the feature stopped appearing in Search from 7 May 2026. On-page FAQs still help readers, which is why this article has one. Google also says no special schema is needed to appear in its AI features.</p>
-<p>If your marketing site needs a rebuild to fix rendering or speed, our <a href="/services/ai-native-software-engineering">AI-native software engineering team</a> can do that work alongside the SEO.</p>
+<p>If your marketing site needs a rebuild to fix rendering or speed, our <a href="/services/ai-native-software-engineering">custom software development</a> team can do that work alongside the SEO.</p>
 
 <h2>How do you get a SaaS cited by AI Overviews and AI assistants?</h2>
-<p>Earn citations with the same fundamentals that earn rankings, plus pages that are easy to quote. Google says there are <a href="https://developers.google.com/search/docs/appearance/ai-features">no additional requirements</a> to appear in AI Overviews or AI Mode beyond being indexed and eligible to show a snippet, and that no special AI text files or schema are needed. It also notes that AI features may use "query fan-out", running related searches across subtopics to build an answer.</p>
+<p>Earn citations with the same fundamentals that earn rankings, plus pages that are easy to quote. Google's <a href="https://developers.google.com/search/docs/appearance/ai-features">guide to AI features</a> says a page must be indexed and eligible to show a snippet, and the site must be included in Search generative AI features in Search Console. It also says no AI text files, new machine-readable files or special schema are needed. It also notes that AI features may use "query fan-out", running related searches across subtopics to build an answer.</p>
 <h3>Seven tactics that help</h3>
 <ol>
 <li><strong>Answer first.</strong> Phrase headings as the question, then give a direct 40–60 word answer before the detail.</li>
@@ -237,10 +237,10 @@ export default {
 <tr><td>9–12</td><td>Scale and test</td><td>First programmatic batch if the data supports it; one original-data piece with outreach; conversion tests on money pages; SQLs reviewed by page; next quarter's plan</td></tr>
 </tbody>
 </table>
-<p>If you are still pre-launch, get the product right first. Our <a href="/blog/mvp-to-production-saas-roadmap">MVP-to-production roadmap</a> covers that stage, and a lightweight version of weeks 1–4 is enough until you have paying users.</p>
+<p>If you are still pre-launch, get the product right first. Our <a href="/blog/mvp-to-production-saas-roadmap">MVP-to-production roadmap</a> covers that stage, and our guide to <a href="/blog/mvp-development-cost-india">MVP development cost in India</a> shows what a first version costs. A lightweight version of weeks 1–4 is enough until you have paying users.</p>
 
 <h2>How do we approach SaaS SEO?</h2>
-<p>We build SaaS as well as rank it, and we run our own. For <a href="/case-studies/clinizy-care">Clinizy Care</a>, the hospital management software we build and operate for Indian clinics, the website is part of the product work. It has module, comparison and automation pages, a plain-language blog for clinic owners, and an llms.txt file for AI search. Our own site runs on Next.js with server-rendered pages, a generated sitemap and llms.txt.</p>
+<p>We <a href="/services/saas-development">build SaaS products</a> as well as rank them, and we run our own. For <a href="/case-studies/clinizy-care">Clinizy Care</a>, the hospital management software we build and operate for Indian clinics, the website is part of the product work. It has module, comparison and automation pages, a plain-language blog for clinic owners, and an llms.txt file for AI search. Our own site runs on Next.js with server-rendered pages, a generated sitemap and llms.txt.</p>
 <p>Two habits come from that work. First, technical SEO fixes ship as pull requests from the team that built the site, not as a list of recommendations waiting for a sprint. Second, we write comparison pages for the person deciding, in plain language, with criteria they can check in a demo. We do not publish traffic figures for these sites, so we will not quote any here.</p>
 <p>Our retainers start at ₹50,000 a month plus GST and cover bottom-funnel keyword and content strategy, technical SEO, AI-search (GEO) optimisation, programmatic pages where they fit, and conversion work. Our <a href="/pricing">pricing page</a> lists what each retainer includes. We take on Indian SaaS companies selling at home or abroad, as well as US and UK teams.</p>
 
@@ -264,9 +264,8 @@ export default {
 <h3>How much does B2B SaaS SEO cost?</h3>
 <p>It depends on how many pages you need, your technical debt and how competitive your category is. Our <a href="/services/saas-seo">SaaS SEO retainers</a> start at ₹50,000 a month plus GST, scoped to your stage. Whoever you hire, ask for a monthly plan of shipped pages and fixes, and reporting on SQLs rather than a fixed number of blog posts.</p>
 
-<h2>How we put this guide together</h2>
-<p>This playbook draws on how we run search for our own sites, brynex.in and clinizy.in: server-rendered pages, generated sitemaps, llms.txt files and plain-language comparison pages. The sources linked above were checked on 24 November 2026. It was written by Shashi Tiwari, and our editorial rule is that every third-party figure links to its source; we do not publish traffic figures for our sites, so none appear here. We update the guide when Google changes its AI features or structured-data rules; if you spot an error, contact us.</p>
-<h3>Sources</h3>
+<h2>Sources</h2>
+<p>This playbook draws on how we run search for our own sites, brynex.in and clinizy.in: server-rendered pages, generated sitemaps, llms.txt files and plain-language comparison pages. We do not publish traffic figures for our sites, so none appear here. Sources were checked again on 25 December 2026.</p>
 <ul>
 <li><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">Ahrefs: AI Overviews reduce clicks (updated study)</a>.</li>
 <li><a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/">Pew Research Center: Google users are less likely to click on links when an AI summary appears</a>.</li>

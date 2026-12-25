@@ -1,15 +1,19 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import ContactModal from './ContactModal';
 import { trackConversion_StartProjectClick } from '@/lib/tracking';
 
 export default function StickyCTA() {
     const [isVisible, setIsVisible] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    // The contact page already shows the form this button opens.
+    const onContactPage = usePathname() === '/contact';
 
     useEffect(() => {
         const toggleVisibility = () => {
+            // Phones and tablets only: on desktop the sticky header carries the same button.
             // Show after the hero; step aside near the end of the page, where the
             // page's own closing CTA and the footer take over.
             const doc = document.documentElement;
@@ -22,11 +26,13 @@ export default function StickyCTA() {
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
 
+    if (onContactPage) return null;
+
     return (
         <>
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
             <div 
-                className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`[body[data-menu-open]_&]:hidden lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95 pointer-events-none'
                 }`}
             >
@@ -43,12 +49,9 @@ export default function StickyCTA() {
                             trackConversion_StartProjectClick('Sticky Scroll CTA');
                             setIsModalOpen(true);
                         }}
-                        className="w-full md:w-auto bg-accent-gradient hover:brightness-110 transition-all text-white text-sm font-bold px-6 py-2.5 rounded-full flex items-center justify-center gap-2 shadow-button whitespace-nowrap"
+                        className="w-full md:w-auto bg-accent hover:bg-accent-dark transition-all text-white text-sm font-bold px-6 py-2.5 rounded-full flex items-center justify-center gap-2 shadow-button whitespace-nowrap"
                     >
                         Get a free estimate
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
                     </button>
                 </div>
             </div>

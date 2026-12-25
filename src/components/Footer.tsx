@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin, ShieldCheck, Linkedin, Twitter, ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
+import { Mail, Phone, MapPin, ShieldCheck, Linkedin, Twitter, ArrowUpRight, Clock } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import TrackedLink from './TrackedLink';
 import BackToTop from './BackToTop';
 import { SERVICE_GROUPS, WORK_ITEMS, RESOURCE_ITEMS, COMPANY_ITEMS, POPULAR_GUIDES, LEGAL_ITEMS, TRUST_FACTS } from '@/data/nav';
 import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
@@ -37,12 +38,13 @@ const COLUMNS: { title: string; links: FooterLinkItem[] }[] = [
         links: [
             ...WORK_ITEMS.map(({ label, href }) => ({ label, href })),
             { label: 'Clinizy Care product', href: '/products/clinizy-care' },
+            { label: 'All products', href: '/products' },
             { label: 'All case studies', href: '/case-studies', hub: true },
         ],
     },
     {
         title: 'Resources',
-        links: [...RESOURCE_ITEMS.map(({ label, href }) => ({ label, href })), { label: 'Healthcare industry', href: '/industries/healthcare' }],
+        links: [...RESOURCE_ITEMS.map(({ label, href }) => ({ label, href })), { label: 'AI in healthcare', href: '/industries/healthcare' }],
     },
     {
         title: 'Company',
@@ -67,7 +69,6 @@ function FooterLink({ link }: { link: FooterLinkItem }) {
             } ${RING}`}
         >
             {link.label}
-            {link.hub && <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
         </Link>
     );
 }
@@ -76,14 +77,11 @@ export default function Footer() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="relative isolate overflow-hidden bg-[#0B0B0F] text-white" aria-labelledby="footer-heading">
+        <footer className="relative isolate overflow-hidden bg-[#0A0F19] text-white" aria-labelledby="footer-heading">
             <h2 id="footer-heading" className="sr-only">Site footer</h2>
+            <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-white/10" aria-hidden="true" />
 
-            {/* Soft brand glow, top-left. */}
-            <div className="pointer-events-none absolute -left-40 -top-56 -z-10 h-[520px] w-[720px] bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.28)_0%,transparent_65%)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-[#FB923C]/50 to-transparent" aria-hidden="true" />
-
-            <div className="mx-auto max-w-container px-6 pt-16 md:px-8 md:pt-20">
+            <div className="mx-auto max-w-[1384px] px-5 sm:px-6 pt-16 md:px-8 md:pt-20">
                 <div className="grid grid-cols-1 gap-x-10 gap-y-12 xl:grid-cols-12">
                     {/* Brand + contact */}
                     <div className="xl:col-span-4">
@@ -99,13 +97,13 @@ export default function Footer() {
                         <ul className="mt-6 space-y-1 text-[14px] font-medium text-white/90">
                             <li className="flex items-center gap-2.5">
                                 <Mail size={15} className={`${ACCENT} shrink-0`} aria-hidden="true" />
-                                <a href={`mailto:${SITE_EMAIL}`} className={`inline-flex min-h-7 items-center rounded-sm hover:text-white ${RING}`}>{SITE_EMAIL}</a>
+                                <TrackedLink event="email_click" location="footer" href={`mailto:${SITE_EMAIL}`} className={`inline-flex min-h-7 items-center rounded-sm hover:text-white ${RING}`}>{SITE_EMAIL}</TrackedLink>
                             </li>
                             <li className="flex items-center gap-2.5">
                                 <Phone size={15} className={`${ACCENT} shrink-0`} aria-hidden="true" />
-                                <a href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')} target="_blank" rel="noopener" className={`inline-flex min-h-7 items-center rounded-sm hover:text-white ${RING}`}>
+                                <TrackedLink event="whatsapp_click" location="footer" href={whatsappHref('Hi Brynex Labs, I would like to discuss a project.')} target="_blank" rel="noopener" className={`inline-flex min-h-7 items-center rounded-sm hover:text-white ${RING}`}>
                                     {SITE_PHONE_DISPLAY} <span className="ml-1.5 text-white/60">(call or WhatsApp)</span>
-                                </a>
+                                </TrackedLink>
                             </li>
                             <li className="flex min-h-7 items-center gap-2.5 text-white/80">
                                 <MapPin size={15} className={`${ACCENT} shrink-0`} aria-hidden="true" />
@@ -125,7 +123,7 @@ export default function Footer() {
                                     href={href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-white/80 ring-1 ring-white/10 transition-colors hover:bg-[#FB923C] hover:text-[#0B0B0F] ${RING}`}
+                                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-white/80 ring-1 ring-white/10 transition-colors hover:bg-[#FB923C] hover:text-[#0A0F19] ${RING}`}
                                 >
                                     <Icon size={16} aria-hidden="true" />
                                     <span className="sr-only">Brynex Labs on {label}</span>

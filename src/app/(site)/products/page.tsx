@@ -61,11 +61,11 @@ export default function ProductsPage() {
         <div className="pb-8">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
+            <SectionWrapper className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10 max-w-4xl">
                     <Breadcrumbs className="mb-6 md:mb-8" items={[{ label: 'Home', href: '/' }, { label: 'Products' }]} />
-                    <h1 className="text-4xl font-bold leading-[1.02] tracking-tight text-foreground sm:text-5xl md:text-7xl">
+                    <h1 className="text-4xl font-medium leading-[1.02] text-foreground sm:text-5xl md:text-7xl">
                         Products we build and run
                     </h1>
                     <p className="mt-7 max-w-3xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
@@ -75,8 +75,8 @@ export default function ProductsPage() {
                 </div>
             </SectionWrapper>
 
-            <SectionWrapper animate={false} ariaLabel="Clinizy Care" className="!pt-4">
-                <article className="grid overflow-hidden rounded-3xl border border-border bg-background-card shadow-card lg:grid-cols-12">
+            <SectionWrapper ariaLabel="Clinizy Care" className="!pt-4">
+                <article className="grid overflow-hidden rounded-2xl border border-border bg-background-card shadow-card lg:grid-cols-12">
                     <div className="flex flex-col p-7 sm:p-10 lg:col-span-5 lg:p-12">
                         <div className="flex flex-wrap items-center gap-2">
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-foreground-secondary">
@@ -112,7 +112,7 @@ export default function ProductsPage() {
                                 href={CLINIZY.homeUrl}
                                 target="_blank"
                                 rel="noopener"
-                                className="inline-flex items-center justify-center px-2 py-3 font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-accent"
+                                className="inline-flex items-center justify-center py-3 font-semibold text-foreground underline sm:px-2 decoration-border underline-offset-4 transition-colors hover:decoration-accent"
                             >
                                 Explore Clinizy Care
                             </a>
@@ -134,9 +134,9 @@ export default function ProductsPage() {
                 </article>
             </SectionWrapper>
 
-            <SectionWrapper animate={false} ariaLabel="AI in our products">
+            <SectionWrapper ariaLabel="AI in our products">
                 <div className="mb-10 max-w-3xl">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">AI where it saves a clinic real time</h2>
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">AI where it saves a clinic real time</h2>
                     <p className="mt-4 text-lg leading-relaxed text-foreground-secondary">
                         SayRx is live today as an add-on. It drafts a prescription from a doctor&apos;s dictation in Hindi, English or
                         Hinglish, and the doctor reviews and finalizes it. Saathi, Awaz, Nazar, Buddhi and Setu are next on our roadmap.
@@ -147,37 +147,37 @@ export default function ProductsPage() {
                         .
                     </p>
                 </div>
-                <div className="rounded-3xl border border-border bg-background-card p-5 sm:p-8">
+                <div className="rounded-2xl border border-border bg-background-card p-5 sm:p-8">
                     <AIFeatureShowcase />
                 </div>
             </SectionWrapper>
 
-            <SectionWrapper animate={false} ariaLabel="Why we build our own products">
-                <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <SectionWrapper ariaLabel="Why we build our own products">
+                <h2 className="max-w-3xl text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">
                     Why a software studio builds its own products
                 </h2>
-                <div className="mt-10 grid divide-y divide-border rounded-2xl border border-border bg-background-card md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div className="mt-10 grid gap-10 md:grid-cols-3">
                     {reasons.map((reason) => (
-                        <div key={reason.title} className="p-7 lg:p-9">
-                            <h3 className="text-xl font-bold tracking-tight text-foreground">{reason.title}</h3>
+                        <div key={reason.title} className="border-t border-border pt-5">
+                            <h3 className="text-xl font-medium tracking-tight text-foreground">{reason.title}</h3>
                             <p className="mt-3 leading-relaxed text-foreground-secondary">{reason.body}</p>
                         </div>
                     ))}
                 </div>
             </SectionWrapper>
 
-            <SectionWrapper animate={false} ariaLabel="Work with us">
-                <div className="rounded-[2rem] border border-border bg-background-secondary/60 px-7 py-14 text-center md:px-16">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">Want this team on your product?</h2>
-                    <p className="mx-auto mt-5 max-w-2xl text-lg text-foreground-secondary">
+            <SectionWrapper ariaLabel="Work with us">
+                <div className="night dark rounded-2xl px-6 py-14 sm:px-12 md:py-20">
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-5xl">Want this team on your product?</h2>
+                    <p className="mt-5 max-w-2xl text-lg text-foreground-secondary">
                         The engineers who built Clinizy Care also build AI agents, SaaS platforms and custom software for founders worldwide.
                         Building in healthcare? See our{' '}
                         <Link href="/industries/healthcare" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
-                            healthcare software engineering
+                            healthcare AI development
                         </Link>{' '}
                         practice.
                     </p>
-                    <div className="mt-9 flex justify-center">
+                    <div className="mt-9 flex ">
                         <StartProjectButton source="Products hub CTA" />
                     </div>
                 </div>

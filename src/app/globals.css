@@ -4,16 +4,16 @@
 
 /* ===== Base Styles ===== */
 :root {
-  --background: 253, 253, 253;
-  --background-secondary: 247, 247, 247;
-  --background-tertiary: 238, 238, 238;
+  --background: 255, 255, 255;
+  --background-secondary: 245, 246, 248;
+  --background-tertiary: 235, 237, 241;
   --background-card: 255, 255, 255;
-  --background-card-hover: 249, 249, 249;
+  --background-card-hover: 248, 249, 250;
   
-  --foreground: 10, 10, 10;
-  --foreground-secondary: 64, 64, 64;
-  /* 107 (not 115) keeps small muted text at ≥4.5:1 on tinted light surfaces. */
-  --foreground-muted: 107, 107, 107;
+  --foreground: 12, 17, 27;
+  --foreground-secondary: 62, 69, 82;
+  /* Keeps small muted text at ≥4.5:1 on the tinted light surfaces. */
+  --foreground-muted: 96, 104, 118;
   
   --accent: #C2410C;
   --accent-light: #EA580C;
@@ -22,8 +22,8 @@
   /* RGB triplet of --accent, for rgba() glows/shadows that follow a custom accent. */
   --accent-rgb: 194, 65, 12;
   
-  --border: 0, 0, 0, 0.08;
-  --border-hover: 0, 0, 0, 0.14;
+  --border: 12, 17, 27, 0.11;
+  --border-hover: 12, 17, 27, 0.22;
   --border-accent: 194, 65, 12, 0.3;
   --border-accent-hover: 194, 65, 12, 0.5;
 
@@ -34,24 +34,24 @@
   --scrollbar-thumb: 0, 0, 0, 0.15;
   --scrollbar-thumb-hover: 0, 0, 0, 0.25;
 
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+  --shadow-card: none;
+  --shadow-card-hover: 0 18px 40px -24px rgba(12, 17, 27, 0.28);
 }
 
 .dark {
-  --background: 5, 5, 5;
-  --background-secondary: 10, 10, 10;
-  --background-tertiary: 17, 17, 17;
-  --background-card: 13, 13, 13;
-  --background-card-hover: 20, 20, 20;
+  --background: 10, 15, 25;
+  --background-secondary: 15, 21, 33;
+  --background-tertiary: 25, 33, 48;
+  --background-card: 17, 24, 37;
+  --background-card-hover: 23, 31, 46;
   
-  --foreground: 245, 245, 245;
-  --foreground-secondary: 163, 163, 163;
-  /* 140 (not 115) keeps small muted text at ≥4.5:1 on near-black (WCAG AA). */
-  --foreground-muted: 140, 140, 140;
+  --foreground: 241, 244, 249;
+  --foreground-secondary: 178, 187, 202;
+  /* Keeps small muted text at ≥4.5:1 on the dark surfaces (WCAG AA). */
+  --foreground-muted: 142, 153, 172;
   
-  --border: 255, 255, 255, 0.06;
-  --border-hover: 255, 255, 255, 0.12;
+  --border: 214, 226, 255, 0.13;
+  --border-hover: 214, 226, 255, 0.26;
   --border-accent: 194, 65, 12, 0.3;
   --border-accent-hover: 194, 65, 12, 0.5;
 
@@ -62,8 +62,8 @@
   --scrollbar-thumb: 255, 255, 255, 0.1;
   --scrollbar-thumb-hover: 255, 255, 255, 0.2;
 
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-card: none;
+  --shadow-card-hover: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
 }
 
 * {
@@ -100,7 +100,7 @@ body {
    `pretty` does the same for paragraphs. */
 h1,
 h2 {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 h1, h2, h3 {
   text-wrap: balance;
@@ -109,67 +109,38 @@ p, li, dd, figcaption {
   text-wrap: pretty;
 }
 
-/* ===== Hero (components/sections/Hero.tsx, components/hero/AgentRun.tsx) =====
-   One orchestrated load: the window rises in, the trace plays in real time
-   (about 5 s), the reply lands and the status flips to Resolved. CSS only, so
-   it runs without JS; under reduced motion the finished run is shown. */
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(var(--foreground), 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--foreground), 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 72%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 72%);
-}
-.hero-aura {
-  background:
-    radial-gradient(closest-side, rgba(234, 88, 12, 0.22), transparent),
-    radial-gradient(closest-side, rgba(245, 158, 11, 0.16), transparent);
-  background-size: 55% 75%, 45% 60%;
-  background-position: 30% 35%, 72% 10%;
-  background-repeat: no-repeat;
-  filter: blur(20px);
-  animation: heroDrift 16s ease-in-out infinite alternate;
-}
-.dark .hero-aura { opacity: 0.8; }
-@keyframes heroDrift {
-  from { transform: translate3d(-2%, 0, 0) scale(1); }
-  to { transform: translate3d(2%, 3%, 0) scale(1.06); }
+/* ===== Night sections =====
+   `night` (with `dark`) turns any block into the dark stage, in either theme:
+   the tokens inside it resolve to the dark palette. */
+.night {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
 }
 
-@keyframes arRise {
-  from { opacity: 0; transform: translateY(48px) rotateX(16deg) scale(0.97); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes arIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes arFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes arOut { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
-@keyframes arGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes arDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-3px); opacity: 1; } }
+/* ===== Agent run (components/hero/AgentRun.tsx) =====
+   A job plays on a time axis: a playhead sweeps across in real time and each
+   step's bar grows as it passes. CSS only, so it runs without JS; reduced
+   motion shows the finished run. Labels are always readable, only dimmer
+   before their step starts. */
+@keyframes runHead { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes runBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes runLabel { from { opacity: 0.42; } to { opacity: 1; } }
+@keyframes runHide { to { opacity: 0; } }
+@keyframes runShow { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.ar-stage { perspective: 1800px; }
-/* With JS, hold every step at its start until the window is on screen. */
-.js .ar:not(.ar-play),
-.js .ar:not(.ar-play) * { animation-play-state: paused; }
-.ar-window { transform-origin: 50% 0; animation: arRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
-.ar .ar-msg { animation: arIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
-.ar .ar-typing { animation: arFade 0.25s ease 1.1s both, arOut 0.2s ease 5.9s forwards; }
-.ar .ar-dot { animation: arDot 1s ease-in-out infinite; }
-.ar .ar-reply { animation: arIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 6s both; }
-.ar .ar-row { animation: arIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) calc(1s + var(--s)) both; }
-.ar .ar-bar { transform-origin: left center; animation: arGrow max(0.3s, var(--d)) linear calc(1s + var(--s)) both; }
-.ar .ar-time { animation: arFade 0.3s ease calc(1s + var(--s) + var(--d)) both; }
-.ar .ar-live { animation: arOut 0.3s ease 6.1s forwards; }
-.ar .ar-done { opacity: 0; animation: arFade 0.35s ease 6.1s forwards; }
-.ar .ar-summary { animation: arFade 0.4s ease 6.2s both; }
+.run { --lead: 0.5s; }
+.js .run:not(.run-play) * { animation-play-state: paused; }
+.run-head {
+  animation: runHead var(--total) linear var(--lead) both, runHide 0.6s ease calc(var(--lead) + var(--total)) forwards;
+}
+.run-glow { background: radial-gradient(closest-side, rgba(255, 122, 48, 0.34), rgba(255, 122, 48, 0.1) 55%, transparent); }
+.run-bar { transform-origin: left center; animation: runBar var(--d) linear calc(var(--lead) + var(--s)) both; }
+.run-label { animation: runLabel 0.35s ease calc(var(--lead) + var(--s)) both; }
+.run-result { animation: runShow 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--lead) + var(--total)) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-aura, .ar-window, .ar .ar-msg, .ar .ar-reply, .ar .ar-row, .ar .ar-bar, .ar .ar-time, .ar .ar-summary, .ar .ar-dot {
-    animation: none; opacity: 1; transform: none;
-  }
-  .ar .ar-typing, .ar .ar-live { animation: none; opacity: 0; visibility: hidden; }
-  .ar .ar-done { animation: none; opacity: 1; }
+  .run-bar, .run-label, .run-result { animation: none; opacity: 1; transform: none; }
+  .run-head { display: none; }
 }
 
 /* ===== Skip to Content ===== */
@@ -222,89 +193,10 @@ p, li, dd, figcaption {
   background: rgba(var(--scrollbar-thumb-hover));
 }
 
-/* ===== Section Animations ===== */
-/* Content is VISIBLE BY DEFAULT so no-JS agents, headless crawlers, and social
-   scrapers always receive fully-rendered content. The reveal-on-scroll effect is
-   layered on only when JS is present (html.js is set by an early inline script)
-   AND the user hasn't requested reduced motion. SectionWrapper adds .is-visible
-   via IntersectionObserver, with a fallback that reveals if IO is unsupported. */
-.section-animate {
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.stagger-children>* {
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html.js .section-animate {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  html.js .section-animate.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  html.js .stagger-children>* {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  html.js .stagger-children.is-visible>*:nth-child(1) {
-    transition-delay: 0.05s;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  html.js .stagger-children.is-visible>*:nth-child(2) {
-    transition-delay: 0.1s;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  html.js .stagger-children.is-visible>*:nth-child(3) {
-    transition-delay: 0.15s;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  html.js .stagger-children.is-visible>*:nth-child(4) {
-    transition-delay: 0.2s;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  html.js .stagger-children.is-visible>*:nth-child(5) {
-    transition-delay: 0.25s;
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  html.js .stagger-children.is-visible>*:nth-child(6) {
-    transition-delay: 0.3s;
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* ===== Reduced Motion ===== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .section-animate {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .stagger-children>* {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   *,
@@ -316,29 +208,6 @@ p, li, dd, figcaption {
   }
 }
 
-/* ===== Gradient Border Utility ===== */
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(194, 65, 12, 0.3) 0%, rgba(245, 158, 11, 0.1) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* ===== Nav gradient line ===== */
-.nav-gradient-line {
-  background: linear-gradient(90deg, transparent 0%, rgba(194, 65, 12, 0.5) 30%, rgba(234, 88, 12, 0.6) 50%, rgba(194, 65, 12, 0.5) 70%, transparent 100%);
-  height: 1px;
-}
 /* ===== Tiptap Editor (Super Admin CMS) ===== */
 /* Placeholder must read as a hint, not authored content: half-opacity + normal weight */
 .tiptap p.is-editor-empty:first-child::before {

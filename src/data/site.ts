@@ -47,12 +47,14 @@ export const LEAD_NEEDS: { value: string; label: string }[] = [
     { value: 'not-sure', label: 'Not sure yet' },
 ];
 
-export const LEAD_BUDGETS: { value: string; label: string }[] = [
-    { value: 'under-1l', label: 'Under ₹1 lakh (~$1.2K)' },
-    { value: '1-5l', label: '₹1–5 lakh (~$1.2K–6K)' },
-    { value: '5-20l', label: '₹5–20 lakh (~$6K–24K)' },
-    { value: '20l-plus', label: '₹20 lakh+ (~$24K+)' },
-    { value: 'unsure', label: 'Not sure yet' },
+/** `label` is stored on the lead and shown in India; `labelUsd` is shown elsewhere (₹90 to the dollar). */
+export const LEAD_BUDGETS: { value: string; label: string; labelUsd: string }[] = [
+    { value: 'under-1l', label: 'Under ₹1 lakh (~$1.1K)', labelUsd: 'Under $1.1K' },
+    { value: '1-5l', label: '₹1–5 lakh (~$1.1K–5.5K)', labelUsd: '$1.1K–5.5K' },
+    { value: '5-20l', label: '₹5–20 lakh (~$5.5K–22K)', labelUsd: '$5.5K–22K' },
+    { value: '20-50l', label: '₹20–50 lakh (~$22K–55K)', labelUsd: '$22K–55K' },
+    { value: '50l-plus', label: '₹50 lakh+ (~$55K+)', labelUsd: '$55K+' },
+    { value: 'unsure', label: 'Not sure yet', labelUsd: 'Not sure yet' },
 ];
 
 export const LEAD_TIMELINES: { value: string; label: string }[] = [
@@ -65,7 +67,7 @@ export const LEAD_TIMELINES: { value: string; label: string }[] = [
 /** Map a page path to a sensible pre-selected need on the lead form. */
 export function needFromPath(path: string | undefined): string | undefined {
     if (!path) return undefined;
-    if (path.includes('generative-ai') || path.includes('rag') || path.includes('chatbot')) return 'genai-rag';
+    if (path.includes('generative-ai') || path.includes('rag') || path.includes('chatbot') || path.includes('whatsapp') || path.includes('ai-integration')) return 'genai-rag';
     if (path.includes('ai-agent') || path.includes('automation')) return 'ai-agent';
     if (path.includes('mvp') || path.includes('saas-roadmap') || path.includes('tech-stack')) return 'mvp-saas';
     if (path.includes('hire-ai') || path.includes('dedicated')) return 'dedicated-team';

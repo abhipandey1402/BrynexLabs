@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="lad-t lad-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
 <title id="lad-t">AI chatbot vs AI agent capability ladder</title>
-<desc id="lad-d">Capability ladder with five rungs from AI chatbot to AI agent. Rung 1, scripted bot: a menu or decision tree with no language model that changes nothing. Rung 2, AI chatbot: answers from your documents using retrieval, changes nothing. Rung 3, chatbot with actions: one or two fixed API calls, mostly reads such as order status. Rung 4, tool-using AI agent: picks tools at runtime, writes to your systems, with approval on risky steps. Rung 5, autonomous agent: long goals with little supervision, rare in business production. Agent-level controls, meaning permissions, approvals, audit logs and evals, start at rung 4. Note: in 20 production case studies, 68% of agents ran fewer than 10 steps before a human stepped in (Pan et al., arXiv 2512.04123).</desc>
+<desc id="lad-d">Capability ladder with five rungs from AI chatbot to AI agent. Rung 1, scripted bot: a menu or decision tree with no language model that changes nothing. Rung 2, AI chatbot: answers from your documents using retrieval, changes nothing. Rung 3, chatbot with actions: one or two fixed API calls, mostly reads such as order status. Rung 4, tool-using AI agent: picks tools at runtime, writes to your systems, with approval on risky steps. Rung 5, autonomous agent: long goals with little supervision, rare in business production. Agent-level controls, meaning permissions, approvals, audit logs and evals, start at rung 4. Note: in a survey of deployed agents, 68% ran at most 10 steps before a human stepped in (Pan et al., arXiv 2512.04123).</desc>
 <rect x="1" y="1" width="1198" height="738" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
 <text x="48.0" y="66.0" font-size="30" fill="#171717" font-weight="700" text-anchor="start">From scripted bot to autonomous agent</text>
 <text x="48.0" y="100.0" font-size="20" fill="#525252" font-weight="400" text-anchor="start">Each rung adds autonomy, cost per task and risk. Agent-level controls start at rung 4.</text>
@@ -49,8 +49,8 @@
 <text x="375.0" y="686.0" font-size="18" fill="#171717" font-weight="600" text-anchor="middle">Chatbot territory: answers, changes little or nothing</text>
 <path d="M714,648 L714,658 L1146,658 L1146,648" fill="none" stroke="#C2410C" stroke-width="2"/>
 <text x="930.0" y="686.0" font-size="18" fill="#C2410C" font-weight="700" text-anchor="middle">Agent territory: acts in your systems</text>
-<text x="48.0" y="170.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Where real deployments sit: in 20 production case</text>
-<text x="48.0" y="196.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">studies, 68% of agents ran fewer than 10 steps</text>
+<text x="48.0" y="170.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Where real deployments sit: in a survey of</text>
+<text x="48.0" y="196.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">deployed agents, 68% ran at most 10 steps</text>
 <text x="48.0" y="222.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">before a human stepped in.</text>
-<text x="48.0" y="716.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Source: Brynex Labs capability ladder, November 2026; case-study figure from Pan et al., arXiv 2512.04123 (2025).</text>
+<text x="48.0" y="716.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">Source: Brynex Labs capability ladder, November 2026; survey figure from Pan et al., arXiv 2512.04123 (2025).</text>
 </svg>
