@@ -180,7 +180,7 @@ export default function AIFeatureShowcase({ className = '' }: { className?: stri
                     </span>
                     Live today
                 </span>
-                <span className="text-sm font-semibold text-foreground">Autopilot: 24 automations</span>
+                <span className="text-sm font-semibold text-foreground">Autopilot: 28 automations</span>
                 <ul className="flex flex-wrap gap-1.5" aria-label="Examples of live automations">
                     {AUTOPILOT_LIVE.map((a) => (
                         <li key={a} className="rounded-full border border-border px-2.5 py-0.5 text-xs text-foreground-secondary">

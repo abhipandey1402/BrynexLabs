@@ -5,6 +5,7 @@ import Script from 'next/script';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, Suspense } from 'react';
 import { captureAttribution, recordPageVisit } from '@/lib/attribution';
+import { recordPage } from '@/lib/journey';
 
 function AnalyticsInner() {
     const pathname = usePathname();
@@ -21,7 +22,9 @@ function AnalyticsInner() {
 
     // Engagement trail (pages visited + time on site) for lead scoring.
     useEffect(() => {
-        if (pathname) recordPageVisit(pathname);
+        if (!pathname) return;
+        recordPageVisit(pathname);
+        recordPage(pathname);
     }, [pathname]);
 
     // One page_view per route (initial load included). The init below sets

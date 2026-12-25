@@ -11,22 +11,22 @@ import { CLINIZY, type Screenshot } from '@/data/products';
 import { absoluteUrl, getBreadcrumbJsonLd, organizationRef, SITE_URL, DEFAULT_OG } from '@/lib/seo';
 
 const PATH = '/products/clinizy-care';
-const TITLE = 'How we built Clinizy Care | Hospital software by Brynex Labs';
+const TITLE = 'Clinizy Care: Hospital Software Built & Run by Brynex Labs';
 const DESCRIPTION =
-    'The builder’s story of Clinizy Care: why Indian clinics needed it, how we built an AI-powered, multi-tenant HMS, and what running it taught us.';
+    'Clinizy Care is hospital management software for Indian clinics, built and run by Brynex Labs: 21 modules, 28 automations and SayRx AI voice prescriptions.';
 
 export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     alternates: { canonical: PATH },
     openGraph: {
-        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: PATH, type: 'article' },
+        ...DEFAULT_OG, title: TITLE, description: DESCRIPTION, url: PATH, type: 'website' },
     twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
 const glance = [
-    { value: '11', label: 'Modules on one patient record' },
-    { value: '24', label: 'Built-in automations' },
+    { value: '21', label: 'Modules on one patient record' },
+    { value: '28', label: 'Built-in automations' },
     { value: '3', label: 'Interface languages' },
     { value: 'Web', label: 'Runs in the browser, nothing to install' },
 ];
@@ -145,7 +145,7 @@ export default function ClinizyCareProductPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             {/* Hero */}
-            <SectionWrapper animate={false} className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
+            <SectionWrapper className="relative overflow-hidden !pt-24 md:!pt-28 !pb-6 md:!pb-8">
                 <PageHeroBackdrop />
                 <div className="relative z-10">
                     <Breadcrumbs
@@ -155,13 +155,15 @@ export default function ClinizyCareProductPage() {
                     <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
                         <div className="lg:col-span-6">
                             <ClinizyLogo className="w-[190px]" />
-                            <h1 className="mt-6 text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-                                How we built Clinizy Care
+                            <h1 className="mt-6 text-4xl font-medium leading-[1.05] text-foreground sm:text-5xl">
+                                Clinizy Care: hospital software built and run by Brynex Labs
                             </h1>
                             <p className="mt-6 text-lg leading-relaxed text-foreground-secondary md:text-xl">
-                                Clinizy Care is AI-powered hospital management software for India&apos;s clinics, nursing homes
-                                and small hospitals. Brynex Labs designed, built and runs it. Here is the builder&apos;s story:
-                                the problem, what we built, how it fits together and what running it taught us.
+                                Clinizy Care is hospital management software for India&apos;s clinics, nursing homes and small
+                                hospitals. It puts the OPD queue, GST billing, prescriptions, pharmacy, IPD, lab and WhatsApp
+                                on one patient record, in English, Hindi and Hinglish. SayRx, its AI voice prescription
+                                add-on, is live. Brynex Labs designed it, built it and runs it. This page is the product
+                                overview from the team behind it; plans and sign-up are on clinizy.in.
                             </p>
                             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <a
@@ -178,18 +180,18 @@ export default function ClinizyCareProductPage() {
                         </div>
                         <div className="lg:col-span-6">
                             {dashboard && (
-                                <div className="rounded-3xl p-3 sm:p-5" style={{ backgroundColor: `${green}14` }}>
+                                <div className="rounded-2xl p-3 sm:p-5" style={{ backgroundColor: `${green}14` }}>
                                     <BrowserFrame shot={dashboard} address="clinizy.in/dashboard" priority sizes="(min-width: 1024px) 48vw, 100vw" />
                                 </div>
                             )}
                         </div>
                     </div>
 
-                    <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
+                    <dl className="mt-14 grid grid-cols-2 gap-x-10 gap-y-10 md:grid-cols-4">
                         {glance.map((g) => (
-                            <div key={g.label} className="flex flex-col bg-background-card p-6">
-                                <dt className="order-2 mt-1 text-sm text-foreground-secondary">{g.label}</dt>
-                                <dd className="order-1 text-3xl font-bold tracking-tight text-foreground">{g.value}</dd>
+                            <div key={g.label} className="flex flex-col border-t border-border pt-5">
+                                <dt className="order-2 mt-1.5 text-foreground-secondary">{g.label}</dt>
+                                <dd className="order-1 text-4xl font-medium tracking-[-0.04em] text-foreground">{g.value}</dd>
                             </div>
                         ))}
                     </dl>
@@ -197,9 +199,9 @@ export default function ClinizyCareProductPage() {
             </SectionWrapper>
 
             {/* The problem */}
-            <SectionWrapper animate={false} ariaLabel="The problem">
+            <SectionWrapper ariaLabel="The problem">
                 <div className="grid gap-10 lg:grid-cols-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:col-span-4">
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem] lg:col-span-4">
                         The problem: paper registers and borrowed software
                     </h2>
                     <div className="space-y-6 text-lg leading-relaxed text-foreground-secondary lg:col-span-8">
@@ -223,10 +225,10 @@ export default function ClinizyCareProductPage() {
             </SectionWrapper>
 
             {/* What we built */}
-            <SectionWrapper animate={false} ariaLabel="What we built" className="border-y border-border bg-background-secondary/50">
+            <SectionWrapper ariaLabel="What we built" className="bg-background-secondary">
                 <div className="grid gap-10 lg:grid-cols-12">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:col-span-4">
-                        What we built: one patient record, eleven modules
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem] lg:col-span-4">
+                        What we built: one patient record, 21 modules
                     </h2>
                     <div className="lg:col-span-8">
                         <div className="space-y-6 text-lg leading-relaxed text-foreground-secondary">
@@ -250,11 +252,11 @@ export default function ClinizyCareProductPage() {
                                 These are founding prices for the first 50 customers.
                             </p>
                         </div>
-                        <ul className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2" aria-label="The 11 modules">
+                        <ul className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2" aria-label="The 21 modules">
                             {CLINIZY.modules.map((module) => (
                                 <li key={module} className="flex items-center justify-between border-b border-border py-3 font-medium text-foreground">
                                     {module}
-                                    {module === 'SayRx Voice Prescriptions' && (
+                                    {(module === 'SayRx Voice Prescriptions' || module === 'Clinic Accounting & GST Returns') && (
                                         <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
                                             Add-on
                                         </span>
@@ -267,33 +269,33 @@ export default function ClinizyCareProductPage() {
             </SectionWrapper>
 
             {/* AI inside */}
-            <SectionWrapper animate={false} ariaLabel="AI inside Clinizy Care">
+            <SectionWrapper ariaLabel="AI inside Clinizy Care">
                 <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:col-span-5">
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem] lg:col-span-5">
                         AI where the minutes are, automation everywhere else
                     </h2>
                     <p className="text-lg leading-relaxed text-foreground-secondary lg:col-span-7">
                         Documentation is where a doctor&apos;s day disappears, so we started there. SayRx drafts prescriptions
                         from dictation and is live as an add-on. Saathi, Awaz, Nazar, Buddhi and Setu are next on the roadmap.
-                        Meanwhile, 24 automations already handle the repetitive work, from follow-up recalls to critical-result
+                        Meanwhile, 28 automations already handle the repetitive work, from follow-up recalls to critical-result
                         alerts.
                     </p>
                 </div>
-                <div className="rounded-3xl border border-border bg-background-card p-5 sm:p-8">
+                <div className="rounded-2xl border border-border bg-background-card p-5 sm:p-8">
                     <AIFeatureShowcase />
                 </div>
             </SectionWrapper>
 
             {/* Architecture */}
-            <SectionWrapper animate={false} ariaLabel="Architecture highlights" className="border-y border-border bg-background-secondary/50">
-                <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-foreground md:text-4xl">Architecture highlights</h2>
+            <SectionWrapper ariaLabel="Architecture highlights" className="bg-background-secondary">
+                <h2 className="max-w-3xl text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Architecture highlights</h2>
                 <p className="mt-4 max-w-3xl text-lg text-foreground-secondary">
                     The decisions that matter most, with links to where we&apos;ve written them up in detail.
                 </p>
-                <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                     {architecture.map((item) => (
-                        <div key={item.title} className="flex flex-col bg-background-card p-7">
-                            <h3 className="text-lg font-bold tracking-tight text-foreground">{item.title}</h3>
+                        <div key={item.title} className="flex flex-col border-t border-border pt-5">
+                            <h3 className="text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">{item.title}</h3>
                             <p className="mt-3 leading-relaxed text-foreground-secondary">{item.body}</p>
                             {item.href && (
                                 <Link href={item.href} className="mt-5 text-sm font-semibold text-accent transition-colors hover:text-accent-dark">
@@ -306,10 +308,10 @@ export default function ClinizyCareProductPage() {
             </SectionWrapper>
 
             {/* Lessons */}
-            <SectionWrapper animate={false} ariaLabel="Lessons learned">
+            <SectionWrapper ariaLabel="Lessons learned">
                 <div className="grid gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-4">
-                        <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">What running it taught us</h2>
+                        <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">What running it taught us</h2>
                         <p className="mt-4 text-lg text-foreground-secondary">
                             Building a product is one education. Running it for real clinics every day is another.
                         </p>
@@ -317,7 +319,7 @@ export default function ClinizyCareProductPage() {
                     <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-8">
                         {lessons.map((lesson) => (
                             <div key={lesson.title} className="border-t border-border pt-5">
-                                <h3 className="text-lg font-bold tracking-tight text-foreground">{lesson.title}</h3>
+                                <h3 className="text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">{lesson.title}</h3>
                                 <p className="mt-2 leading-relaxed text-foreground-secondary">{lesson.body}</p>
                             </div>
                         ))}
@@ -327,8 +329,8 @@ export default function ClinizyCareProductPage() {
 
             {/* Gallery — real screens with demo data only */}
             {gallery.length > 0 && (
-                <SectionWrapper animate={false} ariaLabel="Screens" className="border-y border-border bg-background-secondary/50">
-                    <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">Inside the product</h2>
+                <SectionWrapper ariaLabel="Screens" className="bg-background-secondary">
+                    <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem]">Inside the product</h2>
                     <p className="mt-4 max-w-3xl text-lg text-foreground-secondary">Real screens from Clinizy Care, shown with demo data.</p>
                     <div className="mt-10 grid gap-8 md:grid-cols-2">
                         {gallery.map((item) => (
@@ -346,10 +348,10 @@ export default function ClinizyCareProductPage() {
             )}
 
             {/* CTAs */}
-            <SectionWrapper animate={false} ariaLabel="See Clinizy Care">
+            <SectionWrapper ariaLabel="See Clinizy Care">
                 <div className="grid overflow-hidden rounded-[2rem] border border-border bg-background-card lg:grid-cols-2">
                     <div className="p-8 md:p-12" style={{ backgroundColor: `${green}12` }}>
-                        <h2 className="text-3xl font-bold tracking-tight text-foreground">See Clinizy Care for yourself</h2>
+                        <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground">See Clinizy Care for yourself</h2>
                         <p className="mt-4 text-lg text-foreground-secondary">
                             Every plan starts with a 30-day free trial on clinizy.in, the home for the product, its features
                             and its pricing.
@@ -365,12 +367,12 @@ export default function ClinizyCareProductPage() {
                         </a>
                     </div>
                     <div className="p-8 md:p-12">
-                        <h2 className="text-3xl font-bold tracking-tight text-foreground">Building in healthcare?</h2>
+                        <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground">Building in healthcare?</h2>
                         <p className="mt-4 text-lg text-foreground-secondary">
                             The team behind Clinizy Care builds HMS, EMR, billing and patient-messaging software for healthcare
                             founders and providers. Read the{' '}
                             <Link href="/case-studies/clinizy-care" className={inlineLink}>Clinizy Care case study</Link> or see our{' '}
-                            <Link href="/industries/healthcare" className={inlineLink}>healthcare software engineering</Link> practice.
+                            <Link href="/industries/healthcare" className={inlineLink}>healthcare AI development</Link> practice.
                         </p>
                         <div className="mt-8">
                             <StartProjectButton source="Clinizy product page footer" />

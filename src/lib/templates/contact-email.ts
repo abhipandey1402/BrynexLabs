@@ -23,6 +23,8 @@ export interface ContactEmailInput {
   ctaSource?: string;
   country?: string;
   leadScore?: number;
+  /** Where they first came from, e.g. "ChatGPT". */
+  foundUs?: string;
   /** 'new' = first submission; 'qualified' = visitor completed step 2. */
   kind?: 'new' | 'qualified';
 }
@@ -50,6 +52,7 @@ export const contactEmailTemplate = (input: ContactEmailInput): string => {
     input.timeline ? row('Timeline', esc(input.timeline)) : '',
     slot ? row('Preferred call', slot) : '',
     input.leadScore !== undefined ? row('Lead score', `${esc(input.leadScore)}/100`) : '',
+    input.foundUs ? row('Found us through', esc(input.foundUs)) : '',
     input.country ? row('Country', esc(input.country)) : '',
     input.sourcePath ? row('Submitted on', esc(input.sourcePath)) : '',
     input.landingPage ? row('Landing page', esc(input.landingPage)) : '',

@@ -1,9 +1,9 @@
 import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import { DEFAULT_OG, twitterCard } from '@/lib/seo';
+import FinalCTA from '@/components/sections/FinalCTA';
 import SectionWrapper from '@/components/SectionWrapper';
 import Engagement from '@/components/sections/Engagement';
-import Link from 'next/link';
 
 export const metadata: Metadata = {
     twitter: twitterCard('Our software development process | Brynex Labs', 'Our software development process in 6 phases: discovery, architecture, weekly-demo sprints, testing, zero-downtime launch and scaling for AI and SaaS products.'),
@@ -20,134 +20,76 @@ export const metadata: Metadata = {
 
 const phases = [
     {
-        number: '01',
-        title: 'Discovery & research',
-        description: 'We start with your business goals, user needs and technical constraints. It is a working audit of your product roadmap, not just a kickoff meeting.',
-        items: ['Stakeholder interviews', 'User persona mapping', 'Competitive analysis', 'Technical debt review'],
+        title: 'Discovery',
+        description: 'We talk to the people who will use it, look at what you already have and agree what success means. If the idea has a hole in it, this is where we say so.',
+        items: ['Interviews with your team', 'Who uses it, and when', 'What competitors do', 'A review of existing code'],
     },
     {
-        number: '02',
-        title: 'Planning & architecture',
-        description: 'We map the system before anyone writes code. We pick the tech stack that serves your long-term goals and set a clear, dated execution plan.',
-        items: ['System design diagrams', 'Database schema design', 'API contract definitions', 'Resource allocation'],
+        title: 'Planning and architecture',
+        description: 'We draw the system before we build it, choose a stack your next engineer will know, and write down the plan with dates.',
+        items: ['System diagrams', 'Database design', 'API contracts', 'A dated plan'],
     },
     {
-        number: '03',
-        title: 'Development in weekly sprints',
-        description: 'Senior engineers work in agile sprints and ship working increments every week. We focus on code quality, peer review and early integration.',
-        items: ['Weekly demo cycles', 'Automated CI/CD pipelines', 'Clean code standards', 'Real-time progress tracking'],
+        title: 'Build in weekly sprints',
+        description: 'Senior engineers write the code and a second one reviews it. Every week you get a demo of what works, on a link you can open yourself.',
+        items: ['A demo every week', 'Peer-reviewed code', 'Automated builds and releases', 'Progress you can check any day'],
     },
     {
-        number: '04',
-        title: 'Testing & security QA',
-        description: 'Software is a liability until it is proven stable. We run automated tests, security audits and performance profiling before anything reaches production.',
-        items: ['End-to-end testing', 'Security vulnerability scans', 'Load & stress testing', 'UX edge-case validation'],
+        title: 'Testing and security',
+        description: 'We test the main journeys end to end, try to break it under load and scan for security holes before real users arrive.',
+        items: ['End-to-end tests', 'Security scans', 'Load tests', 'Edge cases on real devices'],
     },
     {
-        number: '05',
-        title: 'Deployment & launch',
-        description: 'Zero-downtime deployment is our standard. We handle cloud infrastructure, monitoring setup and database migrations, so go-live is smooth.',
-        items: ['Blue-green deployments', 'Monitoring & alerting', 'Performance benchmarking', 'Rollback strategy'],
+        title: 'Launch',
+        description: 'We set up the cloud, the monitoring and the database moves, and keep a way back in case something goes wrong on the day.',
+        items: ['Releases without downtime', 'Monitoring and alerts', 'Speed checks', 'A rollback plan'],
     },
     {
-        number: '06',
-        title: 'Maintenance & scaling',
-        description: 'Launch is the start, not the finish. We provide ongoing support, data-driven optimizations and the scaling work your growing user base needs.',
-        items: ['24/7 error monitoring', 'Feature iteration', 'Cost optimization', 'Scaling as you grow'],
+        title: 'Support and scaling',
+        description: 'For 30 to 90 days after launch we fix, tune and answer questions. After that you can keep us on or run it yourself.',
+        items: ['Error monitoring', 'New features', 'Lower running costs', 'Room to grow'],
     },
 ];
 
+/** Each phase starts a little further right, so the page reads as a timeline. */
+const OFFSET = ['lg:ml-0', 'lg:ml-[7%]', 'lg:ml-[14%]', 'lg:ml-[21%]', 'lg:ml-[28%]', 'lg:ml-[35%]'];
+
 export default function HowWeWorkPage() {
     return (
-        <div className="relative isolate pt-24 md:pt-28 pb-16">
+        <div className="relative isolate pt-24 md:pt-32">
             <TopGlow />
-            <SectionWrapper animate={false} className="!pt-0">
-                <div>
-                    {/* Header */}
-                    <div className="mb-14 text-center md:mb-16">
-                        <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-background-secondary/50">
-                            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                            <span className="text-foreground-muted text-xs font-medium uppercase tracking-wider">The methodology</span>
-                        </div>
-                        <h1 className="text-5xl md:text-7xl font-semibold text-foreground mb-8 tracking-[-0.04em]">
-                            A software development process that ships every week.
-                        </h1>
-                        <p className="text-xl md:text-2xl text-foreground-secondary leading-relaxed max-w-3xl mx-auto">
-                            Six phases, from discovery to scaling. We plan the architecture before the first line of code, then show you working software every week.
-                        </p>
-                    </div>
+            <SectionWrapper className="!pt-0">
+                <h1 className="max-w-[14em] text-[2.6rem] font-medium leading-[1.02] !tracking-[-0.045em] text-foreground md:text-7xl">
+                    A software development process that ships every week.
+                </h1>
+                <p className="mt-7 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl md:leading-relaxed">
+                    Six phases, from the first conversation to life after launch. We plan the system before we write code, then show
+                    you working software every week.
+                </p>
 
-                    {/* Timeline / Phases */}
-                    <div className="relative mb-32">
-                        <h2 className="sr-only">The six phases of a project</h2>
-                        {/* Vertical line for desktop */}
-                        <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-border to-transparent -translate-x-1/2" />
-
-                        <div className="space-y-12 lg:space-y-0">
-                            {phases.map((phase, index) => (
-                                <div key={phase.number} className={`relative flex flex-col lg:flex-row items-center gap-8 lg:gap-24 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                                    {/* Content Card */}
-                                    <div className="flex-1 w-full">
-                                        <div className={`
-                                            p-8 md:p-10 bg-background-card border border-border rounded-[40px]
-                                            hover:border-accent/30 transition-all duration-300 relative group
-                                        `}>
-                                            <div className="absolute top-8 right-8 text-4xl font-black text-foreground-muted transition-colors group-hover:text-accent">
-                                                {phase.number}
-                                            </div>
-                                            <h3 className="text-2xl font-bold text-foreground mb-4 tracking-tight">
-                                                {phase.title}
-                                            </h3>
-                                            <p className="text-foreground-secondary leading-relaxed mb-6">
-                                                {phase.description}
-                                            </p>
-                                            <div className="grid grid-cols-2 gap-3">
-                                                {phase.items.map((item) => (
-                                                    <div key={item} className="flex items-center gap-2 text-sm text-foreground-muted">
-                                                        <div className="w-1 h-1 rounded-full bg-accent/60" />
-                                                        {item}
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Middle Circle */}
-                                    <div className="hidden lg:flex w-12 h-12 rounded-full bg-background border-2 border-border items-center justify-center relative z-10 shrink-0">
-                                        <div className="w-3 h-3 rounded-full bg-accent shadow-[0_0_15px_rgba(59,130,246,0.5)]" />
-                                    </div>
-
-                                    {/* Empty space for grid alignment */}
-                                    <div className="hidden lg:block flex-1" />
+                <h2 className="sr-only">The six phases of a project</h2>
+                <ol className="mt-16 space-y-14 md:mt-24 lg:space-y-10">
+                    {phases.map((phase, index) => (
+                        <li key={phase.title} className={`lg:w-[65%] ${OFFSET[index]}`}>
+                            <span className={`block h-2 rounded-[5px] lg:h-7 ${index === phases.length - 1 ? 'bg-accent' : 'bg-foreground dark:bg-[#33405A]'}`} aria-hidden="true" />
+                            <div className="mt-6 grid gap-5 md:grid-cols-12 md:gap-8">
+                                <div className="md:col-span-7">
+                                    <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground">{phase.title}</h3>
+                                    <p className="mt-3 leading-relaxed text-foreground-secondary">{phase.description}</p>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* How we engage header */}
-                    <div id="engagement-models" className="pt-24 border-t border-border">
-                        <Engagement />
-                    </div>
-
-                    {/* Final CTA */}
-                    <div className="mt-32 text-center py-20 bg-background-secondary border border-border rounded-[48px] relative overflow-hidden">
-                        <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-                            <svg width="200" height="200" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                            </svg>
-                        </div>
-                        <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-8 tracking-tight px-4">
-                            Ready to scope your project?
-                        </h2>
-                        <Link 
-                            href="/contact"
-                            className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-white font-bold rounded-2xl hover:bg-accent-hover transition-all shadow-xl shadow-accent/20 text-lg"
-                        >
-                            Start the discovery phase
-                        </Link>
-                    </div>
-                </div>
+                                <ul className="space-y-1.5 text-foreground-secondary md:col-span-5 md:pt-1.5">
+                                    {phase.items.map((item) => <li key={item}>{item}</li>)}
+                                </ul>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
             </SectionWrapper>
+
+            <div id="engagement-models" className="scroll-mt-20">
+                <Engagement />
+            </div>
+            <FinalCTA />
         </div>
     );
 }

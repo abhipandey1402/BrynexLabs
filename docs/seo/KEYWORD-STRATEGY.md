@@ -1,5 +1,7 @@
 # Brynex Labs — Keyword Strategy (USA + India)
 
+> **Superseded for keyword-to-URL ownership by [KEYWORD-PLAN-2026-12.md](KEYWORD-PLAN-2026-12.md).**
+
 > Companion to `OFF-PAGE-SEO-PLAYBOOK.md`. This maps every target keyword to a page,
 > intent stage, and market. Review quarterly; refresh volumes/difficulty in Ahrefs or Semrush.
 > Last updated: June 2026.

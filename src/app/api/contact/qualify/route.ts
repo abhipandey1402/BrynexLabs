@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import { emailService } from '@/lib/email';
 import { contactEmailTemplate } from '@/lib/templates/contact-email';
-import { addQualification, setLeadScore } from '@/lib/contactStore';
-import { computeLeadScore } from '@/lib/leadEnrichment';
+import { addQualification, rescore } from '@/lib/contactStore';
 import { isDbConfigured } from '@/lib/mongodb';
 import { LEAD_NEEDS, LEAD_BUDGETS, LEAD_TIMELINES } from '@/data/site';
 
@@ -58,22 +57,10 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Lead not found or already updated' }, { status: 404 });
     }
 
-    // Re-score with the stated budget/timeline and store it.
-    const leadScore = computeLeadScore({
-        emailType: updated.emailType ?? 'personal',
-        hasPhone: Boolean(updated.phone),
-        projectDetailsLength: (updated.projectDetails ?? '').length,
-        pageCount: updated.pageCount ?? 0,
-        sessionSeconds: updated.sessionSeconds ?? 0,
-        sourcePath: updated.sourcePath,
-        landingPage: updated.landingPage,
-        hasUtm: Boolean(updated.utmSource || updated.gclid),
-        country: updated.country,
-        budget: updated.budget,
-        timeline: updated.timeline,
-    });
+    // Score again now that budget and timeline are known.
+    let leadScore = updated.leadScore;
     try {
-        await setLeadScore(id, leadScore);
+        leadScore = await rescore(updated);
     } catch (err) {
         console.error('[contact/qualify] Failed to store lead score:', err);
     }
@@ -97,6 +84,7 @@ export async function POST(request: Request) {
             ctaSource: updated.ctaSource,
             country: updated.country,
             leadScore,
+            foundUs: updated.source,
             kind: 'qualified',
         }),
         replyTo: updated.email,

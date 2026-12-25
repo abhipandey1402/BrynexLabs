@@ -1,37 +1,30 @@
 import AdminShell from '@/components/admin/AdminShell';
-import LeadsList from '@/components/admin/LeadsList';
-import { getSubmissions } from '@/lib/contactStore';
+import AddLead from '@/components/admin/control/AddLead';
+import LeadsDesk from '@/components/admin/control/LeadsDesk';
+import { Problem } from '@/components/admin/control/ui';
+import { LEAD_LIMIT } from '@/lib/contactStore';
+import { loadLeads } from '@/lib/leadReport';
 import { isDbConfigured } from '@/lib/mongodb';
+import type { LeadRecord } from '@/lib/leads/types';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminLeadsPage() {
-    const dbConfigured = isDbConfigured();
-    let leads: Awaited<ReturnType<typeof getSubmissions>> = [];
-    let dbError: string | null = null;
-
-    if (dbConfigured) {
+    let leads: LeadRecord[] = [];
+    let problem = isDbConfigured() ? null : 'No database is connected. Add MONGODB_URI to see leads.';
+    if (!problem) {
         try {
-            leads = await getSubmissions({ limit: 500 });
-        } catch {
-            dbError = 'Could not reach MongoDB. Check that MONGODB_URI is correct and the database is online.';
+            leads = await loadLeads();
+        } catch (err) {
+            console.error('[admin] Could not load leads:', err);
+            problem = 'The database did not answer. Reload in a minute; if it keeps happening, check MONGODB_URI.';
         }
     }
-
     return (
-        <AdminShell title="Leads">
-            {!dbConfigured && (
-                <div className="mb-8 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 text-sm text-foreground-secondary">
-                    <span className="font-bold text-amber-500">MongoDB is not configured.</span>{' '}
-                    Add <code className="font-mono text-foreground">MONGODB_URI</code> to your environment to start capturing submissions.
-                </div>
-            )}
-            {dbError && (
-                <div className="mb-8 rounded-xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm font-semibold text-red-500">
-                    {dbError}
-                </div>
-            )}
-            <LeadsList initialLeads={leads} />
+        <AdminShell title="Leads" actions={<AddLead />}>
+            {problem && <Problem>{problem}</Problem>}
+            {leads.length === LEAD_LIMIT && <Problem>Only the newest {LEAD_LIMIT} leads are shown.</Problem>}
+            <LeadsDesk leads={leads} now={new Date().toISOString()} />
         </AdminShell>
     );
 }

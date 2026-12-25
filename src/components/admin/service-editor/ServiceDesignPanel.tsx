@@ -63,7 +63,7 @@ function Segmented<T extends string>({ label, value, options, onChange }: {
                         type="button"
                         onClick={() => onChange(o.value)}
                         aria-pressed={value === o.value}
-                        className={`flex-1 min-w-[5rem] px-3 py-2 rounded-lg text-sm font-bold transition-all ${value === o.value ? 'bg-accent text-white shadow-button' : 'text-foreground-secondary hover:text-foreground hover:bg-background-card'}`}
+                        className={`flex-1 min-w-[5rem] px-3 py-2 rounded-lg text-sm font-bold transition-all ${value === o.value ? 'bg-accent text-white ' : 'text-foreground-secondary hover:text-foreground hover:bg-background-card'}`}
                     >
                         {o.label}
                     </button>
@@ -103,7 +103,7 @@ export default function ServiceDesignPanel({ value, onChange, customSections = [
             {/* Accent colour */}
             <div className="rounded-2xl border border-border bg-background-card p-6 space-y-4">
                 <div>
-                    <h3 className="text-sm font-black uppercase tracking-widest text-foreground">Brand Colour</h3>
+                    <h3 className="text-base font-medium text-foreground">Brand colour</h3>
                     <p className="mt-1 text-xs text-foreground-muted">Sets the accent used across buttons, highlights, and the gradient. Leave on brand to keep the site default.</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
@@ -145,7 +145,7 @@ export default function ServiceDesignPanel({ value, onChange, customSections = [
 
             {/* Layout controls */}
             <div className="rounded-2xl border border-border bg-background-card p-6 space-y-5">
-                <h3 className="text-sm font-black uppercase tracking-widest text-foreground">Layout & Style</h3>
+                <h3 className="text-base font-medium text-foreground">Layout and style</h3>
                 <Segmented label="Hero layout" value={value.heroLayout} options={HERO_OPTIONS} onChange={(v) => onChange({ heroLayout: v })} />
                 <Segmented label="Button style" value={value.buttonStyle} options={BUTTON_OPTIONS} onChange={(v) => onChange({ buttonStyle: v })} />
                 <Segmented label="Section spacing" value={value.density} options={DENSITY_OPTIONS} onChange={(v) => onChange({ density: v })} />
@@ -154,7 +154,7 @@ export default function ServiceDesignPanel({ value, onChange, customSections = [
             {/* Section manager */}
             <div className="rounded-2xl border border-border bg-background-card p-6 space-y-4">
                 <div>
-                    <h3 className="text-sm font-black uppercase tracking-widest text-foreground">Sections</h3>
+                    <h3 className="text-base font-medium text-foreground">Sections</h3>
                     <p className="mt-1 text-xs text-foreground-muted">Reorder, show/hide, and set the background tint of each section. The hero and final call-to-action are always shown.</p>
                 </div>
                 <div className="space-y-2">
@@ -170,7 +170,7 @@ export default function ServiceDesignPanel({ value, onChange, customSections = [
                             </div>
                             <span className="flex-1 min-w-[8rem] text-sm font-bold text-foreground flex items-center gap-2">
                                 {labelFor(s.key)}
-                                {isCustom(s.key) && <span className="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-accent/10 text-accent border border-accent/30">Custom</span>}
+                                {isCustom(s.key) && <span className="px-1.5 py-0.5 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/30">Custom</span>}
                             </span>
                             <select
                                 value={s.background ?? 'default'}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="wa-t wa-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+<title id="wa-t">Three example monthly WhatsApp Business API bills in India, direct vs through a BSP</title>
+<desc id="wa-d">Stacked bars of three example monthly WhatsApp bills in India in rupees, each shown direct on the Cloud API and through one BSP. Coaching centre: direct ₹882, through the BSP ₹4,388. Online store: direct ₹17,177, through the BSP ₹22,527. Service firm + AI chatbot: direct ₹13,848, through the BSP ₹18,789. Segments are Meta charges at list rates, the BSP per-message markup, the BSP plan fee of Rs 2,799 and 18 percent GST.</desc>
+<rect x="1" y="1" width="1198" height="718" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+<text x="48.0" y="62.0" font-size="28" fill="#171717" font-weight="700" text-anchor="start">Three monthly WhatsApp bills: direct Cloud API vs one BSP</text>
+<text x="48.0" y="96.0" font-size="20" fill="#525252" font-weight="400" text-anchor="start">INR per month, including 18% GST. Meta list rates effective 1 October 2026.</text>
+<rect x="48" y="123" width="22" height="22" rx="4" fill="#C2410C"/>
+<text x="80.0" y="141.0" font-size="18" fill="#171717" font-weight="400" text-anchor="start">Meta charges</text>
+<rect x="244" y="123" width="22" height="22" rx="4" fill="#0F766E"/>
+<text x="276.0" y="141.0" font-size="18" fill="#171717" font-weight="400" text-anchor="start">BSP per-message markup</text>
+<rect x="540" y="123" width="22" height="22" rx="4" fill="#1D4ED8"/>
+<text x="572.0" y="141.0" font-size="18" fill="#171717" font-weight="400" text-anchor="start">BSP plan fee</text>
+<rect x="736" y="123" width="22" height="22" rx="4" fill="#A3A3A3"/>
+<text x="768.0" y="141.0" font-size="18" fill="#171717" font-weight="400" text-anchor="start">GST at 18%</text>
+<line x1="330.0" y1="172" x2="330.0" y2="620" stroke="#E5E5E5" stroke-width="2"/>
+<text x="330.0" y="650.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹0</text>
+<line x1="466.0" y1="172" x2="466.0" y2="620" stroke="#E5E5E5" stroke-width="2"/>
+<text x="466.0" y="650.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹5k</text>
+<line x1="602.0" y1="172" x2="602.0" y2="620" stroke="#E5E5E5" stroke-width="2"/>
+<text x="602.0" y="650.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹10k</text>
+<line x1="738.0" y1="172" x2="738.0" y2="620" stroke="#E5E5E5" stroke-width="2"/>
+<text x="738.0" y="650.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹15k</text>
+<line x1="874.0" y1="172" x2="874.0" y2="620" stroke="#E5E5E5" stroke-width="2"/>
+<text x="874.0" y="650.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹20k</text>
+<line x1="1010.0" y1="172" x2="1010.0" y2="620" stroke="#E5E5E5" stroke-width="2"/>
+<text x="1010.0" y="650.0" font-size="18" fill="#525252" font-weight="400" text-anchor="middle">₹25k</text>
+<line x1="330" y1="620" x2="1010" y2="620" stroke="#A3A3A3" stroke-width="2"/>
+<text x="48.0" y="220.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Coaching centre</text>
+<text x="48.0" y="246.0" font-size="17" fill="#525252" font-weight="400" text-anchor="start">no marketing</text>
+<rect x="330.0" y="196" width="20.3" height="30" fill="#C2410C"/>
+<rect x="350.3" y="196" width="3.7" height="30" fill="#A3A3A3"/>
+<text x="364.0" y="217.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹882</text>
+<text x="416.0" y="217.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Direct on Cloud API</text>
+<rect x="330.0" y="246" width="20.3" height="30" fill="#C2410C"/>
+<rect x="350.3" y="246" width="4.7" height="30" fill="#0F766E"/>
+<rect x="355.0" y="246" width="76.1" height="30" fill="#1D4ED8"/>
+<rect x="431.2" y="246" width="18.2" height="30" fill="#A3A3A3"/>
+<text x="459.4" y="267.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹4,388</text>
+<text x="533.4" y="267.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Through one BSP</text>
+<text x="48.0" y="362.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Online store</text>
+<text x="48.0" y="388.0" font-size="17" fill="#525252" font-weight="400" text-anchor="start">2 campaigns a month</text>
+<rect x="330.0" y="338" width="396.0" height="30" fill="#C2410C"/>
+<rect x="726.0" y="338" width="71.3" height="30" fill="#A3A3A3"/>
+<text x="807.2" y="359.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹17,177</text>
+<text x="892.2" y="359.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Direct on Cloud API</text>
+<rect x="330.0" y="388" width="396.0" height="30" fill="#C2410C"/>
+<rect x="726.0" y="388" width="47.2" height="30" fill="#0F766E"/>
+<rect x="773.1" y="388" width="76.1" height="30" fill="#1D4ED8"/>
+<rect x="849.3" y="388" width="93.5" height="30" fill="#A3A3A3"/>
+<text x="952.7" y="409.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹22,527</text>
+<text x="1037.7" y="409.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Through one BSP</text>
+<text x="48.0" y="504.0" font-size="20" fill="#171717" font-weight="600" text-anchor="start">Service firm + AI chatbot</text>
+<text x="48.0" y="530.0" font-size="17" fill="#525252" font-weight="400" text-anchor="start">24,000 bot replies</text>
+<rect x="330.0" y="480" width="319.2" height="30" fill="#C2410C"/>
+<rect x="649.2" y="480" width="57.5" height="30" fill="#A3A3A3"/>
+<text x="716.7" y="501.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹13,848</text>
+<text x="801.7" y="501.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Direct on Cloud API</text>
+<rect x="330.0" y="530" width="319.2" height="30" fill="#C2410C"/>
+<rect x="649.2" y="530" width="37.8" height="30" fill="#0F766E"/>
+<rect x="687.0" y="530" width="76.1" height="30" fill="#1D4ED8"/>
+<rect x="763.1" y="530" width="78.0" height="30" fill="#A3A3A3"/>
+<text x="851.1" y="551.0" font-size="18" fill="#171717" font-weight="700" text-anchor="start">₹18,789</text>
+<text x="936.1" y="551.0" font-size="16" fill="#525252" font-weight="400" text-anchor="start">Through one BSP</text>
+<text x="48.0" y="694.0" font-size="15" fill="#525252" font-weight="400" text-anchor="start">Source: Meta INR rate card and one BSP’s public pricing page (Interakt Growth plan), both checked 25 December 2026. Example volumes.</text>
+</svg>

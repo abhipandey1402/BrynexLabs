@@ -15,7 +15,7 @@ const post: BlogPost = {
     relatedServices: ['healthcare-software-development', 'saas-development'],
     techTags: ['GST', 'Invoicing', 'E-invoicing', 'MongoDB', 'Healthcare', 'Billing engine', 'Tally'],
     publishedAt: '2026-09-30T06:30:00.000Z',
-    updatedAt: '2026-11-24T06:30:00.000Z',
+    updatedAt: '2026-12-25T06:30:00.000Z',
     status: 'published',
     content: `<p>GST billing for clinics rests on three facts. Healthcare services by a clinic or doctor are exempt, so consultations carry no GST and belong on a bill of supply. Medicines, cosmetic work and non-ICU rooms above ₹5,000 a day are taxable at their own rates. And most billing bugs are data bugs that show up as tax errors. Here is what building Clinizy Care's GST engine taught us.</p>
 
@@ -31,7 +31,7 @@ const post: BlogPost = {
 <li><strong>India runs on IST.</strong> UTC puts post-midnight bills on the wrong day and, on 31 March, in the wrong financial year.</li>
 </ul>
 
-<h2>Key terms</h2>
+<h2>GST terms used in this guide</h2>
 <p><strong>A bill of supply</strong> is the document a GST-registered supplier issues instead of a tax invoice when a supply is exempt, such as a clinic consultation. It carries no tax.</p>
 <p><strong>CGST, SGST and IGST</strong> are the parts of GST on a supply. An intra-state supply carries central and state tax in equal halves; an inter-state supply carries integrated tax (IGST) instead.</p>
 <p><strong>Place of supply</strong> is the location GST law treats as where a supply happens. Comparing it with the supplier's location decides whether a bill carries CGST plus SGST or IGST.</p>
@@ -44,7 +44,7 @@ const post: BlogPost = {
 
 <h2>What does GST billing for clinics have to get right?</h2>
 <p>It has to tax each line correctly, pick the right document and keep totals exact to the paisa. One bill can mix an exempt consultation, medicines whose printed price already includes tax, and a procedure. The clinic may or may not be GST-registered, the patient is almost always an unregistered individual, and the front desk is busy.</p>
-<p>Building billing for Clinizy Care, our hospital management software for Indian clinics, we encoded the rules below. Each one prevents a specific, boring, expensive bug, and our <a href="/services/healthcare-software-development">healthcare software engineers</a> apply the same rules on client billing builds.</p>
+<p>Building billing for Clinizy Care, our hospital management software for Indian clinics, we encoded the rules below. Each one prevents a specific, boring, expensive bug, and we apply the same rules on client billing builds.</p>
 <table>
 <thead>
 <tr><th>Billing rule</th><th>How to implement it</th><th>Bug it prevents</th></tr>
@@ -103,7 +103,7 @@ function splitTax(taxPaise: number, clinicGstin: string, patientState?: string) 
 <p>A clinic that makes both taxable and exempt supplies must reverse input tax credit linked to the exempt side, under rules 42 and 43 of the CGST Rules. GSTR-1 also asks for nil-rated and exempt supplies separately. So every line needs a clean taxable-or-exempt flag that survives into reports. Clinizy Care exports GSTR-1 data and Tally XML, so the accountant receives the split rather than rebuilding it.</p>
 
 <h2>Do clinics need e-invoicing?</h2>
-<p>Only for B2B tax invoices, and only above ₹5 crore aggregate turnover. The <a href="https://gstcouncil.gov.in/node/4365">GST Council records</a> that e-invoicing has been mandatory above ₹5 crore since 1 August 2023, under Notification 10/2023-Central Tax. From 1 April 2025, taxpayers with turnover of ₹10 crore or more cannot report invoices older than 30 days to the invoice registration portal, according to <a href="https://www.taxmann.com/post/blog/time-limit-of-30-days-for-reporting-e-invoice-on-irp-portal-for-taxpayers-with-aato-of-10-crores-and-above-gstn-update/">Taxmann's summary of the GSTN advisory</a>.</p>
+<p>Only for B2B tax invoices, and only above ₹5 crore aggregate turnover. The <a href="https://gstcouncil.gov.in/node/4365">GST Council records</a> that e-invoicing has been mandatory above ₹5 crore since 1 August 2023, under Notification 10/2023-Central Tax. There is also a reporting time limit. From 1 April 2025, taxpayers with turnover of ₹10 crore or more cannot report invoices older than 30 days, according to <a href="https://www.taxmann.com/post/blog/time-limit-of-30-days-for-reporting-e-invoice-on-irp-portal-for-taxpayers-with-aato-of-10-crores-and-above-gstn-update/">Taxmann's summary of the GSTN advisory</a>. The purchase side, matching supplier invoices against GSTR-2B, is covered in our guide to <a href="/blog/back-office-automation-ai-agents">back-office automation with AI agents</a>.</p>
 <p>Most clinic billing is B2C or exempt, so patient bills fall outside it. It matters for taxable B2B work, such as pharmacy sales to other businesses or taxable services billed to a company. If a client hospital crosses the threshold, the engine needs IRN and QR fields on B2B invoices and a 30-day reporting clock. Ask your CA about edge cases such as corporate health-check contracts.</p>
 
 <h2>How do you get the taxable value right for MRP pricing and discounts?</h2>
@@ -118,13 +118,13 @@ function splitTax(taxPaise: number, clinicGstin: string, patientState?: string) 
 <p>Rule 46 requires an invoice serial number unique for a financial year. Never count existing bills and add one, because two people billing at the same moment read the same count. In Clinizy Care, bill numbers are per clinic and per IST month (YYYYMM-NNNN), generated by an atomic counter inside the same MongoDB transaction that creates the bill. The GST invoice number is assigned only at finalization.</p>
 <p>Per-clinic counters are one place tenancy shows up in billing, as we explain in <a href="/blog/how-we-built-multi-tenant-hms-indian-clinics">building a multi-tenant HMS for Indian clinics</a>. Midnight in India is 18:30 UTC. An earlier version of our engine used UTC, so bills raised after midnight IST could land on the previous day, and on the night of 31 March in the previous financial year. We now compute every day, month and financial-year bucket explicitly in IST.</p>
 <h3>How long should billing records be kept?</h3>
-<p>Longer than any single rule suggests. Section 36 of the CGST Act sets its own retention period for accounts, counted from the annual return's due date; your CA will confirm it. Medical records follow separate rules, and the published figures conflict, as our <a href="/blog/dpdp-act-health-tech-builders">DPDP Act guide for healthcare</a> explains. The engineering answer is the same: finalized bills are never hard-deleted, and clinic account deletion in Clinizy Care keeps GST invoices.</p>
+<p>Longer than any single rule suggests. Section 36 of the CGST Act sets its own retention period for accounts, counted from the annual return's due date; your CA will confirm it. Medical records follow separate rules that depend on the record type and the state, as our <a href="/blog/dpdp-act-health-tech-builders">DPDP Act guide for healthcare</a> explains. The engineering answer is the same: finalized bills are never hard-deleted, and clinic account deletion in Clinizy Care keeps GST invoices.</p>
 
 <h2>What should happen after a bill is finalized?</h2>
 <p>Nothing that changes it. Finalized bills in Clinizy Care can't be edited. Cancelling is an atomic, race-safe void that computes the refund from the live amount paid, not a figure that went stale on someone's screen. Payments arrive as cash, UPI, card, netbanking and part-payments, and a day-close lock stops edits once a day's cash is reconciled. PDF invoices carry a UPI payment QR code and are rendered by a background worker.</p>
 
 <h2>Build or buy a clinic billing engine?</h2>
-<p>Buy, unless billing is your product. Most clinics should choose software that already handles exempt lines, MRP pricing and GSTR-1; our <a href="/blog/clinic-management-software-india">clinic management software buyer's guide</a> lists the demo tests. Health-tech teams building their own platform need every rule above, decided early. That means integers for money, rates on the master and one place-of-supply function. It also means the right document per line, taxable value before tax, IST dates and immutable finalized bills.</p>
+<p>Buy, unless billing is your product. Most clinics should choose software that already handles exempt lines, MRP pricing and GSTR-1; our <a href="/blog/clinic-management-software-india">clinic management software buyer's guide</a> lists the demo tests. Health-tech teams building their own platform need every rule above, decided early. That means integers for money, rates on the master and one place-of-supply function. It also means the right document per line, taxable value before tax, IST dates and immutable finalized bills. What a platform like that costs to build is in our guide to <a href="/blog/healthcare-app-development-cost-india">healthcare app development cost in India</a>.</p>
 <p>That is core work for our <a href="/services/healthcare-software-development">healthcare software development</a> team, and the <a href="/case-studies/clinizy-care">Clinizy Care case study</a> shows the product it runs in. Fixed-scope builds start from the figures on our <a href="/pricing">published price list</a>. Every bug in this post came from computing with the wrong input, not from misreading the law.</p>
 
 [CTA]
@@ -143,9 +143,8 @@ function splitTax(taxPaise: number, clinicGstin: string, patientState?: string) 
 <h3>What is a bill of supply in a clinic?</h3>
 <p>It is the document a GST-registered clinic issues for exempt services, such as consultations, instead of a tax invoice. It shows the clinic's GSTIN, a serial number unique for the financial year, the SAC code and the value, with no tax. When the same patient also buys taxable medicines, the clinic can issue one invoice-cum-bill of supply.</p>
 
-<h2>How we put this guide together</h2>
-<p>This guide draws on the GST billing engine we built and run in Clinizy Care, including the rounding, discount and IST bugs described above. It also draws on the CBIC, GST Council and PIB documents linked in each section, all checked on 24 November 2026. Abhi Pandey, who leads engineering for Clinizy Care, wrote it. We update it when GST rates, rules or notifications change; if you spot an error, contact us and we will correct it.</p>
-<h3>Sources</h3>
+<h2>Sources</h2>
+<p>This guide draws on the GST billing engine we built and run in Clinizy Care, including the rounding, discount and IST bugs described above. Rules come from the CBIC, GST Council and PIB documents linked in each section, all checked again on 25 December 2026.</p>
 <ul>
 <li><a href="https://cbic-gst.gov.in/hindi/pdf/central-tax-rate/Notification12-CGST.pdf">CBIC: Notification No. 12/2017-Central Tax (Rate)</a></li>
 <li><a href="https://gstcouncil.gov.in/sites/default/files/2024-05/04_2022-ctr-eng_1.pdf">GST Council: Notification No. 04/2022-Central Tax (Rate)</a></li>

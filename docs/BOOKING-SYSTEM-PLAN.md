@@ -67,7 +67,7 @@ No human action between "visitor interested" and "meeting on both calendars."
    - Map payload → `contactStore`: name, email, phone, slot start/end, timezone, Meet URL (`payload.videoCallData.url` / location), answers (project, budget), `kind: 'booking'`, initial status `qualified`.
    - Reschedule/cancel: find by booking UID (store `bookingUid`) and update slot or set status `lost` with a note.
    - Reuse the existing Brevo notification email so the team still gets the instant "new booking" alert.
-3. Extend `ContactSubmission` with optional `kind: 'form' | 'booking'`, `meetingUrl`, `bookingUid`, `slotStart`, `slotEnd`, `budgetRange` — and surface a "Join Meet" button + booking badge in `LeadsList`.
+3. Extend `ContactSubmission` with optional `kind: 'form' | 'booking'`, `meetingUrl`, `bookingUid`, `slotStart`, `slotEnd`, `budgetRange` — and surface a "Join Meet" button + booking badge on the lead page (`src/app/super-admin/leads/[id]`).
 4. GA4: fire `booking_confirmed` (server-side via Measurement Protocol from the webhook, or client-side on the embed's `bookingSuccessful` event — client-side is simpler and enough).
 
 ### Phase 3 — Optimization (later, still $0)

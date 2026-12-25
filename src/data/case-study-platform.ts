@@ -530,7 +530,7 @@ export const platformStudy: CaseStudy = {
         },
         {
             heading: 'Safety and Privacy by Design',
-            paragraphs: ['The data here is protected health information, so privacy is part of the architecture, not a checklist at the end. These are the rules we hold every agent to.'],
+            paragraphs: ['The data here is protected health information, so privacy is part of the architecture from the start. These are the rules we hold every agent to.'],
             bullets: [
                 'Minimum necessary data: Send a model only what the task needs, and keep identifiers out of prompts when a task does not require them.',
                 'Redaction in logs and telemetry: Logs and traces never carry patient details.',
@@ -575,7 +575,7 @@ export const platformStudy: CaseStudy = {
         { label: 'Agents on the roadmap', value: String(proposedAgents), context: 'planned over eight quarters' },
         { label: 'Deterministic engines', value: String(engines), context: 'the core the agents sit on' },
     ],
-    relatedServices: ['ai-agents-automation', 'ai-native-software-engineering'],
+    relatedServices: ['healthcare-software-development', 'ai-agents-automation', 'ai-consulting'],
     publishedAt: '2026-10-04',
     updatedAt: '2026-10-04',
 };

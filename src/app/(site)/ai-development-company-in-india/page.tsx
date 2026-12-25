@@ -1,3 +1,5 @@
+import FaqList from '@/components/FaqList';
+import { INDIA_FAQS } from '@/data/page-faqs';
 import TopGlow from '@/components/TopGlow';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -6,13 +8,13 @@ import StartProjectButton from '@/components/StartProjectButton';
 import { getBreadcrumbJsonLd, getWebPageJsonLd, organizationRef, DEFAULT_OG, twitterCard } from '@/lib/seo';
 
 export const metadata: Metadata = {
-    twitter: twitterCard('AI development company in India | Brynex Labs', 'AI development company in India building AI agents, LLM apps, RAG systems and custom software for teams in the USA, UK, Australia and India. Fixed-scope pricing.'),
-    title: 'AI development company in India | Brynex Labs',
-    description: 'AI development company in India building AI agents, LLM apps, RAG systems and custom software for teams in the USA, UK, Australia and India. Fixed-scope pricing.',
+    twitter: twitterCard('AI Development Company in India | Local & Offshore Projects', 'AI development company in India for local and offshore projects: AI agents, LLM apps, RAG and custom software for teams in India, the US, UK and Australia.'),
+    title: 'AI Development Company in India | Local & Offshore Projects',
+    description: 'AI development company in India for local and offshore projects: AI agents, LLM apps, RAG and custom software for teams in India, the US, UK and Australia.',
     alternates: { canonical: '/ai-development-company-in-india' },
     openGraph: {
         ...DEFAULT_OG,
-        title: 'AI development company in India | Brynex Labs',
+        title: 'AI Development Company in India | Local & Offshore Projects',
         description: 'AI development company in India: AI agents, LLM applications, RAG systems and custom software for clients in the USA, UK, Australia and India.',
         url: '/ai-development-company-in-india',
         type: 'website',
@@ -21,9 +23,13 @@ export const metadata: Metadata = {
 
 const offerings = [
     { title: 'AI agent development', href: '/services/ai-agents-automation', description: 'Tool-using AI agents built on LangChain, LangGraph and CrewAI that automate support, operations and data workflows from start to finish.' },
-    { title: 'RAG & LLM applications', href: '/services/rag-development', description: 'Retrieval-augmented generation over your documents, tickets and databases with Pinecone, Qdrant and pgvector, for accurate answers grounded in your own data.' },
-    { title: 'Custom software & SaaS development', href: '/services/ai-native-software-engineering', description: 'Multi-tenant SaaS platforms, web and mobile apps, and cloud infrastructure, built AI-first with Next.js, Python and AWS/GCP.' },
-    { title: 'Generative AI & AI chatbots', href: '/services/generative-ai-development', description: 'LLM-powered features, copilots and website or WhatsApp chatbots on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
+    { title: 'RAG development', href: '/services/rag-development', description: 'Retrieval-augmented generation over your documents, tickets and databases with Pinecone, Qdrant and pgvector, for accurate answers grounded in your own data.' },
+    { title: 'Custom software development', href: '/services/ai-native-software-engineering', description: 'Internal tools, customer portals, web and mobile apps, and modernisation of older systems, built with Next.js, Python and AWS or GCP.' },
+    { title: 'Generative AI development', href: '/services/generative-ai-development', description: 'Copilots and LLM features inside your product, on OpenAI, Claude, Gemini or open-source models, with evaluations and guardrails.' },
+    { title: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Website and in-app chatbots that answer from your own data and hand over to a person when they should.' },
+    { title: 'WhatsApp AI chatbots', href: '/services/whatsapp-chatbot-development', description: 'Bots and WhatsApp Business API integration for the channel your customers already use every day.' },
+    { title: 'AI integration', href: '/services/ai-integration-services', description: 'AI features added to the CRM, ERP or product you already run, without a rebuild.' },
+    { title: 'SaaS development', href: '/services/saas-development', description: 'Multi-tenant platforms with billing, roles and admin, from a team that runs its own SaaS.' },
     { title: 'MVP development', href: '/services/mvp-development', description: 'A production-ready MVP in 6–10 weeks from ₹99,999, fixed scope, built by senior engineers and ready for real users.' },
     { title: 'Healthcare software development', href: '/services/healthcare-software-development', description: 'HMS, EMR and clinic software from the team that built and runs Clinizy Care: multi-tenant, DPDP-aware and WhatsApp-ready.' },
 ];
@@ -35,20 +41,14 @@ const reasons = [
     { title: 'Production AI, not demos', description: 'Every AI build includes evaluation suites, guardrails, observability and cost optimization, so what we ship keeps working after launch.' },
 ];
 
-const faqs = [
-    { q: 'Why hire an AI development company in India?', a: 'An AI development company in India gives you access to a large, experienced engineering talent pool. At Brynex Labs you work directly with senior engineers experienced in LangChain, RAG and production LLM systems, with fixed-scope pricing and full IP ownership.' },
-    { q: 'How much does AI development cost in India?', a: 'At Brynex Labs, a focused AI agent pilot starts at ₹49,999, a production agent system at ₹1,49,999 and a production-ready MVP at ₹99,999. GST is extra, and projects are billed in INR by milestone. International clients who prefer a dedicated engineer can hire one from about $3,000 per month.' },
-    { q: 'Do you work with clients in the USA, UK, and Australia?', a: 'Yes. Most of our clients are international. You get 3–5 hours of daily overlap with US or UK working hours and USD invoicing, while Indian clients get GST-compliant INR invoices. Every engagement includes a US-style contract with an NDA and full transfer of intellectual property.' },
-    { q: 'Which AI technologies do you specialize in?', a: 'We specialize in production LLM systems: agent orchestration, retrieval and evaluation. We orchestrate with LangChain, LangGraph, CrewAI and LlamaIndex. We build on OpenAI GPT, Anthropic Claude and Gemini, plus self-hosted open-source models. RAG runs on Pinecone, Qdrant or pgvector, and LangSmith handles evaluation and observability.' },
-    { q: 'How do we start a project with Brynex Labs?', a: 'Start by booking a free consultation. A senior engineer replies within 2 hours, every day 8 am–11 pm IST. Within 48–72 hours we run a discovery call, map your use case and ROI, and send a fixed-scope proposal. You only commit once the scope and price are clear.' },
-];
+const faqs = INDIA_FAQS;
 
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
         getWebPageJsonLd({
             name: 'AI Development Company in India',
-            description: 'AI development company in India building AI agents, LLM apps, RAG systems and custom software for teams in the USA, UK, Australia and India. Fixed-scope pricing.',
+            description: 'AI development company in India for local and offshore projects: AI agents, LLM apps, RAG and custom software for teams in India, the US, UK and Australia.',
             path: '/ai-development-company-in-india',
         }),
         {
@@ -89,30 +89,30 @@ export default function AIDevelopmentCompanyIndiaPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <SectionWrapper animate={false} className="!pt-0">
+            <SectionWrapper className="!pt-0">
                 {/* Hero: pitch left, facts right */}
                 <div className="mb-14 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-                        AI development company in India that ships to production
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium text-foreground mb-6">
+                        AI development company in India
                     </h1>
                     <p className="text-xl text-foreground-secondary leading-relaxed mb-8">
                         Brynex Labs builds production AI agents, LLM applications and custom software from India for startups and enterprises in the USA, UK, Australia and India. You get senior engineers, fixed-scope pricing and full IP ownership.
                     </p>
                     <div className="flex flex-wrap gap-4">
                         <StartProjectButton source="AI Dev India Hero" label="Get a free estimate" />
-                        <Link href="/pricing" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
+                        <Link href="/pricing" className="inline-flex items-center px-8 py-4 rounded-button border border-border text-foreground font-bold hover:border-accent transition-colors">
                             See pricing
                         </Link>
-                        <Link href="/case-studies" className="inline-flex items-center px-8 py-4 rounded-full border border-border text-foreground font-bold hover:border-accent transition-colors">
+                        <Link href="/case-studies" className="inline-flex items-center px-8 py-4 rounded-button border border-border text-foreground font-bold hover:border-accent transition-colors">
                             See our work
                         </Link>
                     </div>
                 
                     </div>
                     <section aria-labelledby="india-glance" className="lg:col-span-5">
-                        <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
-                            <h2 id="india-glance" className="text-sm font-semibold text-accent">At a glance</h2>
+                        <div className="border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
+                            <h2 id="india-glance" className="text-sm font-medium text-accent">At a glance</h2>
                             <dl className="mt-4 divide-y divide-border">
                                 {[
                                     ['Based in', 'India, working with teams worldwide'],
@@ -134,14 +134,14 @@ export default function AIDevelopmentCompanyIndiaPage() {
 
                 {/* What we build */}
                 <div className="mb-20">
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
+                    <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem] font-medium text-foreground mb-10">
                         AI &amp; software services we deliver
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
                         {offerings.map((offering) => (
-                            <Link key={offering.title} href={offering.href} className="group p-8 bg-background-secondary border border-border rounded-2xl hover:border-accent/40 transition-colors block">
-                                <h3 className="font-bold text-xl text-foreground mb-3 group-hover:text-accent transition-colors">{offering.title}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{offering.description}</p>
+                            <Link key={offering.title} href={offering.href} className="group block border-t border-border pt-5">
+                                <h3 className="font-medium text-xl text-foreground mb-3 group-hover:text-accent transition-colors">{offering.title}</h3>
+                                <p className="text-foreground-secondary leading-relaxed">{offering.description}</p>
                             </Link>
                         ))}
                     </div>
@@ -149,43 +149,81 @@ export default function AIDevelopmentCompanyIndiaPage() {
 
                 {/* Why India / Why Brynex */}
                 <div className="mb-20">
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
+                    <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem] font-medium text-foreground mb-10">
                         Why global companies choose Brynex Labs
                     </h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
                         {reasons.map((reason) => (
-                            <div key={reason.title} className="p-8 bg-background-card border border-border rounded-2xl">
-                                <h3 className="font-bold text-xl text-foreground mb-3">{reason.title}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{reason.description}</p>
+                            <div key={reason.title} className="border-t border-border pt-5">
+                                <h3 className="font-medium text-xl text-foreground mb-3">{reason.title}</h3>
+                                <p className="text-foreground-secondary leading-relaxed">{reason.description}</p>
                             </div>
                         ))}
                     </div>
+                </div>
+
+                {/* Offshore buyers */}
+                <div className="mb-20 grid gap-10 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-5">
+                        <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem] font-medium text-foreground">
+                            Using us as your offshore software development company in India
+                        </h2>
+                        <p className="mt-5 text-foreground-secondary leading-relaxed">
+                            Teams in the US, UK and Australia usually choose between two ways of working. Pick by how clear the scope is.
+                            Read our guide to <Link href="/blog/outsourcing-ai-development-to-india" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:text-accent">outsourcing AI development to India</Link> before you talk to any vendor, including us. Our <Link href="/security-and-contracts" className="font-semibold text-foreground underline decoration-accent/40 underline-offset-4 hover:text-accent">contracts, IP and security</Link> page answers what your legal team will ask.
+                        </p>
+                    </div>
+                    <div className="overflow-x-auto rounded-2xl border border-border lg:col-span-7">
+                        <table className="w-full min-w-[560px] text-left text-[15px]">
+                            <thead className="bg-background-secondary text-foreground">
+                                <tr><th scope="col" className="p-4 font-semibold"><span className="sr-only">Question</span></th><th scope="col" className="p-4 font-semibold">Fixed-scope project</th><th scope="col" className="p-4 font-semibold">Dedicated engineer</th></tr>
+                            </thead>
+                            <tbody className="divide-y divide-border text-foreground-secondary">
+                                <tr><th scope="row" className="p-4 font-medium text-foreground">Best when</th><td className="p-4">You know what you want built</td><td className="p-4">You have an ongoing roadmap</td></tr>
+                                <tr><th scope="row" className="p-4 font-medium text-foreground">Price</th><td className="p-4">One fixed price, quoted in USD after a scoping call</td><td className="p-4">From $3,000 a month</td></tr>
+                                <tr><th scope="row" className="p-4 font-medium text-foreground">Who sets priorities</th><td className="p-4">Agreed up front, by milestone</td><td className="p-4">You do, every week</td></tr>
+                                <tr><th scope="row" className="p-4 font-medium text-foreground">Next step</th><td className="p-4"><Link href="/pricing" className="font-semibold text-accent hover:underline">See the price list</Link></td><td className="p-4"><Link href="/hire-ai-developers" className="font-semibold text-accent hover:underline">Hire AI developers in India</Link></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                {/* Before you choose */}
+                <div className="mb-20">
+                    <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem] font-medium text-foreground mb-6">Before you choose a company</h2>
+                    <ul className="grid gap-4 md:grid-cols-3">
+                        {[
+                            { href: '/blog/how-to-choose-ai-development-company', label: 'How to choose an AI development company', d: 'A 12-point checklist, a scorecard and the red flags.' },
+                            { href: '/blog/ai-development-cost-india', label: 'AI development cost in India', d: 'What features, MVPs and products cost in India.' },
+                            { href: '/case-studies', label: 'What we have built', d: 'Four case studies, including the product we run ourselves.' },
+                        ].map((g) => (
+                            <li key={g.href}>
+                                <Link href={g.href} className="group block h-full border-t border-border pt-5">
+                                    <span className="font-semibold text-foreground group-hover:text-accent">{g.label}</span>
+                                    <span className="mt-2 block leading-relaxed text-foreground-secondary">{g.d}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
 
                 {/* FAQs */}
                 <div className="mb-20">
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10 tracking-tight">
+                    <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem] font-medium text-foreground mb-10">
                         Frequently asked questions
                     </h2>
-                    <div className="grid gap-5 lg:grid-cols-2">
-                        {faqs.map((faq) => (
-                            <div key={faq.q} className="p-6 bg-background-secondary border border-border rounded-xl">
-                                <h3 className="font-bold text-lg text-foreground mb-2">{faq.q}</h3>
-                                <p className="text-foreground-secondary text-sm leading-relaxed">{faq.a}</p>
-                            </div>
-                        ))}
-                    </div>
+                    <FaqList faqs={faqs} />
                 </div>
 
                 {/* Final CTA */}
-                <div className="text-center py-12 px-6 bg-background-card border border-border rounded-[2rem]">
-                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
+                <div className="night dark rounded-2xl px-6 py-14 sm:px-12 md:py-20">
+                    <h2 className="text-[2rem] leading-[1.1] md:text-[2.75rem] font-medium text-foreground mb-4">
                         Build your AI product with India&apos;s senior engineers
                     </h2>
-                    <p className="text-foreground-secondary text-lg max-w-2xl mx-auto mb-8">
-                        A free discovery call, a fixed-scope proposal within 72 hours, and a team that ships to production, not just prototypes.
+                    <p className="text-foreground-secondary text-lg max-w-2xl mb-8">
+                        A free discovery call, a fixed-scope proposal within 72 hours, and a team that stays with you through launch.
                     </p>
-                    <div className="flex justify-center">
+                    <div className="flex ">
                         <StartProjectButton source="AI Dev India Footer" label="Start your project" />
                     </div>
                 </div>

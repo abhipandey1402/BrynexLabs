@@ -18,17 +18,7 @@ export const d = (s: number) => ({ animationDelay: `${s}s` });
 
 export function SceneShell({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
     return (
-        <div role="img" aria-label={label} className={`relative overflow-hidden rounded-3xl border border-border bg-background-secondary/70 p-4 sm:p-6 md:p-8 ${className}`}>
-            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgba(var(--accent-rgb),0.16),transparent_72%)]" />
-                <div
-                    className="absolute inset-0 opacity-[0.04] invert dark:invert-0"
-                    style={{
-                        backgroundImage: 'linear-gradient(rgba(0,0,0,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.12) 1px, transparent 1px)',
-                        backgroundSize: '44px 44px',
-                    }}
-                />
-            </div>
+        <div role="img" aria-label={label} className={`relative overflow-hidden rounded-2xl bg-background-secondary p-4 sm:p-6 md:p-8 ${className}`}>
             <div className="relative">{children}</div>
         </div>
     );
@@ -265,7 +255,7 @@ export function HubScene({ nodes, center, legend = true }: { nodes: HubNode[]; c
             {legend && hasStatus && (
                 <p className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-foreground-muted">
                     <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-accent" /> Early access
+                        <span className="h-2 w-2 rounded-full bg-accent" /> Live
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full border border-foreground-muted" /> Roadmap
@@ -277,16 +267,17 @@ export function HubScene({ nodes, center, legend = true }: { nodes: HubNode[]; c
 }
 
 function HubChip({ node, delay }: { node: HubNode; delay: number }) {
-    const early = node.status === 'Early access';
+    const live = node.status === 'Live' || node.status === 'Early access';
+    const planned = node.status === 'Roadmap';
     return (
-        <div className={`flex min-w-[9.5rem] items-center gap-2.5 rounded-xl border bg-background-card px-3 py-2 shadow-card ${early ? 'border-accent/50' : 'border-border'} ${pop}`} style={d(delay)}>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-gradient text-white">
+        <div className={`flex min-w-[9.5rem] items-center gap-2.5 rounded-xl border bg-background-card px-3 py-2 shadow-card ${live ? 'border-accent/50' : planned ? 'border-dashed border-border-hover' : 'border-border'} ${pop}`} style={d(delay)}>
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${planned ? 'bg-background-secondary text-foreground-secondary' : 'bg-accent text-white'}`}>
                 <CaseIcon name={node.icon} className="h-4 w-4" />
             </span>
             <span className="min-w-0 flex-1">
                 <span className="flex items-baseline gap-1.5">
                     {node.hi && (
-                        <span lang="hi" className="text-sm font-semibold text-accent">
+                        <span lang="hi" className={`text-sm font-semibold ${planned ? 'text-foreground-secondary' : 'text-accent'}`}>
                             {node.hi}
                         </span>
                     )}
@@ -294,7 +285,7 @@ function HubChip({ node, delay }: { node: HubNode; delay: number }) {
                 </span>
                 {node.sub && <span className="block truncate text-[11px] text-foreground-muted">{node.sub}</span>}
             </span>
-            {node.status && <span className={`h-2 w-2 shrink-0 rounded-full ${early ? 'bg-accent' : 'border border-foreground-muted'}`} aria-hidden="true" />}
+            {node.status && <span className={`h-2 w-2 shrink-0 rounded-full ${live ? 'bg-accent' : 'border border-foreground-muted'}`} aria-hidden="true" />}
         </div>
     );
 }
@@ -329,7 +320,7 @@ function SuiteScene({ study }: { study: CaseStudy }) {
 export const SCENE_LABEL: Record<CaseStudy['art'], string> = {
     hiring: 'Illustration: resumes flow through screening, matching and interview agents into a ranked shortlist that a recruiter reviews.',
     exam: 'Illustration: source material flows through generation, validation and assembly into a mock exam with topic-level feedback.',
-    clinic: 'Illustration: Clinizy Care at the centre of six AI agents: SayRx, Saathi, Awaz, Nazar, Buddhi and Setu.',
+    clinic: 'Illustration: Clinizy Care with SayRx, its live AI agent, and five planned ones: Saathi, Awaz, Nazar, Buddhi and Setu.',
     suite: 'Illustration: the five products that make up the platform.',
 };
 

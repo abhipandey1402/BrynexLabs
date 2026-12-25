@@ -36,7 +36,7 @@ export default function ProductUseCases({ products, heading, intro }: { products
     return (
         <div>
             <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:col-span-5">{heading ?? 'Five products, five use cases'}</h2>
+                <h2 className="text-[2rem] leading-[1.1] font-medium text-foreground md:text-[2.75rem] lg:col-span-5">{heading ?? 'Five products, five use cases'}</h2>
                 {intro && <p className="text-lg leading-relaxed text-foreground-secondary lg:col-span-7">{intro}</p>}
             </div>
 
@@ -100,8 +100,8 @@ export default function ProductUseCases({ products, heading, intro }: { products
                             <p className="mt-2 text-[15px] leading-relaxed text-foreground-secondary">{product.problem}</p>
                         </div>
                     </div>
-                    <div className="mt-6 rounded-2xl border border-border bg-background-card p-6">
-                        <h3 className="text-lg font-bold tracking-tight text-foreground">What we built</h3>
+                    <div className="mt-6 border-t border-border pt-5">
+                        <h3 className="text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">What we built</h3>
                         <p className="mt-2 leading-relaxed text-foreground-secondary">{product.solution}</p>
                         <ul className="mt-5 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                             {product.capabilities.map((c) => (
@@ -113,7 +113,7 @@ export default function ProductUseCases({ products, heading, intro }: { products
                         </ul>
                     </div>
 
-                    <h3 className="mb-4 mt-8 text-lg font-bold tracking-tight text-foreground">The AI agents inside</h3>
+                    <h3 className="mb-4 mt-8 text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">The AI agents inside</h3>
                     <AgentCards agents={product.agents} compact />
 
                     <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technology">

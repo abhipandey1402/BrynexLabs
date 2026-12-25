@@ -57,7 +57,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between gap-4 px-6 py-5 border-b border-border shrink-0">
-                        <h2 id="contact-modal-title" className="text-xl font-bold text-foreground">
+                        <h2 id="contact-modal-title" className="text-xl font-medium text-foreground">
                             {title}
                         </h2>
                         <button

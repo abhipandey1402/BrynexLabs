@@ -2,22 +2,22 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'ai-chatbot-development',
-    title: 'AI chatbot development: bots that resolve, not deflect',
+    title: 'AI chatbot development company in India: bots that resolve queries',
     shortTitle: 'AI Chatbot Development',
     badge: 'AI Chatbot Development',
     description:
-        'Custom AI chatbot development from an India-based product studio. We build GPT-class chatbots for websites and WhatsApp that answer from your own data, take real actions and hand over to a person when they should. Pilots start at ₹49,999.',
+        'Custom AI chatbot development from an India-based product studio. We build GPT-class chatbots for websites, apps and support desks that answer from your own data, take real actions and hand over to a person when they should. Pilots start at ₹49,999.',
     cardDescription:
-        'Website and WhatsApp chatbots grounded in your data, with human handover, Hindi and English, and fixed INR pricing.',
+        'Website, in-app and support chatbots grounded in your data, with human handover, Hindi and English, and fixed INR pricing.',
     seo: {
-        title: 'AI Chatbot Development Company India | Brynex Labs',
+        title: 'AI Chatbot Development Company in India | From ₹49,999',
         metaDescription:
-            'AI chatbot development company in India: custom GPT and WhatsApp chatbots for support and sales, for Indian and global teams. Pilots from ₹49,999 in 2–4 weeks.',
+            'AI chatbot development company in India: custom chatbots for websites, apps and support desks, grounded in your data. Pilots from ₹49,999 in 2–4 weeks.',
     },
     hook:
         'For support and sales teams tired of bots that say "please contact support". Our chatbots answer from your data, check orders and bookings, and hand over to a person with full context.',
     answerSummary:
-        'Brynex Labs is an AI chatbot development company in India building custom GPT-class chatbots for websites, apps and WhatsApp. The bots answer from your data, look up orders or bookings through your APIs, reply in English, Hindi or Hinglish, and hand over to a human when needed. Pilots start at ₹49,999 (GST extra) and go live in 2–4 weeks. Production chatbots with integrations start at ₹1,49,999 and take 6–10 weeks.',
+        'Brynex Labs is an AI chatbot development company in India building custom GPT-class chatbots for websites, apps, support desks and internal teams. The bots answer from your data, look up orders or bookings through your APIs, reply in English, Hindi or Hinglish, and hand over to a human when needed. Pilots start at ₹49,999 (GST extra) and go live in 2–4 weeks. Production chatbots with integrations start at ₹1,49,999 and take 6–10 weeks. WhatsApp bots have their own page.',
     metrics: [
         { value: '₹49,999', label: 'Pilots from' },
         { value: '2–4 wks', label: 'To a live pilot' },
@@ -40,7 +40,7 @@ const service: ServiceDetail = {
         'Answers grounded in your help docs, catalogue and policies via RAG, and a refusal when the answer is missing',
         'Tool calls for order lookup, booking, lead capture, tickets and payment links, each with clear limits',
         'Handover into your helpdesk or inbox with the full transcript and a short summary',
-        'WhatsApp Business API with approved templates, opt-in and opt-out handling, and quiet hours',
+        'One bot behind every channel: website widget, in-app, Slack or Teams, and WhatsApp through our dedicated WhatsApp service',
         'Code you own on your own accounts, so cost grows with model usage, not seats',
     ],
     subServices: {
@@ -57,12 +57,12 @@ const service: ServiceDetail = {
                 ],
             },
             {
-                title: 'WhatsApp AI chatbot development',
-                intro: 'Meet Indian customers where they already are:',
+                title: 'In-app assistants for SaaS products',
+                intro: 'Help inside the product, where users get stuck:',
                 points: [
-                    'Built on the official WhatsApp Business Platform (Meta Cloud API)',
-                    'Template approval, the 24-hour service window and opt-outs handled correctly',
-                    'Photos, PDFs and voice notes handled where the use case needs them',
+                    'Answers from your docs and changelog, aware of the screen the user is on',
+                    'Account-specific answers through your API, scoped to the signed-in user',
+                    'Per-tenant limits and usage tracking, so the assistant has a known cost',
                 ],
             },
             {
@@ -79,7 +79,7 @@ const service: ServiceDetail = {
                 intro: 'For clinics, services and local businesses:',
                 points: [
                     'Book, reschedule and cancel against your real calendar or system',
-                    'Reminders and confirmations sent as approved WhatsApp templates',
+                    'Confirmations and reminders by email, SMS or WhatsApp',
                     'Anything sensitive or unusual handed to staff, never guessed',
                 ],
             },
@@ -104,7 +104,7 @@ const service: ServiceDetail = {
         ],
     },
     processHeading: 'How we build a custom AI chatbot',
-    processSummary: 'We design from your real conversations, not from a template.',
+    processSummary: 'We design from the conversations your customers already have.',
     process: [
         {
             title: 'Conversation audit',
@@ -129,7 +129,7 @@ const service: ServiceDetail = {
         {
             title: 'Channel launch',
             description:
-                'We launch on your website, WhatsApp, Slack or in-app, to a share of traffic first. WhatsApp templates go to Meta for approval in parallel.',
+                'We launch on your website, in your app or in Slack, to a share of traffic first. If WhatsApp is one of the channels, its setup and template approval run in parallel.',
         },
         {
             title: 'Monitor and improve',
@@ -140,7 +140,7 @@ const service: ServiceDetail = {
     targetAudience: {
         for: [
             'Support teams answering the same questions hundreds of times a week',
-            'D2C, e-commerce and service businesses selling on WhatsApp',
+            'D2C, e-commerce and service businesses whose website visitors leave with questions unanswered',
             'Clinics and local businesses that take bookings over chat',
             'SaaS companies that want an in-app assistant trained on their docs',
             'Teams leaving a chatbot platform to own their bot and their data',
@@ -148,14 +148,14 @@ const service: ServiceDetail = {
         notFor: [
             'You want a bot live this week with no testing',
             'There are no help docs, policies or data for the bot to answer from',
-            'You plan to send bulk promotional messages on WhatsApp without opt-in',
+            'WhatsApp is the only channel you need (our WhatsApp chatbot service covers that in full)',
             'Every conversation needs a judgement only a qualified person can make',
         ],
     },
     pricing: {
         heading: 'AI chatbot development pricing in India',
         subheading:
-            'Fixed scope and milestone billing in INR, GST extra. Model and hosting usage is billed at cost; WhatsApp message charges are paid directly to Meta:',
+            'Fixed scope and milestone billing. These are our India prices, GST extra; outside India you get one fixed quote in USD. Model and hosting usage is billed at cost; WhatsApp message charges are paid directly to Meta:',
         tiers: [
             {
                 name: 'Chatbot Pilot',
@@ -209,7 +209,7 @@ const service: ServiceDetail = {
         assurances: [
             'Free 30-minute feasibility review',
             'NDA before we see your chat data',
-            'Milestone billing, GST invoice, INR payments',
+            'Milestone billing: GST invoice in India, USD invoice elsewhere',
             '100% code & IP ownership',
         ],
     },
@@ -217,9 +217,9 @@ const service: ServiceDetail = {
         heading: 'Why businesses choose Brynex for AI chatbot development',
         items: [
             {
-                title: 'WhatsApp API in our own product',
+                title: 'We run messaging in our own product',
                 description:
-                    'Clinizy Care, the hospital software we run, uses the Meta Cloud API. It sends approved English and Hindi templates, with queued delivery and retries, signed webhooks, quiet hours and opt-outs.',
+                    'Clinizy Care, the hospital software we build and operate, sends its patient messages through queues with retries, quiet hours and opt-outs. Running it taught us how messaging systems fail and how to stop one failure reaching a customer.',
             },
             {
                 title: 'Built for how India types',
@@ -283,17 +283,17 @@ const service: ServiceDetail = {
         {
             question: 'How long does it take to build a custom AI chatbot?',
             answer:
-                'A pilot goes live in 2–4 weeks. A production chatbot with integrations, multiple channels and a staged rollout takes 6–10 weeks. For WhatsApp, Meta business verification and template approval run alongside the build. If your Meta Business account is not verified yet, start early, because verification can take a few days or longer.',
+                'A pilot goes live in 2–4 weeks. A production chatbot with integrations, multiple channels and a staged rollout takes 6–10 weeks. The usual causes of delay are missing help content and slow API access, so we ask for both in the first week.',
         },
         {
-            question: 'How does a WhatsApp AI chatbot work?',
+            question: 'Do you build WhatsApp chatbots too?',
             answer:
-                'A WhatsApp AI chatbot runs on your own WhatsApp Business number through the official WhatsApp Business Platform. When a customer messages you, a 24-hour service window opens and the bot can reply freely. Messages you start, such as reminders, must use templates Meta has approved. We handle the webhook, templates, opt-outs and handover to your team.',
+                'Yes, as a separate service, because WhatsApp has its own rules. Meta controls templates, opt-in, the 24-hour reply window and per-message charges. Our WhatsApp chatbot development page covers Cloud API setup, template approval and running costs. The same bot logic can serve your website and WhatsApp once both channels are set up.',
         },
         {
-            question: 'What does the WhatsApp Business API cost?',
+            question: 'Which channels can one chatbot cover?',
             answer:
-                'Meta bills WhatsApp messaging directly to your WhatsApp Business account. Rates depend on the message category and the customer\'s country. This is separate from our build fee and from model costs. During scoping we estimate your monthly message mix, so you can see the full running cost before launch.',
+                'A website widget, your web or mobile app, Slack, Microsoft Teams, email and WhatsApp. We keep one brain behind all of them: the same knowledge, tools and rules, with a thin adapter per channel. That way an answer fixed once is fixed everywhere, and you are not maintaining a separate bot for each channel.',
         },
         {
             question: 'Can the chatbot reply in Hindi and Hinglish?',
@@ -318,7 +318,7 @@ const service: ServiceDetail = {
         {
             question: 'How does handover to a human agent work?',
             answer:
-                'The bot hands over when a customer asks, when it is unsure, or when a topic is on the always-escalate list, such as complaints or medical questions. Your team receives the full transcript and a short summary in your helpdesk, inbox or WhatsApp team inbox. The customer never has to repeat themselves.',
+                'The bot hands over when a customer asks, when it is unsure, or when a topic is on the always-escalate list, such as complaints or medical questions. Your team receives the full transcript and a short summary in your helpdesk or shared inbox. The customer never has to repeat themselves.',
         },
         {
             question: 'Can the chatbot connect to our CRM, store or booking system?',
@@ -337,7 +337,7 @@ const service: ServiceDetail = {
         },
     ],
     customCta: {
-        title: 'Planning a website or WhatsApp chatbot?',
+        title: 'Planning an AI chatbot for support or sales?',
         subtitle:
             'Book a free 30-minute feasibility review. Share a few real customer conversations, and we will show you what an AI chatbot could handle and what it should not.',
         buttonText: 'Get a free estimate',
@@ -352,8 +352,10 @@ const service: ServiceDetail = {
         { label: 'RAG development services', href: '/services/rag-development', description: 'The retrieval layer that keeps chatbot answers grounded in your documents.' },
         { label: 'AI agent development', href: '/services/ai-agents-automation', description: 'For multi-step workflows that go beyond answering questions.' },
         { label: 'Customer support AI playbook', href: '/blog/automating-customer-support-ai-agents-playbook', description: 'How to automate support without frustrating customers.' },
-        { label: 'WhatsApp Business API at clinic scale', href: '/blog/whatsapp-business-api-clinic-scale', description: 'What we learned running WhatsApp messaging in our own product.' },
-        { label: 'Clinizy Care case study', href: '/case-studies/clinizy-care', description: 'The hospital SaaS we build and run, with WhatsApp and 24 automations live.' },
+        { label: 'WhatsApp chatbot development', href: '/services/whatsapp-chatbot-development', description: 'AI chatbots on WhatsApp: Cloud API setup, templates, opt-in and running costs.' },
+        { label: 'AI integration services', href: '/services/ai-integration-services', description: 'Add AI to the CRM, helpdesk or product you already run.' },
+        { label: 'Hire AI developers', href: '/hire-ai-developers', description: 'A dedicated senior engineer on your team instead of a fixed-scope project.' },
+        { label: 'Clinizy Care case study', href: '/case-studies/clinizy-care', description: 'The hospital SaaS we build and run, with 28 automations live.' },
         { label: 'Pricing', href: '/pricing', description: 'Every published price in one place, and what changes a quote.' },
     ],
 };

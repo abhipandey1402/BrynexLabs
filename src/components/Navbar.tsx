@@ -7,20 +7,21 @@ import { usePathname } from 'next/navigation';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import {
     Bot, Sparkles, FileSearch, MessageSquare, Lightbulb, Rocket, Layers, Code2, Users, HeartPulse, TrendingUp,
-    Stethoscope, UserSearch, GraduationCap, Network, Building2, IndianRupee, Calculator, BookOpen, Workflow,
-    Info, Globe2, Briefcase, Mail, ChevronDown, ArrowRight, Menu, X, MessageCircle, type LucideIcon,
+    Plug, Stethoscope, UserSearch, GraduationCap, Network, Building2, IndianRupee, Calculator, BookOpen, Workflow,
+    Info, Globe2, Briefcase, Mail, ShieldCheck, ChevronDown, Menu, X, MessageCircle, type LucideIcon,
 } from 'lucide-react';
 import ContactModal from './ContactModal';
 import {
     SERVICE_GROUPS, WORK_ITEMS, PRODUCT_ITEMS, RESOURCE_ITEMS, POPULAR_GUIDES, COMPANY_ITEMS, type NavItem,
 } from '@/data/nav';
 import { whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
+import { hasNightHero } from '@/lib/nightHero';
 import { trackConversion_StartProjectClick, trackEvent } from '@/lib/tracking';
 
 const ICONS: Record<string, LucideIcon> = {
     Bot, Sparkles, FileSearch, MessageSquare, Lightbulb, Rocket, Layers, Code2, Users, HeartPulse, TrendingUp,
-    Stethoscope, UserSearch, GraduationCap, Network, Building2, IndianRupee, Calculator, BookOpen, Workflow,
-    Info, Globe2, Briefcase, Mail,
+    Plug, Stethoscope, UserSearch, GraduationCap, Network, Building2, IndianRupee, Calculator, BookOpen, Workflow,
+    Info, Globe2, Briefcase, Mail, MessageCircle, ShieldCheck,
 };
 
 /** Legacy prop kept so existing callers compile; the menu now reads src/data/nav.ts. */
@@ -125,12 +126,15 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
     useEffect(() => {
         if (!isMobileOpen) return;
         document.body.style.overflow = 'hidden';
+        // Floating buttons step aside: the drawer has its own estimate and WhatsApp buttons.
+        document.body.dataset.menuOpen = 'true';
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') setIsMobileOpen(false);
         };
         document.addEventListener('keydown', onKey);
         return () => {
             document.body.style.overflow = '';
+            delete document.body.dataset.menuOpen;
             document.removeEventListener('keydown', onKey);
         };
     }, [isMobileOpen]);
@@ -142,6 +146,8 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
     };
 
     const glass = isScrolled || isMobileOpen;
+    // Over a dark hero the bar borrows the dark palette until the page scrolls.
+    const onNight = !glass && hasNightHero(pathname);
 
     const mobileSections = [
         { key: 'services', label: 'Services', groups: SERVICE_GROUPS, footer: { label: 'All services', href: '/services' } },
@@ -155,21 +161,22 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
             <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
             <header className="fixed inset-x-0 top-0 z-50">
-                <div className="nav-gradient-line" aria-hidden="true" />
                 <div
-                    className={`transition-[background-color,border-color,box-shadow] duration-300 ${
+                    className={`${onNight ? 'dark ' : ''}transition-[background-color,border-color] duration-300 ${
                         glass
-                            ? 'border-b border-border bg-background/85 shadow-[0_1px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl supports-[backdrop-filter]:bg-background/70'
+                            ? 'border-b border-border bg-background'
                             : 'border-b border-transparent bg-transparent'
                     }`}
                 >
-                    <div className="mx-auto flex h-16 max-w-container items-center justify-between gap-6 px-6 md:h-[72px] md:px-8">
+                    <div className="mx-auto flex h-16 max-w-[1384px] items-center justify-between gap-6 px-5 sm:px-6 md:h-[72px] md:px-8">
                         <Link href="/" className="flex select-none flex-col items-start leading-none" aria-label="Brynex Labs, home">
                             <span className="text-2xl font-extrabold tracking-tighter text-foreground">BRYNEX</span>
                             <span className="ml-0.5 -translate-y-[2px] text-[10px] font-bold uppercase tracking-[0.35em] text-foreground-muted">LABS</span>
                         </Link>
 
-                        {/* ===== Desktop menu (Radix: hover intent, keyboard, Escape, ARIA) ===== */}
+                        {/* ===== Desktop menu (Radix: hover intent, keyboard, Escape, ARIA) =====
+                            Radix mounts these panels in the browser only; crawlers get the same
+                            links from the mobile drawer below, which is always rendered. */}
                         <NavigationMenu.Root className="relative hidden flex-1 justify-center lg:flex" aria-label="Main">
                             <NavigationMenu.List className="m-0 flex list-none items-center gap-0.5 p-0">
                                 <NavigationMenu.Item>
@@ -201,7 +208,7 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                                                     <Link href="/tools/software-cost-estimator" className={footerLink}>Estimate cost</Link>
                                                 </NavigationMenu.Link>
                                                 <NavigationMenu.Link asChild>
-                                                    <Link href="/services" className={footerLink}>All services <ArrowRight size={14} aria-hidden="true" /></Link>
+                                                    <Link href="/services" className={footerLink}>All services</Link>
                                                 </NavigationMenu.Link>
                                             </span>
                                         </PanelFooter>
@@ -228,9 +235,9 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                                             </div>
                                         </div>
                                         <PanelFooter>
-                                            <span className="text-foreground-secondary">Real products, shipped to production.</span>
+                                            <span className="text-foreground-secondary">Four projects, written up in detail.</span>
                                             <NavigationMenu.Link asChild>
-                                                <Link href="/case-studies" className={footerLink}>All case studies <ArrowRight size={14} aria-hidden="true" /></Link>
+                                                <Link href="/case-studies" className={footerLink}>All case studies</Link>
                                             </NavigationMenu.Link>
                                         </PanelFooter>
                                     </NavigationMenu.Content>
@@ -270,9 +277,9 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                                             </div>
                                         </div>
                                         <PanelFooter>
-                                            <span className="text-foreground-secondary">Practical guides, written by the engineers who build it.</span>
+                                            <span className="text-foreground-secondary">Guides from the people who do the work.</span>
                                             <NavigationMenu.Link asChild>
-                                                <Link href="/blog" className={footerLink}>All guides <ArrowRight size={14} aria-hidden="true" /></Link>
+                                                <Link href="/blog" className={footerLink}>All guides</Link>
                                             </NavigationMenu.Link>
                                         </PanelFooter>
                                     </NavigationMenu.Content>
@@ -322,10 +329,9 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                             <button
                                 type="button"
                                 onClick={() => openEstimate('Header CTA')}
-                                className="hidden items-center gap-2 whitespace-nowrap rounded-button bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-button transition-[filter] hover:brightness-110 sm:inline-flex"
+                                className="hidden items-center gap-2 whitespace-nowrap rounded-button bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark sm:inline-flex"
                             >
                                 Get a free estimate
-                                <ArrowRight size={15} aria-hidden="true" />
                             </button>
                             <button
                                 type="button"
@@ -341,12 +347,11 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                     </div>
                 </div>
 
-                {/* ===== Mobile drawer ===== */}
-                {isMobileOpen && (
+                {/* ===== Mobile drawer ===== (always rendered, so its links are in the HTML) */}
                     <nav
                         id="mobile-menu"
-                        aria-label="Main"
-                        className="fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-hidden border-t border-border bg-background md:top-[72px] lg:hidden"
+                        aria-label="Mobile"
+                        className={`fixed inset-x-0 bottom-0 top-16 flex-col overflow-hidden border-t border-border bg-background md:top-[72px] lg:hidden ${isMobileOpen ? 'flex' : 'hidden'}`}
                     >
                         <div className="flex-1 overflow-y-auto px-6 py-2">
                             {mobileSections.map((section) => {
@@ -362,8 +367,7 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                                             {section.label}
                                             <ChevronDown size={18} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
                                         </button>
-                                        {open && (
-                                            <div className="pb-4">
+                                            <div className={open ? 'pb-4' : 'hidden'}>
                                                 {section.groups.map((group) => (
                                                     <div key={group.title} className="mb-3">
                                                         <p className="mb-1 text-xs font-semibold text-foreground-muted">{group.title}</p>
@@ -384,11 +388,10 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                                                 ))}
                                                 {section.footer && (
                                                     <Link href={section.footer.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                                                        {section.footer.label} <ArrowRight size={14} aria-hidden="true" />
+                                                        {section.footer.label}
                                                     </Link>
                                                 )}
                                             </div>
-                                        )}
                                     </div>
                                 );
                             })}
@@ -398,9 +401,9 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                             <button
                                 type="button"
                                 onClick={() => openEstimate('Mobile menu CTA')}
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-button bg-accent-gradient px-5 py-3.5 font-semibold text-white"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-button bg-accent px-5 py-3.5 font-semibold text-white"
                             >
-                                Get a free estimate <ArrowRight size={16} aria-hidden="true" />
+                                Get a free estimate
                             </button>
                             <a
                                 href={whatsappHref(WA_MESSAGE)}
@@ -413,7 +416,6 @@ export default function Navbar(_props: { serviceLinks?: NavServiceLink[] } = {})
                             </a>
                         </div>
                     </nav>
-                )}
             </header>
         </>
     );

@@ -2,6 +2,8 @@ import type { ServiceDetail } from '../service-types';
 import generativeAiDevelopment from './generative-ai-development';
 import ragDevelopment from './rag-development';
 import aiChatbotDevelopment from './ai-chatbot-development';
+import whatsappChatbotDevelopment from './whatsapp-chatbot-development';
+import aiIntegrationServices from './ai-integration-services';
 import aiConsulting from './ai-consulting';
 import mvpDevelopment from './mvp-development';
 import saasDevelopment from './saas-development';
@@ -15,6 +17,8 @@ export const EXTRA_SERVICES: ServiceDetail[] = [
     generativeAiDevelopment,
     ragDevelopment,
     aiChatbotDevelopment,
+    whatsappChatbotDevelopment,
+    aiIntegrationServices,
     aiConsulting,
     mvpDevelopment,
     saasDevelopment,

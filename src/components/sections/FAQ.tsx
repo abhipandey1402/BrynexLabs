@@ -19,13 +19,13 @@ export default function FAQ({ faqs }: { faqs: FAQItem[] }) {
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
                 <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-28">
-                        <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-[2.6rem] md:leading-[1.1]">
+                        <h2 className="text-[2rem] font-medium text-foreground md:text-[2.75rem]">
                             Questions buyers ask us
                         </h2>
                         <p className="mt-4 text-base leading-relaxed text-foreground-secondary md:text-lg">
-                            Straight answers on cost, timelines, ownership and how we work. Anything else, ask an engineer directly.
+                            Cost, timelines, who owns the code and how we work. If yours is not here, ask an engineer.
                         </p>
-                        <Link href="/contact" className="mt-6 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline">
+                        <Link href="/contact" className="mt-6 inline-block font-semibold text-foreground underline decoration-border underline-offset-[6px] hover:text-accent hover:decoration-accent">
                             Ask a question
                         </Link>
                     </div>
@@ -47,7 +47,7 @@ export default function FAQ({ faqs }: { faqs: FAQItem[] }) {
                                         onClick={() => setOpenIndex(isOpen ? null : index)}
                                         className="group flex w-full items-center justify-between gap-6 py-6 text-left"
                                     >
-                                        <span className={`text-base font-semibold transition-colors sm:text-lg ${isOpen ? 'text-foreground' : 'text-foreground-secondary group-hover:text-foreground'}`}>
+                                        <span className={`text-lg font-medium transition-colors sm:text-xl ${isOpen ? 'text-foreground' : 'text-foreground-secondary group-hover:text-foreground'}`}>
                                             {faq.q}
                                         </span>
                                         <span

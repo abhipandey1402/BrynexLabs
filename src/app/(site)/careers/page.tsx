@@ -63,7 +63,7 @@ export default function CareersPage() {
                     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} className="" />
                     <div className="mt-6 grid items-start md:mt-8 gap-12 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
-                            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                            <h1 className="text-4xl font-medium leading-[1.05] text-foreground md:text-5xl lg:text-[3.6rem]">
                                 Build real products with a small senior team.
                             </h1>
                             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
@@ -72,14 +72,14 @@ export default function CareersPage() {
                             </p>
                             <a
                                 href={mailto('General')}
-                                className="mt-9 inline-flex items-center gap-2 rounded-button bg-accent-gradient px-8 py-4 text-lg font-semibold text-white shadow-button transition-[filter] hover:brightness-110"
+                                className="mt-9 inline-flex items-center gap-2 rounded-button bg-accent px-8 py-4 text-lg font-semibold text-white shadow-button transition-[filter] hover:brightness-110"
                             >
                                 Email us your work
                             </a>
                         </div>
                         <section aria-labelledby="life" className="lg:col-span-5">
-                            <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
-                                <h2 id="life" className="text-sm font-semibold text-accent">What it is like here</h2>
+                            <div className="border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
+                                <h2 id="life" className="text-sm font-medium text-accent">What it is like here</h2>
                                 <ul className="mt-4 space-y-3">
                                     {LIFE.map((line) => (
                                         <li key={line} className="flex gap-3 leading-relaxed text-foreground">
@@ -104,7 +104,7 @@ export default function CareersPage() {
                             {role.status === 'open' ? (
                                 <a
                                     href={mailto(role.title)}
-                                    className="group flex h-full items-center justify-between gap-6 rounded-3xl border border-border bg-background-card p-7 transition-colors hover:border-accent/40"
+                                    className="group flex h-full items-center justify-between gap-6 rounded-2xl border border-border bg-background-card p-7 transition-colors hover:border-accent/40"
                                 >
                                     <span>
                                         <span className="block text-xl font-semibold text-foreground transition-colors group-hover:text-accent">{role.title}</span>
@@ -115,7 +115,7 @@ export default function CareersPage() {
                                     </span>
                                 </a>
                             ) : (
-                                <div className="flex h-full items-center justify-between gap-6 rounded-3xl border border-dashed border-border bg-background-card/60 p-7">
+                                <div className="flex h-full items-center justify-between gap-6 rounded-2xl border border-dashed border-border bg-background-card/60 p-7">
                                     <span>
                                         <span className="block text-xl font-semibold text-foreground">{role.title}</span>
                                         <span className="mt-1 block text-sm text-foreground-secondary">{role.meta}</span>
@@ -133,7 +133,7 @@ export default function CareersPage() {
                 <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                     {LOOK_FOR.map((item) => (
                         <li key={item.title} className="border-t-2 border-border pt-6 first:border-accent">
-                            <h3 className="text-lg font-semibold text-foreground">{item.title}</h3>
+                            <h3 className="text-xl tracking-[-0.02em] font-medium text-foreground">{item.title}</h3>
                             <p className="mt-2 leading-relaxed text-foreground-secondary">{item.body}</p>
                         </li>
                     ))}
@@ -141,12 +141,12 @@ export default function CareersPage() {
             </SectionWrapper>
 
             <SectionWrapper ariaLabel="Don't see a fit">
-                <div className="flex flex-col gap-6 rounded-[2rem] border border-border bg-background-card p-8 md:flex-row md:items-center md:justify-between md:p-12">
+                <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between border-t border-border pt-5">
                     <div className="max-w-2xl">
-                        <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">Don&apos;t see a role that fits?</h2>
+                        <h2 className="text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">Don&apos;t see a role that fits?</h2>
                         <p className="mt-3 leading-relaxed text-foreground-secondary">
                             We are always glad to meet strong engineers. Tell us what you are good at, and read{' '}
-                            <Link href="/about" className="font-semibold text-foreground hover:text-accent">how we work</Link> first.
+                            <Link href="/how-we-work" className="font-semibold text-foreground hover:text-accent">how we work</Link> first.
                         </p>
                     </div>
                     <a href={mailto('Open application')} className="inline-flex shrink-0 items-center gap-2 text-lg font-semibold text-accent underline-offset-8 hover:underline">

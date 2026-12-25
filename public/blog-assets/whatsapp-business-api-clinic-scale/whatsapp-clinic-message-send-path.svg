@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="wa-title wa-desc">
+  <title id="wa-title">How a WhatsApp message travels from a clinic event to the patient's phone in Clinizy Care</title>
+  <desc id="wa-desc">Flow diagram in seven steps. One: a clinic event such as a booking, a bill or an automation asks for a message. Two: the dispatch layer in the API checks that the clinic's licence is active, the patient has not opted out, it is not quiet hours and the patient is under the daily cap, then reserves plan quota atomically. Urgent sends, meaning critical alerts and one-time codes, skip quiet hours and opt-out. Three: the message goes onto AWS SQS queues for WhatsApp, SMS and email. Four: a separate worker takes it, is safe if SQS delivers twice and backs off exponentially. After three failed receives a message moves to a dead-letter queue. Five: the worker calls Meta's Cloud API, which accepts approved templates only and allows 80 messages a second by default. Six: the patient receives the message on WhatsApp and Meta charges when it is delivered. Seven: Meta sends a signed status webhook back to the API, which checks the signature first and applies updates so that a repeat is harmless. Source: Clinizy Care codebase, December 2026, and Meta's throughput documentation.</desc>
+  <defs>
+    <marker id="wa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#525252"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="738" rx="20" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+    <text x="40" y="58" font-size="28" font-weight="700" fill="#171717">From a clinic event to the patient's phone</text>
+    <text x="40" y="90" font-size="19" fill="#525252">How Clinizy Care sends a WhatsApp message without calling Meta inside the request</text>
+
+    <!-- Column labels -->
+    <text x="40" y="132" font-size="18" font-weight="700" fill="#C2410C">IN THE API REQUEST</text>
+    <text x="450" y="132" font-size="18" font-weight="700" fill="#C2410C">QUEUE AND WORKER</text>
+    <text x="850" y="132" font-size="18" font-weight="700" fill="#C2410C">META AND THE PATIENT</text>
+
+    <!-- Column 1: API -->
+    <rect x="40" y="148" width="360" height="84" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="58" y="180" font-weight="700">1. Clinic event</tspan>
+      <tspan x="58" y="206">a booking, bill or automation</tspan>
+    </text>
+    <line x1="220" y1="232" x2="220" y2="246" stroke="#525252" stroke-width="2" marker-end="url(#wa-arrow)"/>
+    <rect x="40" y="250" width="360" height="200" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="3"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="58" y="284" font-weight="700">2. Dispatch layer checks</tspan>
+      <tspan x="58" y="314">• clinic licence is active</tspan>
+      <tspan x="58" y="340">• patient has not opted out</tspan>
+      <tspan x="58" y="366">• not in quiet hours</tspan>
+      <tspan x="58" y="392">• under the patient's daily cap</tspan>
+      <tspan x="58" y="418">• plan quota reserved atomically</tspan>
+    </text>
+    <rect x="40" y="468" width="360" height="118" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="58" y="502" font-weight="700">Urgent sends</tspan>
+      <tspan x="58" y="530">critical alerts and one-time codes</tspan>
+      <tspan x="58" y="556">skip quiet hours and opt-out</tspan>
+    </text>
+    <path d="M400 350 H424 V190 H446" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#wa-arrow)"/>
+
+    <!-- Column 2: queue and worker -->
+    <rect x="450" y="148" width="350" height="84" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="468" y="180" font-weight="700">3. AWS SQS queues</tspan>
+      <tspan x="468" y="206">WhatsApp, SMS and email</tspan>
+    </text>
+    <line x1="625" y1="232" x2="625" y2="246" stroke="#525252" stroke-width="2" marker-end="url(#wa-arrow)"/>
+    <rect x="450" y="250" width="350" height="118" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="468" y="284" font-weight="700">4. Separate worker</tspan>
+      <tspan x="468" y="312">safe if SQS delivers twice</tspan>
+      <tspan x="468" y="338">backs off exponentially</tspan>
+    </text>
+    <line x1="625" y1="368" x2="625" y2="464" stroke="#525252" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#wa-arrow)"/>
+    <rect x="450" y="468" width="350" height="118" rx="10" fill="#F5F5F5" stroke="#525252" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="468" y="502" font-weight="700">Dead-letter queue</tspan>
+      <tspan x="468" y="530">after three failed receives,</tspan>
+      <tspan x="468" y="556">kept for inspection and replay</tspan>
+    </text>
+    <path d="M800 309 H824 V203 H846" fill="none" stroke="#525252" stroke-width="2" marker-end="url(#wa-arrow)"/>
+
+    <!-- Column 3: Meta and patient -->
+    <rect x="850" y="148" width="310" height="110" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="868" y="180" font-weight="700">5. Meta Cloud API</tspan>
+      <tspan x="868" y="208">approved templates only</tspan>
+      <tspan x="868" y="234">80 messages/second default</tspan>
+    </text>
+    <line x1="1005" y1="258" x2="1005" y2="286" stroke="#525252" stroke-width="2" marker-end="url(#wa-arrow)"/>
+    <rect x="850" y="290" width="310" height="84" rx="10" fill="#F59E0B"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="868" y="322" font-weight="700">6. Patient's WhatsApp</tspan>
+      <tspan x="868" y="348">charged when delivered</tspan>
+    </text>
+    <line x1="1005" y1="374" x2="1005" y2="464" stroke="#525252" stroke-width="2" marker-end="url(#wa-arrow)"/>
+    <rect x="850" y="468" width="310" height="118" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
+    <text font-size="18" fill="#171717">
+      <tspan x="868" y="502" font-weight="700">7. Status webhook to API</tspan>
+      <tspan x="868" y="530">signature checked first,</tspan>
+      <tspan x="868" y="556">safe to apply twice</tspan>
+    </text>
+
+    <!-- Bottom strip -->
+    <rect x="40" y="610" width="1120" height="64" rx="10" fill="#171717"/>
+    <text x="60" y="649" font-size="19" fill="#FFFFFF"><tspan font-weight="700">Why a queue:</tspan> a slow provider becomes queue depth, not an error on the receptionist's screen.</text>
+
+    <text x="40" y="712" font-size="18" fill="#525252">Source: Clinizy Care codebase, Dec 2026. The 80 per second default is from Meta's throughput documentation.</text>
+  </g>
+</svg>

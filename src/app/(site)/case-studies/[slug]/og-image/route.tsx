@@ -4,12 +4,13 @@ import { caseStudies } from '@/data/case-studies';
 // Plain route handler served at the stable URL /case-studies/<slug>/og-image,
 // referenced by og:image and Article.image. (See the blog og-image route for why
 // the opengraph-image file convention's hashed URL can't be used here.)
-export const dynamic = 'force-dynamic';
+export const revalidate = 86400;
 
 const SIZE = { width: 1200, height: 630 };
 
 export function GET(_req: Request, { params }: { params: { slug: string } }) {
     const study = caseStudies.find((s) => s.slug === params.slug);
+    if (!study) return new Response('Not found', { status: 404 });
     const title = study?.title ?? 'Case Study';
     const client = study?.clientName ?? 'Brynex Labs';
 
@@ -90,6 +91,8 @@ export function GET(_req: Request, { params }: { params: { slug: string } }) {
                 />
             </div>
         ),
-        SIZE,
+        // Lowercase on purpose: next/og sets `cache-control`, and a second casing would be joined to it.
+        // An hour in clients, a day at the edge, so a retitled page gets a new image.
+        { ...SIZE, headers: { 'cache-control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' } },
     );
 }

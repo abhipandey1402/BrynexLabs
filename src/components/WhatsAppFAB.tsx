@@ -27,7 +27,7 @@ export default function WhatsAppFAB() {
             rel="noopener"
             aria-label="Chat with Brynex Labs on WhatsApp"
             onClick={() => trackEvent('whatsapp_click', { location: 'fab', page: pathname })}
-            className={`fixed right-4 bottom-24 md:right-6 md:bottom-6 z-[91] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-500 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] ${
+            className={`[body[data-menu-open]_&]:hidden fixed right-4 bottom-24 md:right-6 md:bottom-6 z-[91] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all duration-500 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] ${
                 visible ? 'opacity-100 translate-y-0' : 'pointer-events-none opacity-0 translate-y-6'
             }`}
         >

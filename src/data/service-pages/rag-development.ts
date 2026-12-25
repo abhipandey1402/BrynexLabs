@@ -1,8 +1,9 @@
 import type { ServiceDetail } from '../services';
+import { sectionsWithCustom } from './section-order';
 
 const service: ServiceDetail = {
     slug: 'rag-development',
-    title: 'RAG development that answers from your own documents',
+    title: 'RAG development services that answer from your own documents',
     shortTitle: 'RAG Development',
     badge: 'Retrieval-Augmented Generation',
     description:
@@ -10,9 +11,9 @@ const service: ServiceDetail = {
     cardDescription:
         'AI that answers from your documents, with citations, access control and an accuracy score you can check.',
     seo: {
-        title: 'RAG Development Services in India | Brynex Labs',
+        title: 'RAG Development Services for Company Documents | Brynex Labs',
         metaDescription:
-            'RAG development services for Indian and global teams: AI chatbots and search over your company documents, with citations and evals. Pilots from ₹49,999.',
+            'RAG development services: AI chatbots and search over your own company documents, with cited answers and evals. Senior team in India, fixed quotes.',
     },
     hook:
         'For teams whose answers are buried in PDFs, wikis, tickets and shared drives. Our RAG systems find the right passage, answer from it, cite it, and say "I don\'t know" when the documents are silent.',
@@ -39,8 +40,8 @@ const service: ServiceDetail = {
         'Structure-aware ingestion that keeps headings, tables and page numbers, with OCR for scanned files',
         'Chunking by section and meaning, not character count, with each chunk tagged by source, date, version and owner',
         'Hybrid retrieval: keyword (BM25) plus vector search, then a reranker that keeps only the passages the model needs',
-        'Permission filters at retrieval time, so the model never sees a document the user could not open',
         'Answers that cite the exact source passage, or refuse when the retrieved passages do not support an answer',
+        'Permission filters at retrieval time, so the model never sees a document the user could not open',
         'An eval set of real questions with known answers, scored for retrieval and answer accuracy on every change',
     ],
     subServices: {
@@ -103,6 +104,50 @@ const service: ServiceDetail = {
             },
         ],
     },
+    customSections: [
+        {
+            id: 'custom-rag-vs-fine-tuning',
+            layout: 'cards',
+            heading: 'RAG vs fine-tuning vs long context: which one do you need?',
+            subheading:
+                'RAG is one of three options. This is the decision we walk through in the free review.',
+            items: [
+                {
+                    title: 'Long context, no retrieval',
+                    description:
+                        'Put the whole document set in the prompt. Use it when the content is small, stable and open to everyone who asks. It is the quickest to build. You pay to read everything on every request, and answers get less reliable as the pile grows.',
+                },
+                {
+                    title: 'RAG',
+                    description:
+                        'Search first, then answer from the passages found. Use it when content is large, changes often, must be cited, or differs by who is asking. It costs more to build, mostly in ingestion and evaluation, and less per request.',
+                },
+                {
+                    title: 'Fine-tuning',
+                    description:
+                        'Train the model on examples. Use it to hold a format, a tone or a classification task steady when prompting cannot. It is poor at storing facts that change, because every change means retraining, and it cannot point to a source.',
+                },
+                {
+                    title: 'Approved queries, when the answer is a number',
+                    description:
+                        'If the question is "what was revenue last month", the answer lives in a database table. The model should choose from parameterised queries you have approved. Retrieval over text is the wrong tool for arithmetic.',
+                },
+                {
+                    title: 'Combinations that work',
+                    description:
+                        'RAG with a long-context model for questions that span several documents. RAG with a small fine-tuned model for routing or tagging. We add the second technique only after the eval set shows the first has stopped improving.',
+                },
+                {
+                    title: 'How we decide',
+                    description:
+                        'Four questions: how much content there is, how often it changes, who may see what, and whether answers must cite a source. The answers usually settle the choice in one call.',
+                },
+            ],
+        },
+    ],
+    theme: {
+        sections: sectionsWithCustom([{ id: 'custom-rag-vs-fine-tuning', after: 'solutions', background: 'default' }]),
+    },
     processHeading: 'How we build a RAG system that stays accurate',
     processSummary: 'Most RAG accuracy is won or lost before the model is involved, so that is where we start.',
     process: [
@@ -155,7 +200,7 @@ const service: ServiceDetail = {
     pricing: {
         heading: 'RAG development pricing',
         subheading:
-            'Fixed scope and milestone billing in INR. GST extra. Embedding, model and hosting usage is billed at cost:',
+            'Fixed scope and milestone billing. These are our India prices, GST extra; outside India you get one fixed quote in USD. Embedding, model and hosting usage is billed at cost.',
         tiers: [
             {
                 name: 'RAG Pilot',
@@ -209,7 +254,7 @@ const service: ServiceDetail = {
         assurances: [
             'Free 30-minute feasibility review',
             'NDA before we see a single document',
-            'Milestone billing, GST invoice, INR payments',
+            'Milestone billing, GST invoice in India, USD invoice elsewhere',
             '100% code & IP ownership',
         ],
     },
@@ -286,9 +331,9 @@ const service: ServiceDetail = {
                 'A pilot on one clean source, such as a help centre or a policy folder, goes live in 2–4 weeks. A production system across several sources with access control takes 6–10 weeks. Scanned documents, many duplicates or unclear ownership add data-preparation time, which we size in the free review before quoting.',
         },
         {
-            question: 'What is the difference between RAG and fine-tuning?',
+            question: 'RAG vs fine-tuning: what is the difference, and where does long context fit?',
             answer:
-                'RAG gives the model your facts at question time by retrieving relevant passages, so answers stay current and can cite sources. Fine-tuning changes the model itself, which suits a fixed format or tone but is poor at storing facts that change. For company knowledge, RAG is almost always the right start; fine-tuning is occasionally added later.',
+                'RAG gives the model your facts at question time by retrieving relevant passages, so answers stay current and can cite sources. Fine-tuning changes the model itself, which suits a fixed format or tone but is poor at storing facts that change. Long context skips retrieval and puts all the content in the prompt, which works for small, stable document sets. For company knowledge that changes, RAG is almost always the right start.',
         },
         {
             question: 'How accurate is a RAG system, and how do you measure it?',
@@ -355,9 +400,11 @@ const service: ServiceDetail = {
     relatedLinks: [
         { label: 'Estimate your project cost', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, with every assumption shown.' },
         { label: 'RAG pipeline guide for business knowledge', href: '/blog/rag-pipeline-business-knowledge-guide', description: 'How a RAG pipeline works, step by step, in plain language.' },
-        { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Put your RAG system behind a website or WhatsApp chatbot.' },
+        { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Put your RAG system behind a website or in-app chatbot.' },
         { label: 'Generative AI development', href: '/services/generative-ai-development', description: 'Extraction, drafting and copilots built on the same foundations.' },
         { label: 'AI agent development', href: '/services/ai-agents-automation', description: 'When answers need to turn into actions in your systems.' },
+        { label: 'AI integration services', href: '/services/ai-integration-services', description: 'Put document answers inside the CRM or helpdesk your team already uses.' },
+        { label: 'Hire AI developers', href: '/hire-ai-developers', description: 'A dedicated senior AI engineer on your team, instead of a fixed-scope project.' },
         { label: 'RegorTalent case study', href: '/case-studies/regortalent-ai-recruitment-platform', description: 'Embedding-based matching in production, with explainable rankings.' },
         { label: 'Guardrails and evals in production', href: '/blog/ai-agent-guardrails-evals-production', description: 'How we test AI answers before and after launch.' },
     ],

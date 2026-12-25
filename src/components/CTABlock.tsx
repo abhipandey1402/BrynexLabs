@@ -24,7 +24,7 @@ export default function CTABlock({
 }: CTABlockProps) {
     return (
         <div className={`${centered ? 'text-center' : ''}`}>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground tracking-tight mb-4">
+            <h2 className="text-2xl md:text-[2rem] leading-[1.1] lg:text-4xl font-medium text-foreground mb-4">
                 {title}
             </h2>
             {body && (

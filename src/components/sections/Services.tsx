@@ -4,65 +4,64 @@ import SectionHeader from '../SectionHeader';
 
 /**
  * Services grouped by what the visitor is trying to do, so the section reads
- * as a menu rather than ten identical cards. Prices live on /pricing.
+ * as an index you can scan. Prices live on /pricing.
  */
 const GROUPS: { title: string; blurb: string; items: { name: string; what: string; href: string }[] }[] = [
     {
         title: 'Build with AI',
-        blurb: 'Agents and LLM features that do real work on your data.',
+        blurb: 'Agents and LLM features that work on your own data.',
         items: [
-            { name: 'AI agents & automation', what: 'Workflows that run end to end, with guardrails', href: '/services/ai-agents-automation' },
-            { name: 'Generative AI & LLM apps', what: 'Copilots and AI features inside your product', href: '/services/generative-ai-development' },
-            { name: 'RAG development', what: 'Answers from your documents, with citations', href: '/services/rag-development' },
-            { name: 'AI chatbots', what: 'Website and WhatsApp bots that hand off to people', href: '/services/ai-chatbot-development' },
-            { name: 'AI consulting', what: 'Feasibility review and a roadmap you can act on', href: '/services/ai-consulting' },
+            { name: 'AI agents & automation', what: 'Software that finishes a job, with limits you set', href: '/services/ai-agents-automation' },
+            { name: 'Generative AI & LLM apps', what: 'Copilots and drafting tools inside your product', href: '/services/generative-ai-development' },
+            { name: 'RAG development', what: 'Answers from your documents, with the source shown', href: '/services/rag-development' },
+            { name: 'AI chatbots', what: 'Website and in-app bots that know when to call a person', href: '/services/ai-chatbot-development' },
+            { name: 'WhatsApp AI chatbots', what: 'Bookings, orders and support on your own number', href: '/services/whatsapp-chatbot-development' },
+            { name: 'AI consulting', what: 'Find out what is worth building before you pay for it', href: '/services/ai-consulting' },
         ],
     },
     {
         title: 'Build your product',
         blurb: 'From a first version to a platform customers pay for.',
         items: [
-            { name: 'MVP development', what: 'A launchable first version in 6–10 weeks', href: '/services/mvp-development' },
-            { name: 'SaaS development', what: 'Multi-tenant platforms with billing built in', href: '/services/saas-development' },
-            { name: 'Custom software', what: 'Web apps, integrations and modernisation', href: '/services/ai-native-software-engineering' },
+            { name: 'MVP development', what: 'A first version people can use, in 6–10 weeks', href: '/services/mvp-development' },
+            { name: 'SaaS development', what: 'Many customers, one platform, billing included', href: '/services/saas-development' },
+            { name: 'Custom software', what: 'Internal tools, portals and apps, or a rebuild of an old one', href: '/services/ai-native-software-engineering' },
+            { name: 'AI integration', what: 'AI inside the CRM, ERP or app you already run', href: '/services/ai-integration-services' },
         ],
     },
     {
         title: 'Teams & industries',
-        blurb: 'Senior capacity for your team, and depth where we run our own product.',
+        blurb: 'Extra senior hands, and the industry we know from the inside.',
         items: [
-            { name: 'Hire AI developers', what: 'A senior engineer embedded in your team', href: '/hire-ai-developers' },
-            { name: 'Healthcare software', what: 'HMS, EMR and clinic software, DPDP-aware', href: '/services/healthcare-software-development' },
-            { name: 'AI development in India', what: 'How we work with Indian and offshore teams', href: '/ai-development-company-in-india' },
+            { name: 'Hire AI developers', what: 'A senior engineer who joins your team full-time', href: '/hire-ai-developers' },
+            { name: 'Healthcare software', what: 'Apps, HMS and EMR, from a team that runs its own', href: '/services/healthcare-software-development' },
+            { name: 'AI development company in India', what: 'How we work with clients in India and abroad', href: '/ai-development-company-in-india' },
         ],
     },
 ];
 
 export default function Services() {
     return (
-        <SectionWrapper id="services" ariaLabel="Our services">
+        <SectionWrapper id="services" ariaLabel="Our services" className="bg-background-secondary">
             <SectionHeader
                 title="AI and software development services"
-                intro="Every engagement is scoped by the engineers who build it, priced up front and shipped to production."
+                intro="The engineer who scopes your project is the one who builds it. You get the price before we start."
                 action={{ label: 'See full pricing', href: '/pricing' }}
             />
 
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="space-y-14 md:space-y-16">
                 {GROUPS.map((group) => (
-                    <section key={group.title} aria-labelledby={`svc-${group.title}`} className="flex flex-col rounded-3xl border border-border bg-background-card p-6 sm:p-7">
-                        <h3 id={`svc-${group.title}`} className="text-lg font-semibold text-foreground">{group.title}</h3>
-                        <p className="mt-1 text-sm text-foreground-muted">{group.blurb}</p>
-                        <ul className="mt-5 divide-y divide-border">
+                    <section key={group.title} aria-labelledby={`svc-${group.title}`} className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+                        <div className="lg:col-span-4">
+                            <h3 id={`svc-${group.title}`} className="text-xl font-medium text-foreground">{group.title}</h3>
+                            <p className="mt-2 max-w-xs leading-relaxed text-foreground-secondary">{group.blurb}</p>
+                        </div>
+                        <ul className="border-t border-border lg:col-span-8">
                             {group.items.map((item) => (
-                                <li key={item.href}>
-                                    <Link href={item.href} className="group flex items-center justify-between gap-4 rounded-lg py-4 focus-visible:outline-offset-4">
-                                        <span>
-                                            <span className="block font-medium text-foreground transition-colors group-hover:text-accent">{item.name}</span>
-                                            <span className="mt-0.5 block text-sm leading-snug text-foreground-secondary">{item.what}</span>
-                                        </span>
-                                        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
-                                            <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
+                                <li key={item.href} className="border-b border-border">
+                                    <Link href={item.href} className="group grid gap-x-8 gap-y-1 py-4 sm:grid-cols-2 sm:items-baseline">
+                                        <span className="text-xl font-medium tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent ">{item.name}</span>
+                                        <span className="leading-snug text-foreground-secondary">{item.what}</span>
                                     </Link>
                                 </li>
                             ))}
@@ -70,12 +69,12 @@ export default function Services() {
                     </section>
                 ))}
             </div>
-            <p className="mt-6 text-sm text-foreground-muted">
-                We also take on a small number of{' '}
-                <Link href="/services/saas-seo" className="font-medium text-foreground-secondary underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-accent">
+            <p className="mt-10 text-foreground-secondary">
+                We also take on a little{' '}
+                <Link href="/services/saas-seo" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-accent">
                     SaaS SEO
-                </Link>{' '}
-                engagements, usually for products we have built.
+                </Link>
+                , mostly for products we have built.
             </p>
         </SectionWrapper>
     );

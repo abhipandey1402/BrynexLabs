@@ -75,7 +75,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         .filter((candidate) => candidate.slug !== post.slug)
         .map((candidate) => {
             const sharedTags = (candidate.techTags ?? []).filter((tag) => post.techTags?.includes(tag)).length;
-            const score = sharedTags * 2 + (candidate.category === post.category ? 1 : 0);
+            const sharedServices = (candidate.relatedServices ?? []).filter((s) => post.relatedServices?.includes(s)).length;
+            const score = sharedServices * 3 + sharedTags * 2 + (candidate.category === post.category ? 1 : 0);
             return { candidate, score };
         })
         .filter(({ score }) => score > 0)
@@ -108,14 +109,14 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             />
 
             {/* Header: left-aligned on the shared container edge. */}
-            <SectionWrapper animate={false} className="!pt-0 !pb-10 border-b border-border">
+            <SectionWrapper className="!pt-0 !pb-10 border-b border-border">
                 <Breadcrumbs items={breadcrumbItems} className="" />
                 <div className="mt-6 max-w-4xl md:mt-8">
                     <p className="flex flex-wrap items-center gap-3 text-sm font-medium text-foreground-secondary">
                         <span className="rounded-full border border-accent/20 bg-accent/10 px-3 py-1 font-semibold text-accent">{post.category}</span>
                         <span>{post.readTime}</span>
                     </p>
-                    <h1 className="mt-6 text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl md:text-5xl lg:text-[3.4rem]">
+                    <h1 className="mt-6 text-3xl font-medium leading-[1.1] text-foreground sm:text-4xl md:text-5xl lg:text-[3.4rem]">
                         {post.title}
                     </h1>
                     <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-secondary">
@@ -138,7 +139,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                 </div>
             </SectionWrapper>
 
-            <SectionWrapper animate={false} className="!pt-12">
+            <SectionWrapper className="!pt-12">
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
                     {/* Article column: a comfortable reading measure. */}
                     <div className="min-w-0 lg:col-span-8">
@@ -147,11 +148,32 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                             <p className="text-lg leading-relaxed text-foreground md:text-xl">{post.excerpt}</p>
                         </div>
 
-                        <ArticleProse content={articleHtml} />
+                        {toc.length > 2 && (
+                            <details className="mb-10 rounded-2xl border border-border bg-background-card p-5 lg:hidden">
+                                <summary className="cursor-pointer font-semibold text-foreground">On this page</summary>
+                                <ol className="mt-4 space-y-3">
+                                    {toc.map((item) => (
+                                        <li key={item.id}>
+                                            <a href={`#${item.id}`} className="block leading-snug text-foreground-secondary hover:text-accent">{item.text}</a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </details>
+                        )}
+
+                        <ArticleProse
+                            content={articleHtml}
+                            cta={{
+                                slug: post.slug,
+                                service: relatedServices[0]
+                                    ? { label: relatedServices[0].shortTitle ?? relatedServices[0].title, href: `/services/${relatedServices[0].slug}` }
+                                    : undefined,
+                            }}
+                        />
 
                         {post.techTags && post.techTags.length > 0 && (
                             <div className="mt-16 border-t border-border pt-8">
-                                <h2 className="mb-4 text-sm font-semibold text-foreground">Technologies covered</h2>
+                                <h2 className="mb-4 text-sm font-medium text-foreground">Technologies covered</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {post.techTags.map((tag) => (
                                         <span key={tag} className="rounded-full border border-border bg-background-card px-3.5 py-1.5 text-sm font-medium text-foreground-secondary">
@@ -173,14 +195,14 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                                     {author.name}
                                 </Link>
                                 <p className="text-sm font-medium text-foreground-secondary">{author.jobTitle}</p>
-                                <p className="mt-3 text-sm leading-relaxed text-foreground-secondary">{author.bio}</p>
+                                <p className="mt-3 leading-relaxed text-foreground-secondary">{author.bio}</p>
                             </div>
                         </div>
 
                         <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
                             <span className="font-semibold text-foreground-secondary">Editorial standards.</span> Written by a named
                             engineer at Brynex Labs from hands-on work, with every statistic linked to its original source and the
-                            update date shown above. Spotted an error? <Link href="/contact" className="underline underline-offset-2 hover:text-accent">Tell us</Link> and
+                            update date shown above. Spotted an error? <Link href="/contact" className="underline underline-offset-2 hover:text-accent">Contact Brynex Labs</Link> and
                             we will correct it. <Link href="/about" className="underline underline-offset-2 hover:text-accent">About Brynex Labs</Link>.
                         </p>
                     </div>
@@ -205,8 +227,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
                             <div className="rounded-2xl border border-border bg-background-card p-6">
                                 <p className="text-lg font-semibold text-foreground">Planning something like this?</p>
-                                <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
-                                    Tell us what you&apos;re building. A senior engineer replies within 2 hours with next steps and a ballpark price.
+                                <p className="mt-2 leading-relaxed text-foreground-secondary">
+                                    Tell us what you&apos;re building. A senior engineer replies within 2 hours (8 am–11 pm IST) with next steps and a rough price.
                                 </p>
                                 <div className="mt-5">
                                     <StartProjectButton source={`Blog rail: ${post.slug}`} label="Get a free estimate" size="md" className="w-full justify-center" />
@@ -234,7 +256,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
                 {relatedPosts.length > 0 && (
                     <div className="mt-20 border-t border-border pt-12">
-                        <h2 className="mb-8 text-2xl font-bold tracking-tight text-foreground md:text-3xl">Read next</h2>
+                        <h2 className="mb-8 text-2xl font-medium text-foreground md:text-[2rem] leading-[1.1]">Read next</h2>
                         <div className="grid gap-5 md:grid-cols-3">
                             {relatedPosts.map((related) => (
                                 <Link
@@ -243,8 +265,8 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                                     className="group flex flex-col rounded-2xl border border-border bg-background-card p-6 transition-colors hover:border-accent/50"
                                 >
                                     <span className="text-sm font-semibold text-accent">{related.category}</span>
-                                    <h3 className="mt-2 text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-accent">{related.title}</h3>
-                                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foreground-secondary">{related.excerpt}</p>
+                                    <h3 className="mt-2 text-xl tracking-[-0.02em] font-medium leading-snug text-foreground transition-colors group-hover:text-accent">{related.title}</h3>
+                                    <p className="mt-2 line-clamp-3 leading-relaxed text-foreground-secondary">{related.excerpt}</p>
                                 </Link>
                             ))}
                         </div>

@@ -1,4 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { recordEvent } from './journey';
+
+/** The parts of an event worth keeping on the lead: which button, what they need. */
+const DETAIL_KEYS = ['cta', 'location', 'need', 'budget', 'timeline', 'job', 'type'];
+
 /**
  * Core Telemetry & Tracking Utility
  * Safely triggers conversion events across all loaded tracking pixels (GA4, Meta).
@@ -6,6 +11,8 @@
  */
 
 export const trackEvent = (eventName: string, params?: Record<string, any>) => {
+    // 0. Our own visit record, which works even when the scripts below are blocked.
+    recordEvent(eventName, params && DETAIL_KEYS.map((k) => params[k]).filter(Boolean).join(', '));
     try {
         // 1. Google Analytics 4 (gtag)
         if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {

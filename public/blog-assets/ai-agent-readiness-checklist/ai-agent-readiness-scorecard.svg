@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" aria-labelledby="rdy-t rdy-d" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
 <title id="rdy-t">AI agent readiness checklist scorecard with score bands</title>
-<desc id="rdy-d">Scorecard for the 12-point AI agent readiness checklist, grouped into four dimensions. Workflow and ownership, up to 3 points: named workflow, measured baseline, accountable owner (a blocker). Data and knowledge, up to 3 points: source of truth (a blocker), current knowledge, evaluation set. Systems and controls, up to 4 points: APIs and credentials, least privilege, handoff rules, kill switch and audit logs (a blocker). Compliance and capacity, up to 2 points: DPDP data map, run skills and budget. Score bands: below 6, fix data and governance first; 6 to 8.5, targeted preparation; 9 to 12, ready for a scoped pilot. A no on any blocker stops launch.</desc>
+<desc id="rdy-d">Scorecard for the 12-point AI agent readiness checklist, grouped into four dimensions. Workflow and ownership, up to 3 points: named workflow, measured baseline, accountable owner (a blocker). Data and knowledge, up to 3 points: source of truth (a blocker), current knowledge, evaluation set. Systems and controls, up to 4 points: APIs and credentials, least privilege, handoff rules, kill switch and audit logs (a blocker). Compliance and capacity, up to 2 points: Privacy data map, run skills and budget. Score bands: below 6, fix data and governance first; 6 to 8.5, targeted preparation; 9 to 12, ready for a scoped pilot. A no on any blocker stops launch.</desc>
 <rect x="1" y="1" width="1198" height="738" rx="24" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
 <text x="48.0" y="66.0" font-size="30" fill="#171717" font-weight="700" text-anchor="start">AI agent readiness scorecard: 12 points, 4 dimensions</text>
 <text x="48.0" y="100.0" font-size="20" fill="#525252" font-weight="400" text-anchor="start">Score yes = 1, partial = 0.5, no = 0. A "no" on a blocker stops launch whatever the total.</text>
@@ -44,7 +44,7 @@
 <text x="48.0" y="466.0" font-size="18" fill="#525252" font-weight="400" text-anchor="start">up to 2 points</text>
 <rect x="340" y="408" width="196" height="76" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="1.5"/>
 <text x="354.0" y="438.0" font-size="18" fill="#525252" font-weight="700" text-anchor="start">11</text>
-<text x="354.0" y="466.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">DPDP data map</text>
+<text x="354.0" y="466.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Privacy data map</text>
 <rect x="546" y="408" width="196" height="76" rx="10" fill="#FAFAFA" stroke="#A3A3A3" stroke-width="1.5"/>
 <text x="560.0" y="438.0" font-size="18" fill="#525252" font-weight="700" text-anchor="start">12</text>
 <text x="560.0" y="466.0" font-size="19" fill="#171717" font-weight="600" text-anchor="start">Run skills, budget</text>

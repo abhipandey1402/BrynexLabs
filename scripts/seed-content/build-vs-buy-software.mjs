@@ -5,12 +5,12 @@ export default {
     excerpt: 'Buy software for commodity work and build only what differentiates your business. This framework compares build vs buy software cost over five years in INR, with SaaS shelfware data, build vs buy for AI features, a scoring matrix and a buy-now, build-later path.',
     author: 'Abhi Pandey',
     category: 'Engineering',
-    seoDescription: 'Build vs buy software cost, compared over 5 years in INR: when SaaS seats beat a custom build, SaaS shelfware data, build or buy AI, and a scoring matrix.',
+    seoDescription: 'Build vs buy software cost over 5 years: when SaaS seats beat a custom build, how much SaaS goes unused, whether to build or buy AI, and a scoring matrix.',
     primaryKeyword: 'build vs buy software cost',
     keywords: ['custom software vs SaaS', 'build or buy AI', 'total cost of ownership custom software', 'custom software vs off-the-shelf', 'SaaS vs custom software India'],
     relatedServices: ['ai-native-software-engineering', 'saas-development'],
     techTags: ['Custom software', 'SaaS', 'TCO', 'AI-assisted development', 'Integrations', 'Vendor lock-in'],
-    content: `<p>Build vs buy software cost comes down to seats, time and differentiation. Buying wins for commodity work and small teams; building wins when per-seat bills grow with headcount or the workflow is how you compete. In our illustrative five-year example, 20 users are cheaper on SaaS, while 50 users pay more than a custom build from about month 13.</p>
+    content: `<p>Build vs buy software cost comes down to seats, time and differentiation. Buying wins for commodity work and small teams; building wins when per-seat bills grow with headcount or the workflow is how you compete. In our illustrative five-year example, 20 users are cheaper on SaaS, while 50 users pay more than a custom build from early in year two.</p>
 
 <h2>Key takeaways</h2>
 <ul>
@@ -21,15 +21,9 @@ export default {
 <li><strong>AI-assisted engineering makes building cheaper, not free.</strong> Maintenance, security and ownership still sit with you.</li>
 </ul>
 
-<h2>Key terms</h2>
-<p><strong>Total cost of ownership (TCO)</strong> is everything software costs over its life, usually compared over three to five years: subscription or build cost, plus hosting, integration, maintenance, support and the risk of delivery delays.</p>
-<p><strong>Per-seat pricing</strong> means a SaaS subscription is charged per named user, so the bill rises with headcount. It is the main reason buying can become more expensive than building as a team grows.</p>
-<p><strong>Shelfware</strong> refers to software licences a company pays for but does not use, or uses far less than intended. It quietly raises the real cost of buying.</p>
-<p><strong>Vendor lock-in</strong> is dependence on one supplier that makes switching costly or slow, usually because data, workflows or integrations are hard to move. Contractual export rights and open APIs reduce it.</p>
-
 <h2>Should you build or buy software?</h2>
 <p>Buy when the capability is commodity, a mature product fits most of your workflow, and the vendor meets your data and compliance needs. Build when the software is part of how you compete, when no product fits your market, or when per-seat costs will outgrow a one-time build. If you are unsure, buy first and keep the option to build later.</p>
-<p>The mistake is treating this as one decision for the whole company. It is a decision per capability. A 50-person firm might buy its CRM, accounting and helpdesk, extend the CRM with a custom quoting tool, and build the one customer-facing workflow its sales team says no competitor has.</p>
+<p>The mistake is treating this as one decision for the whole company. It is a decision per capability. A 50-person firm might buy its CRM, accounting and helpdesk, extend the CRM with a custom quoting tool, and build the one customer-facing workflow its sales team says no competitor has. Only that last piece calls for <a href="/services/ai-native-software-engineering">custom software development</a>.</p>
 
 <h2>What are the options beyond build vs buy?</h2>
 <p>There are three options, not two, and the middle one is where most mid-sized companies end up.</p>
@@ -47,11 +41,12 @@ export default {
 
 <h2>What is the build vs buy software cost over five years?</h2>
 <p>Compare total cost of ownership over three to five years, not the first invoice. SaaS cost is subscriptions, setup, integrations and price rises; custom software cost is the build, maintenance, hosting and the months before it delivers value. The scenario below uses one real list price and our planning assumptions to show the method, so replace the inputs with your own.</p>
-<p>Assumptions: a SaaS tool at $25 per user per month, the list price of <a href="https://www.salesforce.com/in/sales/pricing/">Salesforce's Sales Cloud Starter Suite</a> on 24 November 2026. We convert at ₹90 to the dollar and add ₹3 lakh to set up. The build is an illustrative ₹12 lakh quote; our own SaaS platform package starts at ₹2,49,999 and real quotes rise with scope. We plan maintenance at a fifth of the build cost a year and hosting at ₹25,000 a month. GST is left out on both sides.</p>
-<figure><img src="/blog-assets/build-vs-buy-software/build-vs-buy-5-year-cost.svg" alt="Line chart of build vs buy software cost over five years in INR: SaaS for 20 and 50 users against an illustrative ₹12 lakh custom build" width="1200" height="720"><figcaption>Illustrative cumulative five-year cost in INR lakh. SaaS at $25 per user per month (Salesforce Starter Suite list price) at ₹90 to the dollar, plus ₹3 lakh setup. Build: a ₹12 lakh quote, maintenance at a fifth of the build a year and ₹25,000 a month hosting. Source: Salesforce pricing page, checked 24 November 2026; Brynex Labs planning assumptions.</figcaption></figure>
+<p>Assumptions: a SaaS tool at $25 per user per month, the list price of <a href="https://www.salesforce.com/in/sales/pricing/">Salesforce's Starter Suite</a> on 25 December 2026. The build is priced as an India-based project: an illustrative ₹12 lakh quote, with ₹3 lakh of setup on the SaaS side and hosting at ₹25,000 a month. We plan maintenance at a fifth of the build cost a year. Taxes are left out on both sides.</p>
+<p>We work in rupees and convert at a planning rate of ₹90 to the dollar, so ₹12 lakh is about $13,300. The method is the same in any currency: swap in your own seat price, quote and hosting bill. Our own SaaS platform package starts at ₹2,49,999 in India, and real quotes rise with scope.</p>
+<figure><img src="/blog-assets/build-vs-buy-software/build-vs-buy-5-year-cost.svg" alt="Line chart of build vs buy software cost over five years in INR: SaaS for 20 and 50 users against an illustrative ₹12 lakh custom build" width="1200" height="720"><figcaption>Illustrative cumulative five-year cost in INR lakh. SaaS at $25 per user per month (Salesforce Starter Suite list price) at ₹90 to the dollar, plus ₹3 lakh setup. Build: a ₹12 lakh quote, maintenance at a fifth of the build a year and ₹25,000 a month hosting. ₹10 lakh is about $11,100. Source: Salesforce pricing page, checked 25 December 2026; Brynex Labs planning assumptions.</figcaption></figure>
 <table>
 <thead>
-<tr><th>5-year cost (illustrative, INR, GST excluded)</th><th>Buy: 20 users</th><th>Buy: 50 users</th><th>Build</th></tr>
+<tr><th>5-year cost (illustrative, taxes excluded)</th><th>Buy: 20 users</th><th>Buy: 50 users</th><th>Build</th></tr>
 </thead>
 <tbody>
 <tr><td>Subscriptions</td><td>₹27 lakh</td><td>₹67.5 lakh</td><td>None</td></tr>
@@ -59,8 +54,8 @@ export default {
 <tr><td>Initial build</td><td>None</td><td>None</td><td>₹12 lakh</td></tr>
 <tr><td>Maintenance and updates</td><td>Vendor's job</td><td>Vendor's job</td><td>₹12 lakh</td></tr>
 <tr><td>Hosting and monitoring</td><td>Included</td><td>Included</td><td>₹15 lakh</td></tr>
-<tr><td><strong>Total after 3 years</strong></td><td><strong>₹19.2 lakh</strong></td><td><strong>₹43.5 lakh</strong></td><td><strong>₹28.2 lakh</strong></td></tr>
-<tr><td><strong>Total after 5 years</strong></td><td><strong>₹30 lakh</strong></td><td><strong>₹70.5 lakh</strong></td><td><strong>₹39 lakh</strong></td></tr>
+<tr><td><strong>Total after 3 years</strong></td><td><strong>₹19.2 lakh</strong> ($21,300)</td><td><strong>₹43.5 lakh</strong> ($48,300)</td><td><strong>₹28.2 lakh</strong> ($31,300)</td></tr>
+<tr><td><strong>Total after 5 years</strong></td><td><strong>₹30 lakh</strong> ($33,300)</td><td><strong>₹70.5 lakh</strong> ($78,300)</td><td><strong>₹39 lakh</strong> ($43,300)</td></tr>
 </tbody>
 </table>
 <p>At 20 users, buying is cheaper for all five years and goes live in days rather than months. At 50 users, the subscription passes the build cost early in year two and ends at almost twice the build. The table flatters buying, because it ignores renewal price rises and staff workarounds. It flatters building too, because it ignores delivery risk and the three to five months before launch.</p>
@@ -73,9 +68,9 @@ export default {
 <p>Zylo sells SaaS management software, so read this as one large vendor dataset, not a census. Shelfware still changes the maths: if a third of your seats sit idle, the real cost per active user is higher than the price list suggests. Before you decide to build, audit what you already pay for, because the cheapest software is often a tool you own and nobody uses properly.</p>
 
 <h2>Should you build or buy AI features?</h2>
-<p>For most companies: buy the model, build the workflow. Use a hosted model through an API rather than training your own, and spend your engineering on the parts specific to you: your data, integrations, evaluation set and human review steps. That layer is where accuracy and value come from, and no vendor can supply it off the shelf.</p>
-<p>Evidence leans towards buying or partnering for the AI itself. About 95% of enterprise generative AI pilots delivered little or no measurable P&amp;L impact in MIT NANDA's 2025 study, <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">as reported by Fortune</a>. Buying from specialised vendors or partnering succeeded about 67% of the time, against about a third as often for internal builds, <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">Fortune notes</a>. Critics dispute how the study was run, so treat it as one data point.</p>
-<p>Scope is the other risk. More than 40% of agentic AI projects will be cancelled by the end of 2027 because of rising costs, unclear value or weak risk controls, Gartner predicts, <a href="https://sdtimes.com/agentic-ai/gartner-more-than-40-of-agentic-ai-projects-will-be-canceled-in-next-few-years/">as reported by SD Times</a>. Whether you build or buy, start with one workflow and a measurable outcome. If you decide to build with a partner, our guide on <a href="/blog/how-to-choose-ai-development-company">how to choose an AI development company</a> gives a weighted scorecard.</p>
+<p>For most companies: buy the model, build the workflow. Use a hosted model through an API rather than training your own, and spend your engineering on the parts specific to you: your data, integrations, evaluation set and human review steps. That layer is where accuracy and value come from, and no vendor can supply it off the shelf. Building it around a bought model is what <a href="/services/ai-integration-services">AI integration services</a> are for.</p>
+<p>Evidence leans towards buying or partnering for the AI itself. About 95% of enterprise generative AI pilots delivered little or no measurable P&amp;L impact in MIT NANDA's 2025 study, <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">as reported by Fortune</a>. Buying from specialised vendors or partnering succeeded about 67% of the time, against about a third as often for internal builds, <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">Fortune notes</a>. It is a single study, so treat it as one data point.</p>
+<p>Scope is the other risk. More than 40% of agentic AI projects will be cancelled by the end of 2027 because of rising costs, unclear value or weak risk controls, Gartner predicts, <a href="https://sdtimes.com/agentic-ai/gartner-more-than-40-of-agentic-ai-projects-will-be-canceled-in-next-few-years/">as reported by SD Times</a>. Whether you build or buy, start with one workflow and a measurable outcome. If you decide to build with a partner, our guide on <a href="/blog/how-to-choose-ai-development-company">how to choose an AI development company</a> gives a weighted scorecard. If you already have a tech lead, the other route is to <a href="/hire-ai-developers">hire AI developers in India</a> by the month and keep the build in-house.</p>
 
 <h2>Does AI-assisted engineering make building cheaper?</h2>
 <p>Yes, for the build itself. Performance on the SWE-bench Verified coding benchmark rose from 60% to near 100% in a single year, and organisational AI adoption reached 88%, according to <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI's 2026 AI Index</a>. A small senior team with good review habits can now deliver in weeks what once took a quarter.</p>
@@ -96,7 +91,7 @@ export default {
 <tr><td>Exit cost and scale (10)</td><td>Few seats, easy data export</td><td>Seat costs growing fast, poor export</td></tr>
 </tbody>
 </table>
-<p>A weighted total above roughly 3.5 points towards building; below 2.5, buy. In between, buy and extend. Re-score each year, because seat counts, vendors and your strategy all move.</p>
+<p>A weighted total above roughly 3.5 points towards building; below 2.5, buy. In between, buy and extend. Re-score each year, because seat counts, vendors and your strategy all move. Where the thing should run is a separate decision, covered in our <a href="/blog/cloud-vs-on-premise-decision">cloud vs on-premise cost comparison</a>.</p>
 
 <h2>How does a buy-now, build-later path work?</h2>
 <p>Buy now to get value quickly, but set things up so building later is cheap:</p>
@@ -110,15 +105,15 @@ export default {
 
 <h2>Build or buy in practice: why Clinizy Care was a build</h2>
 <p>We made this decision for our own product. The clinic software we looked at was largely built for big hospitals or other countries: priced beyond a single-doctor clinic, English-only, and unaware of GST or how an Indian front desk runs. That gap scored high on differentiation and fit, so Clinizy Care became our own build: hospital management software for clinics, nursing homes and small hospitals.</p>
-<p>Across its 11 modules, we built the parts that made it different. For example, a GST billing engine splits CGST, SGST and IGST by place of supply and holds money in paise. The interface runs in English, Hindi and Hinglish, with a translation test that breaks the build, and 24 automations include WhatsApp reminders. We bought everything else: hosting on AWS in Mumbai, messaging through Meta's WhatsApp Cloud API, payments through Cashfree and error tracking through Sentry. The engineering story is in <a href="/blog/how-we-built-multi-tenant-hms-indian-clinics">how we built a multi-tenant HMS for Indian clinics</a>.</p>
-<p>For a clinic, the maths runs the other way. Building your own hospital software makes no sense when <a href="/products/clinizy-care">Clinizy Care</a> starts from ₹1,499 a month + GST, so buying is the right call for them. The answer depends on who is asking. We bring the same scoring to client work through our <a href="/services/ai-native-software-engineering">AI-native software engineering</a> practice, and build only the part worth owning.</p>
+<p>Across its 21 modules, we built the parts that made it different. For example, a GST billing engine splits CGST, SGST and IGST by place of supply and holds money in paise. The interface runs in English, Hindi and Hinglish, with a translation test that breaks the build, and 28 automations include WhatsApp reminders. We bought everything else: hosting on AWS in Mumbai, messaging through Meta's WhatsApp Cloud API, payments through Cashfree and error tracking through Sentry. The engineering story is in <a href="/blog/how-we-built-multi-tenant-hms-indian-clinics">how we built a multi-tenant HMS for Indian clinics</a>, and what a build like it costs is in our guide to <a href="/blog/healthcare-app-development-cost-india">healthcare app development cost in India</a>.</p>
+<p>For a clinic, the maths runs the other way. Building your own hospital software makes no sense when <a href="/products/clinizy-care">Clinizy Care</a> starts from ₹1,499 a month + GST, so buying is the right call for them. The answer depends on who is asking. We bring the same scoring to client work, and build only the part worth owning.</p>
 <p>Build vs buy is a decision per capability, not per company: buy the commodity, extend where one workflow is yours, and build only what differentiates you or what no vendor serves. If you want help scoring a decision or building the part worth owning, talk to our <a href="/services/ai-native-software-engineering">custom software development team</a>.</p>
 
 [CTA]
 
 <h2>Frequently asked questions</h2>
 <h3>Is it cheaper to build or buy software?</h3>
-<p>Buying is usually cheaper at first and for small teams. Building can be cheaper over three to five years when per-seat subscriptions scale with headcount. In our illustrative scenario, 50 users on a $25-a-month tool cost ₹70.5 lakh over five years against ₹39 lakh for a build, while 20 users stayed cheaper on SaaS.</p>
+<p>Buying is usually cheaper at first and for small teams. Building can be cheaper over three to five years when per-seat subscriptions scale with headcount. In our illustrative scenario, 50 users on a $25-a-month tool cost ₹70.5 lakh (about $78,300) over five years against ₹39 lakh (about $43,300) for an India-based build, while 20 users stayed cheaper on SaaS.</p>
 <h3>When should a company build custom software?</h3>
 <p>Build when the software is part of how you compete, or when no product fits your workflow or market without heavy workarounds. Build too when a hard data or compliance rule rules out every vendor, or when seat costs will outgrow a one-time build. If none of those apply, buy and spend engineering time elsewhere.</p>
 <h3>What is the difference between custom software and off-the-shelf software?</h3>
@@ -130,9 +125,8 @@ export default {
 <h3>How much does custom software maintenance cost each year?</h3>
 <p>We plan maintenance at about a fifth of the original build cost a year, covering fixes, dependency and security updates, small changes and re-testing. AI coding tools lower the cost of writing changes, but not of owning them, so keep that budget until your own delivery records justify a lower figure.</p>
 
-<h2>How we put this guide together</h2>
-<p>This guide draws on our published prices and planning assumptions, the build-or-buy calls we made for Clinizy Care, and the sources below, which we fact-checked against each page on 24 November 2026. It was written by Abhi Pandey, named on this page. The five-year scenario is illustrative, not a quote; we update it when list prices change, and you can contact us to run it with your own numbers.</p>
-<h3>Sources</h3>
+<h2>Sources</h2>
+<p>The five-year scenario is illustrative, not a quote. It uses our published prices and planning assumptions, and the build-or-buy calls we made for Clinizy Care. Third-party figures were checked against the pages below on 25 December 2026.</p>
 <ul>
 <li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI: The 2026 AI Index Report</a></li>
 <li><a href="https://www.salesforce.com/in/sales/pricing/">Salesforce: Sales Cloud pricing</a></li>

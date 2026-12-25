@@ -38,20 +38,20 @@ export default function LoginForm() {
             router.push(safeFrom ?? fallback);
             router.refresh();
         } catch {
-            setError('Network error — please try again.');
+            setError('You seem to be offline. Try again in a moment.');
             setLoading(false);
         }
     };
 
     return (
-        <form onSubmit={submit} className="rounded-2xl border border-border bg-background-card p-8 space-y-5 shadow-card">
+        <form onSubmit={submit} className="space-y-5">
             {continueTo && !error && (
-                <div className="rounded-xl border border-accent/20 bg-accent/5 px-4 py-3 text-xs font-semibold text-foreground-secondary">
-                    Sign in to continue to <span className="font-mono text-accent">{continueTo}</span>
+                <div className="text-sm text-foreground-secondary">
+                    Sign in to continue to <span className="font-medium text-foreground">{continueTo}</span>
                 </div>
             )}
             {error && (
-                <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-500">
+                <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 mt-0.5">
                         <circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" />
                     </svg>
@@ -59,7 +59,7 @@ export default function LoginForm() {
                 </div>
             )}
             <div>
-                <label htmlFor="admin-email" className="block text-xs font-black uppercase tracking-widest text-foreground-secondary mb-2">Email</label>
+                <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-foreground-secondary">Email</label>
                 <input
                     id="admin-email"
                     type="email"
@@ -69,11 +69,11 @@ export default function LoginForm() {
                     placeholder="you@brynex.in"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground-muted placeholder:opacity-50 focus:border-accent focus:outline-none transition-colors"
+                    className="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-foreground-muted placeholder:opacity-50 focus:border-accent focus:outline-none transition-colors"
                 />
             </div>
             <div>
-                <label htmlFor="admin-password" className="block text-xs font-black uppercase tracking-widest text-foreground-secondary mb-2">Password</label>
+                <label htmlFor="admin-password" className="mb-2 block text-sm font-medium text-foreground-secondary">Password</label>
                 <div className="relative">
                     <input
                         id="admin-password"
@@ -83,7 +83,7 @@ export default function LoginForm() {
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full rounded-xl border border-border bg-background px-4 py-3 pr-12 text-foreground placeholder:text-foreground-muted placeholder:opacity-50 focus:border-accent focus:outline-none transition-colors"
+                        className="w-full rounded-lg border border-border bg-background px-4 py-3 pr-12 text-foreground placeholder:text-foreground-muted placeholder:opacity-50 focus:border-accent focus:outline-none transition-colors"
                     />
                     <button
                         type="button"
@@ -106,14 +106,14 @@ export default function LoginForm() {
             <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2.5 py-3 rounded-xl bg-accent-gradient text-white font-bold shadow-button hover:brightness-110 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-2.5 py-3 rounded-lg bg-accent text-white font-semibold hover:bg-accent-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
                 {loading && (
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="animate-spin">
                         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                     </svg>
                 )}
-                {loading ? 'Signing in…' : 'Sign In'}
+                {loading ? 'Signing in…' : 'Sign in'}
             </button>
         </form>
     );

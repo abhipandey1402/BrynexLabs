@@ -1,4 +1,3 @@
-import CaseIcon from './CaseIcon';
 import { CLINIZY_GREEN_TEXT } from '../ClinizyLogo';
 import type { CaseStudyAgent } from '@/data/case-studies';
 
@@ -27,25 +26,14 @@ export default function AgentCards({ agents, className = '', compact = false }: 
     // Compact: two columns at most, for use inside a narrower panel.
     const cols = compact ? 'md:grid-cols-2' : `sm:grid-cols-2 ${agents.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`;
     return (
-        <ul className={`grid gap-4 ${cols} ${className}`}>
+        <ul className={`grid gap-x-10 gap-y-12 ${cols} ${className}`}>
             {agents.map((agent) => (
-                <li
-                    key={agent.name}
-                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-background-card p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card-hover"
-                >
-                    <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
-                    <div className="flex items-start justify-between gap-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-gradient text-white">
-                            <CaseIcon name={agent.icon} className="h-5 w-5" />
-                        </span>
-                        <span className="flex flex-wrap justify-end gap-1.5">
-                            {agent.kind && (
-                                <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-semibold text-foreground-secondary">{agent.kind}</span>
-                            )}
-                            {agent.status && <StatusBadge status={agent.status} />}
-                        </span>
-                    </div>
-                    <h3 className="mt-5 flex flex-wrap items-baseline gap-x-2 text-lg font-bold tracking-tight text-foreground">
+                <li key={agent.name} className="flex flex-col border-t border-border pt-5">
+                    <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-foreground-secondary">
+                        {agent.status && <StatusBadge status={agent.status} />}
+                        {agent.kind}
+                    </span>
+                    <h3 className="mt-3 flex flex-wrap items-baseline gap-x-2 text-xl tracking-[-0.02em] font-medium tracking-tight text-foreground">
                         {agent.nameHi && (
                             <span lang="hi" className="text-accent">
                                 {agent.nameHi}
@@ -53,17 +41,12 @@ export default function AgentCards({ agents, className = '', compact = false }: 
                         )}
                         {agent.name}
                     </h3>
-                    <p className="text-sm font-medium text-foreground-muted">{agent.role}</p>
-                    <p className="mt-3 text-[15px] leading-relaxed text-foreground-secondary">{agent.does}</p>
-                    <div className="mt-auto pt-5">
-                        <p className="flex gap-2 border-t border-border pt-4 text-sm leading-snug text-foreground-secondary">
-                            <CaseIcon name="shield" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                            <span>
-                                <span className="font-semibold text-foreground">Safeguard: </span>
-                                {agent.safeguard}
-                            </span>
-                        </p>
-                    </div>
+                    <p className="text-foreground-muted">{agent.role}</p>
+                    <p className="mt-3 leading-relaxed text-foreground-secondary">{agent.does}</p>
+                    <p className="mt-4 leading-relaxed text-foreground-secondary">
+                        <span className="font-medium text-foreground">Safeguard: </span>
+                        {agent.safeguard}
+                    </p>
                 </li>
             ))}
         </ul>

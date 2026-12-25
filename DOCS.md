@@ -16,6 +16,9 @@ Dedicated /contact page and site-wide booking modal powered by a reusable LeadFo
 ### [Navigation & Brand Presence](file:///Users/abhipandey/Desktop/Folders/BrynexLabs/docs/features/navigation-overhaul.md)
 Comprehensive overhaul transition from anchor-links to multi-page architecture with premium Radix-powered menus.
 
+### [Lead Control Centre](docs/features/lead-control-centre.md)
+Visit tracking, lead journeys, sources and the super-admin screens built on them.
+
 ---
 
 ## Getting Started

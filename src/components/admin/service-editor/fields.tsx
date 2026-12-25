@@ -3,7 +3,7 @@
 import { ReactNode, useState } from 'react';
 
 export const FIELD_CLASS = 'w-full rounded-xl border border-border bg-background-card px-4 py-3 text-foreground placeholder:text-foreground-muted placeholder:opacity-50 placeholder:font-normal focus:border-accent focus:outline-none transition-colors';
-export const LABEL_CLASS = 'block text-xs font-black uppercase tracking-widest text-foreground-secondary mb-2';
+export const LABEL_CLASS = 'block text-sm font-medium text-foreground-secondary mb-2';
 
 /** Labelled single-line text input. */
 export function Field({ label, value, onChange, placeholder, hint, mono }: {
@@ -69,7 +69,7 @@ export function Card({ title, subtitle, children, defaultOpen = true }: {
                 aria-expanded={open}
             >
                 <span className="min-w-0">
-                    <span className="block text-sm font-black uppercase tracking-widest text-foreground">{title}</span>
+                    <span className="block text-base font-medium text-foreground">{title}</span>
                     {subtitle && <span className="block mt-0.5 text-xs font-medium normal-case tracking-normal text-foreground-muted">{subtitle}</span>}
                 </span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 text-foreground-muted transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true">

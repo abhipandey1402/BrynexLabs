@@ -51,7 +51,7 @@
     <line x1="560" y1="334" x2="560" y2="348" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>
     <rect x="330" y="352" width="460" height="84" rx="10" fill="#FFFFFF" stroke="#A3A3A3" stroke-width="2"/>
     <text font-size="18" fill="#171717">
-      <tspan x="348" y="384" font-weight="700">3. 11 modules</tspan>
+      <tspan x="348" y="384" font-weight="700">3. 21 modules</tspan>
       <tspan x="348" y="410">OPD, billing, pharmacy, IPD, lab, Rx and more</tspan>
     </text>
     <line x1="560" y1="436" x2="560" y2="450" stroke="#525252" stroke-width="2" marker-end="url(#mt-arrow)"/>

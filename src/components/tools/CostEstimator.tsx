@@ -11,15 +11,23 @@ import { trackEvent } from '@/lib/tracking';
  * quote: the fixed price comes after a scoping call.
  */
 
-type ProjectType = 'agent' | 'chatbot' | 'mvp' | 'saas' | 'healthcare';
+type ProjectType = 'agent' | 'chatbot' | 'mvp' | 'saas' | 'healthcare-app' | 'healthcare';
 
 const PROJECT_TYPES: { id: ProjectType; label: string; base: number; baseLabel: string; weeks: [number, number]; need: string }[] = [
     { id: 'agent', label: 'AI agent / workflow automation', base: 49999, baseLabel: 'AI Agent Pilot from ₹49,999', weeks: [2, 4], need: 'ai-agent' },
     { id: 'chatbot', label: 'AI chatbot or RAG knowledge assistant', base: 49999, baseLabel: 'AI pilot from ₹49,999', weeks: [2, 4], need: 'genai-rag' },
     { id: 'mvp', label: 'MVP (web app)', base: 99999, baseLabel: 'Launch MVP from ₹99,999', weeks: [6, 10], need: 'mvp-saas' },
     { id: 'saas', label: 'Multi-tenant SaaS platform', base: 249999, baseLabel: 'SaaS Platform from ₹2,49,999', weeks: [12, 20], need: 'mvp-saas' },
-    { id: 'healthcare', label: 'Healthcare / clinic software', base: 249999, baseLabel: 'SaaS Platform from ₹2,49,999', weeks: [12, 20], need: 'healthcare' },
+    { id: 'healthcare-app', label: 'Focused healthcare app (booking, follow-up)', base: 99999, baseLabel: 'Launch MVP from ₹99,999', weeks: [6, 10], need: 'healthcare' },
+    { id: 'healthcare', label: 'Hospital or multi-clinic platform', base: 249999, baseLabel: 'SaaS Platform from ₹2,49,999', weeks: [12, 20], need: 'healthcare' },
 ];
+
+/**
+ * A pilot covers one system. An agent or chatbot wired into several is priced as
+ * the production build, whose published price already includes integrations.
+ */
+const PRODUCTION_AI = { base: 149999, baseLabel: 'Production AI Agent System from ₹1,49,999', weeks: [6, 10] as [number, number] };
+const PRODUCTION_INTEGRATION_FACTOR: Record<string, number> = { '2-3': 1, '4+': 1.3 };
 
 interface Option {
     id: string;
@@ -93,6 +101,11 @@ const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 /** Round to the nearest ₹10,000 so the range doesn't look falsely precise. */
 const round10k = (n: number) => Math.round(n / 10000) * 10000;
 
+const isAIProject = (type: ProjectType) => type === 'agent' || type === 'chatbot';
+/** "No AI needed" is the simplest answer for software, but not for an AI project. */
+const optionLabel = (type: ProjectType, questionId: string, option: { id: string; label: string }) =>
+    isAIProject(type) && questionId === 'autonomy' && option.id === 'none' ? 'AI answers or suggests, takes no action' : option.label;
+
 export default function CostEstimator() {
     const [type, setType] = useState<ProjectType>('agent');
     const [answers, setAnswers] = useState<Record<string, string>>(() =>
@@ -101,14 +114,19 @@ export default function CostEstimator() {
     const [showForm, setShowForm] = useState(false);
     const [interacted, setInteracted] = useState(false);
 
-    const project = PROJECT_TYPES.find((p) => p.id === type)!;
+    const selected = PROJECT_TYPES.find((p) => p.id === type)!;
+    const isProductionAI = isAIProject(type) && answers.integrations !== '0-1';
+    const project = useMemo(() => (isProductionAI ? { ...selected, ...PRODUCTION_AI } : selected), [isProductionAI, selected]);
 
     const result = useMemo(() => {
         let factor = 1;
         let extraWeeks = 0;
         const adjustments: { label: string; factor: number }[] = [];
         for (const q of QUESTIONS) {
-            const opt = q.options.find((o) => o.id === answers[q.id]) ?? q.options[0];
+            const picked = q.options.find((o) => o.id === answers[q.id]) ?? q.options[0];
+            const opt = isProductionAI && q.id === 'integrations'
+                ? { ...picked, factor: PRODUCTION_INTEGRATION_FACTOR[picked.id] ?? 1, weeks: picked.id === '4+' ? 2 : 0 }
+                : picked;
             factor *= opt.factor;
             extraWeeks += opt.weeks;
             if (opt.factor !== 1) adjustments.push({ label: `${q.label.replace(/\?$/, '')}: ${opt.label}`, factor: opt.factor });
@@ -122,7 +140,7 @@ export default function CostEstimator() {
             weeksHigh: project.weeks[1] + extraWeeks,
             adjustments,
         };
-    }, [answers, project]);
+    }, [answers, project, isProductionAI]);
 
     const touch = () => {
         if (!interacted) {
@@ -133,7 +151,10 @@ export default function CostEstimator() {
 
     const summary = [
         `Cost estimator: ${project.label}`,
-        ...QUESTIONS.map((q) => `${q.label} ${q.options.find((o) => o.id === answers[q.id])?.label}`),
+        ...QUESTIONS.map((q) => {
+            const picked = q.options.find((o) => o.id === answers[q.id]) ?? q.options[0];
+            return `${q.label} ${optionLabel(type, q.id, picked)}`;
+        }),
         `Indicative range: ${inr(result.low)} – ${inr(result.high)} + GST, ${result.weeksLow}–${result.weeksHigh} weeks`,
     ].join('\n');
 
@@ -175,7 +196,7 @@ export default function CostEstimator() {
                                         answers[q.id] === o.id ? 'border-accent bg-accent/10 text-accent' : 'border-border bg-background-card text-foreground-secondary hover:border-border-hover'
                                     }`}
                                 >
-                                    {o.label}
+                                    {optionLabel(type, q.id, o)}
                                 </button>
                             ))}
                         </div>
@@ -184,9 +205,9 @@ export default function CostEstimator() {
             </div>
 
             <section aria-label="Your estimate" className="lg:col-span-5">
-                <div className="sticky top-28 rounded-3xl border border-border bg-background-card p-7 shadow-card" aria-live="polite">
-                    <p className="text-xs font-bold uppercase tracking-widest text-accent">Your indicative range</p>
-                    <p className="mt-3 text-3xl font-black tracking-tight text-foreground md:text-4xl">
+                <div className="sticky top-28 rounded-2xl border border-border bg-background-card p-7" aria-live="polite">
+                    <p className="text-xs font-bold text-accent">Your indicative range</p>
+                    <p className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
                         {inr(result.low)} – {inr(result.high)}
                     </p>
                     <p className="mt-1 text-sm text-foreground-secondary">+ GST · about {result.weeksLow}–{result.weeksHigh} weeks to launch</p>
@@ -213,20 +234,20 @@ export default function CostEstimator() {
                                 setShowForm(true);
                                 trackEvent('estimator_complete', { tool: 'software-cost-estimator', type, low: result.low, high: result.high });
                             }}
-                            className="mt-6 w-full rounded-lg bg-accent px-6 py-4 font-bold text-white shadow-lg shadow-accent/20 transition-colors hover:bg-accent-hover"
+                            className="mt-6 w-full rounded-lg bg-accent px-6 py-4 font-bold text-white transition-colors hover:bg-accent-hover"
                         >
                             Turn this into a fixed quote
                         </button>
                     ) : (
                         <div className="mt-6 border-t border-border pt-6">
                             <p className="mb-4 text-sm text-foreground-secondary">
-                                We&apos;ll review your answers and reply within 2 hours with a firmer number. Free, no obligation.
+                                We&apos;ll review your answers and reply within 2 hours (8 am–11 pm IST) with a firmer number. Free, no obligation.
                             </p>
                             <ContactForm defaultNeed={project.need} contextNote={summary} submitLabel="Send me a fixed quote" />
                         </div>
                     )}
                     <p className="mt-4 text-xs leading-relaxed text-foreground-muted">
-                        Indicative only, built from Brynex Labs&apos; published starting prices. Your fixed price comes after a free 30-minute scoping call.
+                        Indicative only, built from Brynex Labs&apos; published prices for India. Outside India, we quote one fixed price in USD. Your fixed price comes after a free 30-minute scoping call.
                     </p>
                 </div>
             </section>

@@ -1,4 +1,5 @@
 import { EXTRA_SERVICES } from './service-pages';
+import { sectionsWithCustom } from './service-pages/section-order';
 import type { ServiceDetail } from './service-types';
 
 export * from './service-types';
@@ -17,7 +18,7 @@ type Seo = { title: string; metaDescription: string };
 const AGENT_SEO: Seo = {
     title: 'AI Agent Development Company in India | Pilots from ₹49,999',
     metaDescription:
-        'AI agent development company in India: tool-using agents with RAG, evals and guardrails for teams in India, the US and UK. Pilots from ₹49,999 in 2–4 weeks.',
+        'AI agent development company in India: AI agents and workflow automation services with evals and guardrails. Pilots from ₹49,999, live in 2–4 weeks.',
 };
 
 const AGENT_FAQS: Faq[] = [
@@ -40,6 +41,11 @@ const AGENT_FAQS: Faq[] = [
         question: 'What is the difference between an AI agent, a chatbot and workflow automation?',
         answer:
             'Workflow automation follows fixed rules, a chatbot answers questions, and an AI agent finishes tasks. Automation in n8n, Zapier or plain code means "when X happens, do Y". An agent reads messy input, decides which steps to take, calls your systems through tools and escalates when unsure. Agents cost more to build and run, so we use them only where cases are too varied for a fixed workflow.',
+    },
+    {
+        question: 'Is Brynex Labs an AI automation agency?',
+        answer:
+            'Yes, in the sense most buyers mean. We provide workflow automation services: we map a process, automate the fixed-rule steps in n8n or plain code, and add an AI agent only where the inputs are too messy for rules. Where we differ from many AI automation agencies is the output. You get production code with tests, an eval set and monitoring, in your own repository.',
     },
     {
         question: 'Which LLMs and frameworks do you use, and how do you choose?',
@@ -79,12 +85,12 @@ const AGENT_FAQS: Faq[] = [
     {
         question: 'How do I choose an AI agent development company in India?',
         answer:
-            'Ask five questions. Can they show an agent they built running in production, not just a demo? How do they measure accuracy before launch? What can the agent do without a human, and how is that limited? Who owns the code and prompts? Is the price fixed? A good vendor will also tell you when simple automation is the better answer. Our answers to all five are on this page.',
+            'Ask five questions. Can they show an agent they built running in production? How do they measure accuracy before launch? What can the agent do without a human, and how is that limited? Who owns the code and prompts? Is the price fixed? A good vendor will also tell you when simple automation is the better answer. Our answers to all five are on this page.',
     },
     {
         question: 'Is it cheaper to build AI agents in India than in the US?',
         answer:
-            'Usually, yes. Many US and global agencies publish agent proof-of-concept prices in the tens of thousands of dollars; our pilot starts at ₹49,999 plus GST. The difference comes from India salary levels, not from skipped steps: you still get an eval set, guardrails, your own repository and full IP. US and UK clients get 3–5 hours of daily overlap, written updates and a live demo every week.',
+            'Usually, yes. Many US and global agencies publish agent proof-of-concept prices in the tens of thousands of dollars; our pilot starts at ₹49,999 plus GST. The difference comes from salary levels in India. You still get an eval set, guardrails, your own repository and full IP. US and UK clients get 3–5 hours of daily overlap, written updates and a live demo every week.',
     },
 ];
 
@@ -93,7 +99,7 @@ const AGENT_FAQS: Faq[] = [
 const SOFTWARE_SEO: Seo = {
     title: 'Custom Software Development Company in India | From ₹99,999',
     metaDescription:
-        'Custom software development company in India for startups and SMEs. MVPs from ₹99,999, SaaS platforms from ₹2,49,999. Senior engineers, fixed quotes, full IP.',
+        'Custom software development company in India: internal tools, portals, ERP and CRM, web and mobile apps, modernisation. Fixed quotes from ₹99,999.',
 };
 
 const SOFTWARE_FAQS: Faq[] = [
@@ -160,7 +166,7 @@ const SOFTWARE_FAQS: Faq[] = [
     {
         question: 'What are your payment terms?',
         answer:
-            'We bill by milestone, not by the hour. A first payment books the team, and the rest is tied to delivered work such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice and can pay by bank transfer or UPI. The exact milestone split is written into your proposal before any work starts.',
+            'We bill by milestone. A first payment books the team, and the rest is tied to delivered work such as the approved prototype, the beta on staging and the production launch. Indian companies get a GST invoice and can pay by bank transfer or UPI. The exact milestone split is written into your proposal before any work starts.',
     },
 ];
 
@@ -191,12 +197,12 @@ const SAAS_SEO_FAQS: Faq[] = [
     {
         question: 'How is SaaS SEO different from regular SEO?',
         answer:
-            'SaaS buyers research for weeks, compare tools and often start a trial before talking to sales. So SaaS SEO targets searches like "X alternative", "X vs Y", "best tool for a job" and integration queries, and builds pages that explain your product honestly. Success is measured in trials, demos and pipeline. It also deals with app subdomains, JavaScript rendering and docs sites.',
+            'SaaS buyers research for weeks, compare tools and often start a trial before talking to sales. So SaaS SEO targets searches like "X alternative", "X vs Y", "best tool for a job" and integration queries, and builds pages that explain your product plainly. Success is measured in trials, demos and pipeline. It also deals with app subdomains, JavaScript rendering and docs sites.',
     },
     {
         question: 'Do you optimise for AI search like ChatGPT, Perplexity and Google AI Overviews?',
         answer:
-            'Yes. AI assistants tend to quote pages that answer a question directly, state facts plainly and match what the rest of the web says. We write answer-first sections, add structured data, keep product facts and pricing in crawlable text, and publish llms.txt where it helps. Google Search does not use llms.txt, so it is a small extra, not the strategy. We run the same setup on clinizy.in.',
+            'Yes. AI assistants tend to quote pages that answer a question directly, state facts plainly and match what the rest of the web says. We write answer-first sections, add structured data, keep product facts and pricing in crawlable text, and publish llms.txt where it helps. Google Search does not use llms.txt, so we treat it as a small extra. We run the same setup on clinizy.in.',
     },
     {
         question: 'Do you use AI to write content?',
@@ -231,7 +237,7 @@ const SAAS_SEO_FAQS: Faq[] = [
     {
         question: 'Is a SaaS SEO agency in India cheaper than one in the US or UK?',
         answer:
-            'Usually, because salaries in India are lower, and our retainer starts at ₹50,000 a month. Compare scope, not just price: how many pages ship each month, who writes them, whether technical fixes are included and how results are reported. We work with SaaS teams in India and abroad, write in clear international English, and can target buyers searching in the US, the UK or India.',
+            'Usually, because salaries in India are lower, and our retainer starts at ₹50,000 a month. Compare the scope as well as the price: how many pages ship each month, who writes them, whether technical fixes are included and how results are reported. We work with SaaS teams in India and abroad, write in clear international English, and can target buyers searching in the US, the UK or India.',
     },
     {
         question: 'Do you guarantee rankings?',
@@ -243,17 +249,18 @@ const SAAS_SEO_FAQS: Faq[] = [
 const coreServices: ServiceDetail[] = [
     {
         slug: 'ai-agents-automation',
-        title: 'AI agent development that does real work, safely',
+        title: 'AI agent development company in India: agents that finish real work',
         shortTitle: 'AI Agent Development',
-        description: 'AI agent development for teams that want whole workflows automated, not just answered. We build agents that reason, use tools and finish multi-step tasks on your own business data, with LangChain, LangGraph and RAG. Pilots start at ₹49,999 and go live in 2–4 weeks; production systems start at ₹1,49,999.',
+        description: 'AI agent development and AI workflow automation services from Brynex Labs. We build agents that reason, use tools and finish multi-step tasks on your own business data, with LangChain, LangGraph and RAG. Pilots start at ₹49,999 and go live in 2–4 weeks; production systems start at ₹1,49,999.',
         cardDescription: 'AI agents that reason, use tools and run whole workflows on your own data, with evals and guardrails built in.',
         badge: 'AI Agent Development',
-        answerSummary: 'Brynex Labs is an AI agent development company in India building production AI agents for businesses in India, the USA and the UK. Our tool-using agents resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. A single-workflow pilot starts at ₹49,999 (GST extra) and goes live in 2–4 weeks. Production agent systems start at ₹1,49,999 and take 6–10 weeks.',
+        answerSummary: 'Brynex Labs is an AI agent development company in India building production AI agents for businesses in India, the USA and the UK. Our tool-using agents resolve tickets, process documents and run back-office workflows on your own data, with evaluations and guardrails built in. We also do the work an AI automation agency is hired for: workflow automation services in n8n or plain code, with AI only on the steps that need judgement. A single-workflow pilot starts at ₹49,999 (GST extra) and goes live in 2–4 weeks. Production agent systems start at ₹1,49,999 and take 6–10 weeks.',
         relatedLinks: [
-            { label: 'Estimate your project', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, every assumption shown.' },
-            { label: 'Pricing', href: '/pricing', description: 'Every published Brynex price, and what moves a quote.' },
+            { label: 'Hire AI developers', href: '/hire-ai-developers', description: 'A dedicated senior AI engineer on your team, instead of a fixed-scope project.' },
+            { label: 'AI integration services', href: '/services/ai-integration-services', description: 'Add one AI feature to the CRM, ERP or helpdesk you already run.' },
+            { label: 'WhatsApp chatbot development', href: '/services/whatsapp-chatbot-development', description: 'AI agents and chatbots on your own WhatsApp number.' },
             { label: 'RAG development', href: '/services/rag-development', description: 'Grounded answers over your documents and databases.' },
-            { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Website and WhatsApp chatbots that hand off to people.' },
+            { label: 'AI chatbot development', href: '/services/ai-chatbot-development', description: 'Website and in-app chatbots that hand off to people.' },
             { label: 'AI consulting', href: '/services/ai-consulting', description: 'Not sure which workflow to automate first? Start with a scored shortlist.' },
             { label: 'How much do AI agents cost?', href: '/blog/how-much-do-ai-agents-cost-2026', description: 'Build tiers, monthly run costs and a worked ROI example.' },
             { label: 'AI agent guardrails & evals', href: '/blog/ai-agent-guardrails-evals-production', description: 'How we keep agents accurate and safe in production.' },
@@ -284,8 +291,8 @@ const coreServices: ServiceDetail[] = [
                     ],
                 },
                 {
-                    title: 'AI workflow automation',
-                    intro: 'For high-volume back-office work:',
+                    title: 'AI workflow automation services',
+                    intro: 'The work an AI automation agency is hired for:',
                     points: [
                         'Document intake: invoices, forms and emails turned into structured records',
                         'n8n or plain-code workflows where fixed rules are enough, with AI only for the messy steps',
@@ -333,7 +340,7 @@ const coreServices: ServiceDetail[] = [
         whyUs: {
             heading: 'Why teams choose Brynex for AI agent development',
             items: [
-                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 24 automations today. Its SayRx add-on, live now, turns a doctor’s Hindi, English or Hinglish dictation into a prescription draft. The doctor reviews it before anything is saved.' },
+                { title: 'We run AI in our own product', description: 'Clinizy Care, the hospital software we build and operate, runs 28 automations today. Its SayRx add-on, live now, turns a doctor’s Hindi, English or Hinglish dictation into a prescription draft. The doctor reviews it before anything is saved.' },
                 { title: 'We say no to AI when it is wrong', description: 'For a healthcare AI platform company we engineered five products. Only one runs LLM agents today, because deterministic engines suited the rest better. Its roadmap adds agents in the order easiest to verify.' },
                 { title: 'People stay in the loop', description: 'For RegorTalent we built three agents that screen resumes, match candidates on meaning and run first-round interviews. Every output shows its evidence, and recruiters make every decision.' },
                 { title: 'Prices on the page', description: 'Pilots start at ₹49,999 and production systems at ₹1,49,999, with fixed scope and milestone billing. You should not need three sales calls to learn what an agent costs.' },
@@ -410,24 +417,61 @@ const coreServices: ServiceDetail[] = [
                 '100% code & IP ownership',
             ],
         },
+        customSections: [
+            {
+                id: 'custom-india-integrations',
+                layout: 'cards',
+                heading: 'India integrations we can connect your AI agents to',
+                subheading: 'What we can integrate, and what to know about each. These are things we can build. It is not a list of clients.',
+                items: [
+                    {
+                        title: 'WhatsApp Business Platform',
+                        description: 'Agents that answer and act on your own WhatsApp number through Meta\'s Cloud API, with approved templates for the messages you start. Our own product, Clinizy Care, uses the Cloud API directly.',
+                    },
+                    {
+                        title: 'Razorpay and UPI',
+                        description: 'Payment links, UPI QR codes and subscription status. A webhook confirms each payment before the agent marks anything as paid, and refunds stay behind a human approval step.',
+                    },
+                    {
+                        title: 'Tally',
+                        description: 'Tally runs on your own machine, so we place a small connector beside it and exchange XML over your network. Agents can read ledgers and vouchers, and prepare entries for an accountant to approve.',
+                    },
+                    {
+                        title: 'Zoho',
+                        description: 'Zoho CRM, Books and Desk through their REST APIs and OAuth. Accounts created in India sit on Zoho\'s India data centre, which has its own API domain, so we set the integration up for that from the start.',
+                    },
+                    {
+                        title: 'Hindi, Hinglish and regional languages',
+                        description: 'Agents tested on the language your customers and staff actually type. Hindi and Hinglish are our everyday case. Other Indian languages are tested one by one before we promise them.',
+                    },
+                    {
+                        title: 'DPDP Act and India hosting',
+                        description: 'Indian cloud regions or self-hosted models where data must stay in the country. Purpose limits, access control, audit logs and deletion are built into the agent\'s tools.',
+                    },
+                ],
+            },
+        ],
+        theme: {
+            sections: sectionsWithCustom([{ id: 'custom-india-integrations', after: 'subServices', background: 'default' }]),
+        },
         marketIN: {
             seo: AGENT_SEO,
-            hook: 'Automate the work that eats your team\'s week. We build production AI agents for Indian startups, D2C brands and enterprises, on your own data, at prices set for the Indian market.',
-            pricingSubheading: 'Fixed scope and milestone billing in INR, with a GST invoice. Model and hosting usage is billed at cost:',
+            hook: 'Automate the work that eats your team\'s week. We build production AI agents for startups, D2C brands and enterprises, on your own data, with a fixed scope and price.',
+            pricingSubheading: 'Fixed scope and milestone billing. These are our India prices; outside India you get one fixed quote in USD. Model and hosting usage is billed at cost.',
             assurances: [
                 'Free discovery call & ROI mapping',
-                'GST invoicing & INR payments (UPI/bank)',
+                'GST invoice in India, USD invoice elsewhere',
                 'Milestone billing: pay as we deliver',
                 '100% code & IP ownership',
             ],
-            ctaSubtitle: 'Book a free use-case mapping call, in English or Hindi. We will tell you honestly which workflows are agent-ready and which are not worth your money yet.',
-            pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
+            ctaSubtitle: 'Book a free use-case mapping call. We will tell you which workflows are ready for an agent and which are not worth your money yet.',
+            pricingNote: 'Prices for India · GST extra · projects outside India are quoted in USD',
             faqs: AGENT_FAQS,
         },
         targetAudience: {
             for: [
                 'Operations teams handling hundreds of similar tickets, documents or requests a week',
-                'Support teams answering the same questions daily who want an agent that resolves, not just replies',
+                'Support teams answering the same questions daily who want an agent that resolves tickets as well as replying',
                 'Businesses with knowledge spread across PDFs, tickets, wikis and shared drives',
                 'SaaS companies adding agent features their customers will pay for',
                 'Companies in India, the US and the UK that want senior AI engineers at India rates',
@@ -441,10 +485,10 @@ const coreServices: ServiceDetail[] = [
         },
         customCta: {
             title: 'Ready to put AI agents to work?',
-            subtitle: 'Book a free use-case mapping call. We will tell you honestly which workflows are agent-ready and which are not.',
+            subtitle: 'Book a free use-case mapping call. We will tell you which workflows are ready for an agent and which are not.',
             buttonText: 'Map your AI use case for free',
             bullets: [
-                'A workflow automated end-to-end, not a demo',
+                'One workflow automated from start to finish',
                 'Grounded answers on your own business data',
                 'Evals, guardrails & cost monitoring included',
             ],
@@ -460,10 +504,10 @@ const coreServices: ServiceDetail[] = [
         ],
         solutions: [
             'A scored review of volume, rules, data and risk before any build, and a straight answer if n8n or plain code fits better',
-            'An eval set of 50–200 real cases, run on every change, so accuracy is a number, not a feeling',
             'Narrow, typed tools per action, read-only first, with human approval for anything that moves money or data',
-            'Retrieval with citations and permission filters, so answers come from your sources, not the model\'s memory',
+            'An eval set of 50–200 real cases, run on every change, so you can see accuracy as a number',
             'Model routing: small models to classify and extract, larger ones only to reason, with cost per task tracked',
+            'Retrieval with citations and permission filters, so answers come from your sources and show where',
             'Tracing on every run, so you see what the agent did, why and at what cost',
         ],
         techStack: [
@@ -502,23 +546,24 @@ const coreServices: ServiceDetail[] = [
     },
     {
         slug: 'ai-native-software-engineering',
-        title: 'Custom software development that ships every week',
+        title: 'Custom software development company in India that ships weekly',
         shortTitle: 'Custom Software Development',
-        description: 'Custom software development for startups and SMEs: web apps, SaaS platforms, mobile apps, cloud infrastructure and legacy modernisation. Senior engineers build it AI-first, with a demo every week and full IP ownership. MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999.',
-        cardDescription: 'Custom software, SaaS platforms, web and mobile apps, cloud and modernisation, built AI-first by senior engineers.',
-        badge: 'Custom Software & SaaS Development',
-        answerSummary: 'Brynex Labs is a custom software development company in India. Senior engineers, using AI-assisted delivery, build web apps, multi-tenant SaaS platforms, mobile apps and modernisation projects. A production-ready MVP starts at ₹99,999 (6–10 weeks). A SaaS platform with subscription billing starts at ₹2,49,999 (3–5 months). Both are GST extra, with a fixed quote within 72 hours and full IP ownership.',
+        description: 'Custom software development for startups and SMEs: internal tools, customer portals, custom ERP and CRM systems, web and mobile apps, and legacy modernisation. Senior engineers build it with a demo every week, a fixed quote and full IP ownership. A focused first release starts at ₹99,999.',
+        cardDescription: 'Internal tools, portals, custom ERP and CRM, web and mobile apps and modernisation, built by senior engineers on a fixed quote.',
+        badge: 'Custom Software Development',
+        answerSummary: 'Brynex Labs is a custom software development company in India. Senior engineers build internal tools, customer and vendor portals, custom ERP and CRM systems, web and mobile apps, and modernisation projects for startups and SMEs in India, the US and the UK. A focused first release starts at ₹99,999 (GST extra) and goes live in 6–10 weeks. Larger systems are quoted on scope. You get a fixed quote within 72 hours, a demo every week and full IP ownership.',
         relatedLinks: [
             { label: 'Software cost estimator', href: '/tools/software-cost-estimator', description: 'An indicative range for your project in two minutes.' },
             { label: 'Pricing', href: '/pricing', description: 'Every published price and what moves it.' },
-            { label: 'MVP development', href: '/services/mvp-development', description: 'From idea to a launched product in 6–10 weeks.' },
-            { label: 'SaaS development', href: '/services/saas-development', description: 'Multi-tenant platforms built to onboard paying customers.' },
+            { label: 'MVP development', href: '/services/mvp-development', description: 'Launching a new startup product? From idea to live in 6–10 weeks.' },
+            { label: 'SaaS development', href: '/services/saas-development', description: 'Building a subscription product? Multi-tenant platforms from ₹2,49,999.' },
+            { label: 'AI integration services', href: '/services/ai-integration-services', description: 'Add AI to the software you already run, without a rebuild.' },
             { label: 'Healthcare software development', href: '/services/healthcare-software-development', description: 'HMS, clinic and EMR software from the team behind Clinizy Care.' },
             { label: 'How we built a multi-tenant HMS', href: '/blog/how-we-built-multi-tenant-hms-indian-clinics', description: 'Architecture lessons from running our own SaaS.' },
             { label: 'MVP to production roadmap', href: '/blog/mvp-to-production-saas-roadmap', description: 'What changes between a demo and a product people pay for.' },
             { label: 'RegorTalent case study', href: '/case-studies/regortalent-ai-recruitment-platform', description: 'An AI interviewing and ATS platform we built end to end.' },
         ],
-        hook: 'Your product, engineered for scale. Senior engineers build your SaaS platform, web or mobile app and cloud setup, with AI-assisted speed and a working demo every week.',
+        hook: 'Software shaped around how your business works. Senior engineers build your internal tools, portals, ERP or CRM, and web and mobile apps, with a working demo every week.',
         metrics: [
             { value: '₹99,999', label: 'MVPs from' },
             { value: '6–10 wks', label: 'Idea to launched MVP' },
@@ -534,21 +579,21 @@ const coreServices: ServiceDetail[] = [
             subheading: 'One senior team for the whole product lifecycle, so you never juggle separate vendors for web, mobile, cloud and AI.',
             items: [
                 {
-                    title: 'Custom web application development',
-                    intro: 'Software shaped around how your team works:',
+                    title: 'Internal tools and customer portals',
+                    intro: 'Replace the spreadsheet that runs the company:',
                     points: [
-                        'Internal tools, customer portals, dashboards and workflow systems',
-                        'APIs and integrations with CRMs, ERPs, payment gateways and WhatsApp',
+                        'Approvals, job tracking, stock and operations dashboards built around your process',
+                        'Customer, vendor and partner portals where each account sees only its own data',
                         'Role-based access, audit trails and reports your managers actually use',
                     ],
                 },
                 {
-                    title: 'SaaS product engineering',
-                    intro: 'Platforms built to sell from day one:',
+                    title: 'Custom ERP and CRM development',
+                    intro: 'When off-the-shelf no longer fits:',
                     points: [
-                        'Multi-tenant architecture with data isolation enforced on every query',
-                        'Subscription billing with Razorpay or Stripe, plus GST invoicing for India',
-                        'Admin panels, onboarding flows and usage analytics',
+                        'Modules for sales, purchase, stock, production or service, built in the order you need them',
+                        'Integrations with Tally, payment gateways, WhatsApp and the tools you are keeping',
+                        'A phased rollout, one department at a time, with data migrated from the old system',
                     ],
                 },
                 {
@@ -592,8 +637,8 @@ const coreServices: ServiceDetail[] = [
         whyUs: {
             heading: 'Why companies choose Brynex for custom software development',
             items: [
-                { title: 'We build and run our own SaaS', description: 'Clinizy Care is a multi-tenant hospital SaaS we operate. It has 11 modules on one patient record, GST billing, three interface languages and a fail-closed tenant guard on every database query. We are on call for it.' },
-                { title: 'Whole products, not just tickets', description: 'For RegorTalent we built the web apps, APIs, AI agents, cloud and support system as one team. For ExamPapers we built an AI exam-prep platform designed for exam-eve traffic spikes.' },
+                { title: 'We build and run our own SaaS', description: 'Clinizy Care is a multi-tenant hospital SaaS we operate. It has 21 modules on one patient record, GST billing, three interface languages and a fail-closed tenant guard on every database query. We are on call for it.' },
+                { title: 'Whole products', description: 'For RegorTalent we built the web apps, APIs, AI agents, cloud and support system as one team. For ExamPapers we built an AI exam-prep platform designed for exam-eve traffic spikes.' },
                 { title: 'Prices on the page', description: 'MVPs start at ₹99,999 and SaaS platforms at ₹2,49,999. You get a fixed quote within 72 hours of the first call, and any change is priced before it is built.' },
                 { title: 'Senior engineers only', description: 'A team of 5+ engineers with 4+ years of average experience. No juniors learning on your budget: the person who scopes your project writes its code.' },
                 { title: 'Code you can hand over', description: 'Your repository from the first commit, tests on critical paths, CI/CD, documentation and a mainstream stack. Any good engineer can pick it up, including your own future hires.' },
@@ -671,16 +716,16 @@ const coreServices: ServiceDetail[] = [
         },
         marketIN: {
             seo: SOFTWARE_SEO,
-            hook: 'Your product, engineered for scale. Senior engineers build SaaS platforms, web and mobile apps and cloud infrastructure for Indian startups and businesses, to global standards at Indian-market prices.',
-            pricingSubheading: 'Fixed scope, weekly demos and milestone billing in INR, with a GST invoice:',
+            hook: 'Software shaped around how your business works. Senior engineers build internal tools, portals, custom ERP and CRM, and web and mobile apps for startups and growing businesses, with a fixed quote and a working demo every week.',
+            pricingSubheading: 'Fixed scope, weekly demos and milestone billing. These are our India prices; outside India you get one fixed quote in USD:',
             assurances: [
                 'Free discovery call & architecture review',
                 'Fixed quote within 72 hours',
-                'GST invoicing & INR payments (UPI/bank)',
+                'GST invoice in India, USD invoice elsewhere',
                 '100% code & IP ownership',
             ],
-            ctaSubtitle: 'Tell us what you are building, in English or Hindi. You will get a senior engineer\'s honest assessment and a fixed-scope INR quote within 72 hours.',
-            pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
+            ctaSubtitle: 'Tell us what you are building. You will get a senior engineer\'s view and a fixed-scope quote within 72 hours.',
+            pricingNote: 'Prices for India · GST extra · projects outside India are quoted in USD',
             faqs: SOFTWARE_FAQS,
         },
         targetAudience: {
@@ -700,12 +745,12 @@ const coreServices: ServiceDetail[] = [
         },
         customCta: {
             title: 'Ready to build production-grade software?',
-            subtitle: 'Tell us what you are building. You will get a senior engineer\'s honest assessment and a fixed-scope proposal within 72 hours.',
+            subtitle: 'Tell us what you are building. You will get a senior engineer\'s view and a fixed-scope proposal within 72 hours.',
             buttonText: 'Get your free proposal',
             bullets: [
                 'A senior team shipping weekly from day one',
                 'Fixed-scope pricing with full IP transfer',
-                'Architecture built for the next five years, not the demo',
+                'Architecture you can still build on in five years',
             ],
         },
         seo: SOFTWARE_SEO,
@@ -718,8 +763,8 @@ const coreServices: ServiceDetail[] = [
             'AI added as a demo feature, with no plan for accuracy, running cost or privacy',
         ],
         solutions: [
-            'A fixed quote within 72 hours, then a one-week discovery that writes down scope, data model and milestones',
             'A mainstream stack (TypeScript, Next.js, Node.js, PostgreSQL) that is easy to hire for, with exceptions explained in writing',
+            'A fixed quote within 72 hours, then a one-week discovery that writes down scope, data model and milestones',
             'Weekly demos on a live staging URL: click through working software, not status reports',
             'Production basics in every build: tests on critical paths, CI/CD, error tracking, backups, role-based access and secrets kept out of code',
             'Strangler-pattern modernisation: new modules run beside the old system until proven, then the old part is switched off',
@@ -767,10 +812,10 @@ const coreServices: ServiceDetail[] = [
         title: 'SaaS SEO services for B2B companies',
         shortTitle: 'SaaS SEO',
         cardDescription: 'Grow MRR from organic search with buyer-intent pages, technical SEO and reporting tied to sign-ups.',
-        description: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies make SEO a predictable revenue channel, not just a traffic source.',
-        hook: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies make SEO a predictable revenue channel, not just a traffic source.',
+        description: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies turn search into a steady source of sign-ups and demos.',
+        hook: 'Turn organic traffic into pipeline, demo requests and revenue. We help B2B SaaS companies turn search into a steady source of sign-ups and demos.',
         badge: 'Revenue-Focused SEO',
-        answerSummary: 'Brynex Labs is a SaaS SEO agency in India for B2B software companies that want sign-ups and demo requests, not just traffic. We build comparison, alternative and use-case pages, fix technical SEO in your codebase, optimise for AI search (GEO) and tie reporting to pipeline. Retainers start at ₹50,000 per month (GST extra), scoped to your stage and goals.',
+        answerSummary: 'Brynex Labs is a SaaS SEO agency in India for B2B software companies that want sign-ups and demo requests from search. We build comparison, alternative and use-case pages, fix technical SEO in your codebase, optimise for AI search (GEO) and tie reporting to pipeline. Retainers start at ₹50,000 per month (GST extra), scoped to your stage and goals.',
         relatedLinks: [
             { label: 'Pricing', href: '/pricing', description: 'SaaS SEO from ₹50,000/month, and what each retainer includes.' },
             { label: 'Software cost estimator', href: '/tools/software-cost-estimator', description: 'Planning new landing pages or product features? Get a range in two minutes.' },
@@ -798,12 +843,12 @@ const coreServices: ServiceDetail[] = [
             'AI search tools answering your buyers\' questions without mentioning your product',
         ],
         solutions: [
-            'A keyword map built from your ICP, sales-call notes and product use cases, ordered by buying intent rather than search volume',
-            'Bottom-of-funnel pages first: comparison, alternative, use-case, integration and pricing pages your sales team can send to prospects',
-            'Technical SEO done by engineers: we fix rendering, indexing, internal linking and Core Web Vitals in your codebase when you give us access',
             'Product-led content: guides that show your product solving the problem, with real screenshots and workflows',
-            'AI-search (GEO) work: answer-first copy, structured data, consistent product facts and llms.txt, so assistants can describe you accurately',
+            'Bottom-of-funnel pages first: comparison, alternative, use-case, integration and pricing pages your sales team can send to prospects',
+            'A keyword map built from your ICP, sales-call notes and product use cases, ordered by buying intent rather than search volume',
+            'Technical SEO done by engineers: we fix rendering, indexing, internal linking and Core Web Vitals in your codebase when you give us access',
             'Reporting tied to GA4 events and your CRM: sign-ups, demo requests and the pages that produced them',
+            'AI-search (GEO) work: answer-first copy, structured data, consistent product facts and llms.txt, so assistants can describe you accurately',
         ],
         techStack: [
             { name: 'Ahrefs', icon: 'Ahf' },
@@ -824,7 +869,7 @@ const coreServices: ServiceDetail[] = [
         faqs: SAAS_SEO_FAQS,
         marketIN: {
             seo: SAAS_SEO_SEO,
-            pricingNote: 'Prices for the Indian market · GST extra · INR invoicing',
+            pricingNote: 'Prices for India · GST extra · projects outside India are quoted in USD',
             faqs: SAAS_SEO_FAQS,
         },
         process: [
@@ -929,7 +974,7 @@ const coreServices: ServiceDetail[] = [
             assurances: [
                 'Free discovery call',
                 'Scope agreed in writing',
-                'GST invoice, INR payments',
+                'GST invoice in India, USD invoice elsewhere',
                 'All content and pages are yours',
             ],
         },
@@ -937,7 +982,7 @@ const coreServices: ServiceDetail[] = [
             heading: 'Why choose us over a typical SaaS SEO agency',
             items: [
                 { title: 'We run SEO for our own SaaS', description: 'We build the content and SEO engine for Clinizy Care. That includes module pages such as OPD queue and GST billing software, comparison and automation pages, a plain-language blog for clinic owners, and llms.txt for AI search.' },
-                { title: 'Engineers, not just writers', description: 'We build SaaS products, so technical SEO means fixing rendering, indexing and Core Web Vitals in your codebase, not sending your developers a spreadsheet of issues.' },
+                { title: 'Engineers who can fix it', description: 'We build SaaS products, so technical SEO means fixing rendering, indexing and Core Web Vitals in your codebase ourselves.' },
                 { title: 'Price on the page', description: 'Retainers start at ₹50,000 a month, while some Indian SaaS SEO agencies publish retainers starting at ₹1.5 lakh. Your scope is written down before work starts.' },
                 { title: 'Built around your buyer', description: 'We start from your ICP, sales calls and product use cases, so the first pages we build are the ones your sales team would happily send to a prospect.' },
                 { title: 'Honest about fit and timing', description: 'No ranking guarantees and no 30-day promises. If you are pre-product or have no clear ICP yet, we will tell you to wait and spend the money elsewhere.' },
@@ -959,7 +1004,7 @@ const coreServices: ServiceDetail[] = [
             subtitle: 'Tell us about your product and ICP. We will review your site and send a custom growth plan: what to fix, which pages to build first and what it would cost.',
             buttonText: 'Get your custom growth plan',
             bullets: [
-                'More demo requests, not just more traffic',
+                'More demo requests',
                 'Technical fixes shipped by engineers',
                 'Retainers from ₹50,000 a month',
             ],

@@ -14,16 +14,11 @@ export default {
 <h2>Key takeaways</h2>
 <ul>
 <li><strong>Build bands:</strong> our starting prices are ₹49,999 for an AI feature or agent pilot, ₹99,999 for an MVP and ₹2,49,999 for a SaaS platform, with GST extra. One Indian studio quotes ₹10 to 21 lakh for an AI MVP.</li>
-<li><strong>The running bill is separate:</strong> an AI feature handling 30,000 requests a month costs about ₹2,160 on Claude Haiku 5.5 or ₹43,200 on Claude Sonnet 5.5 at November 2026 list prices.</li>
+<li><strong>The running bill is separate:</strong> an AI feature handling 30,000 requests a month costs about ₹2,160 on Claude Haiku 5.5 or ₹43,200 on Claude Sonnet 5.6 at December 2026 list prices.</li>
 <li><strong>Model prices are set in dollars,</strong> so an Indian business carries exchange-rate risk on every API bill.</li>
 <li><strong>Integrations and data, not the model, drive most of the build price.</strong> Each external system adds build and test time.</li>
 <li><strong>Keep quotes honest</strong> with paid, fixed-scope discovery, milestone billing and a token budget written into the statement of work.</li>
 </ul>
-<h2>Key terms</h2>
-<p><strong>Running cost</strong> is the recurring monthly bill after launch: model API usage, hosting, monitoring and maintenance. It is separate from the one-time build cost and grows with usage.</p>
-<p><strong>A token</strong> is the unit of text that language model providers meter and bill, roughly a short word or word fragment. Monthly model cost is tokens per request, times price per million tokens, times requests.</p>
-<p><strong>A token budget</strong> is a written estimate and cap on model usage in the statement of work: expected requests a month, the model chosen for each feature and a monthly spending limit.</p>
-<p><strong>Milestone billing</strong> means paying a development partner in instalments, each released when a defined piece of working software is delivered and tested.</p>
 <h2>How much does AI development cost in India in 2026?</h2>
 <p>AI development cost in India falls into four bands, set by how much of the product is new and how deeply AI is wired into it. The table puts our published starting prices next to one Indian studio's published ranges, so you can see both ends of the market.</p>
 <table>
@@ -37,9 +32,9 @@ export default {
 <tr><td>Custom model work</td><td>Fine-tuning or training a model on your own data</td><td>Quoted after scoping</td><td>Not listed</td><td>Depends on the data</td></tr>
 </tbody>
 </table>
-<p>The studio ranges come from <a href="https://ecorpit.com/ai-app-development-cost-india-2026/">eCorpIT's AI app development cost guide for India</a>, a vendor page updated in July 2026, so read them as one company's quotes rather than market data. Our "from" prices assume tight scope: a defined feature set, a web app and a handful of integrations.</p>
+<p>The studio ranges come from <a href="https://ecorpit.com/ai-app-development-cost-india-2026/">eCorpIT's AI app development cost guide for India</a>, a vendor page updated in July 2026, so read them as one company's quotes rather than market data. Our "from" prices assume tight scope: a defined feature set, a web app and a handful of integrations. A plain MVP without AI is a different budget, and our guide to <a href="/blog/mvp-development-cost-india">MVP development cost in India</a> covers it.</p>
 <figure><img src="/blog-assets/ai-development-cost-india/ai-development-cost-india-price-ranges.svg" alt="Range chart of AI development cost in India in INR: Brynex starting prices from ₹49,999 against one studio's ₹4 lakh to ₹60 lakh ranges" width="1200" height="720"><figcaption>AI app development cost in India by project type, on a log scale: our published starting prices (which rise with scope) against one Indian studio's published ranges. Source: Brynex Labs published prices, November 2026; eCorpIT, updated 31 July 2026 (vendor data).</figcaption></figure>
-<p>Most businesses never need the fourth band. Off-the-shelf models plus retrieval over your own documents cover most business use cases at a fraction of the cost of training. For a quick range on your own idea, try our <a href="/tools/software-cost-estimator">software cost estimator</a>.</p>
+<p>Most businesses never need the fourth band. Off-the-shelf models plus retrieval over your own documents cover most business use cases at a fraction of the cost of training. The first band, adding a model to software you already run, is what <a href="/services/ai-integration-services">AI integration services</a> cover. For a quick range on your own idea, try our <a href="/tools/software-cost-estimator">software cost estimator</a>.</p>
 <h2>What drives custom AI software development cost?</h2>
 <p>Five things move an AI quote more than anything else, and the model is not one of them.</p>
 <ul>
@@ -53,17 +48,17 @@ export default {
 [CTA]
 <h2>What is the LLM API cost per month? Build cost vs running cost</h2>
 <p>The build is a one-time cost; the model bill arrives every month and grows with usage. Estimate it as tokens per request, times price per million tokens, times requests per month.</p>
-<p>Here is a worked example for a typical AI feature: a "summarise this document and draft a reply" button inside a SaaS app. Assume 30,000 requests a month, each with about 5,000 input tokens and 600 output tokens. Prices are <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's API list prices</a> for prompts up to 100,000 tokens, checked on 24 November 2026. We convert at ₹90 to the dollar as a round planning rate, so check the day's rate before you budget.</p>
+<p>Here is a worked example for a typical AI feature: a "summarise this document and draft a reply" button inside a SaaS app. Assume 30,000 requests a month, each with about 5,000 input tokens and 600 output tokens. Prices are <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's API list prices</a> for prompts up to 100,000 tokens, checked on 25 December 2026. We convert at ₹90 to the dollar as a round planning rate, so check the day's rate before you budget.</p>
 <table>
 <thead>
 <tr><th>Set-up</th><th>Cost per request</th><th>30,000 requests a month (USD)</th><th>30,000 requests a month (INR)</th></tr>
 </thead>
 <tbody>
 <tr><td>Claude Haiku 5.5 ($0.10 / $0.50 per million tokens)</td><td>$0.0008</td><td>$24</td><td>₹2,160</td></tr>
-<tr><td>Claude Sonnet 5.5 ($2 / $10)</td><td>$0.016</td><td>$480</td><td>₹43,200</td></tr>
-<tr><td>Sonnet 5.5 with prompt caching (4,000 stable tokens read at 0.05x)</td><td>About $0.0084</td><td>About $252</td><td>About ₹22,700</td></tr>
-<tr><td>Sonnet 5.5 through the Batch API (half price)</td><td>$0.008</td><td>$240</td><td>₹21,600</td></tr>
-<tr><td>Claude Opus 5.5 ($4 / $20)</td><td>$0.032</td><td>$960</td><td>₹86,400</td></tr>
+<tr><td>Claude Sonnet 5.6 ($2 / $10)</td><td>$0.016</td><td>$480</td><td>₹43,200</td></tr>
+<tr><td>Sonnet 5.6 with prompt caching (4,000 stable tokens read at 0.05x)</td><td>About $0.0084</td><td>About $252</td><td>About ₹22,700</td></tr>
+<tr><td>Sonnet 5.6 through the Batch API (half price)</td><td>$0.008</td><td>$240</td><td>₹21,600</td></tr>
+<tr><td>Claude Opus 5.6 ($4 / $20)</td><td>$0.032</td><td>$960</td><td>₹86,400</td></tr>
 </tbody>
 </table>
 <p>The batch discount and the 0.05x cache-read rate are both listed on <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's pricing page</a>. Three lessons follow. Pick the smallest model that passes your tests, because the spread between models dwarfs every other saving. Cache the stable part of the prompt, and move anything that can wait to batch processing.</p>
@@ -78,7 +73,7 @@ export default {
 <li><strong>Your own time:</strong> the hours your team spends on reviews, test data and decisions.</li>
 </ul>
 <h2>Is it cheaper to hire an AI team in India than to use a studio?</h2>
-<p>Not by default, because a product needs several skills, not one hire. <a href="https://in.indeed.com/career/ai-developer/salaries">Indeed India reports an average AI developer base salary of ₹10,33,835 a year</a>, from 53 salaries updated on 6 November 2026, so treat it as indicative. That is about ₹86,000 a month in base pay, before employer contributions, equipment, software and recruiting time.</p>
+<p>Not by default, because a product needs several skills, not one hire. <a href="https://in.indeed.com/career/ai-developer/salaries">Indeed India reports an average AI developer base salary of about ₹9.4 lakh a year</a>, from fewer than 100 salaries when checked on 25 December 2026, so treat it as indicative. That is about ₹78,000 a month in base pay, before employer contributions, equipment, software and recruiting time.</p>
 <p>Finding the people is the harder part. A persistent shortage of skilled AI talent was cited by 59% of Indian enterprises in the <a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">EY-CII AIdea of India 2026 report</a>. Our separate guide to the <a href="/blog/hire-ai-developers-india-cost">cost to hire AI developers in India</a> compares salaries, freelancers and dedicated engineers in detail.</p>
 <table>
 <thead>
@@ -97,7 +92,7 @@ export default {
 <li><strong>Evaluation:</strong> a test set of real examples with correct answers, written with someone who knows the business, and re-run on every change.</li>
 <li><strong>Monitoring:</strong> logging prompts, outputs, costs and failures so you see problems before customers do.</li>
 <li><strong>Model upgrades:</strong> new models change behaviour and token counts, so each switch needs a re-test.</li>
-<li><strong>DPDP compliance:</strong> consent records, retention rules and data-processing terms with your model provider, as the DPDP Rules 2025 phase in through 2027.</li>
+<li><strong>DPDP compliance:</strong> consent records, retention rules and data-processing terms with your model provider. Most of the DPDP Rules 2025 come into force eighteen months after publication, per <a href="https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/">SCC Online's summary of the Rules</a>.</li>
 <li><strong>Support after launch:</strong> ask what is included. Our packages include 30 or 90 days of post-launch support, depending on the package.</li>
 </ul>
 <h2>What India-specific factors change the price?</h2>
@@ -105,7 +100,9 @@ export default {
 <p><strong>GST.</strong> A ₹99,999 quote is about ₹1,18,000 on the invoice once GST is added. Compare quotes on the same basis, especially against overseas vendors who may not charge it.</p>
 <p><strong>Rupee exposure.</strong> Model APIs are priced and paid in US dollars. If the rupee weakens, your monthly bill rises with no change in usage. Set a monthly spending cap and alerts, and keep a buffer in the budget.</p>
 <p><strong>Data residency.</strong> Clinizy Care, the hospital management software we build and run, keeps clinic data on AWS in Mumbai (ap-south-1). On the model side, US-only inference on the Claude API carries a 1.1x price multiplier, per <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's data residency pricing</a>. Check where your provider processes data before you sign.</p>
-<p><strong>A deep supplier market.</strong> Nasscom estimates AI-related revenue for India's tech industry at $10 to 12 billion in FY26, within total revenue of $315 billion, <a href="https://www.angelone.in/news/economy/india-tech-industry-projected-to-reach-315-billion-in-fy26-with-ai-revenues-10-12-billion">as reported by Angel One</a>. Plenty of choice keeps prices competitive, but quality varies widely.</p>
+<p><strong>A deep supplier market.</strong> Nasscom estimates AI-related revenue for India's tech industry at $10 to 12 billion in FY26, within total revenue of $315 billion, <a href="https://www.angelone.in/news/economy/india-tech-industry-projected-to-reach-315-billion-in-fy26-with-ai-revenues-10-12-billion">as reported by Angel One</a>. Plenty of choice keeps prices competitive, but quality varies widely. Here is how we work as an <a href="/ai-development-company-in-india">AI development company in India</a>.</p>
+<h3>If you are buying from outside India</h3>
+<p>The rupee prices in this guide are our India price list, with GST extra. International projects are quoted in USD after a scoping call, and a dedicated engineer costs from $3,000 a month. The model bill is the same wherever you are, because providers price it in dollars. Contracts, IP clauses and time-zone overlap are covered in our guide to <a href="/blog/outsourcing-ai-development-to-india">outsourcing AI development to India</a>.</p>
 <h2>How do you keep an AI development quote honest?</h2>
 <p>Make the vendor commit in writing to scope, acceptance tests and running costs before the build starts.</p>
 <ol>
@@ -115,16 +112,17 @@ export default {
 <li><strong>Agree the acceptance test:</strong> a named set of examples the AI must pass before launch.</li>
 <li><strong>Confirm ownership:</strong> you should own the code, prompts and evaluation sets. We transfer full code and IP ownership on every engagement.</li>
 </ol>
+<p>To compare several vendors on the same terms, use the weighted scorecard in our guide on <a href="/blog/how-to-choose-ai-development-company">how to choose an AI development company</a>.</p>
 <h3>What building Clinizy Care taught us about AI budgets</h3>
-<p>Most of the budget in an AI product goes on the product around the AI. Clinizy Care has eleven modules, 24 live automations and an interface in English, Hindi and Hinglish, built on MongoDB, Express and React. SayRx, its AI voice-prescription add-on, is one feature among many.</p>
-<p>The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> describes the order we follow: one patient record, correct GST and a fail-closed tenant guard first, then AI. Agents draft and explain, while figures come from database queries, so a model can never invent a number. Our <a href="/services/ai-native-software-engineering">AI-native software engineering</a> work follows the same pattern for clients: one AI workflow, proved against a test set, on a foundation built to last.</p>
-<p>If you are budgeting an AI product, start with the bands above and your own usage numbers, then ask for a scoped quote. Our <a href="/services/ai-native-software-engineering">custom AI software development team</a> quotes fixed-scope builds in INR, with every starting price published.</p>
+<p>Most of the budget in an AI product goes on the product around the AI. Clinizy Care has 21 modules, 28 live automations and an interface in English, Hindi and Hinglish, built on MongoDB, Express and React. SayRx, its AI voice-prescription add-on, is one feature among many.</p>
+<p>The <a href="/case-studies/clinizy-care">Clinizy Care case study</a> describes the order we follow: one patient record, correct GST and a fail-closed tenant guard first, then AI. Agents draft and explain, while figures come from database queries, so a model can never invent a number. Our client work follows the same pattern: one AI workflow, proved against a test set, on a foundation built to last.</p>
+<p>If you are budgeting an AI product, start with the bands above and your own usage numbers, then ask for a scoped quote. Our <a href="/services/ai-native-software-engineering">custom software development</a> team quotes fixed-scope builds in INR, with every starting price published.</p>
 [CTA]
 <h2>Frequently asked questions</h2>
 <h3>Is AI development cheaper in India?</h3>
 <p>The build usually is, because engineering time costs less than in the US or UK. The running cost is not: model APIs, cloud hosting and monitoring tools are priced the same worldwide, mostly in dollars. India lowers the one-time cost most. Judge vendors on scoping, testing and ownership terms, not hourly rates alone, because rework erases any rate advantage.</p>
 <h3>How much does an AI MVP cost in India?</h3>
-<p>Published prices range widely. Our MVP package starts at ₹99,999 plus GST for a production-ready web app with a core feature set, and AI scope adds to that. One Indian studio quotes ₹10 to 21 lakh for an AI MVP. The gap is mostly scope: features, integrations, platforms and how much the AI must do unsupervised.</p>
+<p>Published prices range widely. Our <a href="/services/mvp-development">MVP development</a> package starts at ₹99,999 plus GST for a production-ready web app with a core feature set, and AI scope adds to that. One Indian studio quotes ₹10 to 21 lakh for an AI MVP. The gap is mostly scope: features, integrations, platforms and how much the AI must do unsupervised.</p>
 <h3>What is the monthly AI cost for a small business?</h3>
 <p>For one AI feature with moderate use, the model bill is often a few thousand to a few tens of thousands of rupees a month. Our worked example of 30,000 requests costs about ₹2,160 on a small model and ₹43,200 on a mid-tier model. Hosting, monitoring and support come on top, so set a monthly cap with alerts from day one.</p>
 <h3>How long does AI development take?</h3>
@@ -133,9 +131,8 @@ export default {
 <p>Usually not. Most business AI uses an existing model plus retrieval over your own documents and records, which is cheaper, faster and easier to update than training. Fine-tuning makes sense for narrow, high-volume tasks where a smaller tuned model beats a larger general one on cost. Start with retrieval and train only once tests show you need to.</p>
 <h3>Should I pay hourly or a fixed price for AI development?</h3>
 <p>Pay a fixed price once the scope is clear, and hourly or a small fixed fee for discovery while it is not. Fixed pricing makes the vendor own estimation risk and forces a written scope, which protects you from open-ended bills. Hourly suits ongoing improvement after launch, as long as you get a monthly log of the work.</p>
-<h2>How we put this guide together</h2>
-<p>This guide draws on our published price list, what we built and run in Clinizy Care, and the sources below, which we fact-checked against each page on 24 November 2026. It was written by Abhi Pandey, named on this page. We update it when model prices, GST rules or our own prices change; if you spot an out-of-date figure, contact us and we will correct it.</p>
-<h3>Sources</h3>
+<h2>Sources</h2>
+<p>Brynex figures come from our published price list and from what we built and run in Clinizy Care. Third-party figures were checked against the pages below on 25 December 2026.</p>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic: Pricing (Claude API documentation)</a></li>
 <li><a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">Stanford HAI: The 2025 AI Index Report</a></li>
@@ -144,5 +141,6 @@ export default {
 <li><a href="https://www.ey.com/en_in/newsroom/2025/11/india-s-ai-shift-from-pilots-to-performance-47-percent-of-enterprises-have-multiple-ai-use-cases-live-in-production-ey-cii-report">EY India: EY-CII AIdea of India Outlook 2026 press release</a></li>
 <li><a href="https://www.angelone.in/news/economy/india-tech-industry-projected-to-reach-315-billion-in-fy26-with-ai-revenues-10-12-billion">Angel One: India tech industry projected to reach $315 billion in FY26</a></li>
 <li><a href="https://ecorpit.com/ai-app-development-cost-india-2026/">eCorpIT: AI App Development Cost in India 2026 (vendor)</a></li>
+<li><a href="https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/">SCC Online: Digital Personal Data Protection Rules 2025, key highlights</a></li>
 </ul>`,
 };

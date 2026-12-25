@@ -26,12 +26,12 @@ const WHAT_WE_DO = [
     {
         title: 'We build AI that does real work',
         body: 'AI agents, RAG systems and chatbots that run on your data, with evaluations and guardrails so they hold up after launch.',
-        link: { label: 'AI services', href: '/services/ai-agents-automation' },
+        link: { label: 'AI agent development', href: '/services/ai-agents-automation' },
     },
     {
         title: 'We build products people pay for',
         body: 'MVPs, multi-tenant SaaS platforms and custom software, scoped and priced up front and shipped in weekly increments.',
-        link: { label: 'Product engineering', href: '/services/mvp-development' },
+        link: { label: 'MVP development', href: '/services/mvp-development' },
     },
     {
         title: 'We run our own product',
@@ -61,7 +61,7 @@ const aboutJsonLd = {
         getWebPageJsonLd({ type: 'AboutPage', name: 'About Brynex Labs', description: DESCRIPTION, path: '/about' }),
         {
             ...organizationRef(),
-            '@type': ['Organization', 'ProfessionalService'],
+            '@type': 'Organization',
             foundingDate: '2023',
             employee: authors.map((a) => ({ '@id': `${absoluteUrl(`/authors/${a.slug}`)}#person` })),
         },
@@ -85,7 +85,7 @@ export default function AboutPage() {
                     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} className="" />
                     <div className="mt-6 grid items-start md:mt-8 gap-12 lg:grid-cols-12 lg:gap-16">
                         <div className="lg:col-span-7">
-                            <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-foreground md:text-5xl lg:text-[3.6rem]">
+                            <h1 className="text-4xl font-medium leading-[1.05] text-foreground md:text-5xl lg:text-[3.6rem]">
                                 We build software for clients, and run our own.
                             </h1>
                             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary md:text-xl">
@@ -104,7 +104,7 @@ export default function AboutPage() {
                             </div>
                         </div>
                         <section aria-label="Studio facts" className="lg:col-span-5">
-                            <div className="rounded-3xl border border-border bg-background-card/85 p-7 backdrop-blur sm:p-8">
+                            <div className="border-t border-border pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-1">
                                 <StudioFacts className="!grid-cols-2" />
                             </div>
                         </section>
@@ -115,10 +115,10 @@ export default function AboutPage() {
             {/* What we do */}
             <SectionWrapper ariaLabel="What we do">
                 <SectionHeader title="What we do" intro="Two kinds of work, one team. The product we run makes us better at the projects we build." />
-                <div className="grid gap-5 md:grid-cols-3">
+                <div className="grid gap-x-10 gap-y-10 md:grid-cols-3">
                     {WHAT_WE_DO.map((item) => (
-                        <article key={item.title} className="flex flex-col rounded-3xl border border-border bg-background-card p-7">
-                            <h3 className="text-xl font-semibold tracking-tight text-foreground">{item.title}</h3>
+                        <article key={item.title} className="flex flex-col border-t border-border pt-5">
+                            <h3 className="text-xl font-medium tracking-tight text-foreground">{item.title}</h3>
                             <p className="mt-3 flex-1 leading-relaxed text-foreground-secondary">{item.body}</p>
                             <Link href={item.link.href} className="mt-6 text-sm font-semibold text-accent hover:underline underline-offset-4">
                                 {item.link.label}
@@ -134,7 +134,7 @@ export default function AboutPage() {
                 <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
                     {PRINCIPLES.map((p) => (
                         <li key={p.title} className="border-t-2 border-border pt-6 first:border-accent">
-                            <h3 className="text-lg font-semibold text-foreground">{p.title}</h3>
+                            <h3 className="text-xl tracking-[-0.02em] font-medium text-foreground">{p.title}</h3>
                             <p className="mt-2 leading-relaxed text-foreground-secondary">{p.body}</p>
                         </li>
                     ))}
@@ -145,7 +145,7 @@ export default function AboutPage() {
             <SectionWrapper ariaLabel="Our story">
                 <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-7">
-                        <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground md:text-[2.6rem] md:leading-[1.1]">Why we started</h2>
+                        <h2 className="text-[2rem] font-medium text-foreground md:text-[2.75rem]">Why we started</h2>
                         <div className="mt-6 space-y-5 text-lg leading-relaxed text-foreground-secondary">
                             <p>
                                 Too many software projects are sold by senior people and built by junior ones. We started Brynex Labs to
@@ -163,7 +163,7 @@ export default function AboutPage() {
                         </div>
                     </div>
                     <section aria-labelledby="today" className="lg:col-span-5">
-                        <div className="rounded-3xl border border-border bg-background-card p-7 sm:p-8">
+                        <div className="rounded-2xl border border-border bg-background-card p-7 sm:p-8">
                             <h3 id="today" className="text-sm font-semibold text-accent">Where we are today</h3>
                             <ul className="mt-4 space-y-3">
                                 {TODAY.map((line) => (
@@ -188,15 +188,15 @@ export default function AboutPage() {
                         <Link
                             key={person.slug}
                             href={`/authors/${person.slug}`}
-                            className="group flex items-start gap-5 rounded-3xl border border-border bg-background-card p-7 transition-colors hover:border-accent/40"
+                            className="group flex items-start gap-5 rounded-2xl border border-border bg-background-card p-7 transition-colors hover:border-accent/40"
                         >
                             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent-gradient text-lg font-bold text-white" aria-hidden="true">
                                 {person.name.split(' ').map((n) => n[0]).join('')}
                             </div>
                             <div>
-                                <h3 className="text-xl font-semibold text-foreground transition-colors group-hover:text-accent">{person.name}</h3>
+                                <h3 className="text-xl font-medium text-foreground transition-colors group-hover:text-accent">{person.name}</h3>
                                 <p className="text-sm font-medium text-accent">{person.jobTitle}</p>
-                                <p className="mt-3 text-sm leading-relaxed text-foreground-secondary">{person.bio}</p>
+                                <p className="mt-3 leading-relaxed text-foreground-secondary">{person.bio}</p>
                             </div>
                         </Link>
                     ))}

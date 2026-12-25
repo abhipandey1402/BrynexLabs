@@ -2,7 +2,7 @@ import type { ServiceDetail } from '../services';
 
 const service: ServiceDetail = {
     slug: 'generative-ai-development',
-    title: 'Generative AI development that survives real users',
+    title: 'Generative AI development services that survive real users',
     shortTitle: 'Generative AI Development',
     badge: 'Generative AI & LLM Development',
     description:
@@ -10,9 +10,9 @@ const service: ServiceDetail = {
     cardDescription:
         'LLM apps, copilots, document extraction and RAG search, built into your product with evals and a per-request cost budget.',
     seo: {
-        title: 'Generative AI Development Services India | Brynex Labs',
+        title: 'Generative AI Development Services in India | Brynex Labs',
         metaDescription:
-            'Generative AI development services from India for global teams: LLM apps, copilots and RAG on GPT, Claude or Gemini. Pilots from ₹49,999, live in 2–4 weeks.',
+            'Generative AI development services in India: LLM apps, copilots and document AI on GPT, Claude or Gemini, with evals. Pilots from ₹49,999 in 2–4 weeks.',
     },
     hook:
         'For product teams whose AI demo never reached real users. We ship LLM features with eval sets, guardrails, fallbacks and a cost per request agreed before we start.',
@@ -38,21 +38,21 @@ const service: ServiceDetail = {
         'An eval set of real inputs, written with your team, that every prompt or model change must pass',
         'Structured outputs validated against a schema, with retries and a safe fallback for unusable responses',
         'Model routing: a cheap model for classification, a frontier model only where reasoning quality pays off',
-        'A rupee cost per request agreed before build, then held with prompt caching, batching and token limits',
         'A model gateway with version pinning, provider fallback and tracing, so vendor changes never reach users untested',
         'A written data-flow map: what reaches the model, under which terms, and where it is logged and deleted',
+        'A rupee cost per request agreed before build, then held with prompt caching, batching and token limits',
     ],
     subServices: {
         heading: 'Our generative AI development services',
         subheading: 'Six kinds of work we build most often. Each one ships with an eval set and a cost budget.',
         items: [
             {
-                title: 'LLM integration into existing products',
-                intro: 'Add AI to the app you already run:',
+                title: 'LLM apps and product features',
+                intro: 'New AI capabilities designed into your own product:',
                 points: [
-                    'A thin AI service beside your backend, so the core product does not depend on one model vendor',
+                    'Prompt, context and output design for each feature, with an eval set behind it',
                     'Streaming responses, timeouts and graceful degradation when the model is slow or down',
-                    'Feature flags and per-tenant limits so you can roll out to a few customers first',
+                    'Adding AI to a CRM, ERP or helpdesk you bought is a separate service: AI integration',
                 ],
             },
             {
@@ -103,7 +103,7 @@ const service: ServiceDetail = {
         ],
     },
     processHeading: 'How we take a generative AI feature to production',
-    processSummary: 'Every stage ends with something you can see and test, not a status report.',
+    processSummary: 'Every stage ends with something you can open and test.',
     process: [
         {
             title: 'Use case and success bar',
@@ -154,7 +154,7 @@ const service: ServiceDetail = {
     pricing: {
         heading: 'Generative AI development pricing',
         subheading:
-            'Fixed scope and milestone billing in INR. GST extra. Model, hosting and API usage are billed at cost, so you see what production really costs:',
+            'Fixed scope and milestone billing. These are our India prices, GST extra; outside India you get one fixed quote in USD. Model, hosting and API usage are billed at cost, so you see what production really costs:',
         tiers: [
             {
                 name: 'Generative AI Pilot',
@@ -208,7 +208,7 @@ const service: ServiceDetail = {
         assurances: [
             'Free 30-minute feasibility review',
             'NDA before we see your data',
-            'Milestone billing, GST invoice, INR payments',
+            'Milestone billing, GST invoice in India, USD invoice elsewhere',
             '100% code, prompt & IP ownership',
         ],
     },
@@ -223,7 +223,7 @@ const service: ServiceDetail = {
             {
                 title: 'Evals before prompts',
                 description:
-                    'We build the test set first and tune against it. You get a number for quality, not an adjective.',
+                    'We build the test set first and tune against it. You get a number for quality that you can track.',
             },
             {
                 title: 'Costs you can forecast',
@@ -317,7 +317,7 @@ const service: ServiceDetail = {
         {
             question: 'Can you add generative AI to our existing app?',
             answer:
-                'Yes. We add an AI service beside your existing backend, connect it through your APIs and database, and release it behind a feature flag. Your stack does not need to change, and we read your code before we quote. Typical first features are search, summaries, drafting or document extraction inside screens your users already know.',
+                'Yes. We add an AI service beside your existing backend, connect it through your APIs and database, and release it behind a feature flag. Your stack does not need to change, and we read your code before we quote. If the app is third-party software such as a CRM, ERP or Tally, our AI integration services page covers that case in detail.',
         },
         {
             question: 'What is the difference between generative AI and AI agent development?',
@@ -350,6 +350,8 @@ const service: ServiceDetail = {
         { label: 'Estimate your project cost', href: '/tools/software-cost-estimator', description: 'An indicative range in two minutes, with every assumption shown.' },
         { label: 'RAG development services', href: '/services/rag-development', description: 'Chatbots and search grounded in your company documents, with citations.' },
         { label: 'AI agent development', href: '/services/ai-agents-automation', description: 'When the feature needs to plan steps and act in your systems.' },
+        { label: 'AI integration services', href: '/services/ai-integration-services', description: 'Add AI to the CRM, ERP, helpdesk or internal tool you already run.' },
+        { label: 'Hire AI developers', href: '/hire-ai-developers', description: 'A dedicated senior AI engineer on your team, instead of a fixed-scope project.' },
         { label: 'AI consulting', href: '/services/ai-consulting', description: 'Not sure which use case to start with? Begin with a feasibility review.' },
         { label: 'ExamPapers case study', href: '/case-studies/exampapers-ai-exam-prep-platform', description: 'An AI question-generation pipeline with validation as its own stage.' },
         { label: 'Guardrails and evals in production', href: '/blog/ai-agent-guardrails-evals-production', description: 'How we test and guard LLM output before users see it.' },

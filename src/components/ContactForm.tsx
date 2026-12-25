@@ -1,26 +1,37 @@
 'use client';
 
+import TrackedLink from './TrackedLink';
 import { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { api } from '@/lib/api';
 import { getAttribution, getEngagement } from '@/lib/attribution';
+import { journeyIds } from '@/lib/journey';
 import { trackEvent, getLastCtaSource } from '@/lib/tracking';
 import { LEAD_NEEDS, LEAD_BUDGETS, LEAD_TIMELINES, needFromPath, whatsappHref, SITE_PHONE_DISPLAY } from '@/data/site';
+import { countryFromTimezone, isIndianVisitor, replyNoteFor } from '@/lib/visitorLocale';
 import 'react-international-phone/style.css';
 
 // Load the country/flag picker client-side only, so its large country dataset
 // and flag assets don't bloat the initial payload or INP of the conversion page.
 const PhoneInput = dynamic(() => import('react-international-phone').then((mod) => mod.PhoneInput), {
     ssr: false,
-    loading: () => (
+    loading: () => <PhonePlaceholder />,
+});
+
+function PhonePlaceholder() {
+    return (
         <input
             type="tel"
             disabled
+            aria-label="Phone number, loading"
             placeholder="Loading…"
             className="w-full px-4 py-2.5 rounded-lg bg-background-secondary border border-border text-foreground-muted"
         />
-    ),
-});
+    );
+}
+
+/** The picker pre-fills a dial code, so an untouched field holds "+91", not a number. */
+const realPhone = (phone: string) => (phone.replace(/\D/g, '').length >= 7 ? phone : '');
 
 interface ContactFormProps {
     onSuccess?: () => void;
@@ -66,9 +77,11 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
     const [qualify, setQualify] = useState({ budget: '', timeline: '', projectDetails: '', date: '', time: '' });
     const [userTimezone, setUserTimezone] = useState('');
     const started = useRef(false);
+    const inIndia = isIndianVisitor(userTimezone);
+    const replyNote = replyNoteFor(userTimezone);
 
     useEffect(() => {
-        setUserTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+        setUserTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Etc/Unknown');
         if (!defaultNeed) {
             const inferred = needFromPath(window.location.pathname);
             if (inferred) setContact((c) => (c.need ? c : { ...c, need: inferred }));
@@ -88,12 +101,15 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
         try {
             const res = await api.post('/contact', {
                 ...contact,
+                phone: realPhone(contact.phone),
                 ...(contextNote ? { projectDetails: contextNote } : {}),
                 timezone: userTimezone,
                 source: window.location.pathname,
                 ctaSource: getLastCtaSource(),
                 attribution: getAttribution(),
                 engagement: getEngagement(),
+                journey: journeyIds(),
+                prefilled: Boolean(contextNote),
             });
             setLeadId((res.data as { id?: string | null })?.id ?? null);
             trackEvent('generate_lead', { form: 'lead', need: contact.need || 'unspecified', page: window.location.pathname });
@@ -102,6 +118,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
             onSuccess?.();
         } catch (error) {
             console.error('Handled error in component:', error);
+            trackEvent('form_error', { page: window.location.pathname });
             setSubmitError('We could not send your request. Please try again, or message us on WhatsApp.');
         } finally {
             setIsLoading(false);
@@ -141,12 +158,12 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-2">Thanks, {contact.name.split(' ')[0] || 'there'}. We&apos;re on it.</h3>
                 <p className="text-foreground-secondary mb-5 leading-relaxed">
-                    A senior engineer (not a salesperson) will reply within 2 hours with next steps and, where we can, a ballpark estimate.
+                    A senior engineer will reply with next steps and, where we can, a rough price. {replyNote}
                 </p>
                 <ol className="mx-auto mb-6 max-w-sm space-y-2 text-left text-sm text-foreground-secondary">
                     <li><span className="font-semibold text-foreground">1.</span> We review what you sent and check fit.</li>
                     <li><span className="font-semibold text-foreground">2.</span> A 30-minute call to scope it, free.</li>
-                    <li><span className="font-semibold text-foreground">3.</span> A fixed-scope proposal, usually within 48 hours.</li>
+                    <li><span className="font-semibold text-foreground">3.</span> A fixed-scope proposal, usually within 72 hours.</li>
                 </ol>
                 <a
                     href={whatsappHref(`Hi Brynex Labs, I just sent a project request (${contact.name}).`)}
@@ -178,14 +195,14 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
         return (
             <form onSubmit={submitQualify} className={`space-y-5 ${className}`}>
                 <div className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm font-medium text-green-600 dark:text-green-400" role="status">
-                    Got it, your request is saved. Two optional questions help us send a more accurate estimate:
+                    Got it, your request is saved. A few optional questions help us send a more accurate estimate:
                 </div>
                 <fieldset>
                     <legend className={labelClass}>Rough budget</legend>
                     <div className="flex flex-wrap gap-2">
                         {LEAD_BUDGETS.map((o) => (
                             <Chip key={o.value} selected={qualify.budget === o.value} onClick={() => setQualify({ ...qualify, budget: o.value })}>
-                                {o.label}
+                                {inIndia ? o.label : o.labelUsd}
                             </Chip>
                         ))}
                     </div>
@@ -242,7 +259,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="flex-1 rounded-lg bg-accent px-6 py-3 font-bold text-white shadow-lg shadow-accent/20 transition-all hover:bg-accent-hover disabled:opacity-70"
+                        className="flex-1 rounded-lg bg-accent px-6 py-3 font-bold text-white transition-all hover:bg-accent-hover disabled:opacity-70"
                     >
                         {isLoading ? 'Saving…' : 'Send details'}
                     </button>
@@ -304,12 +321,17 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                     Phone / WhatsApp <span className="font-normal text-foreground-muted">(optional, for a faster reply)</span>
                 </label>
                 <div className="contact-phone-input">
-                    <PhoneInput
-                        defaultCountry={userTimezone.startsWith('Asia/Calcutta') || userTimezone.startsWith('Asia/Kolkata') ? 'in' : 'us'}
-                        value={contact.phone}
-                        onChange={(phone) => setContact({ ...contact, phone })}
-                        inputProps={{ id: 'phone', name: 'phone', autoComplete: 'tel' }}
-                    />
+                    {/* The picker reads defaultCountry once, on mount, so wait for the time zone. */}
+                    {userTimezone ? (
+                        <PhoneInput
+                            defaultCountry={countryFromTimezone(userTimezone)}
+                            value={contact.phone}
+                            onChange={(phone) => setContact((c) => ({ ...c, phone }))}
+                            inputProps={{ id: 'phone', name: 'phone', autoComplete: 'tel' }}
+                        />
+                    ) : (
+                        <PhonePlaceholder />
+                    )}
                 </div>
                 <style jsx global>{`
                     .contact-phone-input .react-international-phone-input-container { width: 100%; }
@@ -366,7 +388,7 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
             <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 px-6 bg-accent hover:bg-accent-hover text-white font-bold rounded-lg shadow-lg shadow-accent/20 transition-all flex items-center justify-center gap-3 mt-2 disabled:opacity-70 disabled:cursor-not-allowed group"
+                className="w-full py-4 px-6 bg-accent hover:bg-accent-hover text-white font-bold rounded-lg transition-all flex items-center justify-center gap-3 mt-2 disabled:opacity-70 disabled:cursor-not-allowed group"
             >
                 {isLoading ? (
                     <>
@@ -376,18 +398,15 @@ export default function ContactForm({ onSuccess, className = '', isModal = false
                 ) : (
                     <>
                         {submitLabel ?? 'Get my free estimate'}
-                        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="group-hover:translate-x-1 transition-transform">
-                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
                     </>
                 )}
             </button>
 
             <p className="text-center text-xs text-foreground-muted">
-                Free, no obligation. NDA on request. Reply within 2 hours (8 am–11 pm IST, every day). Or call/WhatsApp{' '}
-                <a href={whatsappHref()} target="_blank" rel="noopener" className="font-semibold text-foreground-secondary hover:text-accent">
+                Free, no obligation. NDA on request. {replyNote} Or call/WhatsApp{' '}
+                <TrackedLink event="whatsapp_click" location="form" href={whatsappHref()} target="_blank" rel="noopener" className="font-semibold text-foreground-secondary hover:text-accent">
                     {SITE_PHONE_DISPLAY}
-                </a>
+                </TrackedLink>
                 .
             </p>
         </form>

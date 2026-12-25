@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { MongoClient } from 'mongodb';
 import sanitizeHtml from 'sanitize-html';
 
@@ -22,6 +23,7 @@ const BLOG_CATEGORIES = ['AI', 'SaaS', 'Cloud', 'DevOps', 'Engineering', 'SEO'];
 const SERVICE_SLUGS = [
     'ai-agents-automation', 'ai-native-software-engineering', 'saas-seo',
     'generative-ai-development', 'rag-development', 'ai-chatbot-development', 'ai-consulting',
+    'whatsapp-chatbot-development', 'ai-integration-services',
     'mvp-development', 'saas-development', 'healthcare-software-development',
 ];
 // Slugs owned by src/data/blog.tsx — seeding one would silently override it.
@@ -134,8 +136,8 @@ for (const file of files) {
 
 // Dates are honest: an existing post keeps the publishedAt/date it already has
 // in the database ($setOnInsert), a new post is dated when it is first seeded
-// (or by an explicit `publishedAt` in its file), and updatedAt records this
-// content refresh so "Updated" and Article.dateModified are truthful.
+// (or by an explicit `publishedAt` in its file), and updatedAt moves only when the
+// visible article text changed. Link, tag or metadata edits do not count.
 const REFRESHED_AT = process.env.REFRESHED_AT || new Date().toISOString();
 
 const env = loadEnv();
@@ -152,6 +154,12 @@ const col = client?.db(env.MONGODB_DB || 'brynex').collection('blog_posts');
 
 let inserted = 0;
 let updated = 0;
+const changedSlugs = [];
+
+// Hash of the words a reader sees, so changing a link does not look like an update.
+// Inline tags are removed without a space, so linking "agents." is not a text change.
+const INLINE_TAGS = /<\/?(?:a|strong|em|b|i|u|s|mark|code|span|sub|sup)\b[^>]*>/gi;
+const textHash = (html) => createHash('sha256').update(visibleWords(html.replace(INLINE_TAGS, '')).join(' ')).digest('hex');
 for (const post of posts) {
     const publishedAt = new Date(post.publishedAt ?? REFRESHED_AT);
     const iso = publishedAt.toISOString();
@@ -170,7 +178,6 @@ for (const post of posts) {
         ...(post.keywords?.length ? { keywords: post.keywords } : {}),
         status: 'published',
         readTime: estimateReadTime(post.content),
-        updatedAt: REFRESHED_AT,
     };
     const onInsert = {
         createdAt: iso,
@@ -179,6 +186,10 @@ for (const post of posts) {
     };
     console.log(`  ${post.slug}  (${post._words} words, ${doc.readTime})`);
     if (!DRY_RUN) {
+        const existing = await col.findOne({ slug: post.slug }, { projection: { content: 1 } });
+        const textChanged = !existing || textHash(existing.content ?? '') !== textHash(post.content);
+        if (textChanged) doc.updatedAt = existing ? REFRESHED_AT : iso;
+        if (!existing || existing.content !== post.content) changedSlugs.push(post.slug);
         const res = await col.updateOne(
             { slug: post.slug },
             { $set: doc, $setOnInsert: onInsert },
@@ -190,6 +201,7 @@ for (const post of posts) {
 }
 
 if (client) {
-    console.log(`\nDone: ${inserted} inserted, ${updated} updated.`);
+    console.log(`\nDone: ${inserted} inserted, ${updated} updated, ${changedSlugs.length} with changed content.`);
+    if (changedSlugs.length) console.log(`Changed: ${changedSlugs.join(', ')}`);
     await client.close();
 }

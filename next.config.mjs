@@ -75,6 +75,10 @@ const nextConfig = {
             // Defensive redirects for commonly-guessed legal URLs that would 404.
             { source: '/privacy-policy', destination: '/privacy', permanent: true },
             { source: '/terms-of-service', destination: '/terms', permanent: true },
+            // Section parents that have child pages but no index of their own.
+            { source: '/tools', destination: '/tools/software-cost-estimator', permanent: false },
+            { source: '/industries', destination: '/industries/healthcare', permanent: false },
+            { source: '/authors', destination: '/about', permanent: false },
             ...retiredServiceRedirects,
             ...retiredCaseStudyRedirects,
         ];
